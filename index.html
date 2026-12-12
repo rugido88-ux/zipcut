@@ -843,7 +843,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const TOP3_DATA = [
+  let TOP3_DATA = [
     {
       rank: 1,
       badge: "🥇 TOP 1 · 가성비 1위",
@@ -878,6 +878,44 @@
       parking: "지하 자주식 주차"
     }
   ];
+
+  const SHEET_GVIZ_URL = "https://docs.google.com/spreadsheets/d/1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM/gviz/tq?tqx=out:json";
+
+  async function loadListingsFromSheet() {
+    try {
+      const res = await fetch(SHEET_GVIZ_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const text = await res.text();
+      const match = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
+      if (!match) return;
+      const json = JSON.parse(match[1]);
+      const rows = (json.table && json.table.rows) || [];
+      const parsed = rows.map(r => {
+        const c = r.c || [];
+        const val = i => (c[i] && c[i].v !== null && c[i].v !== undefined ? c[i].v : "");
+        return {
+          rank: Number(val(0)),
+          badge: String(val(1)),
+          title: String(val(2)),
+          spec: String(val(3)),
+          deposit: Number(val(4)),
+          rent: Number(val(5)),
+          maint: Number(val(6)),
+          gongsi: String(val(7)),
+          parking: String(val(8)),
+          active: String(val(9)).toUpperCase() !== "FALSE"
+        };
+      }).filter(item => item.rank > 0 && item.title && item.active)
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 3);
+      if (parsed.length > 0) {
+        TOP3_DATA = parsed;
+        renderTop3();
+      }
+    } catch (e) {
+      // Fallback to bundled data when offline
+    }
+  }
 
   const LOAN_RATES = {
     under5: { label: "청년 버팀목 (2.5%)", rate: 0.025, maxLoan: 20000 },
@@ -1075,6 +1113,7 @@
   });
 
   renderTop3();
+  loadListingsFromSheet();
   if (state.saved) {
     switchTab("tab-top3");
   }
