@@ -1715,7 +1715,7 @@
       position: relative;
       z-index: 1;
     }
-    @media (min-width: 560px) { .top3-map { height: min(62vh, 560px); min-height: 480px; } }
+    @media (min-width: 560px) { .top3-map { height: min(58vh, 520px); min-height: 480px; } }
 
     /* 지도 위 알약 필터 바 — 지도는 그대로 두고 위에 얹기만 해서 한 화면에 크게 보입니다 */
     .map-stage { position: relative; }
@@ -3616,20 +3616,23 @@
   const LINE2_STATIONS = ["서울대입구", "봉천", "낙성대", "신림", "사당", "신대방", "구로디지털단지", "대치", "서울대"];
   const SINLIM_STATIONS = ["서원", "신림", "당곡", "보라매", "서울대벤처타운", "관악산", "서울대공원"];
 
-  /* 제목·스팩·역 라벨에서 "역 이름 + 도보 N분"을 추출합니다 */
+  /* 제목·스팩·역 라벨에서 역 이름(노선)과 도보 시간을 추출합니다.
+     시트 매물처럼 도보 시간이 없는 경우에도 역·노선은 잡아 냅니다. */
   function stationInfo(item) {
     const src = [item.title, item.spec, item.station, item.nearest_station && item.nearest_station.label]
       .filter(Boolean).join(" ").replace(/\s+/g, " ");
-    const m = src.match(/([가-힣A-Za-z0-9]{1,10}역)(?:\s*\(([^)]+)\))?[^0-9]{0,12}?(\d+)\s*분/);
-    if (!m) return { name: "", base: "", line: "", walk: null };
-    const name = m[1];
+    const sm = src.match(/([가-힣A-Za-z0-9]{1,10}역)(?:\s*\(([^)]+)\))?/);
+    const wm = src.match(/(\d+)\s*분/);
+    const walk = wm ? Number(wm[1]) : null;
+    if (!sm) return { name: "", base: "", line: "", walk: walk };
+    const name = sm[1];
     const base = name.replace(/역$/, "");
     const lines = [];
-    if (m[2] && /2호선/.test(m[2])) lines.push("2호선");
-    if (m[2] && /신림선/.test(m[2])) lines.push("신림선");
+    if (sm[2] && /2호선/.test(sm[2])) lines.push("2호선");
+    if (sm[2] && /신림선/.test(sm[2])) lines.push("신림선");
     if (LINE2_STATIONS.indexOf(base) !== -1 && lines.indexOf("2호선") === -1) lines.push("2호선");
     if (SINLIM_STATIONS.indexOf(base) !== -1 && lines.indexOf("신림선") === -1) lines.push("신림선");
-    return { name: name, base: base, line: lines.join("·"), walk: Number(m[3]) };
+    return { name: name, base: base, line: lines.join("·"), walk: walk };
   }
 
   const STATION_FILTER_META = {
