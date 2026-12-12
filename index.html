@@ -2568,6 +2568,53 @@
       .bar-rect, .bar-bubble, .ux-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .ux-pop { animation: none !important; }
     }
+
+    /* ── 4종 마이크로 인터랙션 (Image zoom · Icon slide · Fill button · Dim others) ── */
+    .pick-thumb, .pick-photo { overflow: hidden; }
+    .pick-thumb img, .pick-thumb svg, .pick-photo img, .pick-photo svg {
+      transition: transform .36s cubic-bezier(.22, .8, .3, 1);
+    }
+    .pick-card:hover .pick-thumb img,
+    .pick-card:active .pick-thumb img,
+    .pick-card:hover .pick-thumb svg,
+    .pick-card:active .pick-thumb svg,
+    .pick-card:hover .pick-photo img,
+    .pick-card:active .pick-photo img {
+      transform: scale(1.045);
+    }
+    .btn-primary svg, .btn-hero svg, .cta-btn svg, .kakao-btn svg {
+      transition: transform .22s cubic-bezier(.22, .8, .3, 1);
+    }
+    .btn-primary:hover svg, .btn-primary:active svg,
+    .btn-hero:hover svg, .btn-hero:active svg,
+    .cta-btn:hover svg, .cta-btn:active svg,
+    .kakao-btn:hover svg, .kakao-btn:active svg {
+      transform: translateX(4px);
+    }
+    .btn-secondary, .chip {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-secondary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .26s cubic-bezier(.22, .8, .3, 1), opacity .26s ease;
+      pointer-events: none;
+    }
+    .btn-secondary:hover::after, .btn-secondary:active::after {
+      transform: scaleX(1);
+      opacity: .06;
+    }
+    .faq-item { transition: opacity .24s ease, border-color .2s ease; }
+    .faq-list:has(.faq-item.open) .faq-item:not(.open) { opacity: .56; }
+    @media (hover: hover) {
+      #top3-list:has(.pick-card:hover) .pick-card:not(:hover) { opacity: .76; }
+    }
   </style>
 </head>
 <body>
