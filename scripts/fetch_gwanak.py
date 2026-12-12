@@ -6,10 +6,16 @@
      → 보증금 3억 이하 · 월세 50만 원 이하 매물 최대 20건
   2) 국토교통부 건축HUB 건축물대장 표제부 (봉천동 32-12 등 샘플)
      → 위반건축물 여부(vltnBldYn), 주용도(mainPurpsCdNm), 사용승인일(useAprDay)
+  3) 카카오 로컬 API (역세권) — 위 1)의 매물마다
+     → 지번 주소 좌표 → 반경 2km 최근접 지하철역(SW8)
+     → 직선거리 × 1.25 = 도보거리, 67m/분으로 도보시간
+     → items[].nearest_station {name, line, straight_m, walk_m, walk_min, label}
+     키가 없으면 이 단계만 건너뛰고 1)·2)는 그대로 진행한다.
 
 출력: data/gwanak-sample.json
 인증키: 환경변수 DATA_GO_KR_API_KEY (공공데이터포털 일반 인증키 Decoding)
-        키 값은 로그·파일·에러 메시지 어디에도 남기지 않는다.
+        환경변수 KAKAO_REST_API_KEY (카카오 REST API 키)
+        두 키 값은 로그·파일·에러 메시지 어디에도 남기지 않는다.
 
 표준 라이브러리만 사용한다 (urllib + xml.etree.ElementTree + json).
 """
@@ -17,7 +23,9 @@
 from __future__ import annotations
 
 import json
+import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -62,6 +70,20 @@ SUCCESS_CODES = {"00", "000"}
 SECRET = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
 KST = timezone(timedelta(hours=9))
 
+# 카카오 로컬 API — 역세권 도보거리. 키가 비어 있으면 이 단계만 건너뛴다.
+KAKAO_REST_KEY = os.environ.get("KAKAO_REST_API_KEY", "").strip()
+KAKAO_ADDR_URL = "https://dapi.kakao.com/v2/local/search/address.json"
+KAKAO_CATEGORY_URL = "https://dapi.kakao.com/v2/local/search/category.json"
+STATION_CATEGORY = "SW8"  # 카카오 카테고리 그룹: 지하철역
+STATION_RADIUS_M = 2000
+WALK_DETOUR_FACTOR = 1.25  # 직선거리 → 추정 도보거리 보정계수
+WALK_M_PER_MIN = 67  # 도보 속도 (m/분)
+KAKAO_TIMEOUT = 15
+KAKAO_MIN_INTERVAL = 0.06  # 연속 호출 사이 최소 간격(초) — 초당 호출 한도 보호
+KAKAO_RETRY_DELAY = 1.5
+
+SECRETS = [s for s in (SECRET, KAKAO_REST_KEY) if s]
+
 
 # ---------------------------------------------------------------- 유틸
 
@@ -69,9 +91,9 @@ KST = timezone(timedelta(hours=9))
 def redact(text: str) -> str:
     """로그에 키가 섞여 나가지 않도록 지운다."""
     s = str(text)
-    if SECRET:
-        s = s.replace(SECRET, "***")
-        s = s.replace(urllib.parse.quote(SECRET, safe=""), "***")
+    for secret in SECRETS:
+        s = s.replace(secret, "***")
+        s = s.replace(urllib.parse.quote(secret, safe=""), "***")
     return s
 
 
@@ -172,6 +194,246 @@ def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
             log(f"[{label}] 빈 응답(totalCount=0) — {RETRY_DELAY:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
             time.sleep(RETRY_DELAY)
     return root, meta, status
+
+
+# ---------------------------------------------------------------- 카카오 역세권
+
+
+def kakao_get_json(url: str, params: dict) -> tuple[int, dict]:
+    """카카오 로컬 API GET → (status, payload). 오류 응답도 payload 로 돌려준다.
+
+    Authorization 헤더에 키가 들어가므로, 오류 텍스트에는 요청 헤더·URL을 담지 않는다.
+    """
+    query = urllib.parse.urlencode(params, safe="")
+    req = urllib.request.Request(
+        f"{url}?{query}",
+        headers={
+            "Authorization": f"KakaoAK {KAKAO_REST_KEY}",
+            "User-Agent": "zipcut-data-sync/1.0",
+            "Accept": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=KAKAO_TIMEOUT) as resp:
+            raw = resp.read() or b"{}"
+            try:
+                payload = json.loads(raw)
+            except json.JSONDecodeError:
+                return resp.status, {"error": "JSON 파싱 실패"}
+            return resp.status, payload if isinstance(payload, dict) else {"error": "예상 밖 응답"}
+    except urllib.error.HTTPError as exc:
+        body = exc.read() or b""
+        try:
+            payload = json.loads(body)
+        except json.JSONDecodeError:
+            payload = {"error": body[:200].decode("utf-8", "replace")}
+        return exc.code, payload if isinstance(payload, dict) else {"error": "오류 응답"}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return 0, {"error": redact(exc)}
+
+
+def kakao_call(url: str, params: dict, label: str) -> tuple[int, dict]:
+    """호출 간 최소 간격을 두고, 429(한도)만 한 번 재시도한다."""
+    status, payload = kakao_get_json(url, params)
+    if status == 429:
+        log(f"[kakao:{label}] 호출 한도(429) — {KAKAO_RETRY_DELAY:.1f}초 후 재시도")
+        time.sleep(KAKAO_RETRY_DELAY)
+        status, payload = kakao_get_json(url, params)
+    if KAKAO_MIN_INTERVAL:
+        time.sleep(KAKAO_MIN_INTERVAL)
+    return status, payload
+
+
+def kakao_error_text(status: int, payload: dict) -> str:
+    if status == 401:
+        return "카카오 인증 실패(401) — KAKAO_REST_API_KEY 값을 확인하세요"
+    if status == 403:
+        return "카카오 호출 거부(403) — 키의 사용 설정·쿼터를 확인하세요"
+    if status == 429:
+        return "카카오 호출 한도 초과(429)"
+    if status == 0:
+        return f"카카오 연결 실패: {payload.get('error') or '네트워크 오류'}"
+    message = payload.get("message") if isinstance(payload, dict) else ""
+    return f"카카오 오류(status={status}{', ' + str(message) if message else ''})"
+
+
+def kakao_geocode(address: str) -> dict:
+    """지번 주소 → {'x', 'y', 'matched'} 또는 {'error'}."""
+    status, payload = kakao_call(
+        KAKAO_ADDR_URL,
+        {"query": address, "analyze_type": "similar", "size": 1},
+        f"addr:{address}",
+    )
+    if status != 200:
+        return {"error": kakao_error_text(status, payload)}
+    for doc in payload.get("documents") or []:
+        x, y = doc.get("x"), doc.get("y")
+        if x and y:
+            return {"x": str(x), "y": str(y), "matched": doc.get("address_name") or address}
+    return {"error": "주소 검색 결과 없음"}
+
+
+def line_from_category(category_name: str, place_name: str = "") -> str:
+    """'교통,수송 > 지하철,전철 > 수도권2호선' → '2호선'."""
+    tail = ""
+    if category_name:
+        parts = [p.strip() for p in category_name.split(">") if p.strip()]
+        if parts:
+            tail = parts[-1]
+    if tail.startswith("수도권") and len(tail) > 3:
+        tail = tail[3:]
+    if tail and ("호선" in tail or tail.endswith("선")):
+        return tail
+    match = re.search(r"(\d+호선)", place_name or "")
+    return match.group(1) if match else ""
+
+
+def walk_estimate(straight_m: float) -> tuple[int, int]:
+    """직선거리 → (추정 도보거리 m, 도보시간 분)."""
+    walk_m = int(math.floor(straight_m * WALK_DETOUR_FACTOR + 0.5))
+    walk_min = max(1, int(math.floor(walk_m / WALK_M_PER_MIN + 0.5)))
+    return walk_m, walk_min
+
+
+def build_station(place: dict, straight_m: float) -> dict:
+    name = (place.get("place_name") or "").strip()
+    line = line_from_category(place.get("category_name") or "", name)
+    walk_m, walk_min = walk_estimate(straight_m)
+    label = f"{name}({line}) 도보 약 {walk_min}분" if line else f"{name} 도보 약 {walk_min}분"
+    return {
+        "name": name,
+        "line": line,
+        "straight_m": int(math.floor(straight_m + 0.5)),
+        "walk_m": walk_m,
+        "walk_min": walk_min,
+        "label": label,
+    }
+
+
+def haversine_m(x1, y1, x2, y2) -> float:
+    """경도/위도 좌표 사이 직선거리(m). 응답에 distance 가 없을 때만 쓴다."""
+    try:
+        lon1, lat1, lon2, lat2 = map(float, (x1, y1, x2, y2))
+    except (TypeError, ValueError):
+        return 0.0
+    radius = 6_371_000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dphi = p2 - p1
+    dlambda = math.radians(lon2 - lon1)
+    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlambda / 2) ** 2
+    return 2 * radius * math.asin(math.sqrt(min(1.0, a)))
+
+
+def kakao_nearest_station(x: str, y: str) -> dict:
+    """좌표 → {'station': {...}} 또는 {'error'}."""
+    status, payload = kakao_call(
+        KAKAO_CATEGORY_URL,
+        {
+            "category_group_code": STATION_CATEGORY,
+            "x": x,
+            "y": y,
+            "radius": STATION_RADIUS_M,
+            "sort": "distance",
+            "size": 1,
+        },
+        "station",
+    )
+    if status != 200:
+        return {"error": kakao_error_text(status, payload)}
+    docs = payload.get("documents") or []
+    if not docs:
+        return {"error": f"반경 {STATION_RADIUS_M}m 내 지하철역 없음"}
+    place = docs[0]
+    straight = to_int(place.get("distance"), -1)
+    if straight < 0:
+        straight = int(math.floor(haversine_m(x, y, place.get("x"), place.get("y")) + 0.5))
+    return {"station": build_station(place, float(straight))}
+
+
+def is_basement_floor(floor: str) -> bool:
+    """지하·반지하 여부 (층 <= 0). 숫자로 읽히지 않으면 False."""
+    try:
+        return int(str(floor).replace(",", "").strip()) <= 0
+    except (TypeError, ValueError):
+        return False
+
+
+def station_address(item: dict) -> str:
+    parts = ["서울", "관악구", item.get("umd_nm", ""), item.get("jibun", "")]
+    return " ".join(p for p in parts if p).strip()
+
+
+def enrich_stations(items: list[dict], max_errors: int = 5) -> dict:
+    """매물마다 최근접 지하철역·도보거리/시간과 반지하 플래그를 붙인다.
+
+    같은 지번이 여러 건이면 좌표 조회는 한 번만(지번 캐시),
+    같은 좌표면 역 조회도 한 번만(좌표 캐시).
+    """
+    stats = {
+        "enabled": True,
+        "radius_m": STATION_RADIUS_M,
+        "walk_detour_factor": WALK_DETOUR_FACTOR,
+        "walk_m_per_min": WALK_M_PER_MIN,
+        "items": len(items),
+        "matched": 0,
+        "failed": 0,
+        "address_calls": 0,
+        "address_cache_hits": 0,
+        "station_calls": 0,
+        "station_cache_hits": 0,
+        "errors": [],
+    }
+    address_cache: dict[str, dict] = {}
+    station_cache: dict[tuple[str, str], dict] = {}
+
+    def note_error(address: str, stage: str, message: str) -> None:
+        if len(stats["errors"]) < max_errors:
+            stats["errors"].append({"address": address, "stage": stage, "error": message})
+
+    for item in items:
+        item["is_basement"] = is_basement_floor(item.get("floor"))
+        address = station_address(item)
+
+        geo = address_cache.get(address)
+        if geo is None:
+            geo = kakao_geocode(address)
+            address_cache[address] = geo
+            stats["address_calls"] += 1
+            if "error" in geo:
+                log(f"[station] 주소 조회 실패 {address} — {geo['error']}")
+        else:
+            stats["address_cache_hits"] += 1
+        if "error" in geo:
+            item["nearest_station"] = None
+            stats["failed"] += 1
+            note_error(address, "address", geo["error"])
+            continue
+
+        key = (geo["x"], geo["y"])
+        found = station_cache.get(key)
+        if found is None:
+            found = kakao_nearest_station(geo["x"], geo["y"])
+            station_cache[key] = found
+            stats["station_calls"] += 1
+            if "error" in found:
+                log(f"[station] 역 조회 실패 {address} — {found['error']}")
+        else:
+            stats["station_cache_hits"] += 1
+        if "error" in found:
+            item["nearest_station"] = None
+            stats["failed"] += 1
+            note_error(address, "station", found["error"])
+            continue
+
+        item["nearest_station"] = found["station"]
+        stats["matched"] += 1
+
+    log(
+        f"[station] 매물 {stats['items']}건 중 {stats['matched']}건 역세권 계산 / 실패 {stats['failed']}건 "
+        f"(주소 호출 {stats['address_calls']}·캐시 {stats['address_cache_hits']}, "
+        f"역 호출 {stats['station_calls']}·캐시 {stats['station_cache_hits']})"
+    )
+    return stats
 
 
 # ---------------------------------------------------------------- 수집
@@ -364,6 +626,22 @@ def main() -> int:
     log(f"인증키 확인: 설정됨 (길이 {len(SECRET)}자)")
 
     rent = fetch_rent()
+
+    if KAKAO_REST_KEY:
+        log(f"카카오 키 확인: 설정됨 (길이 {len(KAKAO_REST_KEY)}자)")
+        rent["stations"] = enrich_stations(rent["items"])
+    else:
+        log("KAKAO_REST_API_KEY 없음 → 역세권(카카오) 단계만 건너뜀. 공공데이터 수집은 정상 진행")
+        for item in rent["items"]:
+            item["is_basement"] = is_basement_floor(item.get("floor"))
+        rent["stations"] = {
+            "enabled": False,
+            "reason": "KAKAO_REST_API_KEY 미설정",
+            "items": len(rent["items"]),
+            "matched": 0,
+            "failed": 0,
+        }
+
     buildings = [fetch_building(sample) for sample in BUILDING_SAMPLES]
 
     bldg_ok = any(b["ok"] for b in buildings)
@@ -379,6 +657,11 @@ def main() -> int:
             "rent_matched": rent["total_matched"],
             "building_register_ok": bldg_ok,
             "building_records": sum(len(b["records"]) for b in buildings),
+            "stations": {
+                "enabled": bool(KAKAO_REST_KEY),
+                "matched": rent["stations"].get("matched", 0),
+                "failed": rent["stations"].get("failed", 0),
+            },
         },
     }
 
@@ -414,7 +697,8 @@ def main() -> int:
     per_month = ", ".join(f"{m}={rent['months'][m]['collected']}" for m in rent["months"])
     log(
         f"저장 완료 → {OUT_PATH} | 실거래 {rent['total_matched']}건 "
-        f"(월별: {per_month}) | 건축물대장 {'성공' if bldg_ok else '실패'}"
+        f"(월별: {per_month}) | 건축물대장 {'성공' if bldg_ok else '실패'} "
+        f"| 역세권 {rent['stations'].get('matched', 0)}/{len(rent['items'])}건"
     )
     return 0
 
