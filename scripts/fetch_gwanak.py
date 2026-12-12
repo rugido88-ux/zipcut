@@ -197,11 +197,14 @@ def fetch_rent() -> dict:
     for month_index, month in enumerate(DEAL_MONTHS):
         if month_index:
             time.sleep(MONTH_GAP)
-        month_stat = {"scanned": 0, "matched": 0, "pages_fetched": 0, "total_count": 0}
+        month_stat = {
+            "scanned": 0,
+            "pages_fetched": 0,
+            "total_count": 0,
+            "collected": 0,
+        }
         result["months"][month] = month_stat
         for page in range(1, MAX_PAGES + 1):
-            if len(collected) >= MAX_TRADES:
-                break
             params = {
                 "serviceKey": SECRET,
                 "LAWD_CD": LAWD_CD,
@@ -222,12 +225,12 @@ def fetch_rent() -> dict:
             month_stat["scanned"] += len(items)
 
             for item in items:
+                if len(collected) >= MAX_TRADES:
+                    break
                 deposit = to_int(text_of(item, "deposit"))
                 rent = to_int(text_of(item, "monthlyRent"))
                 if deposit > MAX_DEPOSIT or rent > MAX_MONTHLY_RENT:
                     continue
-                if len(collected) >= MAX_TRADES:
-                    break
                 deal_date = "-".join(
                     part.zfill(2)
                     for part in (
@@ -253,14 +256,18 @@ def fetch_rent() -> dict:
                         "use_rr_right": text_of(item, "useRRRight"),
                     }
                 )
-                month_stat["matched"] += 1
+                month_stat["collected"] += 1
 
+            # 20건이 찼어도 첫 페이지는 모두 조회해 월별 전체 건수를 남긴다.
+            if len(collected) >= MAX_TRADES:
+                break
             if month_stat["scanned"] >= month_stat["total_count"] or not items:
                 break
 
         log(
             f"[rent:{month}] 조회 {month_stat['scanned']}건 / 전체 {month_stat['total_count']}건 "
-            f"/ 조건 통과 {month_stat['matched']}건"
+            f"/ 조건 통과 {month_stat['collected']}건"
+            + (" (상한 20건 도달 후 통계만 수집)" if month_stat["collected"] and len(collected) >= MAX_TRADES else "")
         )
 
     collected.sort(key=lambda x: (x["monthly_rent_manwon"], x["deposit_manwon"]))
@@ -390,7 +397,7 @@ def main() -> int:
         json.dump(payload, fp, ensure_ascii=False, indent=2)
         fp.write("\n")
 
-    per_month = ", ".join(f"{m}={rent['months'][m]['matched']}" for m in rent["months"])
+    per_month = ", ".join(f"{m}={rent['months'][m]['collected']}" for m in rent["months"])
     log(
         f"저장 완료 → {OUT_PATH} | 실거래 {rent['total_matched']}건 "
         f"(월별: {per_month}) | 건축물대장 {'성공' if bldg_ok else '실패'}"
