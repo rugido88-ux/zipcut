@@ -4380,11 +4380,36 @@
     { keys: ["낙성대"], lat: 37.4805452, lng: 126.9571127, q: "낙성대역" },
     { keys: ["신림역"], lat: 37.484269, lng: 126.929676, q: "신림역" },
     { keys: ["사당"], lat: 37.476559, lng: 126.981633, q: "사당역" },
+    { keys: ["이수", "총신대입구"], lat: 37.48675, lng: 126.98216, q: "이수역" },
+    { keys: ["남성역", "남성"], lat: 37.48459, lng: 126.97118, q: "남성역" },
+    { keys: ["상도"], lat: 37.50283, lng: 126.94791, q: "상도역" },
+    { keys: ["숭실대"], lat: 37.49635, lng: 126.95370, q: "숭실대입구역" },
+    { keys: ["장승배기"], lat: 37.50489, lng: 126.93915, q: "장승배기역" },
+    { keys: ["노량진"], lat: 37.51422, lng: 126.94245, q: "노량진역" },
+    { keys: ["대방"], lat: 37.51334, lng: 126.92641, q: "대방역" },
+    { keys: ["신대방삼거리"], lat: 37.49970, lng: 126.92820, q: "신대방삼거리역" },
+    { keys: ["보라매"], lat: 37.49987, lng: 126.92043, q: "보라매역" },
     { keys: ["당곡"], lat: 37.4848, lng: 126.9286, q: "당곡역" },
     { keys: ["서원역"], lat: 37.4784, lng: 126.9333, q: "서원역" },
     { keys: ["관악산"], lat: 37.4694, lng: 126.9450, q: "관악산역" },
     { keys: ["신대방"], lat: 37.4875, lng: 126.9132, q: "신대방역" },
     { keys: ["서울대벤처타운"], lat: 37.4720, lng: 126.9339, q: "서울대벤처타운역" },
+    { keys: ["광흥창", "신수동"], lat: 37.54745, lng: 126.93199, q: "광흥창역" },
+    { keys: ["공덕", "신공덕", "도화"], lat: 37.54322, lng: 126.95158, q: "공덕역" },
+    { keys: ["마포역", "마포"], lat: 37.53960, lng: 126.94590, q: "마포역" },
+    { keys: ["대흥"], lat: 37.54771, lng: 126.94246, q: "대흥역" },
+    { keys: ["애오개"], lat: 37.55370, lng: 126.95680, q: "애오개역" },
+    { keys: ["상수"], lat: 37.54770, lng: 126.92280, q: "상수역" },
+    { keys: ["합정"], lat: 37.54957, lng: 126.91399, q: "합정역" },
+    { keys: ["신길"], lat: 37.51713, lng: 126.91716, q: "신길역" },
+    { keys: ["문래"], lat: 37.51793, lng: 126.89476, q: "문래역" },
+    { keys: ["영등포구청"], lat: 37.52497, lng: 126.89595, q: "영등포구청역" },
+    { keys: ["영등포시장"], lat: 37.52267, lng: 126.90514, q: "영등포시장역" },
+    { keys: ["영등포"], lat: 37.51550, lng: 126.90760, q: "영등포역" },
+    { keys: ["당산"], lat: 37.53438, lng: 126.90228, q: "당산역" },
+    { keys: ["독산"], lat: 37.46661, lng: 126.88925, q: "독산역" },
+    { keys: ["가산"], lat: 37.48107, lng: 126.88234, q: "가산디지털단지역" },
+    { keys: ["광명"], lat: 37.41630, lng: 126.88440, q: "광명역" },
     { keys: ["대치"], lat: 37.494569, lng: 127.063446, q: "대치역" },
     /* 동 이름 */
     { keys: ["봉천"], lat: 37.4825385, lng: 126.9521652, q: "봉천동" },
@@ -4949,12 +4974,24 @@
         <input type="hidden" id="inq-pref" value="카톡·문자만" />
       </div>
       <div class="field">
-        <label class="field-label" for="inq-movein">희망 입주 시기</label>
-        <input id="inq-movein" type="text" placeholder="예: 2027년 2월 말 / 즉시 입주 가능" autocomplete="off" />
+        <label class="field-label">희망 입주 시기</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;" id="inq-movein-group">
+          ${buildMoveInOptions().map((opt, idx) => `<button type="button" class="filter-chip${idx === 0 ? " active" : ""}" data-movein="${escapeHTML(opt)}" onclick="selectInqMoveIn(this)">${escapeHTML(opt)}</button>`).join("")}
+        </div>
+        <input type="hidden" id="inq-movein" value="즉시 입주" />
       </div>
       <div class="field">
-        <label class="field-label" for="inq-contact">연락처 또는 카톡 ID</label>
-        <input id="inq-contact" type="text" placeholder="예: 010-0000-0000 또는 카톡 ID" autocomplete="off" inputmode="text" />
+        <label class="field-label" for="inq-phone">휴대폰 번호 <span style="font-weight:500;color:var(--ink-3);">(카톡 ID와 둘 중 1개 필수)</span></label>
+        <input id="inq-phone" type="tel" placeholder="예: 010-0000-0000" autocomplete="tel" inputmode="tel" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="inq-kakao">카카오톡 ID <span style="font-weight:500;color:var(--ink-3);">(번호 대신 카톡 ID만 가능)</span></label>
+        <input id="inq-kakao" type="text" placeholder="예: my_kakao_id" autocomplete="off" inputmode="text" />
+        <div id="inq-contact-err" style="display:none;margin-top:6px;font-size:12px;font-weight:600;color:#d93025;">휴대폰 번호 또는 카카오톡 ID 중 하나는 꼭 입력해 주세요.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="inq-memo">특이사항 · 요청사항 <span style="font-weight:500;color:var(--ink-3);">(선택)</span></label>
+        <textarea id="inq-memo" rows="2" placeholder="예: 고양이 2마리 키워요 / 휠체어 이용(엘리베이터·1층 필수) 등" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.45;resize:vertical;"></textarea>
       </div>
 
       <div class="sheet-actions">
@@ -4962,6 +4999,28 @@
         <button class="btn-secondary" type="button" onclick="openDetail(${displayRank})">매물 상세로 돌아가기</button>
       </div>
     `;
+  }
+
+  function buildMoveInOptions() {
+    const now = new Date();
+    const opts = ["즉시 입주"];
+    for (let i = 1; i <= 3; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const yy = String(d.getFullYear()).slice(-2);
+      const mm = d.getMonth() + 1;
+      opts.push(`${yy}년 ${mm}월`);
+    }
+    const d4 = new Date(now.getFullYear(), now.getMonth() + 4, 1);
+    opts.push(`${String(d4.getFullYear()).slice(-2)}년 ${d4.getMonth() + 1}월 이후`);
+    opts.push("협의 가능");
+    return opts;
+  }
+
+  function selectInqMoveIn(btn) {
+    document.querySelectorAll("#inq-movein-group .filter-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const el = document.getElementById("inq-movein");
+    if (el) el.value = btn.dataset.movein || "즉시 입주";
   }
 
   function selectInqPref(btn) {
@@ -4976,16 +5035,30 @@
   function submitInquiry(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     const moveinEl = document.getElementById("inq-movein");
-    const contactEl = document.getElementById("inq-contact");
+    const phoneEl = document.getElementById("inq-phone");
+    const kakaoEl = document.getElementById("inq-kakao");
+    const memoEl = document.getElementById("inq-memo");
+    const errEl = document.getElementById("inq-contact-err");
     const prefEl = document.getElementById("inq-pref");
-    const movein = ((moveinEl && moveinEl.value) || "협의 가능").trim();
-    const contact = ((contactEl && contactEl.value) || "").trim();
+    const movein = ((moveinEl && moveinEl.value) || "즉시 입주").trim();
+    const phone = ((phoneEl && phoneEl.value) || "").trim();
+    const kakao = ((kakaoEl && kakaoEl.value) || "").trim();
+    const memo = ((memoEl && memoEl.value) || "").trim();
     const pref = ((prefEl && prefEl.value) || "카톡·문자만").trim();
+    if (!phone && !kakao) {
+      if (errEl) errEl.style.display = "block";
+      showToast("휴대폰 번호 또는 카톡 ID 중 하나를 입력해 주세요");
+      if (phoneEl) phoneEl.focus();
+      return;
+    }
+    if (errEl) errEl.style.display = "none";
+    const contact = phone && kakao ? `${phone} / 카톡:${kakao}` : (phone || `카톡:${kakao}`);
     const lr = getEffectiveLoan();
     const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
-    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, pref });
+    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, memo, pref });
     localStorage.setItem("zc_inquiries", JSON.stringify(logs));
+    const noteStr = `${memo ? `[특이사항:${memo}] / ` : ""}선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`;
     try {
       fetch(LEAD_WEBHOOK_URL, {
         method: "POST",
@@ -4994,11 +5067,11 @@
         body: JSON.stringify({
           receiptId: ticketId,
           listingTitle: cleanText(item.title),
-          phone: contact || "(미입력)",
+          phone: contact,
           cash: state.cash,
           budget: state.budget,
           moveIn: movein,
-          note: `선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`
+          note: noteStr
         })
       }).catch(() => {});
     } catch (_) {}
@@ -5010,7 +5083,7 @@
       budget: state.budget
     });
 
-    const smsBody = `[집컷 접수 ${ticketId}] 안녕하세요! '${item.title}' 매물 문의드립니다.\n- 내 조건: ${lr.label} · 현금 ${formatMan(state.cash)} · 매달 ${state.budget}만 이하\n- 희망 입주: ${movein}\n- 확인 요청: 집주인 빚(근저당) 없는지, HUG 보증보험 가입되는지, 투어 가능한 시간${contact ? `\n- 연락처: ${contact}` : ""}`;
+    const smsBody = `[집컷 접수 ${ticketId}] 안녕하세요! '${item.title}' 매물 문의드립니다.\n- 내 조건: ${lr.label} · 현금 ${formatMan(state.cash)} · 매달 ${state.budget}만 이하\n- 희망 입주: ${movein}${memo ? `\n- 특이사항: ${memo}` : ""}\n- 확인 요청: 집주인 빚(근저당) 없는지, HUG 보증보험 가입되는지, 투어 가능한 시간\n- 연락처: ${contact}`;
     const actionsHTML = `
       <a class="btn-primary" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'inquiry_done_direct' })" style="width:100%;">
         💬 집컷 카톡방에서 바로 문의 · 대안 받기
