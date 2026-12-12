@@ -94,7 +94,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": true,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "당곡역 신림선",
+          "line": "신림선",
+          "straight_m": 453,
+          "walk_m": 566,
+          "walk_min": 8,
+          "label": "당곡역 신림선(신림선) 도보 약 8분"
+        }
       },
       {
         "deal_month": "202612",
@@ -110,7 +117,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "관악산역 신림선",
+          "line": "신림선",
+          "straight_m": 652,
+          "walk_m": 815,
+          "walk_min": 12,
+          "label": "관악산역 신림선(신림선) 도보 약 12분"
+        }
       },
       {
         "deal_month": "202612",
@@ -126,7 +140,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "관악산역 신림선",
+          "line": "신림선",
+          "straight_m": 652,
+          "walk_m": 815,
+          "walk_min": 12,
+          "label": "관악산역 신림선(신림선) 도보 약 12분"
+        }
       },
       {
         "deal_month": "202612",
@@ -142,7 +163,14 @@
         "contract_type": "갱신",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서원역 신림선",
+          "line": "신림선",
+          "straight_m": 255,
+          "walk_m": 319,
+          "walk_min": 5,
+          "label": "서원역 신림선(신림선) 도보 약 5분"
+        }
       },
       {
         "deal_month": "202612",
@@ -158,7 +186,14 @@
         "contract_type": "갱신",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서울대입구역 2호선",
+          "line": "2호선",
+          "straight_m": 785,
+          "walk_m": 981,
+          "walk_min": 15,
+          "label": "서울대입구역 2호선(2호선) 도보 약 15분"
+        }
       },
       {
         "deal_month": "202612",
@@ -174,7 +209,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "신대방역 2호선",
+          "line": "2호선",
+          "straight_m": 500,
+          "walk_m": 625,
+          "walk_min": 9,
+          "label": "신대방역 2호선(2호선) 도보 약 9분"
+        }
       },
       {
         "deal_month": "202612",
@@ -190,7 +232,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "봉천역 2호선",
+          "line": "2호선",
+          "straight_m": 457,
+          "walk_m": 571,
+          "walk_min": 9,
+          "label": "봉천역 2호선(2호선) 도보 약 9분"
+        }
       },
       {
         "deal_month": "202612",
@@ -206,7 +255,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "봉천역 2호선",
+          "line": "2호선",
+          "straight_m": 319,
+          "walk_m": 399,
+          "walk_min": 6,
+          "label": "봉천역 2호선(2호선) 도보 약 6분"
+        }
       },
       {
         "deal_month": "202612",
@@ -222,7 +278,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서울대벤처타운역 신림선",
+          "line": "신림선",
+          "straight_m": 1124,
+          "walk_m": 1405,
+          "walk_min": 21,
+          "label": "서울대벤처타운역 신림선(신림선) 도보 약 21분"
+        }
       },
       {
         "deal_month": "202612",
@@ -238,7 +301,14 @@
         "contract_type": "갱신",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서울대벤처타운역 신림선",
+          "line": "신림선",
+          "straight_m": 1190,
+          "walk_m": 1488,
+          "walk_min": 22,
+          "label": "서울대벤처타운역 신림선(신림선) 도보 약 22분"
+        }
       },
       {
         "deal_month": "202612",
@@ -254,7 +324,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "신림역 2호선",
+          "line": "2호선",
+          "straight_m": 500,
+          "walk_m": 625,
+          "walk_min": 9,
+          "label": "신림역 2호선(2호선) 도보 약 9분"
+        }
       },
       {
         "deal_month": "202612",
@@ -270,7 +347,14 @@
         "contract_type": "갱신",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "사당역 2호선",
+          "line": "2호선",
+          "straight_m": 842,
+          "walk_m": 1053,
+          "walk_min": 16,
+          "label": "사당역 2호선(2호선) 도보 약 16분"
+        }
       },
       {
         "deal_month": "202612",
@@ -286,7 +370,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "낙성대역 2호선",
+          "line": "2호선",
+          "straight_m": 458,
+          "walk_m": 573,
+          "walk_min": 9,
+          "label": "낙성대역 2호선(2호선) 도보 약 9분"
+        }
       },
       {
         "deal_month": "202612",
@@ -302,7 +393,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "신대방역 2호선",
+          "line": "2호선",
+          "straight_m": 808,
+          "walk_m": 1010,
+          "walk_min": 15,
+          "label": "신대방역 2호선(2호선) 도보 약 15분"
+        }
       },
       {
         "deal_month": "202612",
@@ -318,7 +416,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "낙성대역 2호선",
+          "line": "2호선",
+          "straight_m": 706,
+          "walk_m": 883,
+          "walk_min": 13,
+          "label": "낙성대역 2호선(2호선) 도보 약 13분"
+        }
       },
       {
         "deal_month": "202612",
@@ -334,7 +439,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "신대방역 2호선",
+          "line": "2호선",
+          "straight_m": 932,
+          "walk_m": 1165,
+          "walk_min": 17,
+          "label": "신대방역 2호선(2호선) 도보 약 17분"
+        }
       },
       {
         "deal_month": "202612",
@@ -350,7 +462,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "신대방역 2호선",
+          "line": "2호선",
+          "straight_m": 808,
+          "walk_m": 1010,
+          "walk_min": 15,
+          "label": "신대방역 2호선(2호선) 도보 약 15분"
+        }
       },
       {
         "deal_month": "202612",
@@ -366,7 +485,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서울대입구역 2호선",
+          "line": "2호선",
+          "straight_m": 419,
+          "walk_m": 524,
+          "walk_min": 8,
+          "label": "서울대입구역 2호선(2호선) 도보 약 8분"
+        }
       },
       {
         "deal_month": "202612",
@@ -382,7 +508,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "서울대입구역 2호선",
+          "line": "2호선",
+          "straight_m": 419,
+          "walk_m": 524,
+          "walk_min": 8,
+          "label": "서울대입구역 2호선(2호선) 도보 약 8분"
+        }
       },
       {
         "deal_month": "202612",
@@ -398,7 +531,14 @@
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
-        "nearest_station": null
+        "nearest_station": {
+          "name": "사당역 2호선",
+          "line": "2호선",
+          "straight_m": 675,
+          "walk_m": 844,
+          "walk_min": 13,
+          "label": "사당역 2호선(2호선) 도보 약 13분"
+        }
       }
     ],
     "errors": [],
@@ -408,39 +548,13 @@
       "walk_detour_factor": 1.25,
       "walk_m_per_min": 67,
       "items": 20,
-      "matched": 0,
-      "failed": 20,
+      "matched": 20,
+      "failed": 0,
       "address_calls": 17,
       "address_cache_hits": 3,
-      "station_calls": 0,
-      "station_cache_hits": 0,
-      "errors": [
-        {
-          "address": "서울 관악구 봉천동 715-137",
-          "stage": "address",
-          "error": "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요: NotAuthorizedError, App(집컷) disabled OPEN_MAP_AND_LOCAL service."
-        },
-        {
-          "address": "서울 관악구 신림동 98-82",
-          "stage": "address",
-          "error": "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요: NotAuthorizedError, App(집컷) disabled OPEN_MAP_AND_LOCAL service."
-        },
-        {
-          "address": "서울 관악구 신림동 98-82",
-          "stage": "address",
-          "error": "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요: NotAuthorizedError, App(집컷) disabled OPEN_MAP_AND_LOCAL service."
-        },
-        {
-          "address": "서울 관악구 신림동 90-71",
-          "stage": "address",
-          "error": "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요: NotAuthorizedError, App(집컷) disabled OPEN_MAP_AND_LOCAL service."
-        },
-        {
-          "address": "서울 관악구 봉천동 41-113",
-          "stage": "address",
-          "error": "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요: NotAuthorizedError, App(집컷) disabled OPEN_MAP_AND_LOCAL service."
-        }
-      ]
+      "station_calls": 17,
+      "station_cache_hits": 3,
+      "errors": []
     }
   },
   "building_register": [
@@ -480,9 +594,9 @@
     "building_records": 1,
     "stations": {
       "enabled": true,
-      "matched": 0,
-      "failed": 20
+      "matched": 20,
+      "failed": 0
     }
   },
-  "updated_at": "2026-12-12T13:32:19+09:00"
+  "updated_at": "2026-12-12T13:37:45+09:00"
 }
