@@ -53,6 +53,9 @@ BUILDING_SAMPLES = [
 OUT_PATH = os.path.join("data", "gwanak-sample.json")
 TIMEOUT = 30
 
+# 정상 응답 코드 (RTMS 계열 "000", 일반 오픈API "00")
+SUCCESS_CODES = {"00", "000"}
+
 SECRET = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
 KST = timezone(timedelta(hours=9))
 
@@ -124,7 +127,8 @@ def parse_payload(body: bytes) -> tuple[ET.Element | None, dict]:
     header = root.find("header")
     code = text_of(header, "resultCode") if header is not None else ""
     message = text_of(header, "resultMsg") if header is not None else ""
-    if code and code != "00":
+    # 국토부 RTMS 계열은 정상 응답을 "000", 대부분의 오픈API은 "00"으로 준다.
+    if code not in SUCCESS_CODES:
         return None, {"code": code, "message": redact(message)}
     return root, {"code": code or "00", "message": message or "OK"}
 
