@@ -1530,7 +1530,7 @@
       display: none;
       align-items: flex-start;
       gap: 9px;
-      margin: -6px 0 20px;
+      margin: 14px 0 4px;
       padding: 13px 14px;
       border-radius: var(--r-md);
       background: var(--accent-soft);
@@ -2648,7 +2648,7 @@
           </div>
           <div class="chip-group-label">원하는 역</div>
           <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg-soft,#f7f8fa);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45;">
-            📍 현재 베타 버전은 <b>관악·동작·영등포·공덕역</b> 일대 위주로 지원해요. 다른 동네도 곧 넓혀갈게요!
+            📍 현재 베타 버전은 <b>관악구(서울대입구·봉천·신림·낙성대)</b> 중심으로 지원해요. 동작·영등포·공덕도 곧 넓혀갈게요!
           </div>
           <div class="chips-wrap">
             <button class="chip-toggle" type="button" data-tag="r:서울대입구">
@@ -3681,7 +3681,7 @@
     }
   }
 
-  /* 차량 선택 즉시 — 대출이 어떻게 바뀌는지 바로 알려줘요 */
+  /* 차량 + 소득 선택 즉시 — 대출과 매물 기준을 한 줄로 정합하게 안내해요 */
   function renderCarFeedback() {
     const el = document.getElementById("car-live");
     if (!el) return;
@@ -3689,14 +3689,20 @@
     let msg = "";
     let warn = false;
     if (converted) {
-      msg = "차가 비싸면 나라 싼 대출은 못 써요. 대신 <b>은행 일반 전세대출(4%대)</b>로 계산할게요.";
+      msg = "차가 3,708만 원을 넘으면 버팀목은 어려워요. 대신 <b>카뱅·토스 / 일반 전세대출(4%대)</b>로 계산할게요.";
       warn = true;
     } else if (state.car === "over") {
-      msg = "이미 <b>일반 전세대출(4%대)</b>로 계산 중이에요. 주차·충전 되는 집을 먼저 보여드릴게요.";
+      msg = "<b>일반 전세대출(4%대)</b> 기준으로 계산해요. 주차·충전 되는 집을 먼저 보여드릴게요.";
     } else if (state.car === "under") {
-      msg = "나라 버팀목 대출 그대로 쓸 수 있어요. <b>주차 되는 집</b>만 골라드릴게요.";
+      const loanTxt = state.income === "over5" ? "<b>카뱅·토스 / 일반 전세대출</b>" : "<b>나라 버팀목 대출(1~2%대)</b>";
+      msg = `${loanTxt} 기준으로 계산하고, <b>주차 되는 집</b>을 먼저 골라드릴게요.`;
     } else {
-      msg = "주차비 0원 기준으로 <b>역에서 걸어갈 수 있는 집</b>을 먼저 보여드릴게요.";
+      const loanTxt = state.income === "junggi"
+        ? "<b>중소기업 청년 버팀목(1%대)</b>"
+        : state.income === "under5"
+          ? "<b>정부지원 버팀목(2%대)</b>"
+          : "<b>카뱅·토스 / 일반 전세대출</b>";
+      msg = `차 없음 · ${loanTxt} 기준으로 <b>역에서 걸어갈 수 있는 집</b>을 먼저 보여드릴게요.`;
     }
     el.className = "live-note show" + (warn ? " warn" : "");
     el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>${msg}</span>`;
