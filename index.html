@@ -4937,8 +4937,11 @@
         <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
         <div class="fact-row"><span>받을 수 있는 대출 · ${lr.label}</span><strong>${formatMan(loanAmt)}</strong></div>
         <div class="fact-row"><span>내가 준비할 현금</span><strong>${formatMan(needCash)}</strong></div>
-        <div class="fact-row"><span>매달 나가는 돈 (이자+월세+관리비)</span><strong class="em">약 ${total}만 원</strong></div>
-        <div class="fact-row"><span>매달 내는 이자</span><strong>${fmtMan1(interest)}만 원</strong></div>
+        <div class="fact-row" style="border-bottom:none;padding-bottom:6px;"><span>매달 나가는 돈 (총합)</span><strong class="em">약 ${total}만 원</strong></div>
+        <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>└ 위 총합 포함 내역</span>
+          <strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + 관리비 ${item.mgmt || 0}만</strong>
+        </div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
       </div>
 
