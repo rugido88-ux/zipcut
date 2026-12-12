@@ -42,6 +42,8 @@
       --accent-ink: #047857;
       --accent-soft: #ECFDF5;
       --accent-line: #A7F3D0;
+      --wrong: #F04452;
+      --icon-on-accent: #FFFFFF;
 
       --amber: #B45309;
       --amber-soft: #FEF3C7;
@@ -77,6 +79,8 @@
         --accent-ink: #6EE7B7;
         --accent-soft: #0C2E25;
         --accent-line: #1D5E4A;
+        --wrong: #FF6B6B;
+        --icon-on-accent: #06251C;
 
         --amber: #FBBF24;
         --amber-soft: #2E2410;
@@ -1187,10 +1191,10 @@
       min-height: calc(100vh - 210px);
     }
     .hero[hidden] { display: none; }
-    .hero-art { width: min(240px, 62vw); margin: 0 0 26px; }
+    .hero-art { width: min(272px, 70vw); margin: 0 0 30px; }
     .hero-art svg { display: block; width: 100%; height: auto; }
     .hero-slogan {
-      margin: 0 0 32px;
+      margin: 0 0 34px;
       font-size: 29px;
       font-weight: 800;
       letter-spacing: -0.055em;
@@ -2008,17 +2012,17 @@
     }
     .story-card > * { position: relative; z-index: 1; }
     .story-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
       display: grid;
       place-items: center;
-      background: var(--accent);
-      color: #fff;
-      box-shadow: var(--shadow-accent);
-      margin-bottom: 18px;
+      background: linear-gradient(160deg, var(--accent) 0%, var(--accent-ink) 100%);
+      color: var(--icon-on-accent);
+      box-shadow: 0 12px 24px -12px rgba(5, 150, 105, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+      margin-bottom: 20px;
     }
-    .story-icon svg { width: 26px; height: 26px; }
+    .story-icon svg { width: 28px; height: 28px; }
     .story-title {
       margin: 0;
       font-size: 25px;
@@ -2064,6 +2068,85 @@
     .story-list .sl-d { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
     .story-line { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
     .story-card .btn-primary { margin-top: 20px; }
+
+    /* ── 1초 O/X 퀴즈 ────────────────────────────────── */
+    .ox-card { overflow: hidden; }
+    .ox-kicker {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      color: var(--accent);
+    }
+    .ox-title {
+      margin: 10px 0 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .ox-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .ox-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 19px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      cursor: pointer;
+      transition: transform .12s ease, background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .ox-btn .ox-mark { font-size: 19px; line-height: 1; }
+    .ox-btn:active { transform: scale(.97); }
+    .ox-btn.is-correct {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-accent);
+    }
+    .ox-btn.is-wrong {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #fff;
+    }
+    .ox-btn.is-dim { opacity: .4; }
+    .ox-explain {
+      display: none;
+      margin: 14px 0 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .ox-explain.show { display: block; animation: pageIn .2s ease both; }
+    .ox-explain b { color: var(--ink); font-weight: 800; }
+    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+    .confetti i {
+      position: absolute;
+      top: -12px;
+      border-radius: 2px;
+      animation: confettiFall 1.15s cubic-bezier(.2, .6, .3, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(340px) rotate(430deg); opacity: 0; }
+    }
     .letter-sign {
       margin: 24px 0 0;
       text-align: center;
@@ -2111,20 +2194,26 @@
     <!-- 첫 화면: 버튼 하나 -->
     <div class="hero" id="quiz-hero">
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="zcHeroFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style="stop-color: var(--accent); stop-opacity: .13"></stop>
+              <stop offset="0" style="stop-color: var(--accent); stop-opacity: .14"></stop>
               <stop offset="1" style="stop-color: var(--accent); stop-opacity: 0"></stop>
             </linearGradient>
+            <linearGradient id="zcRoof" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--accent); stop-opacity: .22"></stop>
+              <stop offset="1" style="stop-color: var(--accent); stop-opacity: .05"></stop>
+            </linearGradient>
           </defs>
-          <rect x="20" y="30" width="220" height="140" rx="28" style="fill: url(#zcHeroFade)"></rect>
-          <path d="M20 78h220M20 122h220M88 30v140M172 30v140" style="stroke: var(--accent); stroke-opacity: .17; stroke-width: 1.4; stroke-dasharray: 4 8"></path>
-          <circle cx="70" cy="96" r="7" style="fill: var(--line-strong)"></circle>
-          <circle cx="196" cy="150" r="6" style="fill: var(--line-strong)"></circle>
-          <circle cx="88" cy="152" r="5" style="fill: var(--line-strong)"></circle>
-          <path d="M130 40c-15.5 0-28 12.5-28 28 0 21 28 47 28 47s28-26 28-47c0-15.5-12.5-28-28-28z" style="fill: var(--accent)"></path>
-          <path d="M117 68l9 9 17-17" style="stroke: #fff; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round"></path>
+          <ellipse cx="140" cy="200" rx="88" ry="9" style="fill: var(--ink); opacity: .06"></ellipse>
+          <rect x="34" y="16" width="212" height="172" rx="36" style="fill: url(#zcHeroFade)"></rect>
+          <path d="M62 62h156M62 142h156M96 32v140M184 32v140" style="stroke: var(--accent); stroke-opacity: .14; stroke-width: 1.4; stroke-dasharray: 4 9"></path>
+          <path d="M140 54l54 40v62a6 6 0 0 1-6 6H92a6 6 0 0 1-6-6V94z" style="fill: var(--surface); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round"></path>
+          <path d="M140 54l54 40v8l-54-40-54 40v-8z" style="fill: url(#zcRoof)"></path>
+          <path d="M78 98l62-48 62 48" style="stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round"></path>
+          <rect x="126" y="118" width="28" height="38" rx="5" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2"></rect>
+          <path d="M196 122l26 10v12c0 13-10 22-26 27-16-5-26-14-26-27v-12z" style="fill: var(--accent); stroke: var(--surface); stroke-width: 3"></path>
+          <path d="M186 148l7 7 13-13" style="stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round"></path>
         </svg>
       </div>
       <h1 class="hero-slogan">내 예산에 딱 맞는<br /><span class="hero-em">안전한 집</span>만, 30초 컷!</h1>
@@ -2132,7 +2221,7 @@
         내 조건으로 안전한 집 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
       </button>
-      <button class="hero-link" type="button" onclick="peekListings()">먼저 매물 지도 구경하기</button>
+      <button class="hero-link" type="button" onclick="peekListings()">먼저 매물 구경하기</button>
     </div>
 
     <!-- 30초 기준 입력 -->
@@ -2151,18 +2240,18 @@
 
       <!-- Step 1 · 현금 / 월 지출 -->
       <div id="quiz-step-1">
-        <h1 class="q-title">내가 쓸 수 있는 돈</h1>
+        <h1 class="q-title">쓸 수 있는 돈부터 볼게요</h1>
         <div class="card">
           <div class="slider-field">
             <div class="slider-head">
-              <span class="slider-label">현금</span>
+              <span class="slider-label">모아둔 현금</span>
               <span class="slider-val" id="q-cash-val">4,000만 원</span>
             </div>
-            <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" aria-label="내가 쓸 수 있는 현금" />
+            <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" aria-label="모아둔 현금" />
           </div>
           <div class="slider-field">
             <div class="slider-head">
-              <span class="slider-label">희망 월 지출</span>
+              <span class="slider-label">매달 쓸 수 있는 돈</span>
               <span class="slider-val" id="q-budget-val">75만 원</span>
             </div>
             <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="매달 쓸 수 있는 돈" />
@@ -2178,14 +2267,14 @@
             <p>무직자·대학생도 카뱅·토스로 되는 경우가 많아요.</p>
           </div>
         </div>
-        <div class="budget-line">지금 조건 최대 보증금 <b id="bp-value">약 2억 1,500만 원</b></div>
+        <div class="budget-line">지금 조건이면 보증금 <b id="bp-value">약 2억 1,500만 원</b>까지 돼요</div>
         <div id="bp-sub" hidden></div>
         <button class="btn-primary" type="button" onclick="goStep(2)">다음</button>
       </div>
 
       <!-- Step 2 · 집 조건 -->
       <div id="quiz-step-2" style="display:none;">
-        <h1 class="q-title">원하는 집 조건</h1>
+        <h1 class="q-title">어떤 집이 좋아요?</h1>
         <div class="chips-wrap" id="must-chips">
           <button class="chip-toggle active" type="button" data-tag="15room">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
@@ -2229,7 +2318,7 @@
 
       <!-- Step 3 · 차량 / 소득 -->
       <div id="quiz-step-3" style="display:none;">
-        <h1 class="q-title">차량 · 소득</h1>
+        <h1 class="q-title">차와 소득도 알려주세요</h1>
         <div class="card">
           <div class="mini-q" data-opt-group="car">
             <span class="mini-q-label">차량 가액</span>
@@ -2242,9 +2331,9 @@
           <div class="mini-q" data-opt-group="income">
             <span class="mini-q-label">연소득</span>
             <div class="chip-row">
-              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'under5', this)">5천 이하</button>
-              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'junggi', this)">중소기업</button>
-              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'over5', this)">5천 초과</button>
+              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'under5', this)">연 5천 이하</button>
+              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'junggi', this)">중소기업 다녀요</button>
+              <button class="chip-toggle" type="button" onclick="selectOpt('income', 'over5', this)">연 5천 초과</button>
             </div>
           </div>
           <div class="live-note" id="car-live" role="status" aria-live="polite"></div>
@@ -2264,9 +2353,9 @@
 
     <div class="filter-scroll" id="loan-filter" role="group" aria-label="보증보험·대출 종류로 거르기">
       <button class="filter-chip active" type="button" data-filter="all" onclick="setLoanFilter('all')">전체</button>
-      <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험 확실</button>
+      <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험 되나요</button>
       <button class="filter-chip" type="button" data-filter="hf" onclick="setLoanFilter('hf')">HF 버팀목</button>
-      <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스(무직자 OK)</button>
+      <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스(무직자도 돼요)</button>
       <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
     </div>
 
@@ -2316,9 +2405,9 @@
       <div class="closed-head">
         <div>
           <span class="closed-eyebrow">계약완료 · 12월 실거래</span>
-          <div class="closed-title">이미 나간 집들</div>
+          <div class="closed-title">이미 나간 집들이에요</div>
         </div>
-        <a class="closed-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 원본</a>
+        <a class="closed-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 원본 보기</a>
       </div>
       <p class="closed-sub">좋은 매물은 이렇게 금방 나가요. 다음 집은 알림으로 먼저 받으세요.</p>
       <div class="closed-list" id="closed-list"></div>
@@ -2367,13 +2456,13 @@
   <section id="tab-safe" class="page">
     <span class="eyebrow accent">SAFE&nbsp;&nbsp;·&nbsp;&nbsp;CLAUSE</span>
     <h1 class="page-title">계약 전 필수 특약 3줄</h1>
-    <p class="page-sub">그대로 복사해서 계약서에 넣으세요.</p>
+    <p class="page-sub">그대로 복사해서 계약서에 넣으면 돼요.</p>
 
     <div class="clause">
       <div class="clause-row">
         <div class="clause-main">
           <span class="clause-no">CLAUSE 01</span>
-          <div class="clause-title">대출·보증보험 거절되면 계약금 전액 반환</div>
+          <div class="clause-title">대출이 안 되면 계약금은 그대로 돌려받아요</div>
         </div>
         <button class="copy-btn" type="button" onclick="copyClause(0)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2390,7 +2479,7 @@
       <div class="clause-row">
         <div class="clause-main">
           <span class="clause-no">CLAUSE 02</span>
-          <div class="clause-title">잔금 다음 날까지 근저당·압류 금지</div>
+          <div class="clause-title">잔금 다음 날까지 근저당은 못 잡아요</div>
         </div>
         <button class="copy-btn" type="button" onclick="copyClause(1)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2407,7 +2496,7 @@
       <div class="clause-row">
         <div class="clause-main">
           <span class="clause-no">CLAUSE 03</span>
-          <div class="clause-title">위반건축물·세금 체납이면 위약금 없이 해지</div>
+          <div class="clause-title">위반건축물이면 위약금 없이 그만둘 수 있어요</div>
         </div>
         <button class="copy-btn" type="button" onclick="copyClause(2)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2420,7 +2509,7 @@
       </details>
     </div>
 
-    <p class="safe-note">등기부등본 갑구·을구와 건축물대장은 계약 당일 다시 확인하세요.</p>
+    <p class="safe-note">등기부등본과 건축물대장은 계약 당일 한 번 더 확인해요.</p>
   </section>
   <!-- ══════════ TAB 4 · 집컷 레터 ══════════ -->
   <section id="tab-letter" class="page">
@@ -2428,6 +2517,17 @@
       <span class="letter-brand">ZIPCUT LETTER</span>
       <span class="letter-vol">VOL.01</span>
     </div>
+
+    <article class="story-card ox-card" id="ox-quiz">
+      <div class="confetti" id="ox-confetti" aria-hidden="true"></div>
+      <span class="ox-kicker">1초 퀴즈</span>
+      <h2 class="ox-title">내 차가 3,708만 원을 넘으면<br />나라 싼 대출을 못 써요</h2>
+      <div class="ox-actions" role="group" aria-label="전세 퀴즈 정답 고르기">
+        <button class="ox-btn" type="button" data-answer="o" onclick="answerQuiz('o', this)"><span class="ox-mark" aria-hidden="true">⭕</span>맞아요</button>
+        <button class="ox-btn" type="button" data-answer="x" onclick="answerQuiz('x', this)"><span class="ox-mark" aria-hidden="true">❌</span>아니에요</button>
+      </div>
+      <p class="ox-explain" id="ox-explain"></p>
+    </article>
 
     <article class="story-card">
       <div class="story-icon" aria-hidden="true">
@@ -2669,7 +2769,7 @@
   }
 
   /* 국토부 실거래 스냅샷 — 네트워크가 막힌 화면(미니앱)에서 쓰는 대체 데이터 */
-  const PUBLIC_RENT_SNAPSHOT = {"updated_at":"2026-12-12T13:39:17+09:00","items":[{"umd_nm":"봉천동","jibun":"715-137","deposit_manwon":7000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"33.02","floor":"-1","build_year":"1992","deal_date":"2026-12-10","is_basement":true,"nearest_station":{"label":"당곡역(신림선) 도보 약 8분"}},{"umd_nm":"신림동","jibun":"98-82","deposit_manwon":12600,"monthly_rent_manwon":0,"exclu_use_ar_m2":"18.11","floor":"2","build_year":"2016","deal_date":"2026-12-07","is_basement":false,"nearest_station":{"label":"관악산역(신림선) 도보 약 12분"}},{"umd_nm":"신림동","jibun":"98-82","deposit_manwon":12600,"monthly_rent_manwon":0,"exclu_use_ar_m2":"18.11","floor":"1","build_year":"2016","deal_date":"2026-12-07","is_basement":false,"nearest_station":{"label":"관악산역(신림선) 도보 약 12분"}},{"umd_nm":"신림동","jibun":"90-71","deposit_manwon":20000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"50.48","floor":"2","build_year":"2001","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"서원역(신림선) 도보 약 5분"}},{"umd_nm":"봉천동","jibun":"41-113","deposit_manwon":26000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"54.4","floor":"6","build_year":"2015","deal_date":"2026-12-04","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 15분"}},{"umd_nm":"신림동","jibun":"529-3","deposit_manwon":26000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"53.99","floor":"4","build_year":"2002","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 9분"}},{"umd_nm":"봉천동","jibun":"1562-10","deposit_manwon":26100,"monthly_rent_manwon":10,"exclu_use_ar_m2":"27.35","floor":"7","build_year":"2016","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"봉천역(2호선) 도보 약 9분"}},{"umd_nm":"봉천동","jibun":"912-16","deposit_manwon":18000,"monthly_rent_manwon":13,"exclu_use_ar_m2":"12.25","floor":"4","build_year":"2020","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"봉천역(2호선) 도보 약 6분"}},{"umd_nm":"신림동","jibun":"624-34","deposit_manwon":1492,"monthly_rent_manwon":19,"exclu_use_ar_m2":"41.72","floor":"3","build_year":"2017","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"서울대벤처타운역(신림선) 도보 약 21분"}},{"umd_nm":"신림동","jibun":"654-9","deposit_manwon":23900,"monthly_rent_manwon":20,"exclu_use_ar_m2":"39.07","floor":"6","build_year":"2018","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"서울대벤처타운역(신림선) 도보 약 22분"}},{"umd_nm":"신림동","jibun":"1609-18","deposit_manwon":2074,"monthly_rent_manwon":21,"exclu_use_ar_m2":"28.94","floor":"2","build_year":"2025","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"신림역(2호선) 도보 약 9분"}},{"umd_nm":"남현동","jibun":"1071-21","deposit_manwon":20000,"monthly_rent_manwon":23,"exclu_use_ar_m2":"63.87","floor":"1","build_year":"1996","deal_date":"2026-12-11","is_basement":false,"nearest_station":{"label":"사당역(2호선) 도보 약 16분"}},{"umd_nm":"봉천동","jibun":"196-145","deposit_manwon":300,"monthly_rent_manwon":28,"exclu_use_ar_m2":"15.56","floor":"4","build_year":"2001","deal_date":"2026-12-01","is_basement":false,"nearest_station":{"label":"낙성대역(2호선) 도보 약 9분"}},{"umd_nm":"신림동","jibun":"1571-12","deposit_manwon":2768,"monthly_rent_manwon":29,"exclu_use_ar_m2":"26.01","floor":"6","build_year":"2023","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 15분"}},{"umd_nm":"봉천동","jibun":"180-99","deposit_manwon":19900,"monthly_rent_manwon":30,"exclu_use_ar_m2":"32.26","floor":"2","build_year":"2013","deal_date":"2026-12-08","is_basement":false,"nearest_station":{"label":"낙성대역(2호선) 도보 약 13분"}},{"umd_nm":"신림동","jibun":"1567-6","deposit_manwon":22680,"monthly_rent_manwon":30,"exclu_use_ar_m2":"29.98","floor":"4","build_year":"2019","deal_date":"2026-12-04","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 17분"}},{"umd_nm":"신림동","jibun":"1571-12","deposit_manwon":1107,"monthly_rent_manwon":32,"exclu_use_ar_m2":"26.01","floor":"6","build_year":"2023","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 15분"}},{"umd_nm":"봉천동","jibun":"28-30","deposit_manwon":15000,"monthly_rent_manwon":35,"exclu_use_ar_m2":"20.52","floor":"5","build_year":"2016","deal_date":"2026-12-11","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 8분"}},{"umd_nm":"봉천동","jibun":"28-30","deposit_manwon":22400,"monthly_rent_manwon":35,"exclu_use_ar_m2":"29.8","floor":"2","build_year":"2016","deal_date":"2026-12-02","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 8분"}},{"umd_nm":"남현동","jibun":"1079-29","deposit_manwon":2000,"monthly_rent_manwon":50,"exclu_use_ar_m2":"16.45","floor":"2","build_year":"2011","deal_date":"2026-12-02","is_basement":false,"nearest_station":{"label":"사당역(2호선) 도보 약 13분"}}]};
+  const PUBLIC_RENT_SNAPSHOT = {"updated_at":"2026-12-12T13:39:17+09:00","items":[{"umd_nm":"남현동","jibun":"1071-21","deposit_manwon":20000,"monthly_rent_manwon":23,"exclu_use_ar_m2":"63.87","floor":"1","build_year":"1996","deal_date":"2026-12-11","is_basement":false,"nearest_station":{"label":"사당역(2호선) 도보 약 16분"}},{"umd_nm":"봉천동","jibun":"28-30","deposit_manwon":15000,"monthly_rent_manwon":35,"exclu_use_ar_m2":"20.52","floor":"5","build_year":"2016","deal_date":"2026-12-11","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 8분"}},{"umd_nm":"신림동","jibun":"90-71","deposit_manwon":20000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"50.48","floor":"2","build_year":"2001","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"서원역(신림선) 도보 약 5분"}},{"umd_nm":"신림동","jibun":"624-34","deposit_manwon":1492,"monthly_rent_manwon":19,"exclu_use_ar_m2":"41.72","floor":"3","build_year":"2017","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"서울대벤처타운역(신림선) 도보 약 21분"}},{"umd_nm":"신림동","jibun":"1609-18","deposit_manwon":2074,"monthly_rent_manwon":21,"exclu_use_ar_m2":"28.94","floor":"2","build_year":"2025","deal_date":"2026-12-10","is_basement":false,"nearest_station":{"label":"신림역(2호선) 도보 약 9분"}},{"umd_nm":"신림동","jibun":"529-3","deposit_manwon":26000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"53.99","floor":"4","build_year":"2002","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 9분"}},{"umd_nm":"봉천동","jibun":"1562-10","deposit_manwon":26100,"monthly_rent_manwon":10,"exclu_use_ar_m2":"27.35","floor":"7","build_year":"2016","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"봉천역(2호선) 도보 약 9분"}},{"umd_nm":"봉천동","jibun":"912-16","deposit_manwon":18000,"monthly_rent_manwon":13,"exclu_use_ar_m2":"12.25","floor":"4","build_year":"2020","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"봉천역(2호선) 도보 약 6분"}},{"umd_nm":"신림동","jibun":"654-9","deposit_manwon":23900,"monthly_rent_manwon":20,"exclu_use_ar_m2":"39.07","floor":"6","build_year":"2018","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"서울대벤처타운역(신림선) 도보 약 22분"}},{"umd_nm":"신림동","jibun":"1571-12","deposit_manwon":2768,"monthly_rent_manwon":29,"exclu_use_ar_m2":"26.01","floor":"6","build_year":"2023","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 15분"}},{"umd_nm":"신림동","jibun":"1571-12","deposit_manwon":1107,"monthly_rent_manwon":32,"exclu_use_ar_m2":"26.01","floor":"6","build_year":"2023","deal_date":"2026-12-09","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 15분"}},{"umd_nm":"봉천동","jibun":"180-99","deposit_manwon":19900,"monthly_rent_manwon":30,"exclu_use_ar_m2":"32.26","floor":"2","build_year":"2013","deal_date":"2026-12-08","is_basement":false,"nearest_station":{"label":"낙성대역(2호선) 도보 약 13분"}},{"umd_nm":"신림동","jibun":"98-82","deposit_manwon":12600,"monthly_rent_manwon":0,"exclu_use_ar_m2":"18.11","floor":"2","build_year":"2016","deal_date":"2026-12-07","is_basement":false,"nearest_station":{"label":"관악산역(신림선) 도보 약 12분"}},{"umd_nm":"봉천동","jibun":"41-113","deposit_manwon":26000,"monthly_rent_manwon":0,"exclu_use_ar_m2":"54.4","floor":"6","build_year":"2015","deal_date":"2026-12-04","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 15분"}},{"umd_nm":"신림동","jibun":"1567-6","deposit_manwon":22680,"monthly_rent_manwon":30,"exclu_use_ar_m2":"29.98","floor":"4","build_year":"2019","deal_date":"2026-12-04","is_basement":false,"nearest_station":{"label":"신대방역(2호선) 도보 약 17분"}},{"umd_nm":"봉천동","jibun":"28-30","deposit_manwon":22400,"monthly_rent_manwon":35,"exclu_use_ar_m2":"29.8","floor":"2","build_year":"2016","deal_date":"2026-12-02","is_basement":false,"nearest_station":{"label":"서울대입구역(2호선) 도보 약 8분"}},{"umd_nm":"남현동","jibun":"1079-29","deposit_manwon":2000,"monthly_rent_manwon":50,"exclu_use_ar_m2":"16.45","floor":"2","build_year":"2011","deal_date":"2026-12-02","is_basement":false,"nearest_station":{"label":"사당역(2호선) 도보 약 13분"}},{"umd_nm":"봉천동","jibun":"196-145","deposit_manwon":300,"monthly_rent_manwon":28,"exclu_use_ar_m2":"15.56","floor":"4","build_year":"2001","deal_date":"2026-12-01","is_basement":false,"nearest_station":{"label":"낙성대역(2호선) 도보 약 9분"}}]};
 
   let CLOSED_DEALS = [];
   let closedExpanded = false;
@@ -3041,7 +3141,7 @@
     const maxDep = computeMaxDeposit();
     const maxLoan = Math.max(0, Math.min(maxDep - state.cash, lr.maxLoan));
     const interest = ((maxLoan * 10000) * lr.rate / 12) / 10000;
-    el.textContent = `약 ${formatMan(maxDep)} 원`;
+    el.textContent = `${formatMan(maxDep)} 원`;
     if (subEl) {
       subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + ${lr.label} ${formatMan(maxLoan)} · 매달 이자 약 <b>${fmtMan1(interest)}만 원</b>`;
     }
@@ -3332,9 +3432,9 @@
 
     document.getElementById("my-loan-report").innerHTML = `
       <div class="loan-tile">
-        <span class="loan-label">내 돈으로 가능한 보증금</span>
+        <span class="loan-label">내 돈으로 갈 수 있는 보증금</span>
         <strong class="loan-value">${formatMan(maxDepositByCash)}</strong>
-        <span class="loan-sub">내 현금 + 대출 한도</span>
+        <span class="loan-sub">내 현금에 대출을 더했어요</span>
       </div>
       <div class="loan-tile">
         <span class="loan-label">매달 내는 이자 (대출 ${formatMan(maxLoanReal)})</span>
@@ -3904,9 +4004,9 @@
 
       <div class="facts">
         <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
-        <div class="fact-row"><span>받을 수 있는 대출 · ${lr.label}</span><strong>${formatMan(loanAmt)}</strong></div>
-        <div class="fact-row"><span>내가 내야 하는 현금</span><strong>${formatMan(needCash)}</strong></div>
-        <div class="fact-row"><span>매달 통장에서 나가는 돈 (이자+월세+관리비)</span><strong class="em">약 ${total}만 원</strong></div>
+        <div class="fact-row"><span>받을 수 있는 대출 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
+        <div class="fact-row"><span>내가 준비할 현금</span><strong>${formatMan(needCash)}</strong></div>
+        <div class="fact-row"><span>매달 나가는 돈 (이자+월세+관리비)</span><strong class="em">약 ${total}만 원</strong></div>
         <div class="fact-row"><span>매달 내는 이자</span><strong>${fmtMan1(interest)}만 원</strong></div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
       </div>
@@ -4062,6 +4162,42 @@
     t.classList.add("show");
     clearTimeout(window._tt);
     window._tt = setTimeout(() => t.classList.remove("show"), 2300);
+  }
+
+  /* 1초 O/X 퀴즈 — 바로 색이 바뀌고, 맞히면 폭죽이 터져요 */
+  let ZC_OX_DONE = false;
+  function answerQuiz(choice, el) {
+    if (ZC_OX_DONE) return;
+    ZC_OX_DONE = true;
+    const correct = "o";
+    const isRight = choice === correct;
+    document.querySelectorAll("#ox-quiz .ox-btn").forEach(b => {
+      if (b.dataset.answer === correct) b.classList.add("is-correct");
+      else if (b === el) b.classList.add("is-wrong");
+      else b.classList.add("is-dim");
+    });
+    const ex = document.getElementById("ox-explain");
+    if (ex) {
+      ex.innerHTML = isRight
+        ? "<b>정답이에요.</b> 차값이 기준을 넘으면 버팀목 대출은 못 쓰고, 은행 전세대출(4%대)로 계산해요."
+        : "<b>아쉬워요.</b> 차값이 3,708만 원을 넘으면 나라 버팀목 대출은 못 써요.";
+      ex.classList.add("show");
+    }
+    if (isRight) burstConfetti();
+    trackZipCut("ox_quiz_answer", { answer: choice, correct: isRight });
+  }
+
+  function burstConfetti() {
+    const box = document.getElementById("ox-confetti");
+    if (!box) return;
+    const colors = ["#059669", "#34D399", "#FBBF24", "#60A5FA", "#F472B6"];
+    box.innerHTML = Array.from({ length: 20 }, (_, i) => {
+      const left = 4 + Math.random() * 92;
+      const delay = (Math.random() * 0.3).toFixed(2);
+      const size = 6 + Math.round(Math.random() * 6);
+      return `<i style="left:${left}%;background:${colors[i % colors.length]};width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }).join("");
+    setTimeout(() => { box.innerHTML = ""; }, 1800);
   }
 
   /* 특약 전문 — 복사 버튼이 그대로 클립보드로 넣습니다 */
