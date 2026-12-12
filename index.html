@@ -1402,11 +1402,14 @@
 
     /* ── Map: 계약완료 회색 핀 ───────────────────────────────── */
     .mp-closed {
-      background: #F2F4F6;
-      border: 1px dashed #B0B8C1;
-      color: #8B95A1;
+      background: rgba(241, 243, 245, 0.92);
+      border: 1px dashed #CBD5E1;
+      color: #94A3B8;
+      font-size: 9.5px;
       font-weight: 700;
-      box-shadow: 0 1px 3px rgba(17, 24, 39, .10);
+      padding: 3.5px 6.5px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, .06);
+      opacity: .78;
     }
     .map-legend {
       display: flex;
@@ -1708,11 +1711,40 @@
       box-shadow: 0 2px 6px rgba(17, 24, 39, .18), 0 12px 22px -14px rgba(17, 24, 39, .55);
       transition: transform .16s ease, background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
     }
-    .mp-top { background: #059669; border-color: #059669; color: #FFFFFF; }
-    .mp-locked { background: #FFFFFF; border: 1px dashed #C4CBD4; color: #4E5968; }
-    .mp-sel { transform: scale(1.08); box-shadow: 0 0 0 3px rgba(5, 150, 105, .22), 0 8px 16px rgba(17, 24, 39, .24); }
-    .mp-sel.mp-locked { box-shadow: 0 0 0 3px rgba(17, 24, 39, .12), 0 8px 16px rgba(17, 24, 39, .18); }
-    .mp-lockmark { font-size: 9.5px; }
+    .mp-safe {
+      background: #FFFFFF;
+      border: 1.5px solid #A7F3D0;
+      color: #065F46;
+    }
+    .mp-top {
+      position: relative;
+      background: linear-gradient(135deg, #059669, #047857);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 11px;
+      padding: 6px 10px;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .20), 0 6px 14px rgba(5, 150, 105, .34);
+    }
+    .mp-top::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 8px;
+      height: 8px;
+      background: #047857;
+      border-right: 1.5px solid #FFFFFF;
+      border-bottom: 1.5px solid #FFFFFF;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .mp-locked {
+      background: linear-gradient(135deg, #059669, #047857);
+      border: 1.5px solid #A7F3D0;
+      color: #FFFFFF;
+    }
+    .mp-sel { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(5, 150, 105, .28), 0 10px 20px rgba(17, 24, 39, .26); }
+    .mp-sel.mp-locked { box-shadow: 0 0 0 4px rgba(5, 150, 105, .28), 0 10px 20px rgba(17, 24, 39, .24); }
+    .mp-lockmark { font-size: 10px; }
 
     /* 지도 자체가 막힌 화면(미니앱·오프라인) 안내 */
     .map-fallback {
@@ -2384,7 +2416,8 @@
         </div>
         <div id="top3-map" class="top3-map"></div>
         <div class="map-legend" id="map-legend">
-          <i><span class="dot-live"></span>집컷 픽</i>
+          <i><span class="dot-live"></span>✂️ 집컷 TOP 3</i>
+          <i><span class="dot-live" style="background:#FFFFFF;border:1.5px solid #059669;"></span>안전 매물</i>
           <i><span class="dot-gone"></span>계약완료</i>
         </div>
         <div id="map-fallback" class="map-fallback" hidden>
@@ -3781,21 +3814,22 @@
       minLng = Math.min(minLng, pos.lng); maxLng = Math.max(maxLng, pos.lng);
 
       const isLocked = item.displayRank === 1 && !state.top1Unlocked;
-      const isTop = item.displayRank === 1 && state.top1Unlocked;
+      const isTop3 = item.displayRank <= 3;
       const isSel = ZC_MAP_SELECTED === item.displayRank;
       const score = Math.round(Number(item.totalScore) || 0);
       const label = isLocked
-        ? `<span class="mp-lockmark">🔒</span> 1위 · ${score}점`
-        : `${pinPriceLabel(item)} · ${score}점`;
+        ? `✂️ 1위 픽 · 🔒`
+        : (isTop3 ? `✂️ ${item.displayRank}위 · ${pinPriceLabel(item)}` : `${pinPriceLabel(item)} · ${score}점`);
       const cls = ["mp"];
-      if (isTop) cls.push("mp-top");
+      if (isTop3) cls.push("mp-top");
+      else cls.push("mp-safe");
       if (isLocked) cls.push("mp-locked");
       if (isSel) cls.push("mp-sel");
       const html = `<div class="mp-wrap"><button type="button" class="${cls.join(" ")}" onclick="selectMapPin(${item.displayRank})" aria-label="${escapeHTML(cleanText(item.title))} ${score}점">${label}</button></div>`;
       const overlay = new window.kakao.maps.CustomOverlay({
         position: latlng,
         content: html,
-        zIndex: isSel ? 60 : (item.displayRank === 1 ? 45 : 30)
+        zIndex: isSel ? 70 : (isTop3 ? 55 - item.displayRank : 30)
       });
       overlay.setMap(ZC_MAP);
       ZC_OVERLAYS.push(overlay);
