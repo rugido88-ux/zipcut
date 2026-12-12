@@ -2611,56 +2611,8 @@
         </div>
       </div>
 
-      <!-- Step 1 · 현금 / 월 지출 -->
+      <!-- Step 1 · 집 조건 (가벼운 취향 먼저) -->
       <div id="quiz-step-1">
-        <h1 class="q-title">쓸 수 있는 돈부터 볼게요</h1>
-        <div class="card">
-          <div class="slider-field">
-            <div class="slider-head">
-              <span class="slider-label">모아둔 현금</span>
-              <span class="slider-val" id="q-cash-val">4,000만 원</span>
-            </div>
-            <input type="range" id="q-cash" min="1000" max="10000" step="100" value="4000" aria-label="모아둔 현금" />
-            <div class="quick-add-row">
-              <button class="quick-add-btn" type="button" onclick="addCash(-500)">-500만</button>
-              <button class="quick-add-btn" type="button" onclick="addCash(100)">+100만</button>
-              <button class="quick-add-btn" type="button" onclick="addCash(500)">+500만</button>
-              <button class="quick-add-btn" type="button" onclick="addCash(1000)">+1,000만</button>
-            </div>
-          </div>
-          <div class="slider-field">
-            <div class="slider-head">
-              <div>
-                <span class="slider-label">매달 쓸 수 있는 돈</span>
-                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">월세 + 대출이자 + 관리비 합계</div>
-              </div>
-              <span class="slider-val" id="q-budget-val">75만 원</span>
-            </div>
-            <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="매달 쓸 수 있는 돈" />
-            <div class="quick-add-row">
-              <button class="quick-add-btn" type="button" onclick="addBudget(-5)">-5만</button>
-              <button class="quick-add-btn" type="button" onclick="addBudget(5)">+5만</button>
-              <button class="quick-add-btn" type="button" onclick="addBudget(10)">+10만</button>
-            </div>
-          </div>
-          <button class="tip-toggle" type="button" id="tip-toggle" aria-expanded="false" aria-controls="tip-box">
-            <span class="q-mark" aria-hidden="true">?</span>
-            전세대출 · 126% 안전 팁
-            <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-          </button>
-          <div class="tip-box" id="tip-box">
-            <p><b>🛡️ 126%가 뭔가요?</b> 집값×126%는 <b>나라가 보증보험으로 내 보증금을 지켜주는 안전 상한선</b>이에요.</p>
-            <p><b>💡 왜 안전한 대출을 쓰나요?</b> 착한 이자 대출을 쓰면 월세 80만 대신 이자 20만 원대! <b>매달 50만 원 이상 내 돈이 남아요.</b></p>
-            <p><b>✂️ 집컷이 대신 골라드려요</b> 위험한 집은 거르고, 내 조건에 안전한 대출이 나오는 집만 30초 만에 추려드려요.</p>
-          </div>
-        </div>
-        <div class="budget-line">지금 조건이면 보증금 <b id="bp-value">약 2억 1,500만 원</b>까지 돼요</div>
-        <div id="bp-sub" style="margin:-14px 0 18px;font-size:12.5px;color:var(--ink-2);font-weight:600;"></div>
-        <button class="btn-primary" type="button" onclick="goStep(2)">다음</button>
-      </div>
-
-      <!-- Step 2 · 집 조건 -->
-      <div id="quiz-step-2" style="display:none;">
         <h1 class="q-title">어떤 집이 좋아요?</h1>
         <div id="must-chips">
           <div class="chip-group-label">집 조건</div>
@@ -2715,6 +2667,54 @@
           </div>
         </div>
         <p class="hint-line">안 골라도 괜찮아요</p>
+        <button class="btn-primary" type="button" onclick="goStep(2)">다음</button>
+      </div>
+
+      <!-- Step 2 · 현금 / 월 지출 -->
+      <div id="quiz-step-2" style="display:none;">
+        <h1 class="q-title">고르신 집, 예산에 맞춰볼게요</h1>
+        <div class="card">
+          <div class="slider-field">
+            <div class="slider-head">
+              <span class="slider-label">모아둔 현금</span>
+              <span class="slider-val" id="q-cash-val">4,000만 원</span>
+            </div>
+            <input type="range" id="q-cash" min="1000" max="10000" step="100" value="4000" aria-label="모아둔 현금" />
+            <div class="quick-add-row">
+              <button class="quick-add-btn" type="button" onclick="addCash(-500)">-500만</button>
+              <button class="quick-add-btn" type="button" onclick="addCash(100)">+100만</button>
+              <button class="quick-add-btn" type="button" onclick="addCash(500)">+500만</button>
+              <button class="quick-add-btn" type="button" onclick="addCash(1000)">+1,000만</button>
+            </div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <div>
+                <span class="slider-label">매달 쓸 수 있는 돈</span>
+                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">월세 + 대출이자 + 관리비 합계</div>
+              </div>
+              <span class="slider-val" id="q-budget-val">75만 원</span>
+            </div>
+            <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="매달 쓸 수 있는 돈" />
+            <div class="quick-add-row">
+              <button class="quick-add-btn" type="button" onclick="addBudget(-5)">-5만</button>
+              <button class="quick-add-btn" type="button" onclick="addBudget(5)">+5만</button>
+              <button class="quick-add-btn" type="button" onclick="addBudget(10)">+10만</button>
+            </div>
+          </div>
+          <button class="tip-toggle" type="button" id="tip-toggle" aria-expanded="false" aria-controls="tip-box">
+            <span class="q-mark" aria-hidden="true">?</span>
+            전세대출 · 126% 안전 팁
+            <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="tip-box" id="tip-box">
+            <p><b>🛡️ 126%가 뭔가요?</b> 집값×126%는 <b>나라가 보증보험으로 내 보증금을 지켜주는 안전 상한선</b>이에요.</p>
+            <p><b>💡 왜 안전한 대출을 쓰나요?</b> 착한 이자 대출을 쓰면 월세 80만 대신 이자 20만 원대! <b>매달 50만 원 이상 내 돈이 남아요.</b></p>
+            <p><b>✂️ 집컷이 대신 골라드려요</b> 위험한 집은 거르고, 내 조건에 안전한 대출이 나오는 집만 30초 만에 추려드려요.</p>
+          </div>
+        </div>
+        <div class="budget-line">지금 조건이면 보증금 <b id="bp-value">약 2억 1,500만 원</b>까지 돼요</div>
+        <div id="bp-sub" style="margin:-14px 0 18px;font-size:12.5px;color:var(--ink-2);font-weight:600;"></div>
         <div class="btn-row">
           <button class="btn-secondary" type="button" onclick="goStep(1)">이전</button>
           <button class="btn-primary" type="button" onclick="goStep(3)">다음</button>
