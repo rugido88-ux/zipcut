@@ -2476,7 +2476,10 @@
           </div>
           <div class="slider-field">
             <div class="slider-head">
-              <span class="slider-label">매달 쓸 수 있는 돈</span>
+              <div>
+                <span class="slider-label">매달 쓸 수 있는 돈</span>
+                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">월세 + 대출이자 + 관리비 합계</div>
+              </div>
               <span class="slider-val" id="q-budget-val">75만 원</span>
             </div>
             <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="매달 쓸 수 있는 돈" />
@@ -2493,7 +2496,7 @@
           </div>
         </div>
         <div class="budget-line">지금 조건이면 보증금 <b id="bp-value">약 2억 1,500만 원</b>까지 돼요</div>
-        <div id="bp-sub" hidden></div>
+        <div id="bp-sub" style="margin:-14px 0 18px;font-size:12.5px;color:var(--ink-2);font-weight:600;"></div>
         <button class="btn-primary" type="button" onclick="goStep(2)">다음</button>
       </div>
 
@@ -3403,7 +3406,7 @@
     const interest = ((maxLoan * 10000) * lr.rate / 12) / 10000;
     el.textContent = `${formatMan(maxDep)} 원`;
     if (subEl) {
-      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + ${lr.label} ${formatMan(maxLoan)} · 매달 이자 약 <b>${fmtMan1(interest)}만 원</b>`;
+      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + 대출 <b>${formatMan(maxLoan)}</b> = 총 보증금 <b>${formatMan(maxDep)}</b>`;
     }
   }
 
@@ -3476,6 +3479,48 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function showSearchLoading(done) {
+    let ov = document.getElementById("zc-search-loading");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "zc-search-loading";
+      ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(255,255,255,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;";
+      ov.innerHTML = `
+        <div style="width:68px;height:68px;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(24,24,27,0.14);margin-bottom:18px;animation:zcPulse 1.1s ease-in-out infinite;">
+          <img src="og-image.png?v=3" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="font-size:19px;font-weight:800;letter-spacing:-0.03em;color:#18181B;margin-bottom:6px;">내 조건으로 안전한 집 찾는 중...</div>
+        <div style="font-size:13px;color:#71717A;margin-bottom:22px;">위험한 집은 입구컷하고 있어요</div>
+        <div id="zc-load-steps" style="display:grid;gap:10px;width:100%;max-width:260px;text-align:left;font-size:13.5px;font-weight:700;">
+          <div class="zc-ls" data-step="1" style="padding:10px 14px;border-radius:12px;background:#FFF6DC;color:#18181B;transition:all .2s;">✓ 보증금 126% 안전 필터 적용</div>
+          <div class="zc-ls" data-step="2" style="padding:10px 14px;border-radius:12px;background:#F4F4F5;color:#A1A1AA;transition:all .2s;">○ 내 현금 + 대출 한도 계산</div>
+          <div class="zc-ls" data-step="3" style="padding:10px 14px;border-radius:12px;background:#F4F4F5;color:#A1A1AA;transition:all .2s;">○ 딱 맞는 TOP 3 추리는 중</div>
+        </div>`;
+      if (!document.getElementById("zc-pulse-style")) {
+        const st = document.createElement("style");
+        st.id = "zc-pulse-style";
+        st.textContent = "@keyframes zcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}";
+        document.head.appendChild(st);
+      }
+      document.body.appendChild(ov);
+    }
+    const steps = ov.querySelectorAll(".zc-ls");
+    if (steps[0]) { steps[0].style.background = "#FFF6DC"; steps[0].style.color = "#18181B"; steps[0].textContent = "✓ 보증금 126% 안전 필터 적용"; }
+    if (steps[1]) { steps[1].style.background = "#F4F4F5"; steps[1].style.color = "#A1A1AA"; steps[1].textContent = "○ 내 현금 + 대출 한도 계산"; }
+    if (steps[2]) { steps[2].style.background = "#F4F4F5"; steps[2].style.color = "#A1A1AA"; steps[2].textContent = "○ 딱 맞는 TOP 3 추리는 중"; }
+    ov.style.display = "flex";
+    setTimeout(() => {
+      if (steps[1]) { steps[1].style.background = "#FFF6DC"; steps[1].style.color = "#18181B"; steps[1].textContent = "✓ 내 현금 + 대출 한도 계산"; }
+    }, 420);
+    setTimeout(() => {
+      if (steps[2]) { steps[2].style.background = "#F7C242"; steps[2].style.color = "#18181B"; steps[2].textContent = "✓ 오늘의 TOP 3 찾았어요!"; }
+    }, 850);
+    setTimeout(() => {
+      ov.style.display = "none";
+      if (done) done();
+    }, 1300);
+  }
+
   function saveAndShowTop3() {
     state.saved = true;
     localStorage.setItem("zc_saved", "true");
@@ -3487,8 +3532,10 @@
       must_have: getActiveTags().join(",")
     });
     renderTop3();
-    switchTab("tab-top3");
-    showToast("기준 저장 완료 · 매달 나가는 돈까지 계산했어요");
+    showSearchLoading(() => {
+      switchTab("tab-top3");
+      showToast("기준 저장 완료 · 매달 나가는 돈까지 계산했어요");
+    });
   }
 
   function unlockTop1State(msg) {
@@ -4542,7 +4589,8 @@
       if (state.saved) { openFlow(); goStep(1); }
       else showHero();
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 
   function showToast(msg) {
