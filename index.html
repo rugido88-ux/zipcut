@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>집컷 (ZipCut) · 관악 TOP 3</title>
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F3F5;
+      --text: #111827;
+      --text-sub: #4B5563;
+      --text-muted: #9CA3AF;
+      --border: #E5E7EB;
+      --primary: #111827;
+      --accent: #059669;
+      --accent-bg: #D1FAE5;
+      --accent-dark: #065F46;
+      --highlight: #2563EB;
+      --highlight-bg: #DBEAFE;
+      --warn: #D97706;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1014;
+        --surface: #171B22;
+        --surface-alt: #212731;
+        --text: #F9FAFB;
+        --text-sub: #D1D5DB;
+        --text-muted: #6B7280;
+        --border: #2A313D;
+        --primary: #F9FAFB;
+        --accent: #34D399;
+        --accent-bg: #064E3B;
+        --accent-dark: #6EE7B7;
+        --highlight: #60A5FA;
+        --highlight-bg: #1E3A8A;
+        --warn: #FBBF24;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 248, 250, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .header { background: rgba(13, 16, 20, 0.88); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .beta-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-sub);
+    }
+
+    .page {
+      display: none;
+      padding: 18px 18px 24px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Step Progress */
+    .step-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .step-bars {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .step-seg {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.25s ease;
+    }
+
+    .step-seg.done { background: var(--accent); }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz Question */
+    .quiz-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+
+    .why-box {
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .opt-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opt-card.selected {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .opt-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .opt-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* Sliders */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .slider-label { font-size: 14px; font-weight: 700; }
+    .slider-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-toggle {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-toggle.active {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Saved Summary Banner */
+    .saved-banner {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .sb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sb-edit {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sb-vals {
+      font-size: 13px;
+      opacity: 0.92;
+      line-height: 1.5;
+    }
+
+    /* TOP 3 Cards */
+    .top-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .top-card.top1 {
+      border: 2px solid var(--accent);
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .rank-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .rank-badge.gold {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .safe-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+    }
+
+    .blur-area {
+      transition: filter 0.3s ease;
+    }
+
+    .blur-area.locked {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 44px 0 0 0;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      z-index: 5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lock-overlay { background: rgba(23, 27, 34, 0.8); }
+    }
+
+    .lock-overlay.hidden { display: none; }
+
+    .lock-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .lock-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .unlock-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Alert Switch & Push Preview */
+    .alert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .push-mock {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #FEF9C3;
+      color: #422006;
+      font-size: 12px;
+      border: 1px solid #FDE047;
+      display: none;
+    }
+
+    .push-mock.show { display: block; }
+
+    /* Special Terms */
+    .clause-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .clause-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .copy-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Tab Bar */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">✂</div>
+      <span class="brand-name">집컷</span>
+    </div>
+    <span class="beta-tag">관악 2030 · TOP 3</span>
+  </header>
+
+  <!-- TAB 1: 기준 세우기 (교육형 스텝 퀴즈) -->
+  <section id="tab-quiz" class="page active">
+    <div class="step-bar-wrap">
+      <div class="step-bars">
+        <div class="step-seg done" id="seg-1"></div>
+        <div class="step-seg" id="seg-2"></div>
+        <div class="step-seg" id="seg-3"></div>
+        <div class="step-seg" id="seg-4"></div>
+      </div>
+      <span class="step-num" id="step-label">1 / 4</span>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="quiz-step-1">
+      <h1 class="quiz-title">현재 연소득 구간은 어디인가요?</h1>
+      <div class="why-box">
+        💡 <strong>왜 이걸 먼저 물을까요?</strong><br/>
+        연 5천만 원 이하는 금리 2%대 <strong>청년 버팀목</strong>이 되지만, 초과하면 4%대 <strong>일반 전세대출</strong>로 계산해야 헛걸음을 안 해요.
+      </div>
+      <div class="option-list">
+        <button class="opt-card" onclick="selectOpt('income', 'under5', this)">
+          <div class="opt-title"><span>연 5,000만 원 이하 / 대학생</span><span>✓</span></div>
+          <div class="opt-desc">청년 버팀목(2%대) · 청년안심주택 검토 가능</div>
+        </button>
+        <button class="opt-card" onclick="selectOpt('income', 'junggi', this)">
+          <div class="opt-title"><span>중소기업 재직 중 (연 5천 이하)</span><span>✓</span></div>
+          <div class="opt-desc">중기청 1.5% 대출 (최대 1억 원) 가능</div>
+        </button>
+        <button class="opt-card selected" onclick="selectOpt('income', 'over5', this)">
+          <div class="opt-title"><span>연 5,000만 원 초과 일반 직장인</span><span>✓</span></div>
+          <div class="opt-desc">카뱅·토스·시중은행 전세대출 (공시가 126% 필수)</div>
+        </button>
+      </div>
+      <button class="btn-primary" onclick="goStep(2)">다음 기준 알아보기 →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="quiz-step-2" style="display:none;">
+      <h1 class="quiz-title">본인 명의 차량을 보유 중이신가요?</h1>
+      <div class="why-box">
+        💡 <strong>차 소유 여부가 왜 중요할까요?</strong><br/>
+        차량가액이 <strong>3,708만 원을 넘으면</strong> 공공임대·청년주택이 탈락해요. 게다가 주차 안 되는 집은 <strong>월 주차비 15~20만 원</strong>이 숨은 지출로 붙습니다.
+      </div>
+      <div class="option-list">
+        <button class="opt-card selected" onclick="selectOpt('car', 'none', this)">
+          <div class="opt-title"><span>차량 없음 (대중교통 이용)</span><span>✓</span></div>
+          <div class="opt-desc">역세권 도보 거리 위주 · 주차비 0원</div>
+        </button>
+        <button class="opt-card" onclick="selectOpt('car', 'under', this)">
+          <div class="opt-title"><span>차 있음 (가액 3,708만 원 이하)</span><span>✓</span></div>
+          <div class="opt-desc">자주식 주차 필수 · 공공임대 자격 유지</div>
+        </button>
+        <button class="opt-card" onclick="selectOpt('car', 'over', this)">
+          <div class="opt-title"><span>차 있음 (3,708만 원 초과 · 전기차 등)</span><span>✓</span></div>
+          <div class="opt-desc">민간 전월세 집중 + 주차·충전 가능 단지 우선</div>
+        </button>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" style="width:32%;" onclick="goStep(1)">이전</button>
+        <button class="btn-primary" style="width:68%;" onclick="goStep(3)">다음 기준 알아보기 →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="quiz-step-3" style="display:none;">
+      <h1 class="quiz-title">쓸 수 있는 현금과 월 예산은요?</h1>
+      <div class="why-box">
+        💡 <strong>월세만 보면 왜 위험할까요?</strong><br/>
+        보증금 대출이자 + 월세 + 관리비를 합친 <strong>'월 총지출'</strong>로 계산해야 진짜 통장에서 나가는 돈이 맞아요.
+      </div>
+      <div class="card">
+        <div class="slider-head">
+          <span class="slider-label">가용 현금 (자기자본)</span>
+          <span class="slider-val" id="q-cash-val">4,000만 원</span>
+        </div>
+        <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" />
+        <div style="height:18px;"></div>
+        <div class="slider-head">
+          <span class="slider-label">감당 가능한 월 총지출</span>
+          <span class="slider-val" id="q-budget-val">75만 원</span>
+        </div>
+        <input type="range" id="q-budget" min="40" max="120" step="5" value="75" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" style="width:32%;" onclick="goStep(2)">이전</button>
+        <button class="btn-primary" style="width:68%;" onclick="goStep(4)">마지막 조건 고르기 →</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="quiz-step-4" style="display:none;">
+      <h1 class="quiz-title">절대 포기 못 하는 조건만 찍어주세요</h1>
+      <div class="why-box">
+        💡 <strong>왜 컷 기준을 세워야 할까요?</strong><br/>
+        미끼 매물 100개 보는 것보다, 내 기준에 안 맞는 매물을 먼저 다 <strong>컷(Cut)</strong>하고 남은 <strong>TOP 3</strong>만 보는 게 계약 확률이 10배 높아요.
+      </div>
+      <div class="chips-wrap" id="must-chips">
+        <button class="chip-toggle active" data-tag="15room">1.5룸 이상 (공간 분리)</button>
+        <button class="chip-toggle active" data-tag="nobase">반지하 · 옥탑 제외</button>
+        <button class="chip-toggle" data-tag="new">신축급 (2018년+)</button>
+        <button class="chip-toggle" data-tag="parking">자주식 주차 가능</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" style="width:32%;" onclick="goStep(3)">이전</button>
+        <button class="btn-primary" style="width:68%;" onclick="saveAndShowTop3()">내 기준 저장 &amp; TOP 3 보기 ✂️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 오늘의 TOP 3 (1위 잠금해제) -->
+  <section id="tab-top3" class="page">
+    <div class="saved-banner">
+      <div class="sb-top">
+        <span style="font-size:13px; font-weight:800; color:#6EE7B7;">✓ 내 집컷 기준 저장됨</span>
+        <button class="sb-edit" onclick="switchTab('tab-quiz'); goStep(1);">기준 수정</button>
+      </div>
+      <div class="sb-vals" id="saved-summary">
+        일반 전세대출 · 현금 4,000만 · 월 총지출 75만 이하<br/>
+        공시가 126% 안전 통과 매물만 추렸어요.
+      </div>
+    </div>
+
+    <div class="alert-card">
+      <div class="switch-row">
+        <div>
+          <div style="font-size:14.5px; font-weight:800;">🔔 새 TOP 3 뜨면 카톡 알림 받기</div>
+          <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">남들보다 먼저 전화하는 게 꿀매물 계약의 전부예요</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="alert-switch" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="push-mock show" id="push-mock">
+        <strong>[집컷 알림 미리보기]</strong> 관악구 내 기준 1위 매물 신규 등록! 보증금 2.2억/25만 (월 실부담 63만) · 126% 여유 통과
+      </div>
+    </div>
+
+    <div id="top3-list"></div>
+
+    <div class="card" style="text-align:center; background:var(--surface-alt); border:none;">
+      <div style="font-size:14px; font-weight:800; margin-bottom:4px;">관악구 126% 안전매물 실시간 공지방</div>
+      <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">관리자만 링크를 올리는 조용한 방이에요.</div>
+      <button class="btn-primary" onclick="showToast('오픈채팅방 입장 링크를 준비 중이에요!')">
+        무료 알림방 입장하기
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 3: 안전 특약 -->
+  <section id="tab-safe" class="page">
+    <h1 class="quiz-title" style="margin-bottom:4px;">계약 전 필수 특약 3종</h1>
+    <p style="font-size:13px; color:var(--text-sub); margin:0 0 16px;">이 3줄만 계약서에 넣어도 보증금 사고를 99% 막아요.</p>
+
+    <div class="card">
+      <div class="clause-box">
+        <div class="clause-head">
+          <span style="font-size:13.5px; font-weight:700;">1. 전세대출·보증보험 미승인 시 반환</span>
+          <button class="copy-btn" onclick="copyClause(0)">복사</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-0">임차인의 귀책사유 없이 목적물 또는 임대인의 사유로 전세자금대출이나 전세보증금 반환보증 가입이 거절될 경우, 본 계약은 무효로 하고 임대인은 수령한 계약금 전액을 즉시 반환한다.</p>
+      </div>
+
+      <div class="clause-box">
+        <div class="clause-head">
+          <span style="font-size:13.5px; font-weight:700;">2. 잔금 익일까지 타 권리 설정 금지</span>
+          <button class="copy-btn" onclick="copyClause(1)">복사</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-1">임대인은 임차인의 대항력(전입신고 및 확정일자)이 발생하는 잔금 지급일 익일까지 목적물에 근저당권, 압류 등 어떠한 추가 권리도 설정하지 않으며, 위반 시 계약을 해지하고 손해를 배상한다.</p>
+      </div>
+
+      <div class="clause-box" style="margin-bottom:0;">
+        <div class="clause-head">
+          <span style="font-size:13.5px; font-weight:700;">3. 위반건축물·체납 확인 시 해지</span>
+          <button class="copy-btn" onclick="copyClause(2)">복사</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-2">계약 체결 후 잔금일 전까지 건축물대장상 위반건축물 등재 또는 임대인의 국세·지방세 체납이 확인될 경우, 임차인은 위약금 없이 계약을 해제할 수 있다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tabbar">
+    <button class="tab-btn active" data-target="tab-quiz" onclick="switchTab('tab-quiz')">
+      <span style="font-size:19px;">✂️</span>
+      <span>기준 세우기</span>
+    </button>
+    <button class="tab-btn" data-target="tab-top3" onclick="switchTab('tab-top3')">
+      <span style="font-size:19px;">🏆</span>
+      <span>오늘 TOP 3</span>
+    </button>
+    <button class="tab-btn" data-target="tab-safe" onclick="switchTab('tab-safe')">
+      <span style="font-size:19px;">🛡️</span>
+      <span>안전 특약</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet -->
+<div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOP3_DATA = [
+    {
+      rank: 1,
+      badge: "🥇 TOP 1 · 가성비 1위",
+      title: "봉천동 · 서울대입구 도보 9분 분리형 1.5룸",
+      spec: "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공",
+      deposit: 22000,
+      rent: 25,
+      maint: 10,
+      gongsi: "126% 여유 통과 (공시가 여유 2,400만)",
+      parking: "자주식 주차 가능"
+    },
+    {
+      rank: 2,
+      badge: "🥈 TOP 2 · 신축급 투룸",
+      title: "신림동 · 역세권 투룸 (인터넷 포함)",
+      spec: "다세대 · 전용 29.7㎡(9.0평) · 2020년 준공",
+      deposit: 20000,
+      rent: 36,
+      maint: 10,
+      gongsi: "126% 통과 (HUG 보증 가능)",
+      parking: "자주식 주차 가능"
+    },
+    {
+      rank: 3,
+      badge: "🥉 TOP 3 · 풀옵션 오피스텔",
+      title: "봉천동 · 2022년식 신축 오피스텔",
+      spec: "오피스텔 · 전용 26.2㎡(7.9평) · 2022년 준공",
+      deposit: 18000,
+      rent: 35,
+      maint: 11,
+      gongsi: "126% 통과 (기준시가 여유)",
+      parking: "지하 자주식 주차"
+    }
+  ];
+
+  const LOAN_RATES = {
+    under5: { label: "청년 버팀목 (2.5%)", rate: 0.025, maxLoan: 20000 },
+    junggi: { label: "중기청 (1.5%)", rate: 0.015, maxLoan: 10000 },
+    over5:  { label: "일반 전세대출 (4.0%)", rate: 0.04,  maxLoan: 50000 }
+  };
+
+  let state = {
+    income: localStorage.getItem("zc_income") || "over5",
+    car: localStorage.getItem("zc_car") || "none",
+    cash: Number(localStorage.getItem("zc_cash")) || 4000,
+    budget: Number(localStorage.getItem("zc_budget")) || 75,
+    top1Unlocked: localStorage.getItem("zc_unlocked") === "true",
+    saved: localStorage.getItem("zc_saved") === "true",
+    alertOn: localStorage.getItem("zc_alert") !== "false"
+  };
+
+  function formatMan(v) {
+    if (v >= 10000) {
+      const e = Math.floor(v / 10000);
+      const r = v % 10000;
+      return r > 0 ? `${e}억 ${r.toLocaleString()}만` : `${e}억`;
+    }
+    return `${v.toLocaleString()}만`;
+  }
+
+  function selectOpt(key, val, el) {
+    state[key] = val;
+    localStorage.setItem("zc_" + key, val);
+    el.parentElement.querySelectorAll(".opt-card").forEach(c => c.classList.remove("selected"));
+    el.classList.add("selected");
+  }
+
+  function goStep(step) {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`quiz-step-${i}`).style.display = i === step ? "block" : "none";
+      document.getElementById(`seg-${i}`).classList.toggle("done", i <= step);
+    }
+    document.getElementById("step-label").textContent = `${step} / 4`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function saveAndShowTop3() {
+    state.saved = true;
+    localStorage.setItem("zc_saved", "true");
+    renderTop3();
+    switchTab("tab-top3");
+    showToast("내 기준을 저장했어요! 오늘의 TOP 3를 확인하세요.");
+  }
+
+  function unlockTop1(e) {
+    e.stopPropagation();
+    const shareText = "내 돈으로 전세대출 나올까? 30초 기준 세우고 관악구 126% 안전 TOP 3 받아보기";
+    if (navigator.share) {
+      navigator.share({ title: "집컷 (ZipCut)", text: shareText }).catch(() => {});
+    }
+    state.top1Unlocked = true;
+    localStorage.setItem("zc_unlocked", "true");
+    renderTop3();
+    showToast("공유 확인! TOP 1 매물 잠금이 해제됐어요 🎉");
+  }
+
+  function calcCost(item) {
+    const lr = LOAN_RATES[state.income];
+    const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
+    const interest = ((loanAmt * 10000) * lr.rate / 12) / 10000;
+    const carFee = state.car === "none" ? 0 : 0;
+    return Math.round(interest + item.rent + item.maint + carFee);
+  }
+
+  function renderTop3() {
+    const lr = LOAN_RATES[state.income];
+    const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
+    document.getElementById("saved-summary").innerHTML =
+      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공시가 126% 통과 + 내 조건 맞춘 TOP 3만 남겼어요.`;
+
+    const listEl = document.getElementById("top3-list");
+    listEl.innerHTML = TOP3_DATA.map(item => {
+      const isTop1Locked = item.rank === 1 && !state.top1Unlocked;
+      const total = calcCost(item);
+      return `
+        <div class="top-card ${item.rank === 1 ? 'top1' : ''}" onclick="${isTop1Locked ? '' : `openDetail(${item.rank})`}">
+          <div class="rank-row">
+            <span class="rank-badge ${item.rank === 1 ? 'gold' : ''}">${item.badge}</span>
+            <span class="safe-pill">${item.gongsi}</span>
+          </div>
+          <div class="blur-area ${isTop1Locked ? 'locked' : ''}">
+            <div style="font-size:18px; font-weight:800; margin:4px 0;">보증금 ${formatMan(item.deposit)} / 월 ${item.rent}만</div>
+            <div style="font-size:14.5px; font-weight:700; margin-bottom:3px;">${item.title}</div>
+            <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">${item.spec} · 관리비 ${item.maint}만</div>
+            <div style="display:flex; justify-content:space-between; padding-top:10px; border-top:1px dashed var(--border); font-size:13px;">
+              <span style="color:var(--text-sub);">내 조건 예상 월 총지출</span>
+              <strong style="color:var(--accent);">약 ${total}만 원/월</strong>
+            </div>
+          </div>
+          <div class="lock-overlay ${isTop1Locked ? '' : 'hidden'}">
+            <div class="lock-title">🔒 조건 부합률 1위 꿀매물이 잠겨 있어요</div>
+            <div class="lock-desc">친구 1명에게 집컷 테스트를 공유하면 즉시 열려요!</div>
+            <button class="unlock-btn" onclick="unlockTop1(event)">카톡 공유하고 TOP 1 바로 열기</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openDetail(rank) {
+    const item = TOP3_DATA.find(x => x.rank === rank);
+    if (!item) return;
+    const lr = LOAN_RATES[state.income];
+    const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
+    const needCash = item.deposit - loanAmt;
+    const interest = (((loanAmt * 10000) * lr.rate / 12) / 10000).toFixed(1);
+    const total = calcCost(item);
+
+    document.getElementById("sheet-body").innerHTML = `
+      <span class="safe-pill">${item.gongsi}</span>
+      <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
+      <p style="font-size:13px; color:var(--text-sub); margin:0 0 14px;">${item.spec}</p>
+      <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${item.rent}만 원</strong></div>
+      <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
+      <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
+      <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong style="color:var(--accent);">약 ${total}만 원 (이자 ${interest}만)</strong></div>
+      <div class="fact-row"><span>주차</span><strong>${item.parking}</strong></div>
+      <div style="margin-top:16px; display:grid; gap:8px;">
+        <button class="btn-primary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
+        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
+      </div>
+    `;
+    document.getElementById("sheet-backdrop").classList.add("open");
+  }
+
+  function closeSheet() {
+    document.getElementById("sheet-backdrop").classList.remove("open");
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === id));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function copyClause(i) {
+    const el = document.getElementById(`clause-${i}`);
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
+    showToast(copied ? "필수 특약을 복사했어요!" : "문구를 선택했어요! 길게 눌러 복사하세요.");
+  }
+
+  // Bindings
+  const qCash = document.getElementById("q-cash");
+  const qBudget = document.getElementById("q-budget");
+  qCash.value = state.cash;
+  qBudget.value = state.budget;
+  document.getElementById("q-cash-val").textContent = formatMan(state.cash) + " 원";
+  document.getElementById("q-budget-val").textContent = state.budget + "만 원";
+
+  qCash.addEventListener("input", e => {
+    state.cash = Number(e.target.value);
+    localStorage.setItem("zc_cash", state.cash);
+    document.getElementById("q-cash-val").textContent = formatMan(state.cash) + " 원";
+  });
+
+  qBudget.addEventListener("input", e => {
+    state.budget = Number(e.target.value);
+    localStorage.setItem("zc_budget", state.budget);
+    document.getElementById("q-budget-val").textContent = state.budget + "만 원";
+  });
+
+  document.querySelectorAll("#must-chips .chip-toggle").forEach(c => {
+    c.addEventListener("click", () => c.classList.toggle("active"));
+  });
+
+  const alertSwitch = document.getElementById("alert-switch");
+  alertSwitch.checked = state.alertOn;
+  document.getElementById("push-mock").classList.toggle("show", state.alertOn);
+  alertSwitch.addEventListener("change", e => {
+    state.alertOn = e.target.checked;
+    localStorage.setItem("zc_alert", state.alertOn);
+    document.getElementById("push-mock").classList.toggle("show", state.alertOn);
+    showToast(state.alertOn ? "실시간 알림을 켰어요!" : "알림을 껐어요.");
+  });
+
+  renderTop3();
+  if (state.saved) {
+    switchTab("tab-top3");
+  }
+</script>
+</body>
+</html>
