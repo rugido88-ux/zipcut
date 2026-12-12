@@ -4557,6 +4557,8 @@
     `;
   }
 
+  const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxi0DwGgYgacvrgTy6cMrxJOc-P7iUU4OaryF6J65z5_1rVKYZmFJXeOWiPk8wkLQYB/exec";
+
   function submitInquiry(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     const moveinEl = document.getElementById("inq-movein");
@@ -4568,6 +4570,22 @@
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
     logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact });
     localStorage.setItem("zc_inquiries", JSON.stringify(logs));
+    try {
+      fetch(LEAD_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          receiptId: ticketId,
+          listingTitle: cleanText(item.title),
+          phone: contact || "(미입력)",
+          cash: state.cash,
+          budget: state.budget,
+          moveIn: movein,
+          note: `대출:${lr.label} / 소득:${state.income} / 차:${state.car}`
+        })
+      }).catch(() => {});
+    } catch (_) {}
     trackZipCut("tour_inquiry_submit", {
       rank: displayRank,
       ticket: ticketId,
