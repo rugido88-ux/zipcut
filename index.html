@@ -131,6 +131,7 @@
     }
 
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 
     .brand-mark {
       width: 30px;
@@ -463,6 +464,8 @@
     .btn-secondary:active { background: var(--surface-2); }
 
     .btn-ghost {
+      flex: 0 0 auto;
+      white-space: nowrap;
       border: none;
       background: transparent;
       color: var(--accent);
@@ -849,6 +852,7 @@
       cursor: pointer;
     }
     .copy-btn svg { width: 13px; height: 13px; }
+    .copy-btn { white-space: nowrap; }
     .copy-btn:active { background: var(--surface-2); }
 
     /* ── Bottom sheet ──────────────────────────────────────────── */
@@ -1168,7 +1172,7 @@
           <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
         </svg>
       </span>
-      <span>
+      <span class="brand-text">
         <span class="brand-name">집컷</span>
         <span class="brand-en">ZIPCUT</span>
       </span>
@@ -1693,6 +1697,12 @@
     return `${v.toLocaleString()}만`;
   }
 
+  /* 소수 한 자리 금액에서 .0 은 떼고 표시 */
+  function fmtMan1(v) {
+    const n = Math.round(Number(v) * 10) / 10;
+    return Number.isInteger(n) ? String(n) : n.toFixed(1);
+  }
+
   const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
   function cleanText(str) {
     return String(str == null ? "" : str).replace(EMOJI_RE, "").replace(/\s{2,}/g, " ").trim();
@@ -1907,7 +1917,7 @@
             <div class="l-foot">
               <div>
                 <span class="l-foot-label">내 조건 월 총지출</span>
-                <span class="l-foot-note">이자 ${item.interest}만 포함</span>
+                <span class="l-foot-note">이자 ${fmtMan1(item.interest)}만 포함</span>
               </div>
               <div class="l-foot-v">${item.cost}<span>만</span></div>
             </div>
@@ -2005,10 +2015,10 @@
 
       <div class="facts">
         <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
-        <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
+        <div class="fact-row"><span>예상 대출금 · ${lr.label}</span><strong>${formatMan(loanAmt)}</strong></div>
         <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
         <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong class="em">약 ${total}만 원</strong></div>
-        <div class="fact-row"><span>월 이자</span><strong>${interest}만 원</strong></div>
+        <div class="fact-row"><span>월 이자</span><strong>${fmtMan1(interest)}만 원</strong></div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
       </div>
 
@@ -2213,6 +2223,17 @@
   });
 
   /* ── Boot ──────────────────────────────────────────────────── */
+  function syncQuizSelection() {
+    const mark = (key, val) => {
+      document.querySelectorAll(`[onclick*="selectOpt('${key}'"]`).forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("onclick").includes(`'${val}'`));
+      });
+    };
+    mark("income", state.income);
+    mark("car", state.car);
+  }
+
+  syncQuizSelection();
   renderTop3();
   loadListingsFromSheet();
   loadPublicRentFeed();
