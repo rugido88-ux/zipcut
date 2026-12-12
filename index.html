@@ -2448,6 +2448,7 @@
         </svg>
       </div>
       <h1 class="hero-slogan">내 예산에 딱 맞는<br /><span class="hero-em">안전한 집</span>만, 30초 컷!</h1>
+      <p style="margin:-14px 0 22px;font-size:14px;color:var(--ink-2);font-weight:500;">월세 대신 <b style="color:var(--ink);">안전한 저금리 대출</b>로 매달 현금을 남겨요</p>
       <button class="hero-cta" type="button" onclick="startQuiz()">
         내 조건으로 안전한 집 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
@@ -2728,7 +2729,7 @@
       </div>
       <span class="ox-kicker">OUR MISSION · 2030 첫 자취</span>
       <h2 class="story-title">사회초년생·대학생의<br />첫 집, 불안하지 않게</h2>
-      <p class="story-line" style="margin-bottom:14px;">전세사기와 대출 걱정 때문에 비싼 월세만 내지 않도록, 안전한 전세의 길을 먼저 찾아드려요.</p>
+      <p class="story-line" style="margin-bottom:14px;">전세사기와 대출 걱정 때문에 비싼 월세만 내지 않도록, 안전한 저금리 대출과 보증보험 검증으로 매달 현금흐름을 지켜드려요.</p>
       <ul class="story-list">
         <li>
           <span class="sl-no">01</span>
@@ -3438,7 +3439,8 @@
     const interest = ((maxLoan * 10000) * lr.rate / 12) / 10000;
     el.textContent = `${formatMan(maxDep)} 원`;
     if (subEl) {
-      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + 대출 <b>${formatMan(maxLoan)}</b> = 총 보증금 <b>${formatMan(maxDep)}</b>`;
+      const saveVsRent = Math.max(0, Math.round(80 - interest));
+      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + 대출 <b>${formatMan(maxLoan)}</b> = 총 보증금 <b>${formatMan(maxDep)}</b><div style="margin-top:4px;color:var(--accent-ink);">예상 대출이자 월 <b>${fmtMan1(interest)}만</b> · 월세 80만 대비 <b>매달 약 ${saveVsRent}만 원 세이브</b></div>`;
     }
   }
 
@@ -4476,6 +4478,11 @@
       </div>
       <div id="detail-kakaomap" class="map-box" style="display:none;height:156px;"></div>
       <div id="detail-roadview" class="map-box" style="display:none;height:156px;"></div>
+
+      <div style="padding:13px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink);">
+        <b>💡 이 집의 현금흐름 · 안전 요약</b><br/>
+        월세 80만 대비 <b>${80 - total >= 0 ? `매달 약 ${80 - total}만 원 세이브` : `매달 ${total - 80}만 원 차이`}</b> · ${item.isPublicRef ? "국토부 실거래 참고" : "공시가 126% 이내 보증보험으로 보증금 보호"}
+      </div>
 
       <div class="facts">
         <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
