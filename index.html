@@ -38,19 +38,27 @@
       --ink-2: #4E5968;
       --ink-3: #8B95A1;
 
-      --accent: #059669;
-      --accent-ink: #047857;
-      --accent-soft: #ECFDF5;
-      --accent-line: #A7F3D0;
+      /* 브랜드: 골드 옐로우 + 딥 차콜 (집컷 앱 아이콘과 동일) */
+      --accent: #F7C242;
+      --accent-ink: #B45309;      /* 밝은 바탕 위 강조 텍스트 = 딥 앰버 */
+      --accent-text: #B45309;
+      --accent-soft: #FFF6DC;
+      --accent-line: #F2D689;
+      --deep: #18181B;
+      --on-deep: #FFFFFF;
+      --on-accent: #18181B;
+      --btn-bg: #18181B;
+      --btn-fg: #FFFFFF;
       --wrong: #F04452;
-      --icon-on-accent: #FFFFFF;
+      --icon-on-accent: #18181B;
 
       --amber: #B45309;
       --amber-soft: #FEF3C7;
 
       --shadow-card: 0 1px 2px rgba(17, 24, 39, .04), 0 14px 32px -22px rgba(17, 24, 39, .30);
       --shadow-pop: 0 2px 6px rgba(17, 24, 39, .06), 0 24px 60px -24px rgba(17, 24, 39, .35);
-      --shadow-accent: 0 10px 24px -12px rgba(5, 150, 105, .70);
+      --shadow-accent: 0 10px 24px -12px rgba(24, 24, 27, .50);
+      --shadow-gold: 0 12px 26px -14px rgba(178, 128, 18, .62);
 
       --r-xl: 24px;
       --r-lg: 20px;
@@ -75,19 +83,26 @@
         --ink-2: #B6BFCA;
         --ink-3: #7C8794;
 
-        --accent: #34D399;
-        --accent-ink: #6EE7B7;
-        --accent-soft: #0C2E25;
-        --accent-line: #1D5E4A;
+        --accent: #F7C242;
+        --accent-ink: #F7C242;
+        --accent-text: #F7C242;
+        --accent-soft: #2B2310;
+        --accent-line: #4C3F16;
+        --deep: #18181B;
+        --on-deep: #FFFFFF;
+        --on-accent: #18181B;
+        --btn-bg: #F7C242;
+        --btn-fg: #18181B;
         --wrong: #FF6B6B;
-        --icon-on-accent: #06251C;
+        --icon-on-accent: #18181B;
 
         --amber: #FBBF24;
         --amber-soft: #2E2410;
 
         --shadow-card: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 32px -22px rgba(0, 0, 0, .8);
         --shadow-pop: 0 2px 8px rgba(0, 0, 0, .6), 0 24px 60px -24px rgba(0, 0, 0, .9);
-        --shadow-accent: 0 10px 24px -14px rgba(52, 211, 153, .45);
+        --shadow-accent: 0 10px 24px -14px rgba(0, 0, 0, .55);
+        --shadow-gold: 0 12px 28px -14px rgba(247, 194, 66, .30);
       }
     }
 
@@ -128,7 +143,7 @@
       text-transform: uppercase;
       color: var(--ink-3);
     }
-    .eyebrow.accent { color: var(--accent); }
+    .eyebrow.accent { color: var(--accent-text); }
 
     /* ── Header ────────────────────────────────────────────────── */
     .header {
@@ -157,11 +172,11 @@
       height: 30px;
       flex: 0 0 auto;
       border-radius: 9px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--deep);
+      color: var(--on-deep);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-accent);
+      box-shadow: 0 6px 14px -8px rgba(24, 24, 27, .65);
     }
     .brand-mark svg { width: 17px; height: 17px; }
 
@@ -232,7 +247,7 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .10em;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .step-bars {
@@ -312,17 +327,17 @@
     }
 
     .opt.selected {
-      border-color: var(--accent);
+      border-color: var(--deep);
       background: var(--accent-soft);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, .07);
+      box-shadow: 0 0 0 3px rgba(247, 194, 66, .35);
     }
-    .opt.selected .opt-radio { border-color: var(--accent); background: var(--accent); }
+    .opt.selected .opt-radio { border-color: var(--deep); background: var(--deep); }
     .opt.selected .opt-radio::after {
       content: "";
       position: absolute;
       inset: 4px;
       border-radius: 50%;
-      background: var(--surface);
+      background: var(--accent);
     }
 
     .opt-body { min-width: 0; }
@@ -419,9 +434,9 @@
     }
     .chip-toggle svg { width: 14px; height: 14px; opacity: 0; transition: opacity .16s ease; }
     .chip-toggle.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-ink);
+      border-color: var(--deep);
+      background: var(--accent);
+      color: var(--deep);
       font-weight: 700;
     }
     .chip-toggle.active svg { opacity: 1; }
@@ -469,8 +484,8 @@
     }
     .btn-primary {
       border: none;
-      background: var(--accent);
-      color: #fff;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       box-shadow: var(--shadow-accent);
     }
     .btn-primary:active { transform: translateY(1px); filter: brightness(.97); }
@@ -487,7 +502,7 @@
       white-space: nowrap;
       border: none;
       background: transparent;
-      color: var(--accent);
+      color: var(--accent-text);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
@@ -548,7 +563,7 @@
       letter-spacing: -0.045em;
       color: var(--ink);
     }
-    .loan-value.em { color: var(--accent); font-size: 19px; }
+    .loan-value.em { color: var(--accent-text); font-size: 19px; }
     .loan-sub { display: block; margin-top: 3px; font-size: 10.5px; color: var(--ink-3); }
 
     /* ── Alert switch card ─────────────────────────────────────── */
@@ -584,7 +599,7 @@
       transition: transform .2s ease;
     }
     .switch input:checked + .track { background: var(--accent); }
-    .switch input:checked + .track::before { transform: translateX(19px); }
+    .switch input:checked + .track::before { transform: translateX(19px); background: var(--deep); }
 
     .push-mock {
       display: none;
@@ -629,7 +644,7 @@
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .04em;
-      color: var(--accent);
+      color: var(--deep);
       background: var(--accent-soft);
       padding: 4px 7px;
       border-radius: 6px;
@@ -652,7 +667,7 @@
       font-size: 13px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .score-pill span { font-size: 10px; font-weight: 700; color: var(--ink-3); margin-left: 1px; }
 
@@ -734,7 +749,7 @@
       font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.045em;
-      color: var(--accent);
+      color: var(--accent-text);
       line-height: 1;
     }
     .l-foot-v span { font-size: 12px; font-weight: 700; margin-left: 2px; }
@@ -767,7 +782,7 @@
       place-items: center;
       background: var(--surface);
       border: 1px solid var(--line);
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 8px;
     }
     .lock-ico svg { width: 19px; height: 19px; }
@@ -775,8 +790,8 @@
     .lock-desc { font-size: 12px; color: var(--ink-2); margin-bottom: 12px; }
     .lock-btn {
       border: none;
-      background: var(--accent);
-      color: #fff;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -850,7 +865,7 @@
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: .12em;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 4px;
     }
     .clause-title { font-size: 14px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; }
@@ -1023,7 +1038,7 @@
       text-align: right;
       color: var(--ink);
     }
-    .fact-row strong.em { color: var(--accent); }
+    .fact-row strong.em { color: var(--accent-text); }
 
     .sheet-actions { display: grid; gap: 9px; }
 
@@ -1051,8 +1066,8 @@
     }
     .field input::placeholder { color: var(--ink-3); }
     .field input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, .12);
+      border-color: var(--deep);
+      box-shadow: 0 0 0 3px rgba(247, 194, 66, .38);
     }
 
     .summary-box {
@@ -1175,8 +1190,8 @@
       opacity: 0;
       transition: opacity .16s ease;
     }
-    .tab-btn.active { color: var(--accent); }
-    .tab-btn.active .dot { opacity: 1; }
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn.active .dot { opacity: 1; background: var(--accent); box-shadow: 0 0 0 1.5px var(--deep); }
 
     /* ── Hero landing (버튼 하나) ──────────────────────────────── */
     .hero {
@@ -1201,7 +1216,15 @@
       line-height: 1.34;
       color: var(--ink);
     }
-    .hero-em { color: var(--accent); }
+    .hero-em {
+      /* 형광펜: 차콜 글씨 + 골드 옐로우 밑칠 */
+      color: var(--deep);
+      background-image: linear-gradient(180deg, transparent 56%, var(--accent) 56%, var(--accent) 93%, transparent 93%);
+      background-repeat: no-repeat;
+      padding: 0 3px;
+      margin: 0 -1px;
+      border-radius: 4px;
+    }
     .hero-cta {
       display: flex;
       align-items: center;
@@ -1212,13 +1235,13 @@
       border: none;
       border-radius: 18px;
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       font-family: inherit;
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.03em;
       cursor: pointer;
-      box-shadow: var(--shadow-accent);
+      box-shadow: var(--shadow-gold);
     }
     .hero-cta svg { width: 18px; height: 18px; }
     .hero-cta:active { transform: translateY(1px); filter: brightness(.97); }
@@ -1249,9 +1272,9 @@
     }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-toggle.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-ink);
+      border-color: var(--deep);
+      background: var(--accent);
+      color: var(--deep);
       font-weight: 700;
     }
     .hint-line { margin: -8px 0 20px; font-size: 11px; color: var(--ink-3); }
@@ -1266,7 +1289,7 @@
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.045em;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-left: 6px;
     }
 
@@ -1421,8 +1444,10 @@
     }
     .map-legend i { display: inline-flex; align-items: center; gap: 5px; font-style: normal; }
     .map-legend .dot-live,
+    .map-legend .dot-safe,
     .map-legend .dot-gone { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .map-legend .dot-live { background: var(--accent); }
+    .map-legend .dot-live { background: var(--accent); box-shadow: 0 0 0 1.5px var(--deep); }
+    .map-legend .dot-safe { background: #FFFFFF; box-shadow: 0 0 0 1.5px #D1D5DB; }
     .map-legend .dot-gone { background: #C4CBD4; }
 
     /* ── Clause (1줄 요약 + 복사) ─────────────────────────────── */
@@ -1486,7 +1511,7 @@
       font-weight: 800;
       letter-spacing: -0.05em;
       line-height: 1.15;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .bp-sub { margin-top: 7px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
 
@@ -1517,7 +1542,7 @@
       flex: 0 0 auto;
       border-radius: 50%;
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       font-size: 11px;
       font-weight: 800;
       line-height: 1;
@@ -1575,9 +1600,9 @@
       transition: border-color .16s ease, background .16s ease, color .16s ease;
     }
     .filter-chip.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-ink);
+      border-color: var(--deep);
+      background: var(--accent);
+      color: var(--deep);
       font-weight: 800;
     }
 
@@ -1623,14 +1648,14 @@
     }
     .vt-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
     .vt-btn.active {
-      background: var(--surface);
-      border-color: var(--accent-line);
-      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-color: var(--deep);
+      color: var(--deep);
       font-weight: 800;
-      box-shadow: 0 1px 3px rgba(17, 24, 39, .08);
+      box-shadow: 0 1px 3px rgba(17, 24, 39, .10);
     }
     .vt-btn:active { color: var(--ink); }
-    .vt-btn.active:active { color: var(--accent-ink); }
+    .vt-btn.active:active { color: var(--deep); }
 
     /* ── 지도 뷰 ───────────────────────────────────────────────── */
     .map-view { display: block; margin-bottom: 14px; }
@@ -1682,13 +1707,14 @@
 
     .top3-map {
       width: 100%;
-      height: 376px;
+      height: min(58vh, 520px);
+      min-height: 440px;
       border-radius: var(--r-lg);
       background: var(--surface-2);
       overflow: hidden;
       position: relative;
     }
-    @media (min-width: 560px) { .top3-map { height: 400px; } }
+    @media (min-width: 560px) { .top3-map { height: min(62vh, 560px); min-height: 480px; } }
 
     /* 지도 위 알약 핀 — 지도 타일이 밝아서 다크 모드에서도 흰 바탕 유지 */
     .mp-wrap { transform: translate(-50%, -50%); }
@@ -1713,37 +1739,46 @@
     }
     .mp-safe {
       background: #FFFFFF;
-      border: 1.5px solid #A7F3D0;
-      color: #065F46;
+      border: 1.5px solid #D1D5DB;
+      color: #18181B;
+      font-weight: 800;
     }
     .mp-top {
       position: relative;
-      background: linear-gradient(135deg, #059669, #047857);
-      border: 1.5px solid #FFFFFF;
-      color: #FFFFFF;
+      background: #F7C242;
+      border: 1.5px solid #18181B;
+      color: #18181B;
       font-size: 11px;
-      padding: 6px 10px;
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, .20), 0 6px 14px rgba(5, 150, 105, .34);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      padding: 6px 11px;
+      margin-bottom: 5px;
+      box-shadow: 0 0 0 3px rgba(247, 194, 66, .26), 0 8px 18px -8px rgba(24, 24, 27, .55);
     }
     .mp-top::after {
       content: "";
       position: absolute;
       left: 50%;
-      bottom: -5px;
-      width: 8px;
-      height: 8px;
-      background: #047857;
-      border-right: 1.5px solid #FFFFFF;
-      border-bottom: 1.5px solid #FFFFFF;
+      bottom: -5.2px;
+      width: 9px;
+      height: 9px;
+      background: #F7C242;
+      border-right: 1.5px solid #18181B;
+      border-bottom: 1.5px solid #18181B;
       transform: translateX(-50%) rotate(45deg);
     }
     .mp-locked {
-      background: linear-gradient(135deg, #059669, #047857);
-      border: 1.5px solid #A7F3D0;
-      color: #FFFFFF;
+      background: #18181B;
+      border: 1.5px solid #F7C242;
+      color: #F7C242;
     }
-    .mp-sel { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(5, 150, 105, .28), 0 10px 20px rgba(17, 24, 39, .26); }
-    .mp-sel.mp-locked { box-shadow: 0 0 0 4px rgba(5, 150, 105, .28), 0 10px 20px rgba(17, 24, 39, .24); }
+    .mp-locked::after {
+      background: #18181B;
+      border-right: 1.5px solid #F7C242;
+      border-bottom: 1.5px solid #F7C242;
+    }
+    .mp-sel { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(247, 194, 66, .40), 0 12px 22px -8px rgba(24, 24, 27, .50); }
+    .mp-sel.mp-locked { box-shadow: 0 0 0 4px rgba(24, 24, 27, .22), 0 12px 22px -8px rgba(24, 24, 27, .55); }
     .mp-lockmark { font-size: 10px; }
 
     /* 지도 자체가 막힌 화면(미니앱·오프라인) 안내 */
@@ -1988,7 +2023,7 @@
       .opt.selected:hover { border-color: var(--accent); background: var(--accent-soft); }
 
       .filter-chip:hover { border-color: var(--line-strong); background: var(--surface-3); color: var(--ink); }
-      .filter-chip.active:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+      .filter-chip.active:hover { border-color: var(--deep); background: var(--accent); color: var(--deep); }
 
       .btn-primary:hover { filter: brightness(1.04); }
       .btn-secondary:hover { background: var(--surface-2); }
@@ -2009,7 +2044,7 @@
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: .18em;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .letter-vol {
       font-size: 9.5px;
@@ -2049,9 +2084,9 @@
       border-radius: 18px;
       display: grid;
       place-items: center;
-      background: linear-gradient(160deg, var(--accent) 0%, var(--accent-ink) 100%);
-      color: var(--icon-on-accent);
-      box-shadow: 0 12px 24px -12px rgba(5, 150, 105, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+      background: linear-gradient(160deg, #FFD873 0%, var(--accent) 55%, #E9A92E 100%);
+      color: var(--deep);
+      box-shadow: 0 12px 24px -14px rgba(178, 128, 18, .75), inset 0 1px 0 rgba(255, 255, 255, .45);
       margin-bottom: 20px;
     }
     .story-icon svg { width: 28px; height: 28px; }
@@ -2086,7 +2121,7 @@
       white-space: nowrap;
     }
     .sc-row.bad .sc-v { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 2px; }
-    .sc-row.good .sc-v { color: var(--accent); }
+    .sc-row.good .sc-v { color: var(--accent-text); }
     .story-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 15px; }
     .story-list li { display: flex; align-items: baseline; gap: 10px; }
     .sl-no {
@@ -2094,7 +2129,7 @@
       width: 20px;
       font-size: 15px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .story-list b { font-size: 16px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
     .story-list .sl-d { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
@@ -2108,7 +2143,7 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: .14em;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .ox-title {
       margin: 10px 0 0;
@@ -2145,9 +2180,9 @@
     .ox-btn:active { transform: scale(.97); }
     .ox-btn.is-correct {
       background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      box-shadow: var(--shadow-accent);
+      border-color: var(--deep);
+      color: var(--on-accent);
+      box-shadow: var(--shadow-gold);
     }
     .ox-btn.is-wrong {
       background: var(--wrong);
@@ -2221,26 +2256,45 @@
     <!-- 첫 화면: 버튼 하나 -->
     <div class="hero" id="quiz-hero">
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 280 244" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="zcHeroFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style="stop-color: var(--accent); stop-opacity: .14"></stop>
-              <stop offset="1" style="stop-color: var(--accent); stop-opacity: 0"></stop>
+            <linearGradient id="zcGold" x1="0.12" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#FFD873"></stop>
+              <stop offset="0.55" stop-color="#F7C242"></stop>
+              <stop offset="1" stop-color="#E9A92E"></stop>
             </linearGradient>
-            <linearGradient id="zcRoof" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style="stop-color: var(--accent); stop-opacity: .22"></stop>
-              <stop offset="1" style="stop-color: var(--accent); stop-opacity: .05"></stop>
+            <linearGradient id="zcChar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A2A30"></stop>
+              <stop offset="1" stop-color="#141417"></stop>
             </linearGradient>
+            <filter id="zcSoft" x="-30%" y="-30%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#B4820F" flood-opacity="0.30"></feDropShadow>
+            </filter>
+            <mask id="zcKeyMask" maskUnits="userSpaceOnUse" x="22" y="14" width="236" height="204">
+              <rect x="22" y="14" width="236" height="204" fill="#FFFFFF"></rect>
+              <circle cx="140" cy="133" r="18.5" fill="#000000"></circle>
+              <path d="M131.5 145h17l5 32.4c.5 3.5-2.1 6-5.5 6h-16c-3.4 0-6-2.5-5.5-6z" fill="#000000"></path>
+            </mask>
           </defs>
-          <ellipse cx="140" cy="200" rx="88" ry="9" style="fill: var(--ink); opacity: .06"></ellipse>
-          <rect x="34" y="16" width="212" height="172" rx="36" style="fill: url(#zcHeroFade)"></rect>
-          <path d="M62 62h156M62 142h156M96 32v140M184 32v140" style="stroke: var(--accent); stroke-opacity: .14; stroke-width: 1.4; stroke-dasharray: 4 9"></path>
-          <path d="M140 54l54 40v62a6 6 0 0 1-6 6H92a6 6 0 0 1-6-6V94z" style="fill: var(--surface); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round"></path>
-          <path d="M140 54l54 40v8l-54-40-54 40v-8z" style="fill: url(#zcRoof)"></path>
-          <path d="M78 98l62-48 62 48" style="stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round"></path>
-          <rect x="126" y="118" width="28" height="38" rx="5" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2"></rect>
-          <path d="M196 122l26 10v12c0 13-10 22-26 27-16-5-26-14-26-27v-12z" style="fill: var(--accent); stroke: var(--surface); stroke-width: 3"></path>
-          <path d="M186 148l7 7 13-13" style="stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round"></path>
+
+          <!-- 바닥 그림자 -->
+          <ellipse cx="140" cy="228" rx="80" ry="10" fill="#18181B" opacity="0.10"></ellipse>
+
+          <!-- 골드 옐로우 타일 -->
+          <rect x="22" y="14" width="236" height="204" rx="58" fill="url(#zcGold)" filter="url(#zcSoft)"></rect>
+          <rect x="34" y="26" width="212" height="180" rx="48" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5"></rect>
+
+          <!-- 집 + 열쇠구멍(타일이 그대로 비치는 컷아웃) -->
+          <ellipse cx="140" cy="194" rx="64" ry="6.5" fill="#7A5203" opacity="0.20"></ellipse>
+          <g mask="url(#zcKeyMask)">
+            <rect x="174" y="62" width="24" height="46" rx="7" fill="url(#zcChar)"></rect>
+            <path d="M66 124 L140 58 L214 124" stroke="url(#zcChar)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"></path>
+            <rect x="82" y="112" width="116" height="80" rx="12" fill="url(#zcChar)"></rect>
+          </g>
+
+          <!-- 포인트 스파크 -->
+          <path d="M232 52l3.2 7.4 7.4 3.2-7.4 3.2-3.2 7.4-3.2-7.4-7.4-3.2 7.4-3.2z" fill="#FFFFFF" opacity="0.85"></path>
+          <circle cx="54" cy="74" r="4" fill="#18181B" opacity="0.22"></circle>
         </svg>
       </div>
       <h1 class="hero-slogan">내 예산에 딱 맞는<br /><span class="hero-em">안전한 집</span>만, 30초 컷!</h1>
@@ -2248,7 +2302,7 @@
         내 조건으로 안전한 집 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
       </button>
-      <button class="hero-link" type="button" onclick="peekListings()" style="display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);text-decoration:none;font-size:13px;font-weight:700;color:var(--ink-2);margin-top:12px;">지도만 먼저 보기 ›</button>
+      <button class="hero-link" type="button" onclick="peekListings()" style="display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:700;color:var(--ink-2);margin-top:12px;">지도만 먼저 보기 ›</button>
     </div>
 
     <!-- 30초 기준 입력 -->
@@ -2416,8 +2470,8 @@
         </div>
         <div id="top3-map" class="top3-map"></div>
         <div class="map-legend" id="map-legend">
-          <i><span class="dot-live"></span>✂️ 집컷 TOP 3</i>
-          <i><span class="dot-live" style="background:#FFFFFF;border:1.5px solid #059669;"></span>안전 매물</i>
+          <i><span class="dot-live"></span>✦ 집컷 TOP 3</i>
+          <i><span class="dot-safe"></span>안전 매물</i>
           <i><span class="dot-gone"></span>계약완료</i>
         </div>
         <div id="map-fallback" class="map-fallback" hidden>
@@ -3818,8 +3872,8 @@
       const isSel = ZC_MAP_SELECTED === item.displayRank;
       const score = Math.round(Number(item.totalScore) || 0);
       const label = isLocked
-        ? `✂️ 1위 픽 · 🔒`
-        : (isTop3 ? `✂️ ${item.displayRank}위 · ${pinPriceLabel(item)}` : `${pinPriceLabel(item)} · ${score}점`);
+        ? `✦ 1위 픽 · 🔒`
+        : (isTop3 ? `✦ ${item.displayRank}위 · ${pinPriceLabel(item)}` : `${pinPriceLabel(item)} · ${score}점`);
       const cls = ["mp"];
       if (isTop3) cls.push("mp-top");
       else cls.push("mp-safe");
@@ -4254,7 +4308,7 @@
   function burstConfetti() {
     const box = document.getElementById("ox-confetti");
     if (!box) return;
-    const colors = ["#059669", "#34D399", "#FBBF24", "#60A5FA", "#F472B6"];
+    const colors = ["#F7C242", "#18181B", "#FFD873", "#FBBF24", "#F5F6F8"];
     box.innerHTML = Array.from({ length: 20 }, (_, i) => {
       const left = 4 + Math.random() * 92;
       const delay = (Math.random() * 0.3).toFixed(2);
