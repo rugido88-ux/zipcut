@@ -301,9 +301,23 @@ def walk_estimate(straight_m: float) -> tuple[int, int]:
     return walk_m, walk_min
 
 
+def clean_station_name(place_name: str, line: str) -> str:
+    """'서울대입구역 2호선' → '서울대입구역' (카카오 역명에 붙는 노선명 제거)."""
+    name = (place_name or "").strip()
+    name = re.sub(r"\s+(?:수도권)?\d+호선$", "", name)
+    if line:
+        name = re.sub(rf"\s+{re.escape(line)}$", "", name)
+    name = re.sub(r"\s+(?:수도권)?[가-힣]+선$", "", name)
+    name = name.strip()
+    if name and not name.endswith("역") and len(name) > 1:
+        name = f"{name}역"
+    return name
+
+
 def build_station(place: dict, straight_m: float) -> dict:
-    name = (place.get("place_name") or "").strip()
-    line = line_from_category(place.get("category_name") or "", name)
+    raw_name = place.get("place_name") or ""
+    line = line_from_category(place.get("category_name") or "", raw_name)
+    name = clean_station_name(raw_name, line)
     walk_m, walk_min = walk_estimate(straight_m)
     label = f"{name}({line}) 도보 약 {walk_min}분" if line else f"{name} 도보 약 {walk_min}분"
     return {
