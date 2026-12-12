@@ -72,38 +72,44 @@
     @media (prefers-color-scheme: dark) {
       :root {
         color-scheme: dark;
-        --bg: #0E1116;
-        --surface: #161B22;
-        --surface-2: #1D232C;
-        --surface-3: #12171D;
-        --line: #262D38;
-        --line-strong: #333B48;
+        --bg: #0B0E14;
+        --surface: #151B24;
+        --surface-2: #1F2734;
+        --surface-3: #10151D;
+        --line: #2C3545;
+        --line-strong: #3E4A5E;
 
-        --ink: #F2F4F6;
-        --ink-2: #B6BFCA;
-        --ink-3: #7C8794;
+        --ink: #F8FAFC;
+        --ink-2: #CBD5E1;
+        --ink-3: #94A3B8;
 
         --accent: #F7C242;
-        --accent-ink: #F7C242;
-        --accent-text: #F7C242;
-        --accent-soft: #2B2310;
-        --accent-line: #4C3F16;
-        --deep: #18181B;
-        --on-deep: #FFFFFF;
+        --accent-ink: #FDE047;
+        --accent-text: #FDE047;
+        --accent-soft: rgba(247, 194, 66, 0.16);
+        --accent-line: rgba(247, 194, 66, 0.35);
+        --deep: #212938;
+        --on-deep: #F8FAFC;
         --on-accent: #18181B;
         --btn-bg: #F7C242;
         --btn-fg: #18181B;
-        --wrong: #FF6B6B;
+        --wrong: #FF7B87;
         --icon-on-accent: #18181B;
 
         --amber: #FBBF24;
-        --amber-soft: #2E2410;
+        --amber-soft: rgba(251, 191, 36, 0.16);
 
         --shadow-card: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 32px -22px rgba(0, 0, 0, .8);
         --shadow-pop: 0 2px 8px rgba(0, 0, 0, .6), 0 24px 60px -24px rgba(0, 0, 0, .9);
         --shadow-accent: 0 10px 24px -14px rgba(0, 0, 0, .55);
         --shadow-gold: 0 12px 28px -14px rgba(247, 194, 66, .30);
       }
+      .chip.safe { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+      .chip.accent { background: rgba(247, 194, 66, 0.18); color: #FDE047; }
+      .chip.warn { background: rgba(240, 68, 82, 0.18); color: #FDA4AF; }
+      .saving-badge { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+      .saving-badge.plus { background: rgba(251, 191, 36, 0.18); color: #FDE047; }
+      .filter-chip.active { background: #F7C242; color: #18181B; border-color: #F7C242; }
     }
 
     /* ── Base ──────────────────────────────────────────────────── */
@@ -3526,17 +3532,17 @@
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "zc-search-loading";
-      ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(255,255,255,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;";
+      ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;";
       ov.innerHTML = `
-        <div style="width:68px;height:68px;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(24,24,27,0.14);margin-bottom:18px;animation:zcPulse 1.1s ease-in-out infinite;">
+        <div style="width:68px;height:68px;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(24,24,27,0.18);margin-bottom:18px;animation:zcPulse 1.1s ease-in-out infinite;">
           <img src="og-image.png?v=3" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
-        <div style="font-size:19px;font-weight:800;letter-spacing:-0.03em;color:#18181B;margin-bottom:6px;">내 조건으로 안전한 집 찾는 중...</div>
-        <div style="font-size:13px;color:#71717A;margin-bottom:22px;">위험한 집은 입구컷하고 있어요</div>
+        <div style="font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);margin-bottom:6px;">내 조건으로 안전한 집 찾는 중...</div>
+        <div style="font-size:13px;color:var(--ink-2);margin-bottom:22px;">위험한 집은 입구컷하고 있어요</div>
         <div id="zc-load-steps" style="display:grid;gap:10px;width:100%;max-width:260px;text-align:left;font-size:13.5px;font-weight:700;">
           <div class="zc-ls" data-step="1" style="padding:10px 14px;border-radius:12px;background:#FFF6DC;color:#18181B;transition:all .2s;">✓ 보증금 126% 안전 필터 적용</div>
-          <div class="zc-ls" data-step="2" style="padding:10px 14px;border-radius:12px;background:#F4F4F5;color:#A1A1AA;transition:all .2s;">○ 내 현금 + 대출 한도 계산</div>
-          <div class="zc-ls" data-step="3" style="padding:10px 14px;border-radius:12px;background:#F4F4F5;color:#A1A1AA;transition:all .2s;">○ 딱 맞는 TOP 3 추리는 중</div>
+          <div class="zc-ls" data-step="2" style="padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink-3);transition:all .2s;">○ 내 현금 + 대출 한도 계산</div>
+          <div class="zc-ls" data-step="3" style="padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink-3);transition:all .2s;">○ 딱 맞는 TOP 3 추리는 중</div>
         </div>`;
       if (!document.getElementById("zc-pulse-style")) {
         const st = document.createElement("style");
