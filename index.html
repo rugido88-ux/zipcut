@@ -164,7 +164,7 @@
       .header { background: var(--bg); }
     }
 
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--ink); }
     .brand-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 
     .brand-mark {
@@ -185,6 +185,7 @@
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1;
+      color: var(--ink);
     }
     .brand-en {
       font-size: 9.5px;
@@ -419,27 +420,29 @@
     .chip-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 15px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      border: 0;
+      background: #F2F4F6;
       color: var(--ink-2);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       cursor: pointer;
       transition: all .16s ease;
     }
-    .chip-toggle svg { width: 14px; height: 14px; opacity: 0; transition: opacity .16s ease; }
+    .chip-toggle svg { display: none; width: 14px; height: 14px; flex-shrink: 0; }
     .chip-toggle.active {
-      border-color: var(--deep);
+      border: 0;
       background: var(--accent);
       color: var(--deep);
       font-weight: 700;
+      box-shadow: 0 2px 6px rgba(247, 194, 66, .28);
     }
-    .chip-toggle.active svg { opacity: 1; }
+    .chip-toggle.active svg { display: inline-block; }
 
     /* Static chips (badges) */
     .chip {
@@ -1272,10 +1275,11 @@
     }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-toggle.selected {
-      border-color: var(--deep);
+      border: 0;
       background: var(--accent);
       color: var(--deep);
       font-weight: 700;
+      box-shadow: 0 2px 6px rgba(247, 194, 66, .28);
     }
     .hint-line { margin: -8px 0 20px; font-size: 11px; color: var(--ink-3); }
     .budget-line {
@@ -1586,10 +1590,10 @@
 
     .filter-chip {
       flex: 0 0 auto;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      border: 0;
+      background: #F2F4F6;
       color: var(--ink-2);
       font-family: inherit;
       font-size: 12.5px;
@@ -1597,13 +1601,14 @@
       letter-spacing: -0.02em;
       white-space: nowrap;
       cursor: pointer;
-      transition: border-color .16s ease, background .16s ease, color .16s ease;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
     }
     .filter-chip.active {
-      border-color: var(--deep);
+      border: 0;
       background: var(--accent);
       color: var(--deep);
       font-weight: 800;
+      box-shadow: 0 2px 6px rgba(247, 194, 66, .28);
     }
 
     .filter-empty {
