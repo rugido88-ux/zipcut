@@ -2486,13 +2486,13 @@
           </div>
           <button class="tip-toggle" type="button" id="tip-toggle" aria-expanded="false" aria-controls="tip-box">
             <span class="q-mark" aria-hidden="true">?</span>
-            전세대출 팁
+            전세대출 · 126% 안전 팁
             <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
           </button>
           <div class="tip-box" id="tip-box">
             <p>월세 <b>80만 원</b> 대신 전세대출 이자는 <b>월 20만 원대</b>예요.</p>
             <p>현금 20% + 대출 80%면 <b>2천만 원으로 1억 집</b>도 가능해요.</p>
-            <p>무직자·대학생도 카뱅·토스로 되는 경우가 많아요.</p>
+            <p><b>126% 안전?</b> 집값(공시가)×126% 이내여야 HUG 보증보험으로 내 보증금을 나라가 지켜줘요.</p>
           </div>
         </div>
         <div class="budget-line">지금 조건이면 보증금 <b id="bp-value">약 2억 1,500만 원</b>까지 돼요</div>
@@ -3856,7 +3856,7 @@
   /* 안전 칩은 딱 두 개만 */
   function safeChipsHTML(item) {
     const chips = [];
-    if (/126%|여유|보증보험|HUG/.test(item.gongsi || "")) chips.push('<span class="chip safe">126% 안전</span>');
+    if (/126%|여유|보증보험|HUG/.test(item.gongsi || "")) chips.push('<button class="chip safe" type="button" onclick="event.stopPropagation(); showToast(\'공시가 126% 이내! 보증보험으로 내 보증금을 지킬 수 있어요\')" style="cursor:pointer;border:none;">126% 안전 ⓘ</button>');
     if (item.needCash <= state.cash) chips.push('<span class="chip accent">현금 OK</span>');
     else chips.push(`<span class="chip warn">현금 ${formatMan(item.needCash - state.cash)} 부족</span>`);
     if (chips.length < 2) {
