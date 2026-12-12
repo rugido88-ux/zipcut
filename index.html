@@ -1173,7 +1173,33 @@
   function guessCoords(title) {
     if (title.includes("봉천역")) return { lat: 37.4824, lng: 126.9419, q: "봉천역" };
     if (title.includes("낙성대역")) return { lat: 37.4769, lng: 126.9636, q: "낙성대역" };
+    if (title.includes("당곡역")) return { lat: 37.4848, lng: 126.9286, q: "당곡역" };
+    if (title.includes("신림역")) return { lat: 37.4842, lng: 126.9297, q: "신림역" };
+    if (title.includes("서원역")) return { lat: 37.4784, lng: 126.9333, q: "서원역" };
+    if (title.includes("관악산역")) return { lat: 37.4694, lng: 126.9450, q: "관악산역" };
+    if (title.includes("신대방역")) return { lat: 37.4875, lng: 126.9132, q: "신대방역" };
+    if (title.includes("서울대벤처타운")) return { lat: 37.4720, lng: 126.9339, q: "서울대벤처타운역" };
+    if (title.includes("사당역")) return { lat: 37.4765, lng: 126.9816, q: "사당역" };
     return { lat: 37.4812, lng: 126.9527, q: "서울대입구역" };
+  }
+
+  function switchMapView(mode) {
+    const mapBox = document.getElementById("detail-kakaomap");
+    const rvBox = document.getElementById("detail-roadview");
+    const bMap = document.getElementById("btn-view-map");
+    const bRv = document.getElementById("btn-view-rv");
+    if (!mapBox || !rvBox) return;
+    if (mode === "rv") {
+      mapBox.style.display = "none";
+      rvBox.style.display = "block";
+      bMap.className = "btn-secondary";
+      bRv.className = "btn-primary";
+    } else {
+      mapBox.style.display = "block";
+      rvBox.style.display = "none";
+      bMap.className = "btn-primary";
+      bRv.className = "btn-secondary";
+    }
   }
 
   function openDetail(displayRank) {
@@ -1191,10 +1217,15 @@
       <span class="safe-pill">${item.gongsi}</span>
       <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
       <p style="font-size:13px; color:var(--text-sub); margin:0 0 10px;">${item.spec}</p>
-      <div style="background:var(--accent-bg); color:var(--accent-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:12px;">
+      <div style="background:var(--accent-bg); color:var(--accent-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:10px;">
         ✂️ 집컷 점수 ${item.totalScore || 90}점 · 공통 안전 ${item.baseScore || 64}점 + 내 기준 맞춤 ${item.customScore || 26}점
       </div>
-      <div id="detail-kakaomap" style="width:100%; height:130px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
+      <div id="map-toggle-wrap" style="display:none; gap:6px; margin-bottom:8px;">
+        <button id="btn-view-map" class="btn-primary" style="flex:1; padding:8px; font-size:12.5px;" onclick="switchMapView('map')">🗺️ 지도</button>
+        <button id="btn-view-rv" class="btn-secondary" style="flex:1; padding:8px; font-size:12.5px;" onclick="switchMapView('rv')">📸 외관 로드뷰</button>
+      </div>
+      <div id="detail-kakaomap" style="width:100%; height:150px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
+      <div id="detail-roadview" style="width:100%; height:150px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
       <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
       <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
       <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
@@ -1204,6 +1235,7 @@
         <button class="btn-primary" onclick="openInquiryForm(${displayRank})">이 집 투어 · 보증보험 문의 신청하기</button>
         <a href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + ' 원룸')}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">카카오맵에서 역세권 위치 보기</a>
         <button class="btn-secondary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
+        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
       </div>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
@@ -1211,11 +1243,19 @@
     if (window.kakao && window.kakao.maps) {
       window.kakao.maps.load(() => {
         const mapEl = document.getElementById("detail-kakaomap");
-        if (!mapEl) return;
+        const rvEl = document.getElementById("detail-roadview");
+        const toggleWrap = document.getElementById("map-toggle-wrap");
+        if (!mapEl || !rvEl) return;
+        toggleWrap.style.display = "flex";
         mapEl.style.display = "block";
         const pos = new window.kakao.maps.LatLng(coords.lat, coords.lng);
         const map = new window.kakao.maps.Map(mapEl, { center: pos, level: 4 });
         new window.kakao.maps.Marker({ position: pos, map });
+        const rv = new window.kakao.maps.Roadview(rvEl);
+        const rvClient = new window.kakao.maps.RoadviewClient();
+        rvClient.getNearestPanoId(pos, 150, panoId => {
+          if (panoId) rv.setPanoId(panoId, pos);
+        });
       });
     }
   }
