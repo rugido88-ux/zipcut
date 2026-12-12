@@ -3329,19 +3329,40 @@
       if (!groups.has(key)) { groups.set(key, { anchor: a, items: [] }); keys.push(key); }
       groups.get(key).items.push(it);
     });
+
+    const meters = (a, b) => Math.sqrt(
+      Math.pow((a.lat - b.lat) * 111320, 2) +
+      Math.pow((a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180), 2)
+    );
+    const bearingTo = (from, to) => Math.atan2(
+      (to.lng - from.lng) * Math.cos(from.lat * Math.PI / 180),
+      to.lat - from.lat
+    ) * 180 / Math.PI;
+
     const out = new Map();
     keys.forEach(key => {
       const g = groups.get(key);
       const a = g.anchor;
+      let nearest = null;
+      let nearestDist = Infinity;
+      keys.forEach(other => {
+        if (other === key) return;
+        const o = groups.get(other).anchor;
+        const d = meters(a, o);
+        if (d < nearestDist) { nearestDist = d; nearest = o; }
+      });
+      /* 가까운 역/동이 있으면 그쪽 반대로 펼쳐 두 매물군이 서로 덮지 않게 합니다 */
+      const start = nearest && nearestDist < 600
+        ? bearingTo(nearest, a)
+        : bearingTo(GWANAK_CENTER, a);
+
       const list = g.items.slice().sort((x, y) => x.displayRank - y.displayRank);
       const n = list.length;
-      const start = Math.atan2(
-        (a.lng - GWANAK_CENTER.lng) * Math.cos(a.lat * Math.PI / 180),
-        a.lat - GWANAK_CENTER.lat
-      ) * 180 / Math.PI;
+      const arc = n === 1 ? 0 : (n === 2 ? 180 : 280);
       list.forEach((it, i) => {
-        const ang = ((((start + i * (360 / n)) % 360) + 360) % 360) * Math.PI / 180;
-        const r = 240 + i * 70;
+        const off = n === 1 ? 0 : (-arc / 2 + i * (arc / (n - 1)));
+        const ang = (start + off) * Math.PI / 180;
+        const r = 300 + i * 70;
         out.set(it.displayRank, {
           lat: a.lat + (r * Math.cos(ang)) / 111320,
           lng: a.lng + (r * Math.sin(ang)) / (111320 * Math.cos(a.lat * Math.PI / 180)),
@@ -3497,7 +3518,7 @@
       const overlay = new window.kakao.maps.CustomOverlay({
         position: latlng,
         content: html,
-        zIndex: isSel ? 60 : (isLocked ? 20 : (isTop ? 40 : 30))
+        zIndex: isSel ? 60 : (item.displayRank === 1 ? 45 : 30)
       });
       overlay.setMap(ZC_MAP);
       ZC_OVERLAYS.push(overlay);
