@@ -1,0 +1,83 @@
+{
+  "region": {
+    "lawd_cd": "11620",
+    "name": "서울특별시 관악구"
+  },
+  "source": "공공데이터포털 (국토교통부)",
+  "rent_trades": {
+    "endpoint": "https://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent",
+    "lawd_cd": "11620",
+    "criteria": {
+      "max_deposit_manwon": 30000,
+      "max_monthly_rent_manwon": 50,
+      "max_items": 20
+    },
+    "months": {
+      "202612": {
+        "scanned": 0,
+        "matched": 0,
+        "pages_fetched": 0,
+        "total_count": 0
+      },
+      "202611": {
+        "scanned": 0,
+        "matched": 0,
+        "pages_fetched": 0,
+        "total_count": 0
+      }
+    },
+    "total_matched": 0,
+    "items": [],
+    "errors": [
+      {
+        "month": "202612",
+        "status": 200,
+        "code": "000",
+        "message": "OK"
+      },
+      {
+        "month": "202611",
+        "status": 200,
+        "code": "000",
+        "message": "OK"
+      }
+    ]
+  },
+  "building_register": [
+    {
+      "query": {
+        "sigunguCd": "11620",
+        "bjdongCd": "10100",
+        "bun": "0032",
+        "ji": "0012"
+      },
+      "label": "봉천동 32-12",
+      "ok": true,
+      "records": [
+        {
+          "vltn_bld_yn": "",
+          "main_purps": "업무시설",
+          "use_apr_day": "20180406",
+          "plat_plc": "서울특별시 관악구 봉천동 32-12번지",
+          "new_plat_plc": "서울특별시 관악구 관악로25길 5-5 (봉천동)",
+          "bld_nm": "",
+          "tot_area_m2": "547.8",
+          "hhld_cnt": "8",
+          "grnd_flr_cnt": "10",
+          "ugrnd_flr_cnt": "1",
+          "strct": "철근콘크리트구조",
+          "roof": "",
+          "etc_purps": "오피스텔.다세대주택"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "rent_ok": false,
+    "rent_matched": 0,
+    "building_register_ok": true,
+    "building_records": 1
+  },
+  "updated_at": "2026-12-12T13:18:55+09:00"
+}
