@@ -4730,13 +4730,11 @@
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-primary" type="button" onclick="openInquiryForm(${displayRank})">중개사님께 물어보기 (빚·보증보험)</button>
+        <button class="btn-primary" type="button" onclick="openInquiryForm(${displayRank})">영업 전화 없이 카톡·문자 문의하기</button>
         <a class="btn-secondary" href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + " 원룸")}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           카카오맵에서 위치 보기
         </a>
-        <button class="btn-secondary" type="button" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
-        <button class="btn-secondary" type="button" onclick="closeSheet()">닫기</button>
       </div>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
