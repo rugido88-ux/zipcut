@@ -5023,6 +5023,17 @@
         <label class="field-label" for="inq-memo">특이사항 · 요청사항 <span style="font-weight:500;color:var(--ink-3);">(선택)</span></label>
         <textarea id="inq-memo" rows="2" placeholder="예: 고양이 2마리 키워요 / 휠체어 이용(엘리베이터·1층 필수) 등" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.45;resize:vertical;"></textarea>
       </div>
+      <div class="field" style="background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+        <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;">
+          <input id="inq-consent-privacy" type="checkbox" style="margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;" />
+          <span><strong style="color:var(--ink);">[필수] 개인정보 수집·이용 동의</strong><br />상담 회신·매물 확인을 위해 연락처(번호/카톡 ID)·희망 입주시기·예산 조건을 수집·이용하며, 목적 달성 또는 삭제 요청 시 지체 없이 파기합니다.</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;">
+          <input id="inq-consent-disclaimer" type="checkbox" style="margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;" />
+          <span><strong style="color:var(--ink);">[필수] 1차 참고 진단 안내 확인</strong><br />본 결과는 공개 자료 기반 1차 참고용이며, 실제 대출 한도·보증보험 가입·권리관계는 등기부등본과 은행·보증기관 최종 심사를 거쳐야 함을 확인했습니다.</span>
+        </label>
+        <div id="inq-consent-err" style="display:none;font-size:12px;font-weight:700;color:#d93025;">필수 동의 2가지를 모두 체크해 주세요.</div>
+      </div>
 
       <div class="sheet-actions">
         <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">영업 전화 없이 안전 리포트 · 문의 넣기</button>
@@ -5075,6 +5086,9 @@
     const kakao = ((kakaoEl && kakaoEl.value) || "").trim();
     const memo = ((memoEl && memoEl.value) || "").trim();
     const pref = ((prefEl && prefEl.value) || "카톡·문자만").trim();
+    const consentPrivacy = document.getElementById("inq-consent-privacy");
+    const consentDisclaimer = document.getElementById("inq-consent-disclaimer");
+    const consentErrEl = document.getElementById("inq-consent-err");
     if (!phone && !kakao) {
       if (errEl) errEl.style.display = "block";
       showToast("휴대폰 번호 또는 카톡 ID 중 하나를 입력해 주세요");
@@ -5082,6 +5096,18 @@
       return;
     }
     if (errEl) errEl.style.display = "none";
+    if (!(consentPrivacy && consentPrivacy.checked) || !(consentDisclaimer && consentDisclaimer.checked)) {
+      if (consentErrEl) consentErrEl.style.display = "block";
+      showToast("필수 동의 항목을 모두 체크해 주세요");
+      return;
+    }
+    if (consentErrEl) consentErrEl.style.display = "none";
+    const lastSubmitTs = Number(localStorage.getItem("zc_last_submit_ts") || "0");
+    if (Date.now() - lastSubmitTs < 60000) {
+      showToast("잠시 후 다시 시도해 주세요 (1분 내 중복 접수 방지)");
+      return;
+    }
+    localStorage.setItem("zc_last_submit_ts", String(Date.now()));
     const contact = phone && kakao ? `${phone} / 카톡:${kakao}` : (phone || `카톡:${kakao}`);
     const lr = getEffectiveLoan();
     const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
