@@ -2262,34 +2262,6 @@
     <h1 class="page-title">오늘의 TOP 3</h1>
     <p class="page-sub">위험한 집은 잘라내고, 남은 집만 보여드려요.</p>
 
-    <div class="card">
-      <div class="criteria-head">
-        <div style="min-width:0;">
-          <span class="eyebrow">내 집컷 기준</span>
-          <div id="saved-summary"></div>
-        </div>
-        <button class="btn-ghost" type="button" onclick="editCriteria()">수정</button>
-      </div>
-      <div id="my-loan-report" class="loan-report"></div>
-    </div>
-
-    <div class="card">
-      <div class="switch-row">
-        <div style="min-width:0;">
-          <div class="switch-title">새 TOP 3 뜨면 알림 받기</div>
-          <div class="switch-desc">남들보다 먼저 전화하는 게 꿀매물 계약의 전부예요</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="alert-switch" checked />
-          <span class="track"></span>
-        </label>
-      </div>
-      <div class="push-mock show" id="push-mock">
-        <strong>알림 미리보기</strong>
-        관악구 내 기준 <b>1위 매물</b> 새로 올라왔어요! 보증금 2.2억 · 월세 25만 (매달 나가는 돈 63만) · 보증금 안전 통과
-      </div>
-    </div>
-
     <div class="filter-scroll" id="loan-filter" role="group" aria-label="보증보험·대출 종류로 거르기">
       <button class="filter-chip active" type="button" data-filter="all" onclick="setLoanFilter('all')">전체</button>
       <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험 확실</button>
@@ -2352,6 +2324,34 @@
       <div class="closed-list" id="closed-list"></div>
       <button class="closed-more" type="button" id="closed-more" onclick="toggleClosedDeals()" hidden>계약완료 매물 더 보기</button>
       <a class="closed-cta" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'closed_deals' })">관악구 안전 매물 알림 받기 →</a>
+    </div>
+
+    <div class="card">
+      <div class="criteria-head">
+        <div style="min-width:0;">
+          <span class="eyebrow">내 집컷 기준</span>
+          <div id="saved-summary"></div>
+        </div>
+        <button class="btn-ghost" type="button" onclick="editCriteria()">수정</button>
+      </div>
+      <div id="my-loan-report" class="loan-report"></div>
+    </div>
+
+    <div class="card">
+      <div class="switch-row">
+        <div style="min-width:0;">
+          <div class="switch-title">새 TOP 3 뜨면 알림 받기</div>
+          <div class="switch-desc">남들보다 먼저 전화하는 게 꿀매물 계약의 전부예요</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="alert-switch" checked />
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="push-mock show" id="push-mock">
+        <strong>알림 미리보기</strong>
+        관악구 내 기준 <b>1위 매물</b> 새로 올라왔어요! 보증금 2.2억 · 월세 25만 (매달 나가는 돈 63만) · 보증금 안전 통과
+      </div>
     </div>
 
     <div class="cta-card">
@@ -4197,7 +4197,12 @@
     bootListings(true);
   });
   bootListings();
-  if (state.saved) {
+  if (new URLSearchParams(window.location.search).get("start") === "1") {
+    /* '처음부터' 링크 — 저장된 기준이 있어도 첫 화면을 보여줍니다 */
+    state.saved = false;
+    switchTab("tab-quiz");
+    showHero();
+  } else if (state.saved) {
     switchTab("tab-top3");
   }
 </script>
