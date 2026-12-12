@@ -1350,6 +1350,229 @@
     .filter-empty .fe-title { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.45; }
     .filter-empty .fe-desc { margin-top: 7px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 
+    /* ── 리스트 / 지도 보기 전환 ───────────────────────────────── */
+    .view-toggle {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin: 0 0 14px;
+    }
+    .vt-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 4px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .vt-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .vt-btn.active {
+      background: var(--surface);
+      border-color: var(--accent-line);
+      color: var(--accent-ink);
+      font-weight: 800;
+      box-shadow: 0 1px 3px rgba(17, 24, 39, .08);
+    }
+    .vt-btn:active { color: var(--ink); }
+    .vt-btn.active:active { color: var(--accent-ink); }
+
+    /* ── 지도 뷰 ───────────────────────────────────────────────── */
+    .map-view { display: block; margin-bottom: 14px; }
+    #top3-list-view[hidden],
+    .map-view[hidden],
+    .map-card [hidden] { display: none !important; }
+
+    .map-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 5px 10px;
+    }
+    .map-count {
+      min-width: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-count b { color: var(--accent-ink); font-weight: 800; }
+    .map-fit-btn {
+      margin-left: auto;
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+    .map-fit-btn:active { background: var(--surface-2); }
+
+    .top3-map {
+      width: 100%;
+      height: 376px;
+      border-radius: var(--r-lg);
+      background: var(--surface-2);
+      overflow: hidden;
+      position: relative;
+    }
+    @media (min-width: 560px) { .top3-map { height: 400px; } }
+
+    /* 지도 위 알약 핀 — 지도 타일이 밝아서 다크 모드에서도 흰 바탕 유지 */
+    .mp-wrap { transform: translate(-50%, -50%); }
+    .mp {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      padding: 6px 9px;
+      border: 1px solid #DDE1E6;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #191F28;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, .18), 0 12px 22px -14px rgba(17, 24, 39, .55);
+      transition: transform .16s ease, background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .mp-top { background: #059669; border-color: #059669; color: #FFFFFF; }
+    .mp-locked { background: #FFFFFF; border: 1px dashed #C4CBD4; color: #4E5968; }
+    .mp-sel { transform: scale(1.08); box-shadow: 0 0 0 3px rgba(5, 150, 105, .22), 0 8px 16px rgba(17, 24, 39, .24); }
+    .mp-sel.mp-locked { box-shadow: 0 0 0 3px rgba(17, 24, 39, .12), 0 8px 16px rgba(17, 24, 39, .18); }
+    .mp-lockmark { font-size: 10.5px; }
+
+    /* 지도 자체가 막힌 화면(미니앱·오프라인) 안내 */
+    .map-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 280px;
+      padding: 30px 22px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-lg);
+      background: var(--surface-3);
+      text-align: center;
+    }
+    .mf-ico { font-size: 26px; line-height: 1; margin-bottom: 3px; }
+    .mf-t { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .mf-d { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+    .map-fallback .btn-secondary {
+      width: auto;
+      margin-top: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+    }
+
+    /* 핀을 눌렀을 때 지도 아래 미리보기 */
+    .map-hint {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      color: var(--ink-3);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .map-hint b { color: var(--ink-2); font-weight: 800; }
+
+    .mpc {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--r-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      animation: pageIn .18s ease both;
+    }
+    .mpc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: -0.01em;
+    }
+    .mpc-go {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .mp-lock {
+      padding: 17px 16px 15px;
+      border: 1px solid var(--accent-line);
+      border-radius: var(--r-xl);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      animation: pageIn .18s ease both;
+    }
+    .mpl-top { display: flex; align-items: center; gap: 9px; }
+    .mpl-top .lock-ico { margin: 0; }
+    .mpl-score {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mpl-t { margin-top: 11px; font-size: 14px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .mpl-d { margin-top: 4px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+    .mpl-actions { display: flex; gap: 7px; margin-top: 13px; }
+    .mpl-actions .lock-btn { flex: 1 1 0; min-width: 0; padding: 11px 6px; font-size: 12px; }
+
     /* ── Share unlock card (TOP 1) ─────────────────────────────── */
     .lock-inner {
       width: 100%;
@@ -2006,12 +2229,42 @@
       <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
     </div>
 
+    <div class="view-toggle" id="view-toggle" role="group" aria-label="매물 보기 방식">
+      <button class="vt-btn active" type="button" data-mode="list" aria-pressed="true" onclick="setTop3View('list')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <span>리스트로 보기</span>
+      </button>
+      <button class="vt-btn" type="button" data-mode="map" aria-pressed="false" onclick="setTop3View('map')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.8 6.6v13.2L9 17.7l6 2.1 5.2-2.1V4.5L15 6.6 9 4.5z"></path><path d="M9 4.5v13.2M15 6.6v13.2"></path></svg>
+        <span>지도로 보기</span>
+      </button>
+    </div>
+
     <div id="data-notice"></div>
 
-    <div id="top3-list"></div>
+    <div id="top3-list-view">
+      <div id="top3-list"></div>
 
-    <div id="more-btn-wrap" style="margin:4px 0 16px; display:none;">
-      <button class="btn-secondary" type="button" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기 (최대 10개)</button>
+      <div id="more-btn-wrap" style="margin:4px 0 16px; display:none;">
+        <button class="btn-secondary" type="button" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기 (최대 10개)</button>
+      </div>
+    </div>
+
+    <div class="map-view" id="zipcut-map-view" hidden>
+      <div class="map-card">
+        <div class="map-toolbar" id="map-toolbar">
+          <span class="map-count" id="map-count"></span>
+          <button class="map-fit-btn" type="button" id="map-fit-btn" onclick="toggleMapFit()" hidden>전체 핀 보기</button>
+        </div>
+        <div id="top3-map" class="top3-map"></div>
+        <div id="map-fallback" class="map-fallback" hidden>
+          <div class="mf-ico">🗺️</div>
+          <div class="mf-t">미니앱에서는 지도가 제한돼요</div>
+          <div class="mf-d">웹 링크에서 지도 뷰를 볼 수 있어요.</div>
+          <a class="btn-secondary" href="https://rugido88-ux.github.io/zipcut/?v=ui11" target="_blank" rel="noopener noreferrer">웹에서 지도로 보기</a>
+        </div>
+      </div>
+      <div id="map-preview"></div>
     </div>
 
     <div class="card" id="public-rent-card" style="display:none;">
@@ -2575,7 +2828,7 @@
   }
 
   function trackZipCut(eventName, params) {
-    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui8" }, params || {});
+    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui11" }, params || {});
     if (!GA_MEASUREMENT_ID) {
       try { console.debug("[ZipCut:GA]", eventName, payload); } catch (e) {}
       return;
@@ -2623,6 +2876,7 @@
     });
     trackZipCut("loan_filter_click", { filter: key });
     renderTop3();
+    if (ZC_TOP3_VIEW === "map") renderMapPins(true);
   }
 
   /* ── Helpers ───────────────────────────────────────────────── */
@@ -2652,7 +2906,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui8";
+  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui11";
   const SHARE_TEXT = "30초면 내 예산에 딱 맞는 안전한 집만 골라줘요. 보증금 안전한 관악구 TOP 3 확인하기";
 
   function selectOpt(key, val, el) {
@@ -2739,6 +2993,10 @@
     state.top1Unlocked = true;
     localStorage.setItem("zc_unlocked", "true");
     renderTop3();
+    if (ZC_MAP_SELECTED) {
+      const picked = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+      if (picked) renderMapPreview(picked);
+    }
     showToast(msg);
   }
 
@@ -2847,10 +3105,12 @@
     return { baseScore, customScore, totalScore: baseScore + customScore };
   }
 
-  function getFilteredTop3() {
+  function getFilteredTop3(limitOverride, sheetOnly) {
     const lr = getEffectiveLoan();
     const tags = getActiveTags();
-    const pool = showAllListings ? [...TOP3_DATA, ...PUBLIC_RENT_POOL] : [...TOP3_DATA];
+    const pool = sheetOnly
+      ? [...TOP3_DATA]
+      : (showAllListings ? [...TOP3_DATA, ...PUBLIC_RENT_POOL] : [...TOP3_DATA]);
     const scored = pool.map(item => {
       const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
       const needCash = item.deposit - loanAmt;
@@ -2864,7 +3124,7 @@
     });
     scored.sort((a, b) => (a.penalty - b.penalty) || (b.totalScore - a.totalScore) || (a.cost - b.cost));
     const labels = ["내 기준 1위", "내 기준 2위", "내 기준 3위"];
-    const limit = showAllListings ? 10 : 3;
+    const limit = limitOverride || (showAllListings ? 10 : 3);
     return scored.slice(0, limit).map((item, idx) => Object.assign({}, item, {
       displayRank: idx + 1,
       displayBadge: labels[idx] || (item.isPublicRef ? `실거래 참고 ${idx + 1}` : `추천 ${idx + 1}위`)
@@ -2950,6 +3210,7 @@
           <button class="btn-ghost" type="button" onclick="setLoanFilter('all')">전체 매물로 다시 보기</button>
         </div>
       `;
+      if (ZC_TOP3_VIEW === "map") renderMapPins(false);
       return;
     }
 
@@ -3014,20 +3275,345 @@
         </article>
       `;
     }).join("");
+
+    /* 지도 뷰가 열려 있으면 핀도 같은 조건으로 다시 그립니다 */
+    if (ZC_TOP3_VIEW === "map") renderMapPins(false);
   }
 
-  /* ── 지도 좌표 추정 ────────────────────────────────────────── */
+  /* ── 지도 좌표 · 지도 뷰 ──────────────────────────────────── */
+  /* 역/동 이름 → 실제 위경도 (지오코딩된 기준점) */
+  const MAP_ANCHORS = [
+    /* 역 이름을 먼저 — "신림동 · 신대방역" 같은 제목에서 역이 이깁니다 */
+    { keys: ["서울대입구"], lat: 37.482479, lng: 126.953844, q: "서울대입구역" },
+    { keys: ["봉천역"], lat: 37.482476, lng: 126.941574, q: "봉천역" },
+    { keys: ["낙성대"], lat: 37.4805452, lng: 126.9571127, q: "낙성대역" },
+    { keys: ["신림역"], lat: 37.484269, lng: 126.929676, q: "신림역" },
+    { keys: ["사당"], lat: 37.476559, lng: 126.981633, q: "사당역" },
+    { keys: ["당곡"], lat: 37.4848, lng: 126.9286, q: "당곡역" },
+    { keys: ["서원역"], lat: 37.4784, lng: 126.9333, q: "서원역" },
+    { keys: ["관악산"], lat: 37.4694, lng: 126.9450, q: "관악산역" },
+    { keys: ["신대방"], lat: 37.4875, lng: 126.9132, q: "신대방역" },
+    { keys: ["서울대벤처타운"], lat: 37.4720, lng: 126.9339, q: "서울대벤처타운역" },
+    { keys: ["대치"], lat: 37.494569, lng: 127.063446, q: "대치역" },
+    /* 동 이름 */
+    { keys: ["봉천"], lat: 37.4825385, lng: 126.9521652, q: "봉천동" },
+    { keys: ["신림"], lat: 37.484269, lng: 126.929676, q: "신림역" },
+    { keys: ["남현"], lat: 37.4745632, lng: 126.9779098, q: "남현동" },
+    { keys: ["구로"], lat: 37.485215, lng: 126.901594, q: "구로디지털단지역" }
+  ];
+  const GWANAK_CENTER = { lat: 37.4812, lng: 126.9452 };
+
+  /* 매물 title·spec에 있는 동/역 이름으로 기준 좌표를 고릅니다 */
+  function listingAnchor() {
+    const src = Array.prototype.join.call(arguments, " ");
+    for (let i = 0; i < MAP_ANCHORS.length; i++) {
+      if (MAP_ANCHORS[i].keys.some(k => src.indexOf(k) !== -1)) return MAP_ANCHORS[i];
+    }
+    return MAP_ANCHORS[0];
+  }
+
+  /* 상세 시트 지도용 좌표 */
   function guessCoords(title) {
-    if (title.includes("봉천역")) return { lat: 37.4824, lng: 126.9419, q: "봉천역" };
-    if (title.includes("낙성대역")) return { lat: 37.4769, lng: 126.9636, q: "낙성대역" };
-    if (title.includes("당곡역")) return { lat: 37.4848, lng: 126.9286, q: "당곡역" };
-    if (title.includes("신림역")) return { lat: 37.4842, lng: 126.9297, q: "신림역" };
-    if (title.includes("서원역")) return { lat: 37.4784, lng: 126.9333, q: "서원역" };
-    if (title.includes("관악산역")) return { lat: 37.4694, lng: 126.9450, q: "관악산역" };
-    if (title.includes("신대방역")) return { lat: 37.4875, lng: 126.9132, q: "신대방역" };
-    if (title.includes("서울대벤처타운")) return { lat: 37.4720, lng: 126.9339, q: "서울대벤처타운역" };
-    if (title.includes("사당역")) return { lat: 37.4765, lng: 126.9816, q: "사당역" };
-    return { lat: 37.4812, lng: 126.9527, q: "서울대입구역" };
+    const a = listingAnchor(title);
+    return { lat: a.lat, lng: a.lng, q: a.q };
+  }
+
+  /* 같은 지역 매물끼리 핀이 겹치지 않도록 순번 기반으로 220~475m 흘립니다 */
+  function listingPosition(item) {
+    const a = listingAnchor(item.title, item.spec);
+    const idx = MAP_ANCHORS.indexOf(a);
+    const rank = Number(item.displayRank || item.rank || 1);
+    const angle = (((rank * 99) + (idx * 41)) % 360) * Math.PI / 180;
+    const radius = 220 + (((rank * 37) + (idx * 13)) % 4) * 85;
+    const dLat = (radius * Math.cos(angle)) / 111320;
+    const dLng = (radius * Math.sin(angle)) / (111320 * Math.cos(a.lat * Math.PI / 180));
+    return { lat: a.lat + dLat, lng: a.lng + dLng, q: a.q };
+  }
+
+  /* 핀에 들어갈 짧은 가격 — 2.2억 / 1억/35 / 9,800만 */
+  function pinPriceLabel(item) {
+    const d = Number(item.deposit) || 0;
+    let base;
+    if (d >= 10000) {
+      base = String(Math.round((d / 10000) * 10) / 10).replace(/\.0$/, "") + "억";
+    } else {
+      base = d.toLocaleString() + "만";
+    }
+    return item.rent > 0 ? base + "/" + item.rent : base;
+  }
+
+  let ZC_TOP3_VIEW = "list";
+  let ZC_MAP = null;
+  let ZC_MAP_READY = false;
+  let ZC_MAP_FALLBACK = false;
+  let ZC_MAP_PINS = [];
+  let ZC_OVERLAYS = [];
+  let ZC_MAP_SELECTED = null;
+  let ZC_MAP_BOUNDS = null;
+  let ZC_MAP_FIT_ALL = false;
+  let ZC_MAP_WATCH = null;
+
+  /* 리스트 ↔ 지도 전환 */
+  function setTop3View(mode) {
+    const next = mode === "map" ? "map" : "list";
+    const changed = next !== ZC_TOP3_VIEW;
+    ZC_TOP3_VIEW = next;
+    const isMap = next === "map";
+    document.querySelectorAll("#view-toggle .vt-btn").forEach(b => {
+      const on = b.dataset.mode === next;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const listWrap = document.getElementById("top3-list-view");
+    const mapWrap = document.getElementById("zipcut-map-view");
+    if (listWrap) listWrap.hidden = isMap;
+    if (mapWrap) mapWrap.hidden = !isMap;
+    if (changed) trackZipCut("map_view_toggle", { mode: next });
+    if (!isMap) return;
+    ensureTop3Map();
+    renderMapPins(true);
+  }
+
+  /* 카카오맵 준비 — SDK가 없으면(미니앱·오프라인) 안내 카드로 대체합니다 */
+  function ensureTop3Map() {
+    const el = document.getElementById("top3-map");
+    if (!el || ZC_MAP_FALLBACK) return;
+    if (ZC_MAP) {
+      try { ZC_MAP.relayout(); } catch (e) {}
+      return;
+    }
+    if (navigator.onLine === false) { showMapFallback(); return; }
+    const started = Date.now();
+    const boot = () => {
+      if (ZC_MAP || ZC_MAP_FALLBACK) return;
+      if (!(window.kakao && window.kakao.maps && window.kakao.maps.load)) {
+        /* defer로 불러오는 SDK가 아직 도착하지 않았을 수 있어 잠깐 기다립니다 */
+        if (Date.now() - started > 2600) { showMapFallback(); return; }
+        setTimeout(boot, 150);
+        return;
+      }
+      try {
+        window.kakao.maps.load(() => {
+          if (ZC_MAP || ZC_MAP_FALLBACK) return;
+          try {
+            ZC_MAP = new window.kakao.maps.Map(el, {
+              center: new window.kakao.maps.LatLng(GWANAK_CENTER.lat, GWANAK_CENTER.lng),
+              level: 6
+            });
+            ZC_MAP_READY = true;
+            renderMapPins(true);
+          } catch (e) { showMapFallback(); }
+        });
+      } catch (e) { showMapFallback(); return; }
+      clearTimeout(ZC_MAP_WATCH);
+      ZC_MAP_WATCH = setTimeout(() => {
+        if (ZC_TOP3_VIEW === "map" && !ZC_MAP_READY) showMapFallback();
+      }, 2600);
+    };
+    boot();
+  }
+
+  function showMapFallback() {
+    if (ZC_MAP_FALLBACK) return;
+    ZC_MAP_FALLBACK = true;
+    const mapEl = document.getElementById("top3-map");
+    const fb = document.getElementById("map-fallback");
+    const bar = document.getElementById("map-toolbar");
+    const pv = document.getElementById("map-preview");
+    if (mapEl) mapEl.hidden = true;
+    if (bar) bar.hidden = true;
+    if (fb) fb.hidden = false;
+    if (pv) { pv.hidden = true; pv.innerHTML = ""; }
+  }
+
+  /* 지도에 올릴 매물 — 시트 전체를 점수순으로, 대출 필터가 있으면 그 매물만 */
+  function mapPinItems() {
+    const all = getFilteredTop3(99, true);
+    return state.loanFilter === "all"
+      ? all
+      : all.filter(it => (it.loanTags || []).includes(state.loanFilter));
+  }
+
+  function renderMapPins(fit) {
+    if (!ZC_MAP || ZC_TOP3_VIEW !== "map" || ZC_MAP_FALLBACK) return;
+    const items = mapPinItems();
+    ZC_MAP_PINS = items;
+
+    if (ZC_MAP_SELECTED && !items.some(it => it.displayRank === ZC_MAP_SELECTED)) {
+      ZC_MAP_SELECTED = null;
+      renderMapPreview(null);
+    }
+
+    ZC_OVERLAYS.forEach(o => { try { o.setMap(null); } catch (e) {} });
+    ZC_OVERLAYS = [];
+
+    const bounds = new window.kakao.maps.LatLngBounds();
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+
+    items.forEach(item => {
+      const pos = listingPosition(item);
+      const latlng = new window.kakao.maps.LatLng(pos.lat, pos.lng);
+      bounds.extend(latlng);
+      minLat = Math.min(minLat, pos.lat); maxLat = Math.max(maxLat, pos.lat);
+      minLng = Math.min(minLng, pos.lng); maxLng = Math.max(maxLng, pos.lng);
+
+      const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+      const isTop = item.displayRank === 1 && state.top1Unlocked;
+      const isSel = ZC_MAP_SELECTED === item.displayRank;
+      const score = Math.round(Number(item.totalScore) || 0);
+      const label = isLocked
+        ? `<span class="mp-lockmark">🔒</span> 1위 · ${score}점`
+        : `${pinPriceLabel(item)} · ${score}점`;
+      const cls = ["mp"];
+      if (isTop) cls.push("mp-top");
+      if (isLocked) cls.push("mp-locked");
+      if (isSel) cls.push("mp-sel");
+      const html = `<div class="mp-wrap"><button type="button" class="${cls.join(" ")}" onclick="selectMapPin(${item.displayRank})" aria-label="${escapeHTML(cleanText(item.title))} ${score}점">${label}</button></div>`;
+      const overlay = new window.kakao.maps.CustomOverlay({
+        position: latlng,
+        content: html,
+        zIndex: isSel ? 60 : (isLocked ? 20 : (isTop ? 40 : 30))
+      });
+      overlay.setMap(ZC_MAP);
+      ZC_OVERLAYS.push(overlay);
+    });
+
+    ZC_MAP_BOUNDS = bounds;
+
+    const cnt = document.getElementById("map-count");
+    if (cnt) {
+      const filterLabel = state.loanFilter === "all"
+        ? "관악구·서울 일대"
+        : ((LOAN_TAG_META[state.loanFilter] || {}).label || "선택한 조건");
+      cnt.innerHTML = `매물 <b>${items.length}곳</b> · ${escapeHTML(filterLabel)}`;
+    }
+
+    if (fit) {
+      const wide = items.length > 1 && ((maxLat - minLat) > 0.03 || (maxLng - minLng) > 0.075);
+      if (!items.length) {
+        focusGwanak();
+      } else if (wide) {
+        focusGwanak();
+      } else {
+        try { ZC_MAP.setBounds(bounds, 64, 76, 64, 76); } catch (e) { focusGwanak(); }
+      }
+      ZC_MAP_FIT_ALL = false;
+      const fitBtn = document.getElementById("map-fit-btn");
+      if (fitBtn) {
+        fitBtn.hidden = !wide;
+        fitBtn.textContent = "전체 핀 보기";
+      }
+    }
+  }
+
+  function focusGwanak() {
+    if (!ZC_MAP) return;
+    try {
+      ZC_MAP.setCenter(new window.kakao.maps.LatLng(GWANAK_CENTER.lat, GWANAK_CENTER.lng));
+      ZC_MAP.setLevel(6);
+    } catch (e) {}
+  }
+
+  /* 대치·구로까지 멀어서 기본은 관악구에 포커스, 버튼으로 전체 핀 보기 */
+  function toggleMapFit() {
+    if (!ZC_MAP || !ZC_MAP_BOUNDS || !ZC_MAP_PINS.length) return;
+    if (ZC_MAP_FIT_ALL) {
+      ZC_MAP_FIT_ALL = false;
+      focusGwanak();
+      trackZipCut("map_fit_all", { on: false, pins: ZC_MAP_PINS.length });
+    } else {
+      ZC_MAP_FIT_ALL = true;
+      try { ZC_MAP.setBounds(ZC_MAP_BOUNDS, 56, 80, 56, 80); } catch (e) {}
+      trackZipCut("map_fit_all", { on: true, pins: ZC_MAP_PINS.length });
+    }
+    const fitBtn = document.getElementById("map-fit-btn");
+    if (fitBtn) fitBtn.textContent = ZC_MAP_FIT_ALL ? "관악구만 보기" : "전체 핀 보기";
+  }
+
+  function selectMapPin(rank) {
+    const item = ZC_MAP_PINS.find(x => x.displayRank === rank);
+    if (!item) return;
+    ZC_MAP_SELECTED = rank;
+    trackZipCut("map_pin_click", { rank: rank, score: Math.round(Number(item.totalScore) || 0) });
+    renderMapPreview(item);
+    renderMapPins(false);
+  }
+
+  /* 핀을 누르면 지도 아래에 미리보기 — 1위 잠금이면 공유 유도 카드 */
+  function renderMapPreview(item) {
+    const pv = document.getElementById("map-preview");
+    if (!pv) return;
+    pv.hidden = false;
+    if (!item) {
+      pv.innerHTML = `<div class="map-hint"><span aria-hidden="true">👆</span><span>지도 위 <b>가격 핀</b>을 누르면 여기에 매물 요약이 떠요.</span></div>`;
+      return;
+    }
+
+    const score = Math.round(Number(item.totalScore) || 0);
+    const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+
+    if (isLocked) {
+      pv.innerHTML = `
+        <div class="mp-lock">
+          <div class="mpl-top">
+            <span class="lock-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10.5" width="16" height="10" rx="2.6"></rect>
+                <path d="M8 10.5V7a4 4 0 1 1 8 0v3.5"></path>
+              </svg>
+            </span>
+            <span class="mpl-score">내 조건 ${score}점</span>
+          </div>
+          <div class="mpl-t">1위 매물은 공유하면 지도에서 열려요</div>
+          <div class="mpl-d">친구에게 링크를 보내면 이 핀이 바로 열리고, 상세 조건까지 볼 수 있어요.</div>
+          <div class="mpl-actions">
+            <button class="lock-btn line" type="button" onclick="copyShareLink(event, ${score})">링크 복사</button>
+            <button class="lock-btn" type="button" onclick="shareAndOpen(event, ${score})">공유하고 열기</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const kind = item.rent === 0 ? "전세" : "보증금";
+    const priceSub = item.rent === 0
+      ? `관리비 ${item.maint}만 · 매달 약 ${item.cost}만`
+      : `월세 ${item.rent}만 · 관리비 ${item.maint}만 · 매달 약 ${item.cost}만`;
+    const chips = [];
+    if (/126%|보증보험|HUG/.test(item.gongsi || "")) chips.push('<span class="chip safe">보증금 안전</span>');
+    if (item.needCash > state.cash) chips.push(`<span class="chip warn">현금 ${formatMan(item.needCash - state.cash)} 부족</span>`);
+    if (item.cost > state.budget) chips.push(`<span class="chip warn">매달 ${item.cost - state.budget}만 초과</span>`);
+    if (item.needCash <= state.cash && item.cost <= state.budget) chips.push('<span class="chip accent">예산 안</span>');
+
+    pv.innerHTML = `
+      <article class="mpc" role="button" tabindex="0" onclick="openMapDetail()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMapDetail();}">
+        <div class="l-head" style="margin-bottom:10px;">
+          <span class="rank-no">${String(item.displayRank).padStart(2, "0")}</span>
+          <span class="rank-label">${escapeHTML(cleanText(item.displayBadge))}</span>
+          <span class="score-pill">${score}<span>점</span></span>
+        </div>
+        ${scoreBarHTML(item)}
+        <div class="price-row">
+          <span class="price-kind">${kind}</span>
+          <span class="price">${formatMan(item.deposit)}</span>
+        </div>
+        <div class="price-sub">${priceSub}</div>
+        <h3 class="l-title">${escapeHTML(cleanText(item.title))}</h3>
+        <div class="l-chips">${chips.join("")}</div>
+        <div class="mpc-foot">
+          <span>카드를 누르면 상세가 열려요</span>
+          <span class="mpc-go">상세 보기</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function openMapDetail() {
+    const item = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+    if (!item) return;
+    if (item.displayRank === 1 && !state.top1Unlocked) return;
+    trackZipCut("map_preview_open", { rank: item.displayRank, score: Math.round(Number(item.totalScore) || 0) });
+    openDetailItem(item);
   }
 
   /* 세그먼트(지도 / 외관 로드뷰) 전환 */
@@ -3052,12 +3638,24 @@
   function openDetail(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     if (!item) return;
+    renderDetailSheet(item, displayRank);
+  }
+
+  /* 지도 핀에서 고른 매물처럼 목록 밖에 있는 매물도 같은 상세 시트로 엽니다 */
+  function openDetailItem(item) {
+    if (!item) return;
+    const rank = item.displayRank || item.rank;
+    if (!CURRENT_TOP3.some(x => x.displayRank === rank)) CURRENT_TOP3 = CURRENT_TOP3.concat([item]);
+    renderDetailSheet(item, rank);
+  }
+
+  function renderDetailSheet(item, displayRank) {
     const lr = getEffectiveLoan();
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const needCash = item.deposit - loanAmt;
     const interest = (((loanAmt * 10000) * lr.rate / 12) / 10000).toFixed(1);
     const total = calcCost(item);
-    const coords = guessCoords(item.title);
+    const coords = listingAnchor(item.title, item.spec);
     const rentTxt = item.rent === 0 ? "전세" : `${item.rent}만 원`;
     const score = Number(item.totalScore) || 90;
 
