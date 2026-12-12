@@ -3672,9 +3672,9 @@
     });
 
     /* 계약완료 실거래 — 회색 핀 (클릭하면 알림 안내) */
-    const closed = closedMapItems();
+    const closed = closedMapItems().slice(0, 14);
     if (closed.length) {
-      const cpos = layoutPins(closed, { baseR: 640, stepR: 55, arc: 340 });
+      const cpos = layoutPins(closed, { baseR: 780, stepR: 80, arc: 340 });
       closed.forEach(item => {
         const pos = cpos.get(item.displayRank);
         if (!pos) return;
