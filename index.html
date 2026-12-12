@@ -2496,15 +2496,6 @@
       border: 1px solid var(--line);
     }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .bar-bubble {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--deep, #18181b);
-      color: #fff;
-      white-space: nowrap;
-    }
     .bar-rect {
       width: 100%;
       max-width: 84px;
@@ -2516,10 +2507,67 @@
       font-size: 15px;
       font-weight: 800;
       color: #fff;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      opacity: 0;
+      transition: transform .72s cubic-bezier(.22, .9, .3, 1), opacity .35s ease;
+    }
+    .bar-compare.is-visible .bar-rect {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    .bar-compare.is-visible .bar-rect.zipcut {
+      transition-delay: .16s;
+    }
+    .bar-bubble {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--deep, #18181b);
+      color: #fff;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(6px) scale(.92);
+      transition: transform .42s cubic-bezier(.22, 1.25, .4, 1) .48s, opacity .32s ease .48s;
+    }
+    .bar-compare.is-visible .bar-bubble {
+      opacity: 1;
+      transform: none;
     }
     .bar-rect.rent { height: 96px; background: #e11d48; }
     .bar-rect.zipcut { height: 68px; background: #2563eb; }
     .bar-cap { font-size: 11.5px; font-weight: 700; color: var(--ink-2); text-align: center; }
+
+    /* ── 전 권역 마이크로 UX 모션 (스크롤 리빌 & 터치 피드백) ── */
+    .ux-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .45s cubic-bezier(.22, .8, .3, 1), transform .45s cubic-bezier(.22, .8, .3, 1);
+    }
+    .ux-reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .pick-card, .story-card, .ox-card, .cut-card {
+      transition: transform .18s cubic-bezier(.22, .8, .3, 1), box-shadow .18s ease, opacity .45s cubic-bezier(.22, .8, .3, 1);
+    }
+    .pick-card:active { transform: scale(.985); }
+    .opt-btn, .chip, .cta-btn, .btn-primary, .btn-secondary {
+      transition: transform .12s cubic-bezier(.22, .8, .3, 1), background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .opt-btn:active, .chip:active, .cta-btn:active, .btn-primary:active, .btn-secondary:active {
+      transform: scale(.97);
+    }
+    @keyframes valPop {
+      0% { transform: translateY(3px); opacity: .65; }
+      100% { transform: none; opacity: 1; }
+    }
+    .ux-pop { animation: valPop .28s cubic-bezier(.22, .8, .3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-rect, .bar-bubble, .ux-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .ux-pop { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -5207,6 +5255,62 @@
   } else if (state.saved) {
     switchTab("tab-top3");
   }
+
+  /* ── 전 권역 UX 모션 컨트롤러 (막대 그래프 차오르기 · 스크롤 리빌 · 스태거) ── */
+  (function initUXMotion() {
+    const prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealTargets = () => document.querySelectorAll(".bar-compare, .story-card, .ox-card, .cut-card, .loan-card");
+
+    function markVisible(el) {
+      el.classList.add("is-visible");
+    }
+
+    if (prefersReduce || !("IntersectionObserver" in window)) {
+      revealTargets().forEach(markVisible);
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          markVisible(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    function observeActivePage() {
+      document.querySelectorAll(".page.active .bar-compare, .page.active .story-card, .page.active .ox-card, .page.active .cut-card, .page.active .loan-card").forEach((el, idx) => {
+        if (el.classList.contains("bar-compare")) {
+          el.classList.remove("is-visible");
+          requestAnimationFrame(() => io.observe(el));
+        } else if (!el.classList.contains("is-visible")) {
+          el.classList.add("ux-reveal");
+          el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+          io.observe(el);
+        }
+      });
+      document.querySelectorAll(".page.active .pick-card").forEach((card, idx) => {
+        if (!card.dataset.uxDone) {
+          card.dataset.uxDone = "1";
+          card.style.opacity = "0";
+          card.style.transform = "translateY(10px)";
+          setTimeout(() => {
+            card.style.opacity = "1";
+            card.style.transform = "none";
+          }, 40 + Math.min(idx * 65, 260));
+        }
+      });
+    }
+
+    observeActivePage();
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setTimeout(observeActivePage, 40));
+    });
+    const mo = new MutationObserver(() => setTimeout(observeActivePage, 30));
+    const top3List = document.getElementById("top3-list");
+    if (top3List) mo.observe(top3List, { childList: true });
+  })();
 </script>
 </body>
 </html>
