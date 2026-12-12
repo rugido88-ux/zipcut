@@ -17,13 +17,65 @@
         "scanned": 100,
         "pages_fetched": 1,
         "total_count": 111,
-        "collected": 20
+        "collected": 20,
+        "raw_preview": [
+          {
+            "dealamt_deposit": "35,000",
+            "dealamt_rent": "0",
+            "umd_nm": "신림동",
+            "jibun": "626-66",
+            "house_type": "다세대",
+            "contract_type": "신규"
+          },
+          {
+            "dealamt_deposit": "22,400",
+            "dealamt_rent": "35",
+            "umd_nm": "봉천동",
+            "jibun": "28-30",
+            "house_type": "다세대",
+            "contract_type": "신규"
+          },
+          {
+            "dealamt_deposit": "22,680",
+            "dealamt_rent": "30",
+            "umd_nm": "신림동",
+            "jibun": "1567-6",
+            "house_type": "다세대",
+            "contract_type": "신규"
+          }
+        ]
       },
       "202611": {
         "scanned": 100,
         "pages_fetched": 1,
         "total_count": 318,
-        "collected": 0
+        "collected": 0,
+        "raw_preview": [
+          {
+            "dealamt_deposit": "2,000",
+            "dealamt_rent": "70",
+            "umd_nm": "남현동",
+            "jibun": "602-281",
+            "house_type": "다세대",
+            "contract_type": ""
+          },
+          {
+            "dealamt_deposit": "6,000",
+            "dealamt_rent": "50",
+            "umd_nm": "신림동",
+            "jibun": "480-22",
+            "house_type": "다세대",
+            "contract_type": "신규"
+          },
+          {
+            "dealamt_deposit": "14,000",
+            "dealamt_rent": "10",
+            "umd_nm": "신림동",
+            "jibun": "10-347",
+            "house_type": "다세대",
+            "contract_type": "신규"
+          }
+        ]
       }
     },
     "total_matched": 20,
@@ -347,5 +399,5 @@
     "building_register_ok": true,
     "building_records": 1
   },
-  "updated_at": "2026-12-12T13:22:01+09:00"
+  "updated_at": "2026-12-12T13:23:46+09:00"
 }
