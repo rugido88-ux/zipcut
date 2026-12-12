@@ -3,595 +3,1101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />
   <title>집컷 (ZipCut) · 관악 TOP 3</title>
   <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false" defer></script>
   <style>
+    /* ── Design tokens ─────────────────────────────────────────── */
     :root {
+      color-scheme: light;
+
       --bg: #F7F8FA;
       --surface: #FFFFFF;
-      --surface-alt: #F1F3F5;
-      --text: #111827;
-      --text-sub: #4B5563;
-      --text-muted: #9CA3AF;
-      --border: #E5E7EB;
-      --primary: #111827;
+      --surface-2: #F2F4F6;
+      --surface-3: #FAFBFC;
+      --line: #EAECEF;
+      --line-strong: #DDE1E6;
+
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #8B95A1;
+
       --accent: #059669;
-      --accent-bg: #D1FAE5;
-      --accent-dark: #065F46;
-      --highlight: #2563EB;
-      --highlight-bg: #DBEAFE;
-      --warn: #D97706;
-      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
-      --radius: 18px;
+      --accent-ink: #047857;
+      --accent-soft: #ECFDF5;
+      --accent-line: #A7F3D0;
+
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+
+      --shadow-card: 0 1px 2px rgba(17, 24, 39, .04), 0 14px 32px -22px rgba(17, 24, 39, .30);
+      --shadow-pop: 0 2px 6px rgba(17, 24, 39, .06), 0 24px 60px -24px rgba(17, 24, 39, .35);
+      --shadow-accent: 0 10px 24px -12px rgba(5, 150, 105, .70);
+
+      --r-xl: 24px;
+      --r-lg: 20px;
+      --r-md: 16px;
+      --r-sm: 12px;
+
+      --pad: 20px;
+      --tabbar-h: 62px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0D1014;
-        --surface: #171B22;
-        --surface-alt: #212731;
-        --text: #F9FAFB;
-        --text-sub: #D1D5DB;
-        --text-muted: #6B7280;
-        --border: #2A313D;
-        --primary: #F9FAFB;
+        color-scheme: dark;
+        --bg: #0E1116;
+        --surface: #161B22;
+        --surface-2: #1D232C;
+        --surface-3: #12171D;
+        --line: #262D38;
+        --line-strong: #333B48;
+
+        --ink: #F2F4F6;
+        --ink-2: #B6BFCA;
+        --ink-3: #7C8794;
+
         --accent: #34D399;
-        --accent-bg: #064E3B;
-        --accent-dark: #6EE7B7;
-        --highlight: #60A5FA;
-        --highlight-bg: #1E3A8A;
-        --warn: #FBBF24;
-        --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+        --accent-ink: #6EE7B7;
+        --accent-soft: #0C2E25;
+        --accent-line: #1D5E4A;
+
+        --amber: #FBBF24;
+        --amber-soft: #2E2410;
+
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 32px -22px rgba(0, 0, 0, .8);
+        --shadow-pop: 0 2px 8px rgba(0, 0, 0, .6), 0 24px 60px -24px rgba(0, 0, 0, .9);
+        --shadow-accent: 0 10px 24px -14px rgba(52, 211, 153, .45);
       }
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    /* ── Base ──────────────────────────────────────────────────── */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
-      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      letter-spacing: -0.01em;
+      padding-bottom: calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
+    b, strong { font-weight: 800; }
+
+    .app {
       max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
     }
 
-    /* Sticky Header */
+    /* All figures line up */
+    .num, .price, .score-big, .l-foot-v, .loan-value, .slider-val,
+    .rank-no, .ticket-no, .step-label, .fact-row strong, .feed-price,
+    .price, .seg-btn, h1, h2 { font-variant-numeric: tabular-nums; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .eyebrow.accent { color: var(--accent); }
+
+    /* ── Header ────────────────────────────────────────────────── */
     .header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(247, 248, 250, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 14px 18px 12px;
-      border-bottom: 1px solid var(--border);
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      padding: 13px var(--pad) 12px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    @supports not (background: color-mix(in srgb, red 50%, blue)) {
+      .header { background: var(--bg); }
     }
 
-    @media (prefers-color-scheme: dark) {
-      .header { background: rgba(13, 16, 20, 0.88); }
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
       border-radius: 9px;
       background: var(--accent);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 14px;
-      font-weight: 800;
+      box-shadow: var(--shadow-accent);
     }
+    .brand-mark svg { width: 17px; height: 17px; }
 
     .brand-name {
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+    .brand-en {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      color: var(--ink-3);
+      margin-top: 3px;
+      line-height: 1;
     }
 
-    .beta-tag {
+    .header-tag {
+      flex: 0 0 auto;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      padding: 6px 10px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--text-sub);
+      background: var(--surface);
     }
 
-    .page {
-      display: none;
-      padding: 18px 18px 24px;
-      animation: fadeIn 0.2s ease;
+    /* ── Pages ─────────────────────────────────────────────────── */
+    .page { display: none; padding: 22px var(--pad) 28px; }
+    .page.active { display: block; animation: pageIn .22s ease both; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page.active { animation: none; }
+      * { transition-duration: .01ms !important; }
     }
 
-    .page.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .page-title {
+      margin: 6px 0 4px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.24;
+    }
+    .page-sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
     }
 
-    /* Step Progress */
-    .step-bar-wrap {
+    /* ── Step progress (segment) ────────────────────────────────── */
+    .step-wrap { margin-bottom: 26px; }
+
+    .step-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .step-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .10em;
+      color: var(--accent);
     }
 
     .step-bars {
-      flex: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-
     .step-seg {
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--border);
-      transition: background 0.25s ease;
+      background: var(--line);
+      transition: background .25s ease;
     }
-
     .step-seg.done { background: var(--accent); }
 
-    .step-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Quiz Question */
-    .quiz-title {
-      font-size: 21px;
+    /* ── Question ──────────────────────────────────────────────── */
+    .q-title {
+      margin: 8px 0 14px;
+      font-size: 25px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
+      letter-spacing: -0.045em;
+      line-height: 1.26;
     }
 
-    .why-box {
-      background: var(--accent-bg);
-      color: var(--accent-dark);
-      border-radius: 12px;
-      padding: 11px 13px;
+    .note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 13px 15px;
+      margin-bottom: 20px;
+    }
+    .note-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .10em;
+      color: var(--accent-ink);
+      margin-bottom: 5px;
+    }
+    .note p {
+      margin: 0;
       font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      line-height: 1.48;
+      line-height: 1.62;
+      color: var(--ink-2);
     }
+    .note strong { color: var(--ink); font-weight: 800; }
 
-    .option-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    /* ── Option rows (radio) ───────────────────────────────────── */
+    .option-list { display: grid; gap: 10px; margin-bottom: 22px; }
 
-    .opt-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
       text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-
-    .opt-card.selected {
-      border-color: var(--accent);
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
       background: var(--surface);
-      box-shadow: 0 0 0 1px var(--accent);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .opt:active { transform: scale(.995); }
+
+    .opt-radio {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line-strong);
+      position: relative;
+      transition: border-color .16s ease, background .16s ease;
     }
 
+    .opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .07);
+    }
+    .opt.selected .opt-radio { border-color: var(--accent); background: var(--accent); }
+    .opt.selected .opt-radio::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .opt-body { min-width: 0; }
     .opt-title {
+      display: block;
       font-size: 15px;
       font-weight: 700;
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      letter-spacing: -0.02em;
     }
-
     .opt-desc {
+      display: block;
+      margin-top: 4px;
       font-size: 12.5px;
-      color: var(--text-sub);
+      line-height: 1.5;
+      color: var(--ink-2);
     }
 
-    /* Sliders */
+    /* ── Cards ─────────────────────────────────────────────────── */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
     }
+
+    /* ── Sliders ───────────────────────────────────────────────── */
+    .slider-field + .slider-field { margin-top: 22px; }
 
     .slider-head {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-
-    .slider-label { font-size: 14px; font-weight: 700; }
+    .slider-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
     .slider-val {
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+      color: var(--ink);
     }
 
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--accent);
       height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 50%), var(--line) var(--pct, 50%), var(--line) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, .22);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, .22);
       cursor: pointer;
     }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    /* ── Chips ─────────────────────────────────────────────────── */
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 
     .chip-toggle {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 10px 14px;
       border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      transition: all .16s ease;
     }
-
+    .chip-toggle svg { width: 14px; height: 14px; opacity: 0; transition: opacity .16s ease; }
     .chip-toggle.active {
       border-color: var(--accent);
-      background: var(--accent-bg);
-      color: var(--accent-dark);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
       font-weight: 700;
     }
+    .chip-toggle.active svg { opacity: 1; }
 
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      gap: 10px;
+    /* Static chips (badges) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      white-space: nowrap;
+      max-width: 100%;
     }
+    .chip.accent { background: var(--accent-soft); color: var(--accent-ink); }
+    .chip.safe { background: var(--accent-soft); color: var(--accent-ink); }
+    .chip.warn { background: var(--amber-soft); color: var(--amber); }
+    .chip.muted { background: var(--surface-2); color: var(--ink-3); }
 
-    .btn-primary {
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .btn-row { display: flex; gap: 10px; }
+    .btn-row .btn-secondary { flex: 0 0 32%; }
+    .btn-row .btn-primary { flex: 1; }
+
+    .btn-primary, .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 16px;
-      background: var(--accent);
-      color: #fff;
+      padding: 16px 18px;
+      border-radius: var(--r-md);
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
       cursor: pointer;
+      transition: transform .12s ease, filter .16s ease, background .16s ease;
     }
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-accent);
+    }
+    .btn-primary:active { transform: translateY(1px); filter: brightness(.97); }
 
     .btn-secondary {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
+      border: 1px solid var(--line-strong);
       background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--ink);
     }
+    .btn-secondary:active { background: var(--surface-2); }
 
-    /* Saved Summary Banner */
-    .saved-banner {
-      background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-
-    .sb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .sb-edit {
-      background: rgba(255,255,255,0.15);
+    .btn-ghost {
       border: none;
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 4px;
       cursor: pointer;
     }
 
-    .sb-vals {
-      font-size: 13px;
-      opacity: 0.92;
-      line-height: 1.5;
+    .icon-btn {
+      border: none;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: 0 0 auto;
     }
+    .icon-btn svg { width: 16px; height: 16px; }
 
-    /* TOP 3 Cards */
-    .top-card {
+    /* ── Saved criteria card ───────────────────────────────────── */
+    .criteria-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .criteria-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 9px; }
+    .criteria-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .criteria-desc b { color: var(--ink); font-weight: 800; }
+
+    .loan-report {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .loan-tile {
+      background: var(--surface-3);
+      border-radius: var(--r-sm);
+      padding: 12px;
+    }
+    .loan-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
+    .loan-value {
+      display: block;
+      margin-top: 5px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+    .loan-value.em { color: var(--accent); font-size: 19px; }
+    .loan-sub { display: block; margin-top: 3px; font-size: 10.5px; color: var(--ink-3); }
+
+    /* ── Alert switch card ─────────────────────────────────────── */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .switch-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+    .switch-desc { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+
+    .switch { position: relative; width: 46px; height: 27px; flex: 0 0 auto; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch .track {
+      position: absolute;
+      inset: 0;
+      background: var(--line-strong);
+      border-radius: 999px;
+      transition: background .2s ease;
+      cursor: pointer;
+    }
+    .switch .track::before {
+      content: "";
+      position: absolute;
+      width: 21px;
+      height: 21px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+      transition: transform .2s ease;
+    }
+    .switch input:checked + .track { background: var(--accent); }
+    .switch input:checked + .track::before { transform: translateX(19px); }
+
+    .push-mock {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .push-mock.show { display: block; }
+    .push-mock strong { display: block; font-size: 10.5px; letter-spacing: .1em; color: var(--ink-3); margin-bottom: 4px; }
+    .push-mock b { color: var(--ink); }
+
+    /* ── Listing cards ─────────────────────────────────────────── */
+    .listing {
+      position: relative;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
+      box-shadow: var(--shadow-card);
       cursor: pointer;
+      overflow: hidden;
+      transition: box-shadow .18s ease, border-color .18s ease;
     }
+    .listing.is-top1 { border-color: var(--accent-line); }
 
-    .top-card.top1 {
-      border: 2px solid var(--accent);
-    }
+    .listing-inner { transition: filter .3s ease; }
+    .listing-inner.blurred { filter: blur(7px); pointer-events: none; user-select: none; }
 
-    .rank-row {
+    .l-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-
-    .rank-badge {
+    .rank-no {
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-    }
-
-    .rank-badge.gold {
-      background: #FEF3C7;
-      color: #92400E;
-    }
-
-    .safe-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
+      letter-spacing: .04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 7px;
       border-radius: 6px;
-      background: var(--accent-bg);
-      color: var(--accent-dark);
+      line-height: 1;
+    }
+    .l-head.is-plain .rank-no { color: var(--ink-3); background: var(--surface-2); }
+    .rank-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .score-pill {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+    .score-pill span { font-size: 10px; font-weight: 700; color: var(--ink-3); margin-left: 1px; }
+
+    /* 100-point mini bar */
+    .scorebar {
+      display: flex;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+    .scorebar-base { background: var(--accent); }
+    .scorebar-fit { background: var(--accent-line); }
+
+    .score-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+    .score-legend b { color: var(--ink-2); font-weight: 800; }
+    .score-legend-total { margin-left: auto; }
+
+    .l-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      margin-bottom: 13px;
     }
 
-    .blur-area {
-      transition: filter 0.3s ease;
+    .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .price-kind {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: -0.01em;
+    }
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+    }
+    .price-sub {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--ink-3);
     }
 
-    .blur-area.locked {
-      filter: blur(7px);
-      user-select: none;
-      pointer-events: none;
+    .l-title {
+      margin: 12px 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
     }
+    .l-spec { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
 
-    .lock-overlay {
+    .l-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+    .l-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .l-foot-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
+    .l-foot-note { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-3); }
+    .l-foot-v {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .l-foot-v span { font-size: 12px; font-weight: 700; margin-left: 2px; }
+
+    /* Locked TOP 1 */
+    .lock {
       position: absolute;
-      inset: 44px 0 0 0;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(3px);
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      gap: 4px;
+      padding: 24px;
       text-align: center;
+      background: color-mix(in srgb, var(--surface) 76%, transparent);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 5;
     }
-
-    @media (prefers-color-scheme: dark) {
-      .lock-overlay { background: rgba(23, 27, 34, 0.8); }
+    @supports not (background: color-mix(in srgb, red 50%, blue)) {
+      .lock { background: var(--surface); opacity: .94; }
     }
-
-    .lock-overlay.hidden { display: none; }
-
-    .lock-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .lock.hidden { display: none; }
+    .lock-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      margin-bottom: 8px;
     }
-
-    .lock-desc {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-    }
-
-    .unlock-btn {
+    .lock-ico svg { width: 19px; height: 19px; }
+    .lock-title { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
+    .lock-desc { font-size: 12px; color: var(--ink-2); margin-bottom: 12px; }
+    .lock-btn {
       border: none;
       background: var(--accent);
       color: #fff;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       padding: 11px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
-    }
-
-    /* Alert Switch & Push Preview */
-    .alert-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: var(--border);
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.2s;
+      box-shadow: var(--shadow-accent);
     }
 
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.2s;
+    /* ── National feed card ────────────────────────────────────── */
+    .feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
     }
-
-    .switch input:checked + .slider { background: var(--accent); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
-    .push-mock {
-      margin-top: 12px;
+    .feed-title { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; }
+    .feed-meta { margin: 4px 0 12px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+    .feed-list { display: grid; gap: 8px; }
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       padding: 11px 13px;
-      border-radius: 12px;
-      background: #FEF9C3;
-      color: #422006;
-      font-size: 12px;
-      border: 1px solid #FDE047;
-      display: none;
+      background: var(--surface-3);
+      border-radius: var(--r-sm);
+    }
+    .feed-l-t { font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .feed-l-s { margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+    .feed-price {
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent-ink);
+      white-space: nowrap;
     }
 
-    .push-mock.show { display: block; }
-
-    /* Special Terms */
-    .clause-box {
-      background: var(--surface-alt);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 10px;
+    /* ── Open chat CTA ─────────────────────────────────────────── */
+    .cta-card {
+      text-align: center;
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 22px 18px;
+      margin-bottom: 8px;
     }
+    .cta-card .cta-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.03em; }
+    .cta-card .cta-desc { margin: 5px 0 15px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
 
+    /* ── Clauses ───────────────────────────────────────────────── */
+    .clause {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 17px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
     .clause-head {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 9px;
     }
-
+    .clause-no {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .clause-title { font-size: 14px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; }
+    .clause p { margin: 0; font-size: 12.5px; line-height: 1.68; color: var(--ink-2); }
     .copy-btn {
-      border: none;
-      background: var(--accent);
-      color: #fff;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
+    .copy-btn svg { width: 13px; height: 13px; }
+    .copy-btn:active { background: var(--surface-2); }
 
-    /* Bottom Sheet */
+    /* ── Bottom sheet ──────────────────────────────────────────── */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 50;
+      z-index: 60;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      background: rgba(15, 20, 25, .45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
     }
-
     .sheet-backdrop.open { display: flex; }
 
     .sheet {
       width: 100%;
       max-width: 520px;
-      background: var(--surface);
-      border-radius: 22px 22px 0 0;
-      padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-pop);
+      animation: sheetIn .26s cubic-bezier(.22, .8, .3, 1) both;
+    }
+    @keyframes sheetIn {
+      from { transform: translateY(24px); opacity: .7; }
+      to { transform: none; opacity: 1; }
     }
 
     .sheet-handle {
       width: 40px;
       height: 4px;
       border-radius: 999px;
-      background: var(--border);
-      margin: 0 auto 14px;
+      background: var(--line-strong);
+      margin: 4px auto 16px;
     }
 
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .sheet-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.32;
+    }
+    .sheet-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+
+    /* Score panel in sheet */
+    .score-panel {
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+    .score-panel-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .score-big {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .score-big span { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+    .score-panel .score-legend { margin-bottom: 0; }
+    .score-panel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .score-panel-chips .chip { white-space: normal; line-height: 1.45; text-align: left; }
+
+    .sheet-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    /* Segmented control (지도 / 로드뷰) */
+    .segmented {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(17, 24, 39, .10);
+    }
+
+    .map-box {
+      width: 100%;
+      height: 168px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .facts { margin: 0 0 16px; }
     .fact-row {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .fact-row:first-child { padding-top: 0; }
+    .fact-row span { color: var(--ink-2); }
+    .fact-row strong {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-align: right;
+      color: var(--ink);
+    }
+    .fact-row strong.em { color: var(--accent); }
+
+    .sheet-actions { display: grid; gap: 9px; }
+
+    /* Inquiry form */
+    .field { margin-bottom: 13px; }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .field input::placeholder { color: var(--ink-3); }
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .12);
     }
 
-    /* Toast */
+    .summary-box {
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 13px 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+    }
+    .summary-box b { color: var(--ink); font-weight: 800; }
+
+    /* Ticket result */
+    .ticket {
+      border: 1px solid var(--accent-line);
+      background: var(--accent-soft);
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .ticket-no {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-ink);
+    }
+    .ticket-meta { margin-top: 6px; font-size: 11.5px; color: var(--accent-ink); opacity: .85; line-height: 1.5; }
+
+    .sms-preview {
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      white-space: pre-line;
+      user-select: all;
+      -webkit-user-select: all;
+      margin-bottom: 16px;
+    }
+
+    /* ── Toast ─────────────────────────────────────────────────── */
     .toast {
       position: fixed;
-      bottom: calc(86px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      background: #111827;
-      color: #fff;
-      font-size: 13px;
+      bottom: calc(var(--tabbar-h) + 30px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 12px);
+      max-width: calc(100% - 40px);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 10px 18px;
+      letter-spacing: -0.01em;
+      padding: 11px 18px;
       border-radius: 999px;
+      box-shadow: var(--shadow-pop);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 60;
-      white-space: nowrap;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 80;
+      text-align: center;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Tab Bar */
+    /* ── Tab bar ───────────────────────────────────────────────── */
     .tabbar {
       position: fixed;
       bottom: 0;
@@ -599,254 +1105,371 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 520px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      z-index: 30;
+      gap: 4px;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-top: 1px solid var(--line);
+    }
+    @supports not (background: color-mix(in srgb, red 50%, blue)) {
+      .tabbar { background: var(--surface); }
     }
 
     .tab-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--ink-3);
       font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 4px 0;
+      gap: 4px;
+      padding: 6px 0 4px;
+      border-radius: 12px;
       cursor: pointer;
+      transition: color .16s ease;
     }
+    .tab-btn svg { width: 21px; height: 21px; }
+    .tab-btn .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity .16s ease;
+    }
+    .tab-btn.active { color: var(--accent); }
+    .tab-btn.active .dot { opacity: 1; }
 
-    .tab-btn.active { color: var(--accent); font-weight: 700; }
+    /* ── Wide screens ──────────────────────────────────────────── */
+    @media (min-width: 560px) {
+      body { background: var(--bg); }
+      .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg); }
+    }
   </style>
 </head>
 <body>
-<div class="container">
+<div class="app">
   <header class="header">
     <div class="brand">
-      <div class="brand-mark">✂</div>
-      <span class="brand-name">집컷</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="3"></circle>
+          <circle cx="6" cy="18" r="3"></circle>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+          <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+          <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">집컷</span>
+        <span class="brand-en">ZIPCUT</span>
+      </span>
     </div>
-    <span class="beta-tag">관악 2030 · TOP 3</span>
+    <span class="header-tag">관악 2030 · 전세 검증</span>
   </header>
 
-  <!-- TAB 1: 기준 세우기 (교육형 스텝 퀴즈) -->
+  <!-- ══════════ TAB 1 · 기준 세우기 ══════════ -->
   <section id="tab-quiz" class="page active">
-    <div class="step-bar-wrap">
+    <div class="step-wrap">
+      <div class="step-top">
+        <span class="eyebrow">내 기준 세우기</span>
+        <span class="step-label" id="step-label">STEP 01 / 04</span>
+      </div>
       <div class="step-bars">
         <div class="step-seg done" id="seg-1"></div>
         <div class="step-seg" id="seg-2"></div>
         <div class="step-seg" id="seg-3"></div>
         <div class="step-seg" id="seg-4"></div>
       </div>
-      <span class="step-num" id="step-label">1 / 4</span>
     </div>
 
     <!-- Step 1 -->
     <div id="quiz-step-1">
-      <h1 class="quiz-title">현재 연소득 구간은 어디인가요?</h1>
-      <div class="why-box">
-        💡 <strong>왜 이걸 먼저 물을까요?</strong><br/>
-        연 5천만 원 이하는 금리 2%대 <strong>청년 버팀목</strong>이 되지만, 초과하면 4%대 <strong>일반 전세대출</strong>로 계산해야 헛걸음을 안 해요.
+      <h1 class="q-title">현재 연소득 구간은<br />어디인가요?</h1>
+      <div class="note">
+        <span class="note-label">왜 이걸 먼저 물을까요</span>
+        <p>연 5천만 원 이하는 금리 2%대 <strong>청년 버팀목</strong>이 되지만, 초과하면 4%대 <strong>일반 전세대출</strong>로 계산해야 헛걸음을 안 해요.</p>
       </div>
       <div class="option-list">
-        <button class="opt-card" onclick="selectOpt('income', 'under5', this)">
-          <div class="opt-title"><span>연 5,000만 원 이하 / 대학생</span><span>✓</span></div>
-          <div class="opt-desc">청년 버팀목(2%대) · 청년안심주택 검토 가능</div>
+        <button class="opt" type="button" onclick="selectOpt('income', 'under5', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">연 5,000만 원 이하 / 대학생</span>
+            <span class="opt-desc">청년 버팀목(2%대) · 청년안심주택 검토 가능</span>
+          </span>
         </button>
-        <button class="opt-card" onclick="selectOpt('income', 'junggi', this)">
-          <div class="opt-title"><span>중소기업 재직 중 (연 5천 이하)</span><span>✓</span></div>
-          <div class="opt-desc">중기청 1.5% 대출 (최대 1억 원) 가능</div>
+        <button class="opt" type="button" onclick="selectOpt('income', 'junggi', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">중소기업 재직 중 (연 5천 이하)</span>
+            <span class="opt-desc">중기청 1.5% 대출 (최대 1억 원) 가능</span>
+          </span>
         </button>
-        <button class="opt-card selected" onclick="selectOpt('income', 'over5', this)">
-          <div class="opt-title"><span>연 5,000만 원 초과 일반 직장인</span><span>✓</span></div>
-          <div class="opt-desc">카뱅·토스·시중은행 전세대출 (공시가 126% 필수)</div>
+        <button class="opt selected" type="button" onclick="selectOpt('income', 'over5', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">연 5,000만 원 초과 일반 직장인</span>
+            <span class="opt-desc">카뱅·토스·시중은행 전세대출 (공시가 126% 필수)</span>
+          </span>
         </button>
       </div>
-      <button class="btn-primary" onclick="goStep(2)">다음 기준 알아보기 →</button>
+      <button class="btn-primary" type="button" onclick="goStep(2)">다음 기준 알아보기</button>
     </div>
 
     <!-- Step 2 -->
     <div id="quiz-step-2" style="display:none;">
-      <h1 class="quiz-title">본인 명의 차량을 보유 중이신가요?</h1>
-      <div class="why-box">
-        💡 <strong>차 소유 여부가 왜 중요할까요?</strong><br/>
-        차량가액이 <strong>3,708만 원을 넘으면</strong> 공공임대·청년주택이 탈락해요. 게다가 주차 안 되는 집은 <strong>월 주차비 15~20만 원</strong>이 숨은 지출로 붙습니다.
+      <h1 class="q-title">본인 명의 차량을<br />보유 중이신가요?</h1>
+      <div class="note">
+        <span class="note-label">차 소유 여부가 왜 중요할까요</span>
+        <p>차량가액이 <strong>3,708만 원을 넘으면</strong> 공공임대·청년주택이 탈락해요. 게다가 주차 안 되는 집은 <strong>월 주차비 15~20만 원</strong>이 숨은 지출로 붙습니다.</p>
       </div>
       <div class="option-list">
-        <button class="opt-card selected" onclick="selectOpt('car', 'none', this)">
-          <div class="opt-title"><span>차량 없음 (대중교통 이용)</span><span>✓</span></div>
-          <div class="opt-desc">역세권 도보 거리 위주 · 주차비 0원</div>
+        <button class="opt selected" type="button" onclick="selectOpt('car', 'none', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">차량 없음 (대중교통 이용)</span>
+            <span class="opt-desc">역세권 도보 거리 위주 · 주차비 0원</span>
+          </span>
         </button>
-        <button class="opt-card" onclick="selectOpt('car', 'under', this)">
-          <div class="opt-title"><span>차 있음 (가액 3,708만 원 이하)</span><span>✓</span></div>
-          <div class="opt-desc">자주식 주차 필수 · 공공임대 자격 유지</div>
+        <button class="opt" type="button" onclick="selectOpt('car', 'under', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">차 있음 (가액 3,708만 원 이하)</span>
+            <span class="opt-desc">자주식 주차 필수 · 공공임대 자격 유지</span>
+          </span>
         </button>
-        <button class="opt-card" onclick="selectOpt('car', 'over', this)">
-          <div class="opt-title"><span>차 있음 (3,708만 원 초과 · 전기차 등)</span><span>✓</span></div>
-          <div class="opt-desc">민간 전월세 집중 + 주차·충전 가능 단지 우선</div>
+        <button class="opt" type="button" onclick="selectOpt('car', 'over', this)">
+          <span class="opt-radio" aria-hidden="true"></span>
+          <span class="opt-body">
+            <span class="opt-title">차 있음 (3,708만 원 초과 · 전기차 등)</span>
+            <span class="opt-desc">민간 전월세 집중 + 주차·충전 가능 단지 우선</span>
+          </span>
         </button>
       </div>
       <div class="btn-row">
-        <button class="btn-secondary" style="width:32%;" onclick="goStep(1)">이전</button>
-        <button class="btn-primary" style="width:68%;" onclick="goStep(3)">다음 기준 알아보기 →</button>
+        <button class="btn-secondary" type="button" onclick="goStep(1)">이전</button>
+        <button class="btn-primary" type="button" onclick="goStep(3)">다음 기준 알아보기</button>
       </div>
     </div>
 
     <!-- Step 3 -->
     <div id="quiz-step-3" style="display:none;">
-      <h1 class="quiz-title">쓸 수 있는 현금과 월 예산은요?</h1>
-      <div class="why-box">
-        💡 <strong>월세만 보면 왜 위험할까요?</strong><br/>
-        보증금 대출이자 + 월세 + 관리비를 합친 <strong>'월 총지출'</strong>로 계산해야 진짜 통장에서 나가는 돈이 맞아요.
+      <h1 class="q-title">쓸 수 있는 현금과<br />월 예산은요?</h1>
+      <div class="note">
+        <span class="note-label">월세만 보면 왜 위험할까요</span>
+        <p>보증금 대출이자 + 월세 + 관리비를 합친 <strong>'월 총지출'</strong>로 계산해야 진짜 통장에서 나가는 돈이 맞아요.</p>
       </div>
       <div class="card">
-        <div class="slider-head">
-          <span class="slider-label">가용 현금 (자기자본)</span>
-          <span class="slider-val" id="q-cash-val">4,000만 원</span>
+        <div class="slider-field">
+          <div class="slider-head">
+            <span class="slider-label">가용 현금 (자기자본)</span>
+            <span class="slider-val" id="q-cash-val">4,000만 원</span>
+          </div>
+          <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" aria-label="가용 현금" />
         </div>
-        <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" />
-        <div style="height:18px;"></div>
-        <div class="slider-head">
-          <span class="slider-label">감당 가능한 월 총지출</span>
-          <span class="slider-val" id="q-budget-val">75만 원</span>
+        <div class="slider-field">
+          <div class="slider-head">
+            <span class="slider-label">감당 가능한 월 총지출</span>
+            <span class="slider-val" id="q-budget-val">75만 원</span>
+          </div>
+          <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="월 총지출" />
         </div>
-        <input type="range" id="q-budget" min="40" max="120" step="5" value="75" />
       </div>
       <div class="btn-row">
-        <button class="btn-secondary" style="width:32%;" onclick="goStep(2)">이전</button>
-        <button class="btn-primary" style="width:68%;" onclick="goStep(4)">마지막 조건 고르기 →</button>
+        <button class="btn-secondary" type="button" onclick="goStep(2)">이전</button>
+        <button class="btn-primary" type="button" onclick="goStep(4)">마지막 조건 고르기</button>
       </div>
     </div>
 
     <!-- Step 4 -->
     <div id="quiz-step-4" style="display:none;">
-      <h1 class="quiz-title">절대 포기 못 하는 조건만 찍어주세요</h1>
-      <div class="why-box">
-        💡 <strong>왜 컷 기준을 세워야 할까요?</strong><br/>
-        미끼 매물 100개 보는 것보다, 내 기준에 안 맞는 매물을 먼저 다 <strong>컷(Cut)</strong>하고 남은 <strong>TOP 3</strong>만 보는 게 계약 확률이 10배 높아요.
+      <h1 class="q-title">절대 포기 못 하는<br />조건만 찍어주세요</h1>
+      <div class="note">
+        <span class="note-label">왜 컷 기준을 세워야 할까요</span>
+        <p>미끼 매물 100개 보는 것보다, 내 기준에 안 맞는 매물을 먼저 다 <strong>컷(Cut)</strong>하고 남은 <strong>TOP 3</strong>만 보는 게 계약 확률이 10배 높아요.</p>
       </div>
       <div class="chips-wrap" id="must-chips">
-        <button class="chip-toggle active" data-tag="15room">1.5룸 이상 (공간 분리)</button>
-        <button class="chip-toggle active" data-tag="nobase">반지하 · 옥탑 제외</button>
-        <button class="chip-toggle" data-tag="new">신축급 (2018년+)</button>
-        <button class="chip-toggle" data-tag="parking">자주식 주차 가능</button>
+        <button class="chip-toggle active" type="button" data-tag="15room">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          1.5룸 이상 (공간 분리)
+        </button>
+        <button class="chip-toggle active" type="button" data-tag="nobase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          반지하 · 옥탑 제외
+        </button>
+        <button class="chip-toggle" type="button" data-tag="new">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          신축급 (2018년+)
+        </button>
+        <button class="chip-toggle" type="button" data-tag="parking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          자주식 주차 가능
+        </button>
       </div>
       <div class="btn-row">
-        <button class="btn-secondary" style="width:32%;" onclick="goStep(3)">이전</button>
-        <button class="btn-primary" style="width:68%;" onclick="saveAndShowTop3()">내 기준 저장 &amp; TOP 3 보기 ✂️</button>
+        <button class="btn-secondary" type="button" onclick="goStep(3)">이전</button>
+        <button class="btn-primary" type="button" onclick="saveAndShowTop3()">기준 저장하고 TOP 3 보기</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: 오늘의 TOP 3 (1위 잠금해제) -->
+  <!-- ══════════ TAB 2 · 오늘의 TOP 3 ══════════ -->
   <section id="tab-top3" class="page">
-    <div class="saved-banner">
-      <div class="sb-top">
-        <span style="font-size:13px; font-weight:800; color:#6EE7B7;">✓ 내 집컷 기준 저장됨</span>
-        <button class="sb-edit" onclick="switchTab('tab-quiz'); goStep(1);">기준 수정</button>
+    <span class="eyebrow accent">TODAY&nbsp;&nbsp;·&nbsp;&nbsp;관악구</span>
+    <h1 class="page-title">오늘의 TOP 3</h1>
+    <p class="page-sub">내 기준 100점으로 컷하고 남은 매물만 정렬했어요.</p>
+
+    <div class="card">
+      <div class="criteria-head">
+        <div style="min-width:0;">
+          <span class="eyebrow">내 집컷 기준</span>
+          <div id="saved-summary"></div>
+        </div>
+        <button class="btn-ghost" type="button" onclick="switchTab('tab-quiz'); goStep(1);">수정</button>
       </div>
-      <div class="sb-vals" id="saved-summary">
-        일반 전세대출 · 현금 4,000만 · 월 총지출 75만 이하<br/>
-        공시가 126% 안전 통과 매물만 추렸어요.
-      </div>
-      <div id="my-loan-report" style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.12); display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px;"></div>
+      <div id="my-loan-report" class="loan-report"></div>
     </div>
 
-    <div class="alert-card">
+    <div class="card">
       <div class="switch-row">
-        <div>
-          <div style="font-size:14.5px; font-weight:800;">🔔 새 TOP 3 뜨면 카톡 알림 받기</div>
-          <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">남들보다 먼저 전화하는 게 꿀매물 계약의 전부예요</div>
+        <div style="min-width:0;">
+          <div class="switch-title">새 TOP 3 뜨면 알림 받기</div>
+          <div class="switch-desc">남들보다 먼저 전화하는 게 꿀매물 계약의 전부예요</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="alert-switch" checked />
-          <span class="slider"></span>
+          <span class="track"></span>
         </label>
       </div>
       <div class="push-mock show" id="push-mock">
-        <strong>[집컷 알림 미리보기]</strong> 관악구 내 기준 1위 매물 신규 등록! 보증금 2.2억/25만 (월 실부담 63만) · 126% 여유 통과
+        <strong>알림 미리보기</strong>
+        관악구 내 기준 <b>1위 매물</b> 신규 등록! 보증금 2.2억 / 25만 (월 실부담 63만) · 126% 여유 통과
       </div>
     </div>
 
     <div id="top3-list"></div>
-    <div id="more-btn-wrap" style="margin:10px 0 6px; display:none;">
-      <button class="btn-secondary" style="width:100%;" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기 (최대 10개) ↓</button>
+
+    <div id="more-btn-wrap" style="margin:4px 0 16px; display:none;">
+      <button class="btn-secondary" type="button" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기 (최대 10개)</button>
     </div>
 
-    <div class="card" id="public-rent-card" style="display:none; margin-top:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div style="font-size:14px; font-weight:800;">🏛️ 국토부 관악구 최근 실거래 시세</div>
-        <span class="safe-pill">반지하 컷 ✓</span>
+    <div class="card" id="public-rent-card" style="display:none;">
+      <div class="feed-head">
+        <div>
+          <span class="eyebrow">국토부 실거래</span>
+          <div class="feed-title">관악구 최근 계약 시세</div>
+        </div>
+        <span class="chip safe">반지하 컷</span>
       </div>
-      <div style="font-size:12px; color:var(--text-sub); margin-bottom:10px;" id="public-rent-meta">실제 계약된 관악구 안전 시세와 비교해 보세요.</div>
-      <div id="public-rent-feed" style="display:grid; gap:8px;"></div>
+      <div class="feed-meta" id="public-rent-meta">실제 계약된 관악구 안전 시세와 비교해 보세요.</div>
+      <div id="public-rent-feed" class="feed-list"></div>
     </div>
 
-    <div class="card" style="text-align:center; background:var(--surface-alt); border:none;">
-      <div style="font-size:14px; font-weight:800; margin-bottom:4px;">관악구 126% 안전매물 실시간 공지방</div>
-      <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">관리자만 링크를 올리는 조용한 방이에요.</div>
-      <a href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:flex; align-items:center; justify-content:center; width:100%; text-decoration:none; box-sizing:border-box;">
+    <div class="cta-card">
+      <div class="cta-title">관악구 126% 안전매물 알림방</div>
+      <div class="cta-desc">관리자만 링크를 올리는 조용한 오픈채팅방이에요.</div>
+      <a class="btn-primary" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"></path></svg>
         무료 알림방 입장하기
       </a>
     </div>
   </section>
 
-  <!-- TAB 3: 안전 특약 -->
+  <!-- ══════════ TAB 3 · 안전 특약 ══════════ -->
   <section id="tab-safe" class="page">
-    <h1 class="quiz-title" style="margin-bottom:4px;">계약 전 필수 특약 3종</h1>
-    <p style="font-size:13px; color:var(--text-sub); margin:0 0 16px;">이 3줄만 계약서에 넣어도 보증금 사고를 99% 막아요.</p>
+    <span class="eyebrow accent">SAFE&nbsp;&nbsp;·&nbsp;&nbsp;CLAUSE</span>
+    <h1 class="page-title">계약 전 필수 특약 3종</h1>
+    <p class="page-sub">이 3줄만 계약서에 넣어도 보증금 사고를 99% 막아요.</p>
 
-    <div class="card">
-      <div class="clause-box">
-        <div class="clause-head">
-          <span style="font-size:13.5px; font-weight:700;">1. 전세대출·보증보험 미승인 시 반환</span>
-          <button class="copy-btn" onclick="copyClause(0)">복사</button>
+    <div class="clause">
+      <div class="clause-head">
+        <div>
+          <span class="clause-no">CLAUSE 01</span>
+          <div class="clause-title">전세대출·보증보험 미승인 시 반환</div>
         </div>
-        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-0">임차인의 귀책사유 없이 목적물 또는 임대인의 사유로 전세자금대출이나 전세보증금 반환보증 가입이 거절될 경우, 본 계약은 무효로 하고 임대인은 수령한 계약금 전액을 즉시 반환한다.</p>
+        <button class="copy-btn" type="button" onclick="copyClause(0)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          복사
+        </button>
       </div>
+      <p id="clause-0">임차인의 귀책사유 없이 목적물 또는 임대인의 사유로 전세자금대출이나 전세보증금 반환보증 가입이 거절될 경우, 본 계약은 무효로 하고 임대인은 수령한 계약금 전액을 즉시 반환한다.</p>
+    </div>
 
-      <div class="clause-box">
-        <div class="clause-head">
-          <span style="font-size:13.5px; font-weight:700;">2. 잔금 익일까지 타 권리 설정 금지</span>
-          <button class="copy-btn" onclick="copyClause(1)">복사</button>
+    <div class="clause">
+      <div class="clause-head">
+        <div>
+          <span class="clause-no">CLAUSE 02</span>
+          <div class="clause-title">잔금 익일까지 타 권리 설정 금지</div>
         </div>
-        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-1">임대인은 임차인의 대항력(전입신고 및 확정일자)이 발생하는 잔금 지급일 익일까지 목적물에 근저당권, 압류 등 어떠한 추가 권리도 설정하지 않으며, 위반 시 계약을 해지하고 손해를 배상한다.</p>
+        <button class="copy-btn" type="button" onclick="copyClause(1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          복사
+        </button>
       </div>
+      <p id="clause-1">임대인은 임차인의 대항력(전입신고 및 확정일자)이 발생하는 잔금 지급일 익일까지 목적물에 근저당권, 압류 등 어떠한 추가 권리도 설정하지 않으며, 위반 시 계약을 해지하고 손해를 배상한다.</p>
+    </div>
 
-      <div class="clause-box" style="margin-bottom:0;">
-        <div class="clause-head">
-          <span style="font-size:13.5px; font-weight:700;">3. 위반건축물·체납 확인 시 해지</span>
-          <button class="copy-btn" onclick="copyClause(2)">복사</button>
+    <div class="clause">
+      <div class="clause-head">
+        <div>
+          <span class="clause-no">CLAUSE 03</span>
+          <div class="clause-title">위반건축물·체납 확인 시 해지</div>
         </div>
-        <p style="font-size:12.5px; color:var(--text-sub); margin:0;" id="clause-2">계약 체결 후 잔금일 전까지 건축물대장상 위반건축물 등재 또는 임대인의 국세·지방세 체납이 확인될 경우, 임차인은 위약금 없이 계약을 해제할 수 있다.</p>
+        <button class="copy-btn" type="button" onclick="copyClause(2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          복사
+        </button>
       </div>
+      <p id="clause-2">계약 체결 후 잔금일 전까지 건축물대장상 위반건축물 등재 또는 임대인의 국세·지방세 체납이 확인될 경우, 임차인은 위약금 없이 계약을 해제할 수 있다.</p>
+    </div>
+
+    <div class="cta-card" style="margin-top:6px;">
+      <div class="cta-title">매물마다 점검 항목이 달라요</div>
+      <div class="cta-desc">등기부등본 갑구·을구와 건축물대장을 계약 당일 다시 확인하세요.</div>
     </div>
   </section>
 
-  <!-- Bottom Tab Bar -->
+  <!-- Bottom tab bar -->
   <nav class="tabbar">
-    <button class="tab-btn active" data-target="tab-quiz" onclick="switchTab('tab-quiz')">
-      <span style="font-size:19px;">✂️</span>
+    <button class="tab-btn active" type="button" data-target="tab-quiz" onclick="switchTab('tab-quiz')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <circle cx="9" cy="7" r="2.4" fill="var(--surface)"></circle>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+        <circle cx="15" cy="17" r="2.4" fill="var(--surface)"></circle>
+      </svg>
       <span>기준 세우기</span>
+      <span class="dot"></span>
     </button>
-    <button class="tab-btn" data-target="tab-top3" onclick="switchTab('tab-top3')">
-      <span style="font-size:19px;">🏆</span>
+    <button class="tab-btn" type="button" data-target="tab-top3" onclick="switchTab('tab-top3')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="10" width="4.5" height="10" rx="1.4"></rect>
+        <rect x="9.75" y="5" width="4.5" height="15" rx="1.4"></rect>
+        <rect x="16.5" y="13" width="4.5" height="7" rx="1.4"></rect>
+      </svg>
       <span>오늘 TOP 3</span>
+      <span class="dot"></span>
     </button>
-    <button class="tab-btn" data-target="tab-safe" onclick="switchTab('tab-safe')">
-      <span style="font-size:19px;">🛡️</span>
+    <button class="tab-btn" type="button" data-target="tab-safe" onclick="switchTab('tab-safe')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7.5 3v5.4c0 4.4-3.1 8.4-7.5 9.6-4.4-1.2-7.5-5.2-7.5-9.6V6L12 3z"></path>
+        <path d="M9 12l2.2 2.2L15.4 10"></path>
+      </svg>
       <span>안전 특약</span>
+      <span class="dot"></span>
     </button>
   </nav>
 </div>
 
-<!-- Bottom Sheet -->
+<!-- Bottom sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
@@ -857,66 +1480,78 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  /* ── Fallback data (Google Sheet 로드 전) ───────────────────── */
   let TOP3_DATA = [
     {
       rank: 1,
-      badge: "🥇 가성비 추천",
+      badge: "가성비 추천",
       title: "봉천동 · 서울대입구역 도보 9분 분리형 1.5룸",
       spec: "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공 · 방2/화1",
       deposit: 22000,
       rent: 25,
       maint: 10,
       gongsi: "126% 여유 통과 (무융자 · HUG/버팀목 가능)",
-      parking: "주차 가능 · 엘리베이터"
+      parking: "주차 가능 · 엘리베이터",
+      photoUrl: "",
+      agentPhone: ""
     },
     {
       rank: 2,
-      badge: "🥈 전세 원픽",
+      badge: "전세 원픽",
       title: "봉천동 · 서울대입구역 도보 10분 넓고 깔끔한 9평",
       spec: "다세대 · 전용 29.8㎡(9.0평) · 2018년 준공 · 단층",
       deposit: 21500,
       rent: 0,
       maint: 15,
       gongsi: "126% 여유 통과 (무융자 · HUG/버팀목 가능)",
-      parking: "주차 확인 필요"
+      parking: "주차 확인 필요",
+      photoUrl: "",
+      agentPhone: ""
     },
     {
       rank: 3,
-      badge: "🥉 투룸 전세",
+      badge: "투룸 전세",
       title: "봉천동 · 서울대입구역 도보 11분 방2/화1 빌라",
       spec: "다세대 · 전용 29.6㎡(8.9평) · 2015년 준공 · 방2/화1",
       deposit: 20000,
       rent: 0,
       maint: 9,
       gongsi: "126% 통과 (HUG · 일반전세대출 가능)",
-      parking: "주차 가능"
+      parking: "주차 가능",
+      photoUrl: "",
+      agentPhone: ""
     },
     {
       rank: 4,
-      badge: "✨ 적은 현금 추천",
+      badge: "적은 현금 추천",
       title: "봉천동 · 봉천역 도보 8분 분리형 1.5룸",
       spec: "다세대 · 전용 29.4㎡(8.9평) · 2015년 준공 · 고층",
       deposit: 15000,
       rent: 35,
       maint: 20,
       gongsi: "126% 통과 (보증보험 · 대출 가능)",
-      parking: "주차 가능"
+      parking: "주차 가능",
+      photoUrl: "",
+      agentPhone: ""
     },
     {
       rank: 5,
-      badge: "🏠 2룸 반전세",
+      badge: "2룸 반전세",
       title: "봉천동 · 낙성대역 도보 10분 2룸형 반전세",
       spec: "다세대 · 전용 29.8㎡(9.0평) · 2016년 준공 · 방2/화1",
       deposit: 22400,
       rent: 35,
       maint: 20,
       gongsi: "126% 통과 (무융자 · 공시가 1.78억 · HUG/버팀목)",
-      parking: "주차 가능"
+      parking: "주차 가능",
+      photoUrl: "",
+      agentPhone: ""
     }
   ];
 
   const SHEET_GVIZ_URL = "https://docs.google.com/spreadsheets/d/1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM/gviz/tq?tqx=out:json";
 
+  /* Google Sheet 12열(rank ~ agent_phone) 로드 */
   async function loadListingsFromSheet() {
     try {
       const res = await fetch(SHEET_GVIZ_URL, { cache: "no-store" });
@@ -950,26 +1585,51 @@
         renderTop3();
       }
     } catch (e) {
-      // Fallback to bundled data when offline
+      // 시트를 못 읽으면 번들 데이터로 계속 동작
     }
   }
 
   let PUBLIC_RENT_POOL = [];
   let showAllListings = false;
 
+  /* 국토부 실거래 피드 — 반지하 제외 + 같은 지번·금액은 층수로 묶어 1건 처리 */
+  function groupPublicItems(items) {
+    const map = new Map();
+    items.forEach(x => {
+      const key = [x.umd_nm, x.jibun, x.deposit_manwon, x.monthly_rent_manwon].join("|");
+      const floor = String(x.floor == null ? "" : x.floor);
+      if (map.has(key)) {
+        const g = map.get(key);
+        if (floor && !g.floors.includes(floor)) g.floors.push(floor);
+        if (!g.deal_date || String(x.deal_date) > String(g.deal_date)) g.deal_date = x.deal_date;
+      } else {
+        map.set(key, Object.assign({}, x, { floors: floor ? [floor] : [] }));
+      }
+    });
+    return Array.from(map.values()).map(x => {
+      const floors = x.floors.slice().sort((a, b) => Number(a) - Number(b));
+      const floorLabel = floors.length > 1
+        ? floors.join("·") + "층"
+        : (floors.length === 1 ? floors[0] + "층" : "층수 미상");
+      return Object.assign({}, x, { floors: floors, floorLabel: floorLabel });
+    });
+  }
+
   async function loadPublicRentFeed() {
     try {
       const res = await fetch("./data/gwanak-sample.json", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
-      const items = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement);
-      if (!items.length) return;
-      PUBLIC_RENT_POOL = items.slice(0, 7).map((x, idx) => {
+      const raw = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement);
+      if (!raw.length) return;
+      const items = groupPublicItems(raw).slice(0, 7);
+
+      PUBLIC_RENT_POOL = items.map((x, idx) => {
         const stTxt = x.nearest_station && x.nearest_station.label ? x.nearest_station.label : "관악구 역세권";
         return {
           rank: 100 + idx,
-          badge: "🏛️ 실거래 참고",
-          title: `${x.umd_nm} · ${stTxt} (${x.exclu_use_ar_m2}㎡ · ${x.floor}층)`,
+          badge: "실거래 참고",
+          title: `${x.umd_nm} · ${stTxt} (${x.exclu_use_ar_m2}㎡ · ${x.floorLabel})`,
           spec: `연립다세대 · ${x.build_year || "-"}년 준공 · ${x.deal_date} 실거래`,
           deposit: x.deposit_manwon,
           rent: x.monthly_rent_manwon,
@@ -980,23 +1640,25 @@
         };
       });
       renderTop3();
+
       const card = document.getElementById("public-rent-card");
       const feed = document.getElementById("public-rent-feed");
       const meta = document.getElementById("public-rent-meta");
       const dStr = data.updated_at ? data.updated_at.slice(0, 10) : "최신";
-      meta.textContent = `${dStr} 국토부 실거래 기준 · 반지하 제외 상위 ${Math.min(5, items.length)}건`;
+      const shown = items.length;
+      meta.textContent = `${dStr} 국토부 실거래 · 반지하 제외 ${shown}건 (같은 지번·금액은 층수로 묶었어요)`;
       feed.innerHTML = items.slice(0, 5).map(x => {
         const priceTxt = x.monthly_rent_manwon === 0
           ? `전세 ${formatMan(x.deposit_manwon)}`
           : `${formatMan(x.deposit_manwon)} / 월 ${x.monthly_rent_manwon}만`;
-        const stTxt = x.nearest_station && x.nearest_station.label ? ` · ${x.nearest_station.label}` : "";
+        const stTxt = x.nearest_station && x.nearest_station.label ? x.nearest_station.label : "";
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--surface-alt); border-radius:10px; font-size:12.5px;">
-            <div>
-              <div style="font-weight:700;">${x.umd_nm} · ${x.exclu_use_ar_m2}㎡ (${x.floor}층)</div>
-              <div style="color:var(--text-sub); font-size:11.5px; margin-top:2px;">${x.deal_date} 계약${stTxt}</div>
+          <div class="feed-row">
+            <div style="min-width:0;">
+              <div class="feed-l-t">${x.umd_nm} · ${x.exclu_use_ar_m2}㎡ · ${x.floorLabel}</div>
+              <div class="feed-l-s">${x.deal_date} 계약${stTxt ? " · " + stTxt : ""}</div>
             </div>
-            <strong style="color:var(--accent-dark); white-space:nowrap;">${priceTxt}</strong>
+            <strong class="feed-price">${priceTxt}</strong>
           </div>
         `;
       }).join("");
@@ -1004,6 +1666,7 @@
     } catch (e) {}
   }
 
+  /* ── 대출 / 상태 ────────────────────────────────────────────── */
   const LOAN_RATES = {
     under5: { label: "청년 버팀목 (2.5%)", rate: 0.025, maxLoan: 20000 },
     junggi: { label: "중기청 (1.5%)", rate: 0.015, maxLoan: 10000 },
@@ -1020,6 +1683,7 @@
     alertOn: localStorage.getItem("zc_alert") !== "false"
   };
 
+  /* ── Helpers ───────────────────────────────────────────────── */
   function formatMan(v) {
     if (v >= 10000) {
       const e = Math.floor(v / 10000);
@@ -1029,10 +1693,21 @@
     return `${v.toLocaleString()}만`;
   }
 
+  const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+  function cleanText(str) {
+    return String(str == null ? "" : str).replace(EMOJI_RE, "").replace(/\s{2,}/g, " ").trim();
+  }
+
+  function escapeHTML(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
   function selectOpt(key, val, el) {
     state[key] = val;
     localStorage.setItem("zc_" + key, val);
-    el.parentElement.querySelectorAll(".opt-card").forEach(c => c.classList.remove("selected"));
+    el.parentElement.querySelectorAll(".opt").forEach(c => c.classList.remove("selected"));
     el.classList.add("selected");
   }
 
@@ -1041,7 +1716,7 @@
       document.getElementById(`quiz-step-${i}`).style.display = i === step ? "block" : "none";
       document.getElementById(`seg-${i}`).classList.toggle("done", i <= step);
     }
-    document.getElementById("step-label").textContent = `${step} / 4`;
+    document.getElementById("step-label").textContent = `STEP 0${step} / 04`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1050,11 +1725,11 @@
     localStorage.setItem("zc_saved", "true");
     renderTop3();
     switchTab("tab-top3");
-    showToast("내 기준을 저장했어요! 오늘의 TOP 3를 확인하세요.");
+    showToast("내 기준을 저장했어요 · 오늘의 TOP 3를 확인하세요");
   }
 
   function unlockTop1(e) {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     const shareText = "내 돈으로 전세대출 나올까? 30초 기준 세우고 관악구 126% 안전 TOP 3 받아보기";
     if (navigator.share) {
       navigator.share({ title: "집컷 (ZipCut)", text: shareText }).catch(() => {});
@@ -1062,21 +1737,21 @@
     state.top1Unlocked = true;
     localStorage.setItem("zc_unlocked", "true");
     renderTop3();
-    showToast("공유 확인! TOP 1 매물 잠금이 해제됐어요 🎉");
+    showToast("공유 확인 · TOP 1 매물 잠금이 해제됐어요");
   }
 
   function getEffectiveLoan() {
     if (state.car === "over" && state.income !== "over5") {
-      return { ...LOAN_RATES.over5, note: "차량 3,708만 초과로 일반대출 전환" };
+      return Object.assign({}, LOAN_RATES.over5, { note: "차량 3,708만 초과로 일반대출 전환" });
     }
-    return { ...LOAN_RATES[state.income], note: "온보딩 기준 적용" };
+    return Object.assign({}, LOAN_RATES[state.income] || LOAN_RATES.over5, { note: "온보딩 기준 적용" });
   }
 
   function calcCost(item) {
     const lr = getEffectiveLoan();
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const interest = ((loanAmt * 10000) * lr.rate / 12) / 10000;
-    const carFee = state.car === "none" ? 0 : 0;
+    const carFee = 0;
     return Math.round(interest + item.rent + item.maint + carFee);
   }
 
@@ -1086,14 +1761,13 @@
     return Array.from(document.querySelectorAll("#must-chips .chip-toggle.active")).map(el => el.dataset.tag);
   }
 
+  /* 공통 70점 + 개인화 30점 = 100점 */
   function calcScore(item, needCash, cost, tags) {
-    // 1) 공통 꿀매물 70점 (126% 안전 30 + 역세권·신축 20 + 가성비 20)
     const safety = item.gongsi.includes("여유") ? 30 : (item.gongsi.includes("126%") ? 25 : 20);
     const cond = (/2018|2019|202\d/.test(item.spec) ? 12 : 8) + (/도보\s*[1-9]분/.test(item.title) ? 8 : 5);
     const val = cost <= 55 ? 20 : (cost <= 70 ? 16 : (cost <= 85 ? 12 : 8));
     const baseScore = safety + cond + val;
 
-    // 2) 개인화 가산점 30점 (현금·예산 15 + 필수 조건 15)
     let fit = 0;
     if (needCash <= state.cash) fit += 8;
     if (cost <= state.budget) fit += 7;
@@ -1114,19 +1788,19 @@
       const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
       const needCash = item.deposit - loanAmt;
       const cost = calcCost(item);
+      const interest = Math.round((((loanAmt * 10000) * lr.rate / 12) / 10000) * 10) / 10;
       const sc = calcScore(item, needCash, cost, tags);
       let penalty = item.isPublicRef ? 50000 : 0;
       if (needCash > state.cash) penalty += 10000;
       if (cost > state.budget) penalty += 2000;
-      return { ...item, needCash, cost, penalty, ...sc };
+      return Object.assign({}, item, { needCash, cost, interest, penalty }, sc, { loanAmt });
     });
     scored.sort((a, b) => (a.penalty - b.penalty) || (b.totalScore - a.totalScore) || (a.cost - b.cost));
-    const medals = ["🥇 내 기준 1위", "🥈 내 기준 2위", "🥉 내 기준 3위"];
+    const labels = ["내 기준 1위", "내 기준 2위", "내 기준 3위"];
     const limit = showAllListings ? 10 : 3;
-    return scored.slice(0, limit).map((item, idx) => ({
-      ...item,
+    return scored.slice(0, limit).map((item, idx) => Object.assign({}, item, {
       displayRank: idx + 1,
-      displayBadge: medals[idx] || (item.isPublicRef ? `🏛️ 실거래 #${idx + 1}` : `✨ 추천 ${idx + 1}위`)
+      displayBadge: labels[idx] || (item.isPublicRef ? `실거래 참고 ${idx + 1}` : `추천 ${idx + 1}위`)
     }));
   }
 
@@ -1135,23 +1809,50 @@
     renderTop3();
   }
 
+  function scoreBarHTML(item) {
+    const base = Math.max(0, Math.min(70, Number(item.baseScore) || 0));
+    const fit = Math.max(0, Math.min(30, Number(item.customScore) || 0));
+    const total = Number(item.totalScore) || (base + fit);
+    return `
+      <div class="scorebar" role="img" aria-label="공통 ${base}점, 맞춤 ${fit}점, 100점 만점에 ${total}점">
+        <span class="scorebar-base" style="width:${base}%"></span>
+        <span class="scorebar-fit" style="width:${fit}%"></span>
+      </div>
+      <div class="score-legend">
+        <span>공통 <b>${base}</b></span>
+        <span>맞춤 <b>${fit}</b></span>
+        <span class="score-legend-total">100점 중 <b>${total}</b></span>
+      </div>
+    `;
+  }
+
   function renderTop3() {
     const lr = getEffectiveLoan();
+    const converted = state.car === "over" && state.income !== "over5";
     const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
     const maxDepositByCash = Math.min(state.cash * 5, state.cash + lr.maxLoan);
-    const maxLoanReal = Math.min(maxDepositByCash - state.cash, lr.maxLoan);
+    const maxLoanReal = Math.max(0, Math.min(maxDepositByCash - state.cash, lr.maxLoan));
     const estMonthlyInt = (((maxLoanReal * 10000) * lr.rate / 12) / 10000).toFixed(1);
 
-    document.getElementById("saved-summary").innerHTML =
-      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>${lr.note} · 공통 70 + 맞춤 30 = 100점 기준이에요.`;
-    document.getElementById("my-loan-report").innerHTML = `
-      <div style="background:rgba(255,255,255,0.08); padding:8px 10px; border-radius:10px;">
-        <div style="color:#9CA3AF; font-size:11px;">예상 최대 보증금 (현금+대출)</div>
-        <strong style="color:#fff; font-size:13.5px;">최대 ${formatMan(maxDepositByCash)}</strong>
+    document.getElementById("saved-summary").innerHTML = `
+      <div class="criteria-chips">
+        <span class="chip accent">${lr.label}</span>
+        <span class="chip">${carTxt}</span>
+        ${converted ? '<span class="chip warn">일반대출 자동 전환</span>' : ""}
       </div>
-      <div style="background:rgba(255,255,255,0.08); padding:8px 10px; border-radius:10px;">
-        <div style="color:#9CA3AF; font-size:11px;">예상 대출 한도 · 월 이자</div>
-        <strong style="color:#6EE7B7; font-size:13.5px;">${formatMan(maxLoanReal)} · 약 ${estMonthlyInt}만/월</strong>
+      <p class="criteria-desc">현금 <b>${formatMan(state.cash)}</b> · 월 총지출 <b>${state.budget}만 원</b> 이하 · 공통 70 + 맞춤 30 = 100점 기준</p>
+    `;
+
+    document.getElementById("my-loan-report").innerHTML = `
+      <div class="loan-tile">
+        <span class="loan-label">예상 최대 보증금</span>
+        <strong class="loan-value">${formatMan(maxDepositByCash)}</strong>
+        <span class="loan-sub">현금 + 대출 한도</span>
+      </div>
+      <div class="loan-tile">
+        <span class="loan-label">월 이자 (대출 ${formatMan(maxLoanReal)})</span>
+        <strong class="loan-value em">${estMonthlyInt}<span style="font-size:12px; font-weight:700; margin-left:1px;">만</span></strong>
+        <span class="loan-sub">${lr.label}${converted ? " · 자동 전환" : ""}</span>
       </div>
     `;
 
@@ -1161,40 +1862,73 @@
     const moreBtn = document.getElementById("toggle-more-btn");
     if (totalPoolCount > 3) {
       moreWrap.style.display = "block";
-      moreBtn.textContent = showAllListings ? "TOP 3만 간단히 보기 ↑" : `더 많은 안전 매물 보기 (총 ${totalPoolCount}개) ↓`;
+      moreBtn.textContent = showAllListings
+        ? "TOP 3만 간단히 보기"
+        : `더 많은 안전 매물 보기 (총 ${totalPoolCount}개)`;
+    } else {
+      moreWrap.style.display = "none";
     }
 
     const listEl = document.getElementById("top3-list");
     listEl.innerHTML = CURRENT_TOP3.map(item => {
-      const isTop1Locked = item.displayRank === 1 && !state.top1Unlocked;
-      const priceLine = item.rent === 0 ? `전세 ${formatMan(item.deposit)}` : `보증금 ${formatMan(item.deposit)} / 월 ${item.rent}만`;
-      const cashNote = item.needCash > state.cash ? ` · 현금 ${formatMan(item.needCash - state.cash)} 부족` : "";
+      const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+      const kind = item.rent === 0 ? "전세" : "보증금";
+      const priceSub = item.rent === 0
+        ? `관리비 ${item.maint}만 · ${escapeHTML(item.parking)}`
+        : `월 ${item.rent}만 · 관리비 ${item.maint}만`;
+
+      const chips = [];
+      if (item.needCash > state.cash) chips.push(`<span class="chip warn">현금 ${formatMan(item.needCash - state.cash)} 부족</span>`);
+      if (item.cost > state.budget) chips.push(`<span class="chip warn">월 예산 ${item.cost - state.budget}만 초과</span>`);
+      if (item.isPublicRef) chips.push('<span class="chip muted">국토부 실거래</span>');
+      else chips.push(`<span class="chip safe">${item.gongsi.includes("여유") ? "126% 여유 통과" : "126% 통과"}</span>`);
+      if (item.needCash <= state.cash && item.cost <= state.budget) chips.push('<span class="chip accent">예산 안</span>');
+
+      const badgeText = cleanText(item.displayBadge);
+
       return `
-        <div class="top-card ${item.displayRank === 1 ? 'top1' : ''}" onclick="${isTop1Locked ? '' : `openDetail(${item.displayRank})`}">
-          <div class="rank-row">
-            <span class="rank-badge ${item.displayRank === 1 ? 'gold' : ''}">${item.displayBadge}</span>
-            <span class="safe-pill">${item.totalScore}점 (공통 ${item.baseScore} + 맞춤 ${item.customScore})</span>
-          </div>
-          <div class="blur-area ${isTop1Locked ? 'locked' : ''}">
-            ${item.photoUrl ? `<img src="${item.photoUrl}" alt="${item.title}" style="width:100%; height:140px; object-fit:cover; border-radius:10px; margin:6px 0 8px;" />` : ""}
-            <div style="font-size:18px; font-weight:800; margin:4px 0;">${priceLine}</div>
-            <div style="font-size:14.5px; font-weight:700; margin-bottom:3px;">${item.title}</div>
-            <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">${item.spec} · 관리비 ${item.maint}만</div>
-            <div style="display:flex; justify-content:space-between; padding-top:10px; border-top:1px dashed var(--border); font-size:13px;">
-              <span style="color:var(--text-sub);">내 조건 예상 월 총지출${cashNote ? `<span style="color:#B45309;">${cashNote}</span>` : ""}</span>
-              <strong style="color:var(--accent);">약 ${item.cost}만 원/월</strong>
+        <article class="listing ${item.displayRank === 1 ? "is-top1" : ""}" onclick="${isLocked ? "" : `openDetail(${item.displayRank})`}">
+          <div class="listing-inner ${isLocked ? "blurred" : ""}">
+            <div class="l-head ${item.displayRank > 3 ? "is-plain" : ""}">
+              <span class="rank-no">${String(item.displayRank).padStart(2, "0")}</span>
+              <span class="rank-label">${badgeText}</span>
+              <span class="score-pill">${item.totalScore}<span>점</span></span>
+            </div>
+            ${scoreBarHTML(item)}
+            ${item.photoUrl ? `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.remove()" />` : ""}
+            <div class="price-row">
+              <span class="price-kind">${kind}</span>
+              <span class="price">${formatMan(item.deposit)}</span>
+            </div>
+            <div class="price-sub">${priceSub}</div>
+            <h2 class="l-title">${escapeHTML(cleanText(item.title))}</h2>
+            <div class="l-spec">${escapeHTML(cleanText(item.spec))}</div>
+            <div class="l-chips">${chips.join("")}</div>
+            <div class="l-foot">
+              <div>
+                <span class="l-foot-label">내 조건 월 총지출</span>
+                <span class="l-foot-note">이자 ${item.interest}만 포함</span>
+              </div>
+              <div class="l-foot-v">${item.cost}<span>만</span></div>
             </div>
           </div>
-          <div class="lock-overlay ${isTop1Locked ? '' : 'hidden'}">
-            <div class="lock-title">🔒 내 기준 ${item.totalScore}점 1위 매물이 잠겨 있어요</div>
-            <div class="lock-desc">친구 1명에게 집컷 테스트를 공유하면 즉시 열려요!</div>
-            <button class="unlock-btn" onclick="unlockTop1(event)">카톡 공유하고 TOP 1 바로 열기</button>
+          <div class="lock ${isLocked ? "" : "hidden"}" onclick="event.stopPropagation()">
+            <span class="lock-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10.5" width="16" height="10" rx="2.6"></rect>
+                <path d="M8 10.5V7a4 4 0 1 1 8 0v3.5"></path>
+              </svg>
+            </span>
+            <div class="lock-title">내 기준 ${item.totalScore}점 1위 매물</div>
+            <div class="lock-desc">친구 1명에게 공유하면 바로 열려요</div>
+            <button class="lock-btn" type="button" onclick="unlockTop1(event)">공유하고 잠금 해제</button>
           </div>
-        </div>
+        </article>
       `;
     }).join("");
   }
 
+  /* ── 지도 좌표 추정 ────────────────────────────────────────── */
   function guessCoords(title) {
     if (title.includes("봉천역")) return { lat: 37.4824, lng: 126.9419, q: "봉천역" };
     if (title.includes("낙성대역")) return { lat: 37.4769, lng: 126.9636, q: "낙성대역" };
@@ -1208,25 +1942,25 @@
     return { lat: 37.4812, lng: 126.9527, q: "서울대입구역" };
   }
 
+  /* 세그먼트(지도 / 외관 로드뷰) 전환 */
   function switchMapView(mode) {
     const mapBox = document.getElementById("detail-kakaomap");
     const rvBox = document.getElementById("detail-roadview");
     const bMap = document.getElementById("btn-view-map");
     const bRv = document.getElementById("btn-view-rv");
     if (!mapBox || !rvBox) return;
-    if (mode === "rv") {
-      mapBox.style.display = "none";
-      rvBox.style.display = "block";
-      bMap.className = "btn-secondary";
-      bRv.className = "btn-primary";
-    } else {
-      mapBox.style.display = "block";
-      rvBox.style.display = "none";
-      bMap.className = "btn-primary";
-      bRv.className = "btn-secondary";
-    }
+    const isRv = mode === "rv";
+    mapBox.style.display = isRv ? "none" : "block";
+    rvBox.style.display = isRv ? "block" : "none";
+    if (bMap) bMap.classList.toggle("active", !isRv);
+    if (bRv) bRv.classList.toggle("active", isRv);
+    try {
+      if (!isRv && window._zcMap && window._zcMap.relayout) window._zcMap.relayout();
+      if (isRv && window._zcRoadview && window._zcRoadview.relayout) window._zcRoadview.relayout();
+    } catch (e) {}
   }
 
+  /* ── 매물 상세 바텀시트 ─────────────────────────────────────── */
   function openDetail(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     if (!item) return;
@@ -1237,31 +1971,55 @@
     const total = calcCost(item);
     const coords = guessCoords(item.title);
     const rentTxt = item.rent === 0 ? "전세" : `${item.rent}만 원`;
+    const score = Number(item.totalScore) || 90;
 
     document.getElementById("sheet-body").innerHTML = `
-      <span class="safe-pill">${item.gongsi}</span>
-      <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
-      <p style="font-size:13px; color:var(--text-sub); margin:0 0 10px;">${item.spec}</p>
-      ${item.photoUrl ? `<img src="${item.photoUrl}" alt="${item.title}" style="width:100%; height:170px; object-fit:cover; border-radius:12px; margin-bottom:10px;" />` : ""}
-      <div style="background:var(--accent-bg); color:var(--accent-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:10px;">
-        ✂️ 집컷 점수 ${item.totalScore || 90}점 · 공통 안전 ${item.baseScore || 64}점 + 내 기준 맞춤 ${item.customScore || 26}점
+      <div class="sheet-head">
+        <span class="eyebrow accent">매물 상세</span>
+        <button class="icon-btn" type="button" onclick="closeSheet()" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
       </div>
-      <div id="map-toggle-wrap" style="display:none; gap:6px; margin-bottom:8px;">
-        <button id="btn-view-map" class="btn-primary" style="flex:1; padding:8px; font-size:12.5px;" onclick="switchMapView('map')">🗺️ 지도</button>
-        <button id="btn-view-rv" class="btn-secondary" style="flex:1; padding:8px; font-size:12.5px;" onclick="switchMapView('rv')">📸 외관 로드뷰</button>
+      <h2 class="sheet-title">${escapeHTML(cleanText(item.title))}</h2>
+      <p class="sheet-sub">${escapeHTML(cleanText(item.spec))}</p>
+
+      <div class="score-panel">
+        <div class="score-panel-top">
+          <span class="eyebrow accent">ZIPCUT SCORE</span>
+          <div class="score-big">${score}<span>/100</span></div>
+        </div>
+        ${scoreBarHTML(Object.assign({}, item, { totalScore: score }))}
+        <div class="score-panel-chips">
+          <span class="chip safe">${escapeHTML(cleanText(item.gongsi))}</span>
+        </div>
       </div>
-      <div id="detail-kakaomap" style="width:100%; height:150px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
-      <div id="detail-roadview" style="width:100%; height:150px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
-      <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
-      <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
-      <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
-      <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong style="color:var(--accent);">약 ${total}만 원 (이자 ${interest}만)</strong></div>
-      <div class="fact-row"><span>주차</span><strong>${item.parking}</strong></div>
-      <div style="margin-top:14px; display:grid; gap:8px;">
-        <button class="btn-primary" onclick="openInquiryForm(${displayRank})">이 집 투어 · 보증보험 문의 신청하기</button>
-        <a href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + ' 원룸')}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">카카오맵에서 역세권 위치 보기</a>
-        <button class="btn-secondary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
-        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
+
+      ${item.photoUrl ? `<img class="sheet-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" onerror="this.remove()" />` : ""}
+
+      <div id="map-toggle-wrap" class="segmented" style="display:none;">
+        <button id="btn-view-map" class="seg-btn active" type="button" onclick="switchMapView('map')">지도</button>
+        <button id="btn-view-rv" class="seg-btn" type="button" onclick="switchMapView('rv')">외관 로드뷰</button>
+      </div>
+      <div id="detail-kakaomap" class="map-box" style="display:none;"></div>
+      <div id="detail-roadview" class="map-box" style="display:none;"></div>
+
+      <div class="facts">
+        <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
+        <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
+        <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
+        <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong class="em">약 ${total}만 원</strong></div>
+        <div class="fact-row"><span>월 이자</span><strong>${interest}만 원</strong></div>
+        <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-primary" type="button" onclick="openInquiryForm(${displayRank})">이 집 투어 · 보증보험 문의 신청하기</button>
+        <a class="btn-secondary" href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + " 원룸")}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          카카오맵에서 위치 보기
+        </a>
+        <button class="btn-secondary" type="button" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
+        <button class="btn-secondary" type="button" onclick="closeSheet()">닫기</button>
       </div>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
@@ -1274,45 +2032,64 @@
         if (!mapEl || !rvEl) return;
         toggleWrap.style.display = "flex";
         mapEl.style.display = "block";
-        const pos = new window.kakao.maps.LatLng(coords.lat, coords.lng);
-        const map = new window.kakao.maps.Map(mapEl, { center: pos, level: 4 });
-        new window.kakao.maps.Marker({ position: pos, map });
-        const rv = new window.kakao.maps.Roadview(rvEl);
-        const rvClient = new window.kakao.maps.RoadviewClient();
-        rvClient.getNearestPanoId(pos, 150, panoId => {
-          if (panoId) rv.setPanoId(panoId, pos);
-        });
+        try {
+          const pos = new window.kakao.maps.LatLng(coords.lat, coords.lng);
+          const map = new window.kakao.maps.Map(mapEl, { center: pos, level: 4 });
+          new window.kakao.maps.Marker({ position: pos, map });
+          window._zcMap = map;
+          const rv = new window.kakao.maps.Roadview(rvEl);
+          const rvClient = new window.kakao.maps.RoadviewClient();
+          window._zcRoadview = rv;
+          rvClient.getNearestPanoId(pos, 150, panoId => {
+            if (panoId) rv.setPanoId(panoId, pos);
+          });
+        } catch (e) {}
       });
     }
   }
 
+  /* ── 문의 폼 ───────────────────────────────────────────────── */
   function openInquiryForm(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
-    const lr = LOAN_RATES[state.income];
+    const lr = getEffectiveLoan();
     document.getElementById("sheet-body").innerHTML = `
-      <span class="safe-pill">집컷 컨시어지 · 1:1 매물 확인</span>
-      <h2 style="font-size:18px; margin:8px 0 6px;">이 집 투어 · 대출 가능 여부 문의</h2>
-      <p style="font-size:12.5px; color:var(--text-sub); margin:0 0 12px;">선택하신 매물과 내 조건을 담아 1분 안에 확인해 드려요.</p>
-      <div style="background:var(--surface-alt); padding:10px 12px; border-radius:10px; font-size:12.5px; margin-bottom:12px;">
-        <strong>선택 매물:</strong> ${item.title}<br/>
-        <strong>내 조건:</strong> ${lr.label} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하
+      <div class="sheet-head">
+        <span class="eyebrow accent">집컷 컨시어지</span>
+        <button class="icon-btn" type="button" onclick="closeSheet()" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
       </div>
-      <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">희망 입주 시기</label>
-      <input id="inq-movein" type="text" placeholder="예: 2027년 2월 말 / 즉시 입주 가능" style="width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; margin-bottom:10px;" />
-      <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">연락처 또는 카톡 ID</label>
-      <input id="inq-contact" type="text" placeholder="예: 010-0000-0000 또는 카톡 ID" style="width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; margin-bottom:14px;" />
-      <div style="display:grid; gap:8px;">
-        <button class="btn-primary" onclick="submitInquiry(${displayRank})">문의 접수하고 오픈채팅 연결하기</button>
-        <button class="btn-secondary" onclick="openDetail(${displayRank})">← 매물 상세로 돌아가기</button>
+      <h2 class="sheet-title">이 집 투어 · 대출 가능 여부 문의</h2>
+      <p class="sheet-sub">선택하신 매물과 내 조건을 담아 접수번호를 발급해 드려요.</p>
+
+      <div class="summary-box">
+        <b>선택 매물</b> ${escapeHTML(cleanText(item.title))}<br />
+        <b>내 조건</b> ${lr.label} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inq-movein">희망 입주 시기</label>
+        <input id="inq-movein" type="text" placeholder="예: 2027년 2월 말 / 즉시 입주 가능" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="inq-contact">연락처 또는 카톡 ID</label>
+        <input id="inq-contact" type="text" placeholder="예: 010-0000-0000 또는 카톡 ID" autocomplete="off" inputmode="text" />
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">문의 접수하기</button>
+        <button class="btn-secondary" type="button" onclick="openDetail(${displayRank})">매물 상세로 돌아가기</button>
       </div>
     `;
   }
 
   function submitInquiry(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
-    const movein = (document.getElementById("inq-movein").value || "협의 가능").trim();
-    const contact = (document.getElementById("inq-contact").value || "").trim();
-    const lr = LOAN_RATES[state.income];
+    const moveinEl = document.getElementById("inq-movein");
+    const contactEl = document.getElementById("inq-contact");
+    const movein = ((moveinEl && moveinEl.value) || "협의 가능").trim();
+    const contact = ((contactEl && contactEl.value) || "").trim();
+    const lr = getEffectiveLoan();
     const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
     logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact });
@@ -1320,22 +2097,42 @@
 
     const smsBody = `[집컷 접수 ${ticketId}] 안녕하세요! '${item.title}' 매물 문의드립니다.\n- 대출/조건: ${lr.label} · 현금 ${formatMan(state.cash)}\n- 희망 입주: ${movein}\n- 확인 요청: HUG 보증보험/대출 가능 여부 및 투어 일정 문의드립니다.${contact ? `\n- 연락처: ${contact}` : ""}`;
     const telHref = item.agentPhone ? `tel:${item.agentPhone}` : "https://open.kakao.com/o/gpLNO50i";
-    const smsHref = item.agentPhone
-      ? `sms:${item.agentPhone}?&body=${encodeURIComponent(smsBody)}`
-      : `sms:?&body=${encodeURIComponent(smsBody)}`;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const smsBase = item.agentPhone ? `sms:${item.agentPhone}` : "sms:";
+    const smsHref = isIOS
+      ? `${smsBase}&body=${encodeURIComponent(smsBody)}`
+      : `${smsBase}?body=${encodeURIComponent(smsBody)}`;
 
     document.getElementById("sheet-body").innerHTML = `
-      <span class="safe-pill">접수 완료 · ${ticketId}</span>
-      <h2 style="font-size:18px; margin:8px 0 4px;">어떻게 연락할까요?</h2>
-      <p style="font-size:12.5px; color:var(--text-sub); margin:0 0 12px;">접수번호가 발급됐어요. 아래 문자 양식을 눌러 바로 보내시면 됩니다.</p>
-      <div style="background:var(--surface-alt); padding:12px; border-radius:10px; font-size:12px; line-height:1.5; white-space:pre-line; user-select:all; margin-bottom:14px;">${smsBody}</div>
-      <div style="display:grid; gap:8px;">
-        <a href="${smsHref}" class="btn-primary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">💬 이 양식 그대로 문자 보내기</a>
-        <a href="${telHref}" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">📞 바로 전화 / 카톡 문의하기</a>
-        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
+      <div class="sheet-head">
+        <span class="eyebrow accent">접수 완료</span>
+        <button class="icon-btn" type="button" onclick="closeSheet()" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="ticket">
+        <span class="eyebrow" style="color:var(--accent-ink);">접수번호</span>
+        <div class="ticket-no">#${ticketId}</div>
+        <div class="ticket-meta">${escapeHTML(cleanText(item.title))}<br />희망 입주 ${escapeHTML(movein)} · ${lr.label}</div>
+      </div>
+
+      <p class="sheet-sub">아래 문자 양식을 그대로 보내면 접수번호와 조건이 함께 전달돼요.</p>
+      <div class="sms-preview">${escapeHTML(smsBody)}</div>
+
+      <div class="sheet-actions">
+        <a class="btn-primary" href="${escapeHTML(smsHref)}">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"></path></svg>
+          이 양식 그대로 문자 보내기
+        </a>
+        <a class="btn-secondary" href="${escapeHTML(telHref)}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
+          ${item.agentPhone ? "바로 전화하기" : "오픈채팅으로 문의하기"}
+        </a>
+        <button class="btn-secondary" type="button" onclick="closeSheet()">닫기</button>
       </div>
     `;
-    showToast(`접수번호 ${ticketId} 발급 완료!`);
+    showToast(`접수번호 #${ticketId} 발급 완료`);
   }
 
   function closeSheet() {
@@ -1354,11 +2151,12 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+    window._tt = setTimeout(() => t.classList.remove("show"), 2300);
   }
 
   function copyClause(i) {
     const el = document.getElementById(`clause-${i}`);
+    if (!el) return;
     const range = document.createRange();
     range.selectNodeContents(el);
     const sel = window.getSelection();
@@ -1366,27 +2164,38 @@
     sel.addRange(range);
     let copied = false;
     try { copied = document.execCommand("copy"); } catch (e) {}
-    showToast(copied ? "필수 특약을 복사했어요!" : "문구를 선택했어요! 길게 눌러 복사하세요.");
+    showToast(copied ? "필수 특약을 복사했어요" : "문구를 선택했어요 · 길게 눌러 복사하세요");
   }
 
-  // Bindings
+  /* ── Sliders ───────────────────────────────────────────────── */
+  function updateRangeFill(el) {
+    const min = Number(el.min);
+    const max = Number(el.max);
+    const pct = ((Number(el.value) - min) / (max - min)) * 100;
+    el.style.setProperty("--pct", `${pct}%`);
+  }
+
   const qCash = document.getElementById("q-cash");
   const qBudget = document.getElementById("q-budget");
   qCash.value = state.cash;
   qBudget.value = state.budget;
   document.getElementById("q-cash-val").textContent = formatMan(state.cash) + " 원";
   document.getElementById("q-budget-val").textContent = state.budget + "만 원";
+  updateRangeFill(qCash);
+  updateRangeFill(qBudget);
 
   qCash.addEventListener("input", e => {
     state.cash = Number(e.target.value);
     localStorage.setItem("zc_cash", state.cash);
     document.getElementById("q-cash-val").textContent = formatMan(state.cash) + " 원";
+    updateRangeFill(e.target);
   });
 
   qBudget.addEventListener("input", e => {
     state.budget = Number(e.target.value);
     localStorage.setItem("zc_budget", state.budget);
     document.getElementById("q-budget-val").textContent = state.budget + "만 원";
+    updateRangeFill(e.target);
   });
 
   document.querySelectorAll("#must-chips .chip-toggle").forEach(c => {
@@ -1400,9 +2209,10 @@
     state.alertOn = e.target.checked;
     localStorage.setItem("zc_alert", state.alertOn);
     document.getElementById("push-mock").classList.toggle("show", state.alertOn);
-    showToast(state.alertOn ? "실시간 알림을 켰어요!" : "알림을 껐어요.");
+    showToast(state.alertOn ? "실시간 알림을 켰어요" : "알림을 껐어요");
   });
 
+  /* ── Boot ──────────────────────────────────────────────────── */
   renderTop3();
   loadListingsFromSheet();
   loadPublicRentFeed();
