@@ -1741,14 +1741,14 @@
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 13px;
+      gap: 4px;
+      padding: 7px 11px;
       border-radius: 999px;
       border: 1.5px solid var(--line-strong);
       background: rgba(255, 255, 255, .96);
       color: #18181B;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -1756,7 +1756,7 @@
       box-shadow: 0 2px 8px rgba(24, 24, 27, .14), 0 8px 16px -12px rgba(24, 24, 27, .35);
       transition: background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
     }
-    .map-pill .mp-emo { font-size: 12px; line-height: 1; }
+    .map-pill .mp-emo { font-size: 11px; line-height: 1; }
     .map-pill.active {
       background: var(--accent);
       border-color: var(--deep);
@@ -4172,10 +4172,18 @@
       const wide = items.length > 1 && ((maxLat - minLat) > 0.03 || (maxLng - minLng) > 0.075);
       if (!items.length) {
         focusGwanak();
-      } else if (wide) {
-        focusGwanak();
       } else {
-        try { ZC_MAP.setBounds(bounds, 64, 76, 64, 76); } catch (e) { focusGwanak(); }
+        /* 핀 전체가 들어오게 맞추고, 너무 멀리 있는 핀 때문에 과도하게 축소되면
+           TOP 3 무게중심 + 7단계로 보기 좋게 잡아요 */
+        try {
+          ZC_MAP.setBounds(bounds, 96, 64, 106, 64);
+          if (ZC_MAP.getLevel() > 7) {
+            ZC_MAP.setLevel(7);
+            centerOnTopPins(items, positions);
+          }
+        } catch (e) {
+          focusGwanak();
+        }
       }
       ZC_MAP_FIT_ALL = false;
       const fitBtn = document.getElementById("map-fit-btn");
@@ -4183,6 +4191,25 @@
         fitBtn.hidden = !wide;
         fitBtn.textContent = "전체 핀 보기";
       }
+    }
+  }
+
+  /* 지도 중심을 TOP 3 핀 무게중심에 맞춥니다 (상단 필터 바·하단 CTA 가리지 않게) */
+  function centerOnTopPins(items, positions) {
+    if (!ZC_MAP) return;
+    const core = items.filter(it => it.displayRank <= 3);
+    const list = core.length ? core : items;
+    let sLat = 0, sLng = 0, n = 0;
+    list.forEach(it => {
+      const p = positions.get(it.displayRank);
+      if (!p) return;
+      sLat += p.lat; sLng += p.lng; n++;
+    });
+    if (!n) return focusGwanak();
+    try {
+      ZC_MAP.setCenter(new window.kakao.maps.LatLng(sLat / n, sLng / n));
+    } catch (e) {
+      focusGwanak();
     }
   }
 
