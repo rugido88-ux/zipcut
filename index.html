@@ -712,6 +712,40 @@
       background: var(--surface-2);
       margin-bottom: 13px;
     }
+    .l-photo-empty {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 112px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+      border: 1px dashed var(--line-strong);
+      margin-bottom: 13px;
+      overflow: hidden;
+    }
+    .l-photo-empty-meta { min-width: 0; }
+    .l-photo-empty-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .l-photo-empty-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      line-height: 1.4;
+    }
 
     .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .price-kind {
@@ -3802,6 +3836,32 @@
     }));
   }
 
+  function listingPhotoHTML(item) {
+    if (item.photoUrl) {
+      return `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.outerHTML=listingPlaceholderHTML('${escapeHTML(item.title)}')" />`;
+    }
+    return listingPlaceholderHTML(item.title || "");
+  }
+
+  function listingPlaceholderHTML(title) {
+    const typeLabel = /오피스텔/.test(title) ? "오피스텔 구조" : (/1\.5룸|투룸|분리형/.test(title) ? "1.5룸 · 분리형" : "원룸 구조");
+    return `
+      <div class="l-photo-empty">
+        <div class="l-photo-empty-meta">
+          <div class="l-photo-empty-tag">📷 현장 사진 요청중</div>
+          <div class="l-photo-empty-sub">${typeLabel} · 눌러서<br/>외관 로드뷰·위치 확인</div>
+        </div>
+        <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65;">
+          <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
+          <line x1="46" y1="6" x2="46" y2="38"></line>
+          <line x1="46" y1="38" x2="62" y2="38"></line>
+          <rect x="14" y="14" width="22" height="16" rx="2" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+          <rect x="54" y="14" width="20" height="14" rx="2"></rect>
+          <path d="M14 48h26"></path>
+        </svg>
+      </div>`;
+  }
+
   function toggleMoreListings() {
     showAllListings = !showAllListings;
     renderTop3();
@@ -3936,7 +3996,7 @@
               <span class="rank-label">${escapeHTML(shortLocation(item))}</span>
               <span class="score-pill">${item.totalScore}<span>점</span></span>
             </div>
-            ${item.photoUrl ? `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.remove()" />` : ""}
+            ${listingPhotoHTML(item)}
             <div class="diet-price">
               <span class="dp-kind">보증금</span>
               <span class="dp-v">${formatMan(item.deposit)}</span>
