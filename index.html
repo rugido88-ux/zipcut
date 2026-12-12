@@ -3670,6 +3670,16 @@
     if (ZC_TOP3_VIEW === "map") renderMapPins(true);
   }
 
+  function updateStationNotice() {
+    const el = document.getElementById("station-filter-notice");
+    if (!el) return;
+    /* 지도 뷰에서는 알약 바가 상태를 보여주니 안내 줄은 리스트에서만 */
+    const show = ZC_TOP3_VIEW !== "map" && state.stationFilter !== "all";
+    if (!show) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = `<span aria-hidden="true">🚇</span><span><b>${escapeHTML((STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).label)}</b> 매물만 보고 있어요</span><button class="sn-clear" type="button" onclick="setStationFilter('all')">해제</button>`;
+  }
+
   function resetTop3Filters() {
     state.loanFilter = "all";
     localStorage.setItem("zc_loan_filter", "all");
@@ -3794,16 +3804,7 @@
     const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesStation(it)).length;
     const totalPoolCount = Math.min(10, poolCount);
 
-    const stNotice = document.getElementById("station-filter-notice");
-    if (stNotice) {
-      if (state.stationFilter === "all") {
-        stNotice.hidden = true;
-        stNotice.innerHTML = "";
-      } else {
-        stNotice.hidden = false;
-        stNotice.innerHTML = `<span aria-hidden="true">🚇</span><span><b>${escapeHTML((STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).label)}</b> 매물만 보고 있어요</span><button class="sn-clear" type="button" onclick="setStationFilter('all')">해제</button>`;
-      }
-    }
+    updateStationNotice();
     const moreWrap = document.getElementById("more-btn-wrap");
     const moreBtn = document.getElementById("toggle-more-btn");
     if (totalPoolCount > 3) {
@@ -4012,6 +4013,7 @@
     const mapWrap = document.getElementById("zipcut-map-view");
     if (listWrap) listWrap.hidden = isMap;
     if (mapWrap) mapWrap.hidden = !isMap;
+    updateStationNotice();
     if (changed) trackZipCut("map_view_toggle", { mode: next });
     if (!isMap) return;
     ensureTop3Map();
