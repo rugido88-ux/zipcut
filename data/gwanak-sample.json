@@ -15,15 +15,15 @@
     "months": {
       "202612": {
         "scanned": 100,
-        "matched": 20,
         "pages_fetched": 1,
-        "total_count": 111
+        "total_count": 111,
+        "collected": 20
       },
       "202611": {
-        "scanned": 0,
-        "matched": 0,
-        "pages_fetched": 0,
-        "total_count": 0
+        "scanned": 100,
+        "pages_fetched": 1,
+        "total_count": 318,
+        "collected": 0
       }
     },
     "total_matched": 20,
@@ -347,5 +347,5 @@
     "building_register_ok": true,
     "building_records": 1
   },
-  "updated_at": "2026-12-12T13:19:49+09:00"
+  "updated_at": "2026-12-12T13:22:01+09:00"
 }
