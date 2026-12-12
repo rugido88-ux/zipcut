@@ -3904,7 +3904,7 @@
     { keys: ["남현"], lat: 37.4745632, lng: 126.9779098, q: "남현동" },
     { keys: ["구로"], lat: 37.485215, lng: 126.901594, q: "구로디지털단지역" }
   ];
-  const GWANAK_CENTER = { lat: 37.4811, lng: 126.9438 };
+  const GWANAK_CENTER = { lat: 37.4811, lng: 126.9402 };
 
   /* 매물 title·spec에 있는 동/역 이름으로 기준 좌표를 고릅니다 */
   function listingAnchor() {
@@ -4172,18 +4172,10 @@
       const wide = items.length > 1 && ((maxLat - minLat) > 0.03 || (maxLng - minLng) > 0.075);
       if (!items.length) {
         focusGwanak();
+      } else if (wide) {
+        focusGwanak();
       } else {
-        /* 핀 전체가 들어오게 맞추고, 너무 멀리 있는 핀 때문에 과도하게 축소되면
-           TOP 3 무게중심 + 7단계로 보기 좋게 잡아요 */
-        try {
-          ZC_MAP.setBounds(bounds, 96, 64, 106, 64);
-          if (ZC_MAP.getLevel() > 7) {
-            ZC_MAP.setLevel(7);
-            centerOnTopPins(items, positions);
-          }
-        } catch (e) {
-          focusGwanak();
-        }
+        try { ZC_MAP.setBounds(bounds, 96, 64, 106, 64); } catch (e) { focusGwanak(); }
       }
       ZC_MAP_FIT_ALL = false;
       const fitBtn = document.getElementById("map-fit-btn");
@@ -4191,25 +4183,6 @@
         fitBtn.hidden = !wide;
         fitBtn.textContent = "전체 핀 보기";
       }
-    }
-  }
-
-  /* 지도 중심을 TOP 3 핀 무게중심에 맞춥니다 (상단 필터 바·하단 CTA 가리지 않게) */
-  function centerOnTopPins(items, positions) {
-    if (!ZC_MAP) return;
-    const core = items.filter(it => it.displayRank <= 3);
-    const list = core.length ? core : items;
-    let sLat = 0, sLng = 0, n = 0;
-    list.forEach(it => {
-      const p = positions.get(it.displayRank);
-      if (!p) return;
-      sLat += p.lat; sLng += p.lng; n++;
-    });
-    if (!n) return focusGwanak();
-    try {
-      ZC_MAP.setCenter(new window.kakao.maps.LatLng(sLat / n, sLng / n));
-    } catch (e) {
-      focusGwanak();
     }
   }
 
