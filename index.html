@@ -2729,7 +2729,7 @@
       tipToggle.setAttribute("aria-expanded", open ? "true" : "false");
     };
     tipToggle.addEventListener("click", () => {
-      tipPinned = !tipBox.classList.contains("show");
+      tipPinned = !tipPinned;
       setTip(tipPinned);
     });
     if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
