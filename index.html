@@ -2167,7 +2167,7 @@
 <body>
 <div class="app">
   <header class="header">
-    <div class="brand">
+    <button class="brand" type="button" onclick="goHome()" aria-label="집컷 홈으로" style="background:none;border:0;padding:0;cursor:pointer;text-align:left;">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="6" cy="6" r="3"></circle>
@@ -2181,7 +2181,7 @@
         <span class="brand-name">집컷</span>
         <span class="brand-en">ZIPCUT</span>
       </span>
-    </div>
+    </button>
     <span class="header-tag">관악 2030 · 전세 검증</span>
   </header>
 
@@ -2422,7 +2422,10 @@
           <span class="eyebrow">내 집컷 기준</span>
           <div id="saved-summary"></div>
         </div>
-        <button class="btn-ghost" type="button" onclick="editCriteria()">수정</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+          <button class="btn-ghost" type="button" onclick="resetCriteria()" style="color:var(--text-3);">초기화</button>
+          <button class="btn-ghost" type="button" onclick="editCriteria()">수정</button>
+        </div>
       </div>
       <div id="my-loan-report" class="loan-report"></div>
     </div>
@@ -3158,6 +3161,27 @@
     const flow = document.getElementById("quiz-flow");
     if (hero) hero.hidden = false;
     if (flow) flow.hidden = true;
+  }
+
+  function goHome() {
+    switchTab("tab-quiz");
+    showHero();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCriteria() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state.saved = false;
+    state.income = "mid";
+    state.car = "none";
+    state.cash = 4000;
+    state.monthly = 75;
+    state.conditions = ["15room", "ground"];
+    state.area = "all";
+    state.loanFilter = "all";
+    syncQuizUI();
+    goHome();
+    if (typeof showToast === "function") showToast("기준을 초기화했어요");
   }
 
   function openFlow() {
