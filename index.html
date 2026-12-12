@@ -3248,7 +3248,13 @@
     top1Unlocked: localStorage.getItem("zc_unlocked") === "true",
     saved: localStorage.getItem("zc_saved") === "true",
     alertOn: localStorage.getItem("zc_alert") !== "false",
-    loanFilter: localStorage.getItem("zc_loan_filter") || "all",
+    loanFilters: (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem("zc_loan_filters") || "[]");
+        return Array.isArray(raw) ? raw.filter(k => ["hf", "kakao", "general"].includes(k)) : [];
+      } catch (_) { return []; }
+    })(),
+    guaranteeOnly: localStorage.getItem("zc_guarantee_only") === "true",
     stationFilter: localStorage.getItem("zc_station_filter") || "all"
   };
 
@@ -3316,13 +3322,46 @@
     }).filter(Boolean);
   }
 
-  function setLoanFilter(key) {
-    state.loanFilter = key;
-    localStorage.setItem("zc_loan_filter", key);
+  function matchesLoanFilter(item) {
+    const tags = item.loanTags || [];
+    if (state.guaranteeOnly && !tags.includes("guarantee")) return false;
+    if (state.loanFilters.length && !state.loanFilters.some(f => tags.includes(f))) return false;
+    return true;
+  }
+
+  function syncLoanFilterUI() {
+    const isAll = !state.guaranteeOnly && state.loanFilters.length === 0;
     document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
-      b.classList.toggle("active", b.dataset.filter === key);
+      const f = b.dataset.filter;
+      const on = f === "all" ? isAll : (f === "guarantee" ? state.guaranteeOnly : state.loanFilters.includes(f));
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    trackZipCut("loan_filter_click", { filter: key });
+  }
+
+  function saveLoanFilterState() {
+    localStorage.setItem("zc_loan_filters", JSON.stringify(state.loanFilters));
+    localStorage.setItem("zc_guarantee_only", state.guaranteeOnly ? "true" : "false");
+  }
+
+  function setLoanFilter(key) {
+    if (key === "all") {
+      state.loanFilters = [];
+      state.guaranteeOnly = false;
+    } else if (key === "guarantee") {
+      state.guaranteeOnly = !state.guaranteeOnly;
+    } else {
+      const idx = state.loanFilters.indexOf(key);
+      if (idx >= 0) state.loanFilters.splice(idx, 1);
+      else state.loanFilters.push(key);
+    }
+    saveLoanFilterState();
+    syncLoanFilterUI();
+    trackZipCut("loan_filter_click", {
+      filter: key,
+      guaranteeOnly: state.guaranteeOnly,
+      loanFilters: state.loanFilters.join(",") || "all"
+    });
     renderTop3();
     if (ZC_TOP3_VIEW === "map") renderMapPins(true);
   }
@@ -3432,7 +3471,10 @@
     state.monthly = 75;
     state.conditions = ["15room", "ground"];
     state.area = "all";
-    state.loanFilter = "all";
+    state.loanFilters = [];
+    state.guaranteeOnly = false;
+    saveLoanFilterState();
+    syncLoanFilterUI();
     syncQuizUI();
     goHome();
     if (typeof showToast === "function") showToast("기준을 초기화했어요");
@@ -3733,11 +3775,10 @@
   }
 
   function resetTop3Filters() {
-    state.loanFilter = "all";
-    localStorage.setItem("zc_loan_filter", "all");
-    document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
-      b.classList.toggle("active", b.dataset.filter === "all");
-    });
+    state.loanFilters = [];
+    state.guaranteeOnly = false;
+    saveLoanFilterState();
+    syncLoanFilterUI();
     setStationFilter("all");
   }
 
@@ -3850,9 +3891,7 @@
 
     const scoredAll = getFilteredTop3();
     CURRENT_TOP3 = scoredAll;
-    const filteredList = state.loanFilter === "all"
-      ? scoredAll
-      : scoredAll.filter(it => (it.loanTags || []).includes(state.loanFilter));
+    const filteredList = scoredAll.filter(matchesLoanFilter);
     const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesStation(it)).length;
     const totalPoolCount = Math.min(10, poolCount);
 
@@ -4129,10 +4168,7 @@
 
   /* 지도에 올릴 매물 — 시트 전체를 점수순으로, 대출 필터가 있으면 그 매물만 */
   function mapPinItems() {
-    const all = getFilteredTop3(99, true);
-    return state.loanFilter === "all"
-      ? all
-      : all.filter(it => (it.loanTags || []).includes(state.loanFilter));
+    return getFilteredTop3(99, true).filter(matchesLoanFilter);
   }
 
   function renderMapPins(fit) {
@@ -4213,9 +4249,12 @@
 
     const cnt = document.getElementById("map-count");
     if (cnt) {
-      const loanLabel = state.loanFilter === "all"
-        ? ""
-        : ((LOAN_TAG_META[state.loanFilter] || {}).label || "선택한 조건");
+      const activeLoans = [];
+      if (state.guaranteeOnly) activeLoans.push("보증보험");
+      state.loanFilters.forEach(k => {
+        if (LOAN_TAG_META[k]) activeLoans.push(LOAN_TAG_META[k].label);
+      });
+      const loanLabel = activeLoans.join("·");
       const parts = [`매물 <b>${items.length}</b>`, `계약완료 ${closedMapItems().length}`];
       if (state.stationFilter !== "all") parts.push(escapeHTML(stationFilterShort()));
       if (loanLabel) parts.push(escapeHTML(loanLabel));
@@ -4756,9 +4795,7 @@
   syncQuizSelection();
   renderCarFeedback();
   renderBudgetPreview();
-  document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
-    b.classList.toggle("active", b.dataset.filter === state.loanFilter);
-  });
+  syncLoanFilterUI();
   document.querySelectorAll("#map-station-filter .map-pill").forEach(b => {
     const on = b.dataset.station === state.stationFilter;
     b.classList.toggle("active", on);
