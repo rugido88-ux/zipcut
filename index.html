@@ -4162,7 +4162,7 @@
     }
 
     listEl.innerHTML = filteredList.map(item => {
-      const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+      const isLocked = false;
       const rentTag = item.rent === 0 ? "전세" : `월 ${item.rent}만`;
       return `
         <article class="listing ${item.displayRank === 1 ? "is-top1" : ""}" onclick="${isLocked ? "" : `openDetail(${item.displayRank})`}">
@@ -4446,7 +4446,7 @@
       minLat = Math.min(minLat, pos.lat); maxLat = Math.max(maxLat, pos.lat);
       minLng = Math.min(minLng, pos.lng); maxLng = Math.max(maxLng, pos.lng);
 
-      const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+      const isLocked = false;
       const isTop3 = item.displayRank <= 3;
       const isSel = ZC_MAP_SELECTED === item.displayRank;
       const score = Math.round(Number(item.totalScore) || 0);
@@ -4572,7 +4572,7 @@
     }
 
     const score = Math.round(Number(item.totalScore) || 0);
-    const isLocked = item.displayRank === 1 && !state.top1Unlocked;
+    const isLocked = false;
 
     if (isLocked) {
       pv.innerHTML = `
