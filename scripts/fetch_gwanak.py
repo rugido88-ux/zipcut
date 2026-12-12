@@ -266,7 +266,7 @@ def fetch_rent() -> dict:
 
         log(
             f"[rent:{month}] 조회 {month_stat['scanned']}건 / 전체 {month_stat['total_count']}건 "
-            f"/ 조건 통과 {month_stat['collected']}건"
+            f"/ 조건 통과 후 수집 {month_stat['collected']}건"
             + (" (상한 20건 도달 후 통계만 수집)" if month_stat["collected"] and len(collected) >= MAX_TRADES else "")
         )
 
