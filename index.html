@@ -755,6 +755,7 @@
         일반 전세대출 · 현금 4,000만 · 월 총지출 75만 이하<br/>
         공시가 126% 안전 통과 매물만 추렸어요.
       </div>
+      <div id="my-loan-report" style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.12); display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px;"></div>
     </div>
 
     <div class="alert-card">
@@ -1062,8 +1063,15 @@
     showToast("공유 확인! TOP 1 매물 잠금이 해제됐어요 🎉");
   }
 
+  function getEffectiveLoan() {
+    if (state.car === "over" && state.income !== "over5") {
+      return { ...LOAN_RATES.over5, note: "차량 3,708만 초과로 일반대출 전환" };
+    }
+    return { ...LOAN_RATES[state.income], note: "온보딩 기준 적용" };
+  }
+
   function calcCost(item) {
-    const lr = LOAN_RATES[state.income];
+    const lr = getEffectiveLoan();
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const interest = ((loanAmt * 10000) * lr.rate / 12) / 10000;
     const carFee = state.car === "none" ? 0 : 0;
@@ -1097,7 +1105,7 @@
   }
 
   function getFilteredTop3() {
-    const lr = LOAN_RATES[state.income];
+    const lr = getEffectiveLoan();
     const tags = getActiveTags();
     const pool = showAllListings ? [...TOP3_DATA, ...PUBLIC_RENT_POOL] : [...TOP3_DATA];
     const scored = pool.map(item => {
@@ -1126,10 +1134,24 @@
   }
 
   function renderTop3() {
-    const lr = LOAN_RATES[state.income];
+    const lr = getEffectiveLoan();
     const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
+    const maxDepositByCash = Math.min(state.cash * 5, state.cash + lr.maxLoan);
+    const maxLoanReal = Math.min(maxDepositByCash - state.cash, lr.maxLoan);
+    const estMonthlyInt = (((maxLoanReal * 10000) * lr.rate / 12) / 10000).toFixed(1);
+
     document.getElementById("saved-summary").innerHTML =
-      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공통 70점 + 내 맞춤 30점 = 100점 기준으로 추렸어요.`;
+      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>${lr.note} · 공통 70 + 맞춤 30 = 100점 기준이에요.`;
+    document.getElementById("my-loan-report").innerHTML = `
+      <div style="background:rgba(255,255,255,0.08); padding:8px 10px; border-radius:10px;">
+        <div style="color:#9CA3AF; font-size:11px;">예상 최대 보증금 (현금+대출)</div>
+        <strong style="color:#fff; font-size:13.5px;">최대 ${formatMan(maxDepositByCash)}</strong>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); padding:8px 10px; border-radius:10px;">
+        <div style="color:#9CA3AF; font-size:11px;">예상 대출 한도 · 월 이자</div>
+        <strong style="color:#6EE7B7; font-size:13.5px;">${formatMan(maxLoanReal)} · 약 ${estMonthlyInt}만/월</strong>
+      </div>
+    `;
 
     CURRENT_TOP3 = getFilteredTop3();
     const totalPoolCount = Math.min(10, TOP3_DATA.length + PUBLIC_RENT_POOL.length);
@@ -1205,7 +1227,7 @@
   function openDetail(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     if (!item) return;
-    const lr = LOAN_RATES[state.income];
+    const lr = getEffectiveLoan();
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const needCash = item.deposit - loanAmt;
     const interest = (((loanAmt * 10000) * lr.rate / 12) / 10000).toFixed(1);
