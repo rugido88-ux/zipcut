@@ -1671,6 +1671,56 @@
     .filter-empty .fe-desc { margin-top: 7px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 
     /* ── 리스트 / 지도 보기 전환 ───────────────────────────────── */
+    .filter-tip {
+      display: none;
+      margin: 8px 0 12px;
+      padding: 10px 13px;
+      border-radius: var(--r-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      animation: pageIn .18s ease both;
+    }
+    .filter-tip.show { display: block; }
+    .filter-tip b { color: var(--ink); font-weight: 800; }
+    .faq-list { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      padding: 12px 14px;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin: 9px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
     .view-toggle {
       display: flex;
       gap: 4px;
@@ -2654,6 +2704,7 @@
       <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스</button>
       <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
     </div>
+    <div class="filter-tip" id="loan-filter-tip" aria-live="polite"></div>
 
     <div class="view-toggle" id="view-toggle" role="group" aria-label="매물 보기 방식">
       <button class="vt-btn active" type="button" data-mode="list" aria-pressed="true" onclick="setTop3View('list')">
@@ -2896,6 +2947,57 @@
             <p id="clause-2">계약 체결 후 잔금일 전까지 건축물대장상 위반건축물 등재 또는 임대인의 국세·지방세 체납이 확인될 경우, 임차인은 위약금 없이 계약을 해제할 수 있다.</p>
           </details>
         </div>
+      </div>
+    </article>
+
+    <article class="story-card">
+      <div class="story-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </div>
+      <span class="ox-kicker">WHY WE BUILT THIS</span>
+      <h2 class="story-title">직접 집 구하다<br />답답해서 만들었어요</h2>
+      <p class="story-line" style="text-align:left;margin-top:10px;">
+        2023년 5월 전세사기 대책으로 <b>공시가 126% 기준</b>이 생기면서 안전장치는 생겼지만, 정작 2030이 수백 개 매물마다 공시가와 등기부 빚을 일일이 계산해 거르기엔 너무 복잡해졌어요.
+      </p>
+      <p class="story-line" style="text-align:left;margin-top:8px;">
+        직접 집을 구하고 주변 지인들 집 찾는 걸 도와주다 보니 <b>"안전한 집만 먼저 골라주는 필터"</b>가 꼭 필요하겠다 싶어 직접 만들게 됐습니다.
+      </p>
+    </article>
+
+    <article class="story-card">
+      <div class="story-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.6-2.5 2-2.5 3.5"></path>
+          <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <h2 class="story-title">자주 묻는 질문<br />토스처럼 3줄 정리</h2>
+      <p class="story-line">어려운 부동산 용어, 궁금한 것만 눌러보세요.</p>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>보증보험이랑 전세대출은 다른 건가요?</summary>
+          <p>네! <b>전세대출</b>은 집주인에게 줄 돈을 은행에서 빌리는 거고, <b>보증보험(HUG·HF)</b>은 계약이 끝났을 때 집주인이 보증금을 안 돌려주면 보증기관이 대신 갚아주는 안전장치예요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>HF 버팀목 vs 카뱅·토스, 뭐가 다른가요?</summary>
+          <p><b>HF 버팀목</b>은 나라가 이자를 연 1~2%대로 깎아주는 대신 소득·자산 기준이 있어요. <b>카뱅·토스 청년 전세대출</b>은 무직·프리랜서·대학생도 앱으로 비대면 심사가 가능해 훨씬 문턱이 낮아요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>왜 하필 '공시가 126%'인가요? 계속 그대로인가요?</summary>
+          <p>2023년 5월 전세사기 예방을 위해 HUG가 <b>공시가격 140% × 전세가율 90% = 126%</b>로 기준을 강화했어요. 법률이 아니라 보증기관 규정이라 정책이나 매년 4월 새 공시가격에 따라 바뀔 수 있어요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>무직자·대학생·프리랜서도 대출이 되나요?</summary>
+          <p>네, 만 19~34세 무주택자라면 소득이 없어도 <b>카카오뱅크·토스뱅크 청년 전월세보증금 대출</b>(HF 보증)으로 한도를 조회해 볼 수 있어요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>매물 안전 여부는 어떻게 검증하나요?</summary>
+          <p>공시가격·선순위 채권·위반건축물 여부를 기본 체크리스트로 거르고, 실제 매물과 권리 기준 검토에는 공인중개사 실무 자문·검수가 함께 들어갑니다.</p>
+        </details>
       </div>
     </article>
 
@@ -3383,6 +3485,13 @@
     return true;
   }
 
+  const LOAN_FILTER_TIPS = {
+    guarantee: "<b>🛡️ 보증보험 되나요</b> 집값×126% 이내라 나라가 내 보증금을 지켜주는 안전한 집만 모아봐요.",
+    hf: "<b>🏦 HF 버팀목</b> 나라가 이자를 연 1~2%대로 깎아주는 청년·신혼부부 저금리 전세대출 가능 매물이에요.",
+    kakao: "<b>📱 카뱅·토스</b> 무직자·대학생·프리랜서도 앱으로 간편하게 심사할 수 있는 청년 전월세대출 가능 매물이에요.",
+    general: "<b>🏢 일반 전세대출</b> 시중 은행 일반 전세자금대출로 진행할 수 있는 매물이에요."
+  };
+
   function syncLoanFilterUI() {
     const isAll = !state.guaranteeOnly && state.loanFilters.length === 0;
     document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
@@ -3391,6 +3500,19 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    const tipEl = document.getElementById("loan-filter-tip");
+    if (tipEl) {
+      const keys = [];
+      if (state.guaranteeOnly) keys.push("guarantee");
+      state.loanFilters.forEach(k => { if (LOAN_FILTER_TIPS[k]) keys.push(k); });
+      if (!keys.length) {
+        tipEl.classList.remove("show");
+        tipEl.innerHTML = "";
+      } else {
+        tipEl.innerHTML = keys.map(k => LOAN_FILTER_TIPS[k]).join("<br />");
+        tipEl.classList.add("show");
+      }
+    }
   }
 
   function saveLoanFilterState() {
