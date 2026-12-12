@@ -4776,14 +4776,22 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
-      <h2 class="sheet-title">이 집 투어 · 보증보험 문의</h2>
-      <p class="sheet-sub">집주인 빚은 없는지, 보증보험 가입되는지 중개사님께 바로 물어볼게요. 접수번호도 함께 드려요.</p>
+      <h2 class="sheet-title">영업 전화 없이<br />이 집 안전 리포트 · 문의 받기</h2>
+      <p class="sheet-sub">불필요한 영업 전화 없이, 카톡이나 문자로만 먼저 답변을 받아보실 수 있어요. 접수 즉시 매물 요약과 문의처도 바로 띄워드립니다.</p>
 
       <div class="summary-box">
         <b>선택한 집</b> ${escapeHTML(cleanText(item.title))}<br />
         <b>내 조건</b> ${lr.label} · 현금 ${formatMan(state.cash)} · 매달 ${state.budget}만 이하
       </div>
 
+      <div class="field">
+        <label class="field-label">선호하는 연락 방식</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;" id="inq-pref-group">
+          <button type="button" class="filter-chip active" data-pref="카톡·문자만" onclick="selectInqPref(this)">💬 카톡·문자로만 받기</button>
+          <button type="button" class="filter-chip" data-pref="전화 가능" onclick="selectInqPref(this)">📞 전화 상담도 괜찮아요</button>
+        </div>
+        <input type="hidden" id="inq-pref" value="카톡·문자만" />
+      </div>
       <div class="field">
         <label class="field-label" for="inq-movein">희망 입주 시기</label>
         <input id="inq-movein" type="text" placeholder="예: 2027년 2월 말 / 즉시 입주 가능" autocomplete="off" />
@@ -4794,10 +4802,17 @@
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">이대로 문의 넣기</button>
+        <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">영업 전화 없이 안전 리포트 · 문의 넣기</button>
         <button class="btn-secondary" type="button" onclick="openDetail(${displayRank})">매물 상세로 돌아가기</button>
       </div>
     `;
+  }
+
+  function selectInqPref(btn) {
+    document.querySelectorAll("#inq-pref-group .filter-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const el = document.getElementById("inq-pref");
+    if (el) el.value = btn.dataset.pref || "카톡·문자만";
   }
 
   const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxi0DwGgYgacvrgTy6cMrxJOc-P7iUU4OaryF6J65z5_1rVKYZmFJXeOWiPk8wkLQYB/exec";
@@ -4806,12 +4821,14 @@
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     const moveinEl = document.getElementById("inq-movein");
     const contactEl = document.getElementById("inq-contact");
+    const prefEl = document.getElementById("inq-pref");
     const movein = ((moveinEl && moveinEl.value) || "협의 가능").trim();
     const contact = ((contactEl && contactEl.value) || "").trim();
+    const pref = ((prefEl && prefEl.value) || "카톡·문자만").trim();
     const lr = getEffectiveLoan();
     const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
-    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact });
+    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, pref });
     localStorage.setItem("zc_inquiries", JSON.stringify(logs));
     try {
       fetch(LEAD_WEBHOOK_URL, {
@@ -4825,7 +4842,7 @@
           cash: state.cash,
           budget: state.budget,
           moveIn: movein,
-          note: `대출:${lr.label} / 소득:${state.income} / 차:${state.car}`
+          note: `선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`
         })
       }).catch(() => {});
     } catch (_) {}
@@ -4854,12 +4871,20 @@
       </div>
 
       <div class="ticket">
-        <span class="eyebrow" style="color:var(--accent-ink);">접수번호</span>
+        <span class="eyebrow" style="color:var(--accent-ink);">접수번호 · ${escapeHTML(pref)} 안내</span>
         <div class="ticket-no">#${ticketId}</div>
         <div class="ticket-meta">${escapeHTML(cleanText(item.title))}<br />희망 입주 ${escapeHTML(movein)} · ${lr.label}</div>
       </div>
 
-      <p class="sheet-sub">아래 문자 양식을 그대로 보내면 접수번호와 조건이 함께 전달돼요.</p>
+      <div class="summary-box" style="margin-top:12px;">
+        <b>📋 요청하신 매물 즉시 요약</b><br />
+        • 조건: 보증금 ${formatMan(item.deposit)} · 월 ${item.rent}만 (관리비 ${item.maint}만)<br />
+        • 안전: ${escapeHTML(cleanText(item.gongsi || "공시가 126% 안전 기준 확인"))}<br />
+        • 주차: ${escapeHTML(cleanText(item.parking || "상세 문의"))}<br />
+        • 문의처: <b>${item.agentPhone ? escapeHTML(item.agentPhone) + " (담당 중개사 직통)" : "집컷 오픈채팅 선공개·전담 안내방"}</b>
+      </div>
+
+      <p class="sheet-sub" style="margin-top:12px;">기다리지 않고 바로 확인하고 싶으시면 아래 문자 양식이나 안내방으로 바로 연결할 수도 있어요.</p>
       <div class="sms-preview">${escapeHTML(smsBody)}</div>
 
       <div class="sheet-actions">
