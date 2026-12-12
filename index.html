@@ -2216,7 +2216,7 @@
         내 조건으로 안전한 집 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
       </button>
-      <button class="hero-link" type="button" onclick="peekListings()">먼저 매물 구경하기</button>
+      <button class="hero-link" type="button" onclick="peekListings()" style="display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);text-decoration:none;font-size:13px;font-weight:700;color:var(--ink-2);margin-top:12px;">지도만 먼저 보기 ›</button>
     </div>
 
     <!-- 30초 기준 입력 -->
@@ -2314,6 +2314,7 @@
       <!-- Step 3 · 차량 / 소득 -->
       <div id="quiz-step-3" style="display:none;">
         <h1 class="q-title">차와 소득도 알려주세요</h1>
+        <p style="margin:-10px 0 14px;font-size:12.5px;font-weight:600;color:var(--ink-3);">나라 싼 대출 대상인지 확인해요</p>
         <div class="card">
           <div class="mini-q" data-opt-group="car">
             <span class="mini-q-label">차량 가액</span>
@@ -2350,7 +2351,7 @@
       <button class="filter-chip active" type="button" data-filter="all" onclick="setLoanFilter('all')">전체</button>
       <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험 되나요</button>
       <button class="filter-chip" type="button" data-filter="hf" onclick="setLoanFilter('hf')">HF 버팀목</button>
-      <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스(무직자도 돼요)</button>
+      <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스</button>
       <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
     </div>
 
@@ -2879,7 +2880,7 @@
   async function loadPublicRentFeed() {
     try {
       const data = await getPublicRentData();
-      const raw = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement);
+      const raw = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement && Number(x.deposit_manwon || 0) >= 3000);
       if (!raw.length) return;
       const grouped = groupPublicItems(raw);
       grouped.sort((a, b) => String(b.deal_date || "").localeCompare(String(a.deal_date || "")));
@@ -4028,8 +4029,8 @@
         <button id="btn-view-map" class="seg-btn active" type="button" onclick="switchMapView('map')">지도</button>
         <button id="btn-view-rv" class="seg-btn" type="button" onclick="switchMapView('rv')">외관 로드뷰</button>
       </div>
-      <div id="detail-kakaomap" class="map-box" style="display:none;"></div>
-      <div id="detail-roadview" class="map-box" style="display:none;"></div>
+      <div id="detail-kakaomap" class="map-box" style="display:none;height:156px;"></div>
+      <div id="detail-roadview" class="map-box" style="display:none;height:156px;"></div>
 
       <div class="facts">
         <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
