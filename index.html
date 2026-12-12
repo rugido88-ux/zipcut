@@ -1242,6 +1242,60 @@
     }
     .bp-sub { margin-top: 7px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
 
+    /* ── Beginner tip (전세대출이 처음이라면) ────────────────── */
+    .tip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0 0;
+      padding: 7px 11px 7px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .tip-toggle:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+    .tip-toggle .q-mark {
+      display: grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .tip-toggle .caret { transition: transform .18s ease; }
+    .tip-toggle[aria-expanded="true"] .caret { transform: rotate(180deg); }
+
+    .tip-box {
+      display: none;
+      margin-top: 10px;
+      padding: 14px 15px;
+      border-radius: var(--r-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+      letter-spacing: -0.01em;
+    }
+    .tip-box.show { display: block; animation: pageIn .18s ease both; }
+    .tip-box p { margin: 0; }
+    .tip-box p + p { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--accent-line); }
+    .tip-box b { color: var(--ink); font-weight: 800; }
+    .tip-box .tip-em { color: var(--accent-ink); font-weight: 800; }
+    .tip-box + .slider-field { margin-top: 22px; }
+
     /* ── Loan filter chips ─────────────────────────────────────── */
     .filter-scroll {
       display: flex;
@@ -1456,6 +1510,15 @@
             <span class="slider-val" id="q-cash-val">4,000만 원</span>
           </div>
           <input type="range" id="q-cash" min="1000" max="10000" step="500" value="4000" aria-label="모아둔 현금" />
+        </div>
+        <button class="tip-toggle" type="button" id="tip-toggle" aria-expanded="false" aria-controls="tip-box">
+          <span class="q-mark" aria-hidden="true">?</span>
+          전세대출이 처음이라면?
+          <svg class="caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="tip-box" id="tip-box">
+          <p>보증금 1,000만 원에 월세 80만 원씩 내는 것보다, <b>보증보험 되는 안전한 집 + 전세대출</b>을 쓰면 <span class="tip-em">월 20만 원대 이자</span>만 내고 훨씬 좋은 집에서 돈을 모을 수 있어요.</p>
+          <p>내 현금 20% + 은행/나라 대출 80% 구조라, 가진 돈이 <b>2천만 원</b>이어도 <b>1억 원짜리 안전한 집</b>에 들어갈 수 있습니다. (무직자·대학생도 카뱅·토스로 가능한 경우가 많아요!)</p>
         </div>
         <div class="slider-field">
           <div class="slider-head">
@@ -2656,6 +2719,25 @@
   });
 
   /* ── Boot ──────────────────────────────────────────────────── */
+  /* 전세대출이 처음이라면? — 탭(모바일) / 호버·클릭(PC)으로 펼치는 안내 */
+  const tipToggle = document.getElementById("tip-toggle");
+  const tipBox = document.getElementById("tip-box");
+  if (tipToggle && tipBox) {
+    let tipPinned = false;
+    const setTip = open => {
+      tipBox.classList.toggle("show", open);
+      tipToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    tipToggle.addEventListener("click", () => {
+      tipPinned = !tipBox.classList.contains("show");
+      setTip(tipPinned);
+    });
+    if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+      tipToggle.addEventListener("mouseenter", () => setTip(true));
+      tipToggle.addEventListener("mouseleave", () => { if (!tipPinned) setTip(false); });
+    }
+  }
+
   function syncQuizSelection() {
     const mark = (key, val) => {
       document.querySelectorAll(`[onclick*="selectOpt('${key}'"]`).forEach(btn => {
