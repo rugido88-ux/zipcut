@@ -608,7 +608,7 @@
       box-shadow: var(--shadow-card);
       cursor: pointer;
       overflow: hidden;
-      transition: box-shadow .18s ease, border-color .18s ease;
+      transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
     }
     .listing.is-top1 { border-color: var(--accent-line); }
 
@@ -1378,6 +1378,122 @@
     }
     .lock-btn.line:active { background: var(--surface-2); }
 
+    /* ── Offline banner · data states ─────────────────────────── */
+    .offline-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px var(--pad);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .offline-banner[hidden] { display: none; }
+    .offline-banner svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
+    .data-error {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 14px 15px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+    }
+    .data-error .de-t { font-size: 13px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .data-error .de-d { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+    .btn-retry {
+      flex: 0 0 auto;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-retry:disabled { opacity: .6; cursor: default; }
+
+    /* ── Loading skeleton ─────────────────────────────────────── */
+    @keyframes skelPulse {
+      0%, 100% { opacity: .45; }
+      50% { opacity: .9; }
+    }
+    .sk {
+      display: block;
+      background: var(--surface-2);
+      border-radius: 8px;
+      animation: skelPulse 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sk { animation: none; opacity: .6; }
+    }
+    .sk-card { cursor: default; }
+
+    /* ── PC hover & cursor details ────────────────────────────── */
+    input[type="range"],
+    input[type="range"]::-webkit-slider-thumb,
+    input[type="range"]::-moz-range-thumb { cursor: grab; }
+    input[type="range"]:active,
+    input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
+
+    .btn-ghost, .text-link { position: relative; }
+    .btn-ghost::after, .text-link::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 2px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .22s cubic-bezier(.2, .7, .3, 1);
+    }
+    .text-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .text-link::after { left: 0; right: 0; bottom: -1px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost:hover::after, .text-link:hover::after { transform: scaleX(1); }
+
+      .listing:not(.sk-card):hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+        box-shadow: 0 2px 6px rgba(17, 24, 39, .06), 0 22px 44px -26px rgba(17, 24, 39, .45);
+      }
+      .listing.is-top1:not(.sk-card):hover { border-color: var(--accent-line); }
+
+      .opt:hover { border-color: var(--line-strong); background: var(--surface-3); }
+      .opt.selected:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+      .filter-chip:hover { border-color: var(--line-strong); background: var(--surface-3); color: var(--ink); }
+      .filter-chip.active:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+
+      .btn-primary:hover { filter: brightness(1.04); }
+      .btn-secondary:hover { background: var(--surface-2); }
+      .lock-btn:hover { filter: brightness(1.04); }
+      .copy-btn:hover { background: var(--surface-2); }
+      .tab-btn:hover { color: var(--ink-2); }
+    }
+
     /* ── Wide screens ──────────────────────────────────────────── */
     @media (min-width: 560px) {
       body { background: var(--bg); }
@@ -1409,6 +1525,11 @@
   <div class="intro-bar">
     <span>내 예산에 딱 맞는 <b>안전한 집</b>만,</span>
     <span class="intro-pill">30초 컷!</span>
+  </div>
+
+  <div class="offline-banner" id="offline-banner" role="status" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0"></path><path d="M5 12.9a10 10 0 0 1 4-2.4"></path><path d="M15.4 10.9a10 10 0 0 1 3.6 2"></path><path d="M2 8.8a15 15 0 0 1 5-2.9"></path><path d="M17.5 6.2a15 15 0 0 1 4.5 2.6"></path><path d="M12 20h.01"></path></svg>
+    <span>인터넷이 끊겨 저장된 안전 매물만 보여드려요</span>
   </div>
 
   <!-- ══════════ TAB 1 · 기준 세우기 ══════════ -->
@@ -1613,6 +1734,8 @@
       <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
     </div>
 
+    <div id="data-notice"></div>
+
     <div id="top3-list"></div>
 
     <div id="more-btn-wrap" style="margin:4px 0 16px; display:none;">
@@ -1628,6 +1751,7 @@
         <span class="chip safe">반지하 컷</span>
       </div>
       <div class="feed-meta" id="public-rent-meta">실제 계약된 관악구 안전 시세와 비교해 보세요.</div>
+      <a class="text-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 실거래 원본 보기</a>
       <div id="public-rent-feed" class="feed-list"></div>
     </div>
 
@@ -1814,14 +1938,17 @@
 
   const SHEET_GVIZ_URL = "https://docs.google.com/spreadsheets/d/1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM/gviz/tq?tqx=out:json";
 
+  /* 화면 상태(sheet=구글 시트, local=같은 주소의 실거래 파일) — 오류 안내 노출 판단에 써요 */
+  const DATA_STATE = { sheet: "pending", local: "pending" };
+
   /* Google Sheet 12열(rank ~ agent_phone) 로드 */
   async function loadListingsFromSheet() {
     try {
       const res = await fetch(SHEET_GVIZ_URL, { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error("sheet http " + res.status);
       const text = await res.text();
       const match = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
-      if (!match) return;
+      if (!match) throw new Error("sheet parse");
       const json = JSON.parse(match[1]);
       const rows = (json.table && json.table.rows) || [];
       const parsed = rows.map(r => {
@@ -1843,12 +1970,16 @@
         };
       }).filter(item => item.rank > 0 && item.title && item.active)
         .sort((a, b) => a.rank - b.rank);
-      if (parsed.length > 0) {
-        TOP3_DATA = parsed;
-        renderTop3();
-      }
+      if (parsed.length > 0) TOP3_DATA = parsed;
+      DATA_STATE.sheet = "ok";
+      renderTop3();
+      renderDataNotice();
+      return true;
     } catch (e) {
-      // 시트를 못 읽으면 번들 데이터로 계속 동작
+      // 시트를 못 읽으면 번들 데이터로 계속 동작하고, 화면에만 다시 시도 안내를 띄웁니다
+      DATA_STATE.sheet = "error";
+      renderDataNotice();
+      return false;
     }
   }
 
@@ -1884,8 +2015,12 @@
   async function getPublicRentData() {
     try {
       const res = await fetch("./data/gwanak-sample.json", { cache: "no-store" });
-      if (res.ok) return await res.json();
+      if (res.ok) {
+        DATA_STATE.local = "ok";
+        return await res.json();
+      }
     } catch (e) {}
+    DATA_STATE.local = "error";
     return { updated_at: PUBLIC_RENT_SNAPSHOT.updated_at, rent_trades: { items: PUBLIC_RENT_SNAPSHOT.items } };
   }
 
@@ -1936,6 +2071,85 @@
       }).join("");
       card.style.display = "block";
     } catch (e) {}
+  }
+
+  /* ── 로딩 · 오류 · 오프라인 상태 화면 ─────────────────────── */
+  function skeletonCardHTML() {
+    return `
+      <article class="listing sk-card" aria-hidden="true">
+        <div class="l-head">
+          <span class="sk" style="width:32px;height:18px;border-radius:6px;"></span>
+          <span class="sk" style="width:64px;height:11px;"></span>
+          <span class="sk" style="width:34px;height:14px;margin-left:auto;"></span>
+        </div>
+        <span class="sk" style="height:5px;border-radius:999px;margin:4px 0 14px;"></span>
+        <span class="sk" style="height:96px;border-radius:16px;margin-bottom:14px;"></span>
+        <span class="sk" style="width:42%;height:22px;margin-bottom:8px;"></span>
+        <span class="sk" style="width:78%;height:13px;margin-bottom:7px;"></span>
+        <span class="sk" style="width:56%;height:11px;margin-bottom:14px;"></span>
+        <div style="display:flex;gap:6px;">
+          <span class="sk" style="width:96px;height:22px;border-radius:8px;"></span>
+          <span class="sk" style="width:64px;height:22px;border-radius:8px;"></span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSkeleton(n) {
+    const el = document.getElementById("top3-list");
+    if (!el) return;
+    el.innerHTML = Array.from({ length: n || 3 }, skeletonCardHTML).join("");
+  }
+
+  /* 같은 주소의 실거래 파일은 열리는데 시트만 실패했을 때만 오류 안내를 띄웁니다
+     (미니앱 화면처럼 네트워크가 막힌 곳에서는 안내 대신 저장된 매물만 보여줘요) */
+  function renderDataNotice() {
+    const el = document.getElementById("data-notice");
+    if (!el) return;
+    const offline = navigator.onLine === false;
+    const show = DATA_STATE.sheet === "error" && DATA_STATE.local === "ok" && !offline;
+    if (!show) { el.innerHTML = ""; return; }
+    el.innerHTML = `
+      <div class="data-error">
+        <div style="min-width:0;">
+          <div class="de-t">매물 목록을 잠시 못 불러왔어요</div>
+          <div class="de-d">저장된 안전 매물로 먼저 보여드리고 있어요.</div>
+        </div>
+        <button class="btn-retry" type="button" onclick="retryListings()">다시 불러오기</button>
+      </div>
+    `;
+  }
+
+  async function retryListings() {
+    const btn = document.querySelector("#data-notice .btn-retry");
+    if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+    DATA_STATE.sheet = "pending";
+    renderDataNotice();
+    const ok = await loadListingsFromSheet();
+    renderDataNotice();
+    renderTop3();
+    if (ok) showToast("매물 목록을 새로 불러왔어요");
+  }
+
+  function updateOfflineBanner() {
+    const el = document.getElementById("offline-banner");
+    if (!el) return;
+    el.hidden = navigator.onLine !== false;
+  }
+
+  /* 스켈레톤을 먼저 보여주고, 시트·실거래가 도착하거나 2.6초가 지나면 실제 매물로 바꿉니다 */
+  async function bootListings(skipSkeleton) {
+    renderTop3();
+    if (!skipSkeleton) renderSkeleton(3);
+    const started = Date.now();
+    await Promise.race([
+      Promise.allSettled([loadListingsFromSheet(), loadPublicRentFeed()]),
+      new Promise(resolve => setTimeout(resolve, 2600))
+    ]);
+    const wait = Math.max(0, 420 - (Date.now() - started));
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    renderTop3();
+    renderDataNotice();
   }
 
   /* ── 대출 / 상태 ────────────────────────────────────────────── */
@@ -2352,7 +2566,7 @@
         <div class="filter-empty">
           <div class="fe-title">이 대출로는 지금 조건에 맞는 집이 없어요</div>
           <div class="fe-desc">[전체]로 바꿔보거나 현금·매달 쓸 수 있는 돈을 조금 올려보면 후보가 생겨요.</div>
-          <button class="btn-ghost" type="button" onclick="setLoanFilter('all')">전체 매물 보기</button>
+          <button class="btn-ghost" type="button" onclick="setLoanFilter('all')">전체 매물로 다시 보기</button>
         </div>
       `;
       return;
@@ -2754,9 +2968,17 @@
   document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
     b.classList.toggle("active", b.dataset.filter === state.loanFilter);
   });
-  renderTop3();
-  loadListingsFromSheet();
-  loadPublicRentFeed();
+  updateOfflineBanner();
+  window.addEventListener("offline", () => {
+    updateOfflineBanner();
+    renderDataNotice();
+    showToast("인터넷이 끊겼어요 · 저장된 매물로 보여드릴게요");
+  });
+  window.addEventListener("online", () => {
+    updateOfflineBanner();
+    bootListings(true);
+  });
+  bootListings();
   if (state.saved) {
     switchTab("tab-top3");
   }
