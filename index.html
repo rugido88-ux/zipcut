@@ -939,7 +939,9 @@
           maint: Number(val(6)),
           gongsi: String(val(7)),
           parking: String(val(8)),
-          active: String(val(9)).toUpperCase() !== "FALSE"
+          active: String(val(9)).toUpperCase() !== "FALSE",
+          photoUrl: String(val(10)).trim(),
+          agentPhone: String(val(11)).trim()
         };
       }).filter(item => item.rank > 0 && item.title && item.active)
         .sort((a, b) => a.rank - b.rank);
@@ -1174,6 +1176,7 @@
             <span class="safe-pill">${item.totalScore}점 (공통 ${item.baseScore} + 맞춤 ${item.customScore})</span>
           </div>
           <div class="blur-area ${isTop1Locked ? 'locked' : ''}">
+            ${item.photoUrl ? `<img src="${item.photoUrl}" alt="${item.title}" style="width:100%; height:140px; object-fit:cover; border-radius:10px; margin:6px 0 8px;" />` : ""}
             <div style="font-size:18px; font-weight:800; margin:4px 0;">${priceLine}</div>
             <div style="font-size:14.5px; font-weight:700; margin-bottom:3px;">${item.title}</div>
             <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">${item.spec} · 관리비 ${item.maint}만</div>
@@ -1239,6 +1242,7 @@
       <span class="safe-pill">${item.gongsi}</span>
       <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
       <p style="font-size:13px; color:var(--text-sub); margin:0 0 10px;">${item.spec}</p>
+      ${item.photoUrl ? `<img src="${item.photoUrl}" alt="${item.title}" style="width:100%; height:170px; object-fit:cover; border-radius:12px; margin-bottom:10px;" />` : ""}
       <div style="background:var(--accent-bg); color:var(--accent-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:10px;">
         ✂️ 집컷 점수 ${item.totalScore || 90}점 · 공통 안전 ${item.baseScore || 64}점 + 내 기준 맞춤 ${item.customScore || 26}점
       </div>
