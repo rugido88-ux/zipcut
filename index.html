@@ -1454,13 +1454,13 @@
       display: inline-flex;
       align-items: baseline;
       gap: 2px;
-      padding: 6px 9px;
+      padding: 5px 8px;
       border: 1px solid #DDE1E6;
       border-radius: 999px;
       background: #FFFFFF;
       color: #191F28;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -1473,7 +1473,7 @@
     .mp-locked { background: #FFFFFF; border: 1px dashed #C4CBD4; color: #4E5968; }
     .mp-sel { transform: scale(1.08); box-shadow: 0 0 0 3px rgba(5, 150, 105, .22), 0 8px 16px rgba(17, 24, 39, .24); }
     .mp-sel.mp-locked { box-shadow: 0 0 0 3px rgba(17, 24, 39, .12), 0 8px 16px rgba(17, 24, 39, .18); }
-    .mp-lockmark { font-size: 10.5px; }
+    .mp-lockmark { font-size: 9.5px; }
 
     /* 지도 자체가 막힌 화면(미니앱·오프라인) 안내 */
     .map-fallback {
@@ -3318,16 +3318,38 @@
     return { lat: a.lat, lng: a.lng, q: a.q };
   }
 
-  /* 같은 지역 매물끼리 핀이 겹치지 않도록 순번 기반으로 220~475m 흘립니다 */
-  function listingPosition(item) {
-    const a = listingAnchor(item.title, item.spec);
-    const idx = MAP_ANCHORS.indexOf(a);
-    const rank = Number(item.displayRank || item.rank || 1);
-    const angle = (((rank * 99) + (idx * 41)) % 360) * Math.PI / 180;
-    const radius = 220 + (((rank * 37) + (idx * 13)) % 4) * 85;
-    const dLat = (radius * Math.cos(angle)) / 111320;
-    const dLng = (radius * Math.sin(angle)) / (111320 * Math.cos(a.lat * Math.PI / 180));
-    return { lat: a.lat + dLat, lng: a.lng + dLng, q: a.q };
+  /* 같은 동/역 매물은 그 지점 둘레에 부채살처럼 펼쳐 핀이 겹치지 않게 합니다
+     (순번·지역만으로 정해지는 결정적 배치) */
+  function layoutPins(items) {
+    const groups = new Map();
+    const keys = [];
+    items.forEach(it => {
+      const a = listingAnchor(it.title, it.spec);
+      const key = a.lat.toFixed(4) + "," + a.lng.toFixed(4);
+      if (!groups.has(key)) { groups.set(key, { anchor: a, items: [] }); keys.push(key); }
+      groups.get(key).items.push(it);
+    });
+    const out = new Map();
+    keys.forEach(key => {
+      const g = groups.get(key);
+      const a = g.anchor;
+      const list = g.items.slice().sort((x, y) => x.displayRank - y.displayRank);
+      const n = list.length;
+      const start = Math.atan2(
+        (a.lng - GWANAK_CENTER.lng) * Math.cos(a.lat * Math.PI / 180),
+        a.lat - GWANAK_CENTER.lat
+      ) * 180 / Math.PI;
+      list.forEach((it, i) => {
+        const ang = ((((start + i * (360 / n)) % 360) + 360) % 360) * Math.PI / 180;
+        const r = 240 + i * 70;
+        out.set(it.displayRank, {
+          lat: a.lat + (r * Math.cos(ang)) / 111320,
+          lng: a.lng + (r * Math.sin(ang)) / (111320 * Math.cos(a.lat * Math.PI / 180)),
+          q: a.q
+        });
+      });
+    });
+    return out;
   }
 
   /* 핀에 들어갈 짧은 가격 — 2.2억 / 1억/35 / 9,800만 */
@@ -3372,6 +3394,7 @@
     if (!isMap) return;
     ensureTop3Map();
     renderMapPins(true);
+    if (ZC_MAP_SELECTED === null) renderMapPreview(null);
   }
 
   /* 카카오맵 준비 — SDK가 없으면(미니앱·오프라인) 안내 카드로 대체합니다 */
@@ -3449,9 +3472,11 @@
 
     const bounds = new window.kakao.maps.LatLngBounds();
     let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    const positions = layoutPins(items);
 
     items.forEach(item => {
-      const pos = listingPosition(item);
+      const pos = positions.get(item.displayRank);
+      if (!pos) return;
       const latlng = new window.kakao.maps.LatLng(pos.lat, pos.lng);
       bounds.extend(latlng);
       minLat = Math.min(minLat, pos.lat); maxLat = Math.max(maxLat, pos.lat);
@@ -3543,6 +3568,7 @@
   function renderMapPreview(item) {
     const pv = document.getElementById("map-preview");
     if (!pv) return;
+    if (ZC_MAP_FALLBACK) { pv.hidden = true; return; }
     pv.hidden = false;
     if (!item) {
       pv.innerHTML = `<div class="map-hint"><span aria-hidden="true">👆</span><span>지도 위 <b>가격 핀</b>을 누르면 여기에 매물 요약이 떠요.</span></div>`;
