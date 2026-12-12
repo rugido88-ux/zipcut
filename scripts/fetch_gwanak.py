@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -52,6 +53,8 @@ BUILDING_SAMPLES = [
 
 OUT_PATH = os.path.join("data", "gwanak-sample.json")
 TIMEOUT = 30
+RETRY_DELAY = 2.0
+MONTH_GAP = 0.8
 
 # 정상 응답 코드 (RTMS 계열 "000", 일반 오픈API "00")
 SUCCESS_CODES = {"00", "000"}
@@ -148,6 +151,29 @@ def total_count_of(root: ET.Element) -> int:
     return to_int(text_of(body, "totalCount")) if body is not None else 0
 
 
+def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
+    """정상(000/00) 응답인데 결과가 비어 있으면 잠시 뒤 다시 시도한다.
+
+    공공데이터포털은 연속 호출에서 totalCount=0 인 빈 뼈대를 돌려주는 경우가 있어
+    (202612 는 111건인데 바로 뒤 202611 이 0건으로 오는 식) 재시도를 넣었다.
+    인증 오류처럼 재시도가 무의미한 응답은 바로 돌려준다.
+    """
+    root = None
+    meta: dict = {"code": "", "message": ""}
+    status = 0
+    for attempt in range(1, attempts + 1):
+        status, body = http_get(url, params)
+        root, meta = parse_payload(body)
+        if root is None:
+            return root, meta, status
+        if items_of(root) or total_count_of(root) > 0:
+            return root, meta, status
+        if attempt < attempts:
+            log(f"[{label}] 빈 응답(totalCount=0) — {RETRY_DELAY:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
+            time.sleep(RETRY_DELAY)
+    return root, meta, status
+
+
 # ---------------------------------------------------------------- 수집
 
 
@@ -168,7 +194,9 @@ def fetch_rent() -> dict:
     }
     collected: list[dict] = []
 
-    for month in DEAL_MONTHS:
+    for month_index, month in enumerate(DEAL_MONTHS):
+        if month_index:
+            time.sleep(MONTH_GAP)
         month_stat = {"scanned": 0, "matched": 0, "pages_fetched": 0, "total_count": 0}
         result["months"][month] = month_stat
         for page in range(1, MAX_PAGES + 1):
@@ -181,8 +209,7 @@ def fetch_rent() -> dict:
                 "numOfRows": ROWS_PER_PAGE,
                 "pageNo": page,
             }
-            status, body = http_get(RENT_URL, params)
-            root, meta = parse_payload(body)
+            root, meta, status = request_with_retry(RENT_URL, params, month)
             if root is None:
                 err = {"month": month, "status": status, **meta}
                 result["errors"].append(err)
@@ -260,8 +287,7 @@ def fetch_building(sample: dict) -> dict:
         "numOfRows": 10,
         "pageNo": 1,
     }
-    status, body = http_get(BLDG_URL, params)
-    root, meta = parse_payload(body)
+    root, meta, status = request_with_retry(BLDG_URL, params, f"bldg:{sample['label']}")
     if root is None:
         out["errors"].append({"status": status, **meta})
         log(f"[bldg:{sample['label']}] 오류 status={status} code={meta.get('code')} msg={meta.get('message')}")
