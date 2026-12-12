@@ -95,12 +95,12 @@
         "use_rr_right": "",
         "is_basement": true,
         "nearest_station": {
-          "name": "당곡역 신림선",
+          "name": "당곡역",
           "line": "신림선",
           "straight_m": 453,
           "walk_m": 566,
           "walk_min": 8,
-          "label": "당곡역 신림선(신림선) 도보 약 8분"
+          "label": "당곡역(신림선) 도보 약 8분"
         }
       },
       {
@@ -118,12 +118,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "관악산역 신림선",
+          "name": "관악산역",
           "line": "신림선",
           "straight_m": 652,
           "walk_m": 815,
           "walk_min": 12,
-          "label": "관악산역 신림선(신림선) 도보 약 12분"
+          "label": "관악산역(신림선) 도보 약 12분"
         }
       },
       {
@@ -141,12 +141,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "관악산역 신림선",
+          "name": "관악산역",
           "line": "신림선",
           "straight_m": 652,
           "walk_m": 815,
           "walk_min": 12,
-          "label": "관악산역 신림선(신림선) 도보 약 12분"
+          "label": "관악산역(신림선) 도보 약 12분"
         }
       },
       {
@@ -164,12 +164,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서원역 신림선",
+          "name": "서원역",
           "line": "신림선",
           "straight_m": 255,
           "walk_m": 319,
           "walk_min": 5,
-          "label": "서원역 신림선(신림선) 도보 약 5분"
+          "label": "서원역(신림선) 도보 약 5분"
         }
       },
       {
@@ -187,12 +187,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대입구역 2호선",
+          "name": "서울대입구역",
           "line": "2호선",
           "straight_m": 785,
           "walk_m": 981,
           "walk_min": 15,
-          "label": "서울대입구역 2호선(2호선) 도보 약 15분"
+          "label": "서울대입구역(2호선) 도보 약 15분"
         }
       },
       {
@@ -210,12 +210,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "신대방역 2호선",
+          "name": "신대방역",
           "line": "2호선",
           "straight_m": 500,
           "walk_m": 625,
           "walk_min": 9,
-          "label": "신대방역 2호선(2호선) 도보 약 9분"
+          "label": "신대방역(2호선) 도보 약 9분"
         }
       },
       {
@@ -233,12 +233,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "봉천역 2호선",
+          "name": "봉천역",
           "line": "2호선",
           "straight_m": 457,
           "walk_m": 571,
           "walk_min": 9,
-          "label": "봉천역 2호선(2호선) 도보 약 9분"
+          "label": "봉천역(2호선) 도보 약 9분"
         }
       },
       {
@@ -256,12 +256,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "봉천역 2호선",
+          "name": "봉천역",
           "line": "2호선",
           "straight_m": 319,
           "walk_m": 399,
           "walk_min": 6,
-          "label": "봉천역 2호선(2호선) 도보 약 6분"
+          "label": "봉천역(2호선) 도보 약 6분"
         }
       },
       {
@@ -279,12 +279,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대벤처타운역 신림선",
+          "name": "서울대벤처타운역",
           "line": "신림선",
           "straight_m": 1124,
           "walk_m": 1405,
           "walk_min": 21,
-          "label": "서울대벤처타운역 신림선(신림선) 도보 약 21분"
+          "label": "서울대벤처타운역(신림선) 도보 약 21분"
         }
       },
       {
@@ -302,12 +302,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대벤처타운역 신림선",
+          "name": "서울대벤처타운역",
           "line": "신림선",
           "straight_m": 1190,
           "walk_m": 1488,
           "walk_min": 22,
-          "label": "서울대벤처타운역 신림선(신림선) 도보 약 22분"
+          "label": "서울대벤처타운역(신림선) 도보 약 22분"
         }
       },
       {
@@ -325,12 +325,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "신림역 2호선",
+          "name": "신림역",
           "line": "2호선",
           "straight_m": 500,
           "walk_m": 625,
           "walk_min": 9,
-          "label": "신림역 2호선(2호선) 도보 약 9분"
+          "label": "신림역(2호선) 도보 약 9분"
         }
       },
       {
@@ -348,12 +348,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "사당역 2호선",
+          "name": "사당역",
           "line": "2호선",
           "straight_m": 842,
           "walk_m": 1053,
           "walk_min": 16,
-          "label": "사당역 2호선(2호선) 도보 약 16분"
+          "label": "사당역(2호선) 도보 약 16분"
         }
       },
       {
@@ -371,12 +371,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "낙성대역 2호선",
+          "name": "낙성대역",
           "line": "2호선",
           "straight_m": 458,
           "walk_m": 573,
           "walk_min": 9,
-          "label": "낙성대역 2호선(2호선) 도보 약 9분"
+          "label": "낙성대역(2호선) 도보 약 9분"
         }
       },
       {
@@ -394,12 +394,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "신대방역 2호선",
+          "name": "신대방역",
           "line": "2호선",
           "straight_m": 808,
           "walk_m": 1010,
           "walk_min": 15,
-          "label": "신대방역 2호선(2호선) 도보 약 15분"
+          "label": "신대방역(2호선) 도보 약 15분"
         }
       },
       {
@@ -417,12 +417,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "낙성대역 2호선",
+          "name": "낙성대역",
           "line": "2호선",
           "straight_m": 706,
           "walk_m": 883,
           "walk_min": 13,
-          "label": "낙성대역 2호선(2호선) 도보 약 13분"
+          "label": "낙성대역(2호선) 도보 약 13분"
         }
       },
       {
@@ -440,12 +440,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "신대방역 2호선",
+          "name": "신대방역",
           "line": "2호선",
           "straight_m": 932,
           "walk_m": 1165,
           "walk_min": 17,
-          "label": "신대방역 2호선(2호선) 도보 약 17분"
+          "label": "신대방역(2호선) 도보 약 17분"
         }
       },
       {
@@ -463,12 +463,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "신대방역 2호선",
+          "name": "신대방역",
           "line": "2호선",
           "straight_m": 808,
           "walk_m": 1010,
           "walk_min": 15,
-          "label": "신대방역 2호선(2호선) 도보 약 15분"
+          "label": "신대방역(2호선) 도보 약 15분"
         }
       },
       {
@@ -486,12 +486,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대입구역 2호선",
+          "name": "서울대입구역",
           "line": "2호선",
           "straight_m": 419,
           "walk_m": 524,
           "walk_min": 8,
-          "label": "서울대입구역 2호선(2호선) 도보 약 8분"
+          "label": "서울대입구역(2호선) 도보 약 8분"
         }
       },
       {
@@ -509,12 +509,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대입구역 2호선",
+          "name": "서울대입구역",
           "line": "2호선",
           "straight_m": 419,
           "walk_m": 524,
           "walk_min": 8,
-          "label": "서울대입구역 2호선(2호선) 도보 약 8분"
+          "label": "서울대입구역(2호선) 도보 약 8분"
         }
       },
       {
@@ -532,12 +532,12 @@
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "사당역 2호선",
+          "name": "사당역",
           "line": "2호선",
           "straight_m": 675,
           "walk_m": 844,
           "walk_min": 13,
-          "label": "사당역 2호선(2호선) 도보 약 13분"
+          "label": "사당역(2호선) 도보 약 13분"
         }
       }
     ],
@@ -598,5 +598,5 @@
       "failed": 0
     }
   },
-  "updated_at": "2026-12-12T13:37:45+09:00"
+  "updated_at": "2026-12-12T13:39:17+09:00"
 }
