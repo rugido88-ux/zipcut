@@ -224,6 +224,20 @@ def fetch_rent() -> dict:
             month_stat["total_count"] = total_count_of(root)
             month_stat["scanned"] += len(items)
 
+            # 1페이지 앞부분 몇 건을 그대로 남겨 두면 필터가 왜 걸렸는지 나중에 확인하기 쉽다.
+            if page == 1:
+                month_stat["raw_preview"] = [
+                    {
+                        "dealamt_deposit": text_of(it, "deposit"),
+                        "dealamt_rent": text_of(it, "monthlyRent"),
+                        "umd_nm": text_of(it, "umdNm"),
+                        "jibun": text_of(it, "jibun"),
+                        "house_type": text_of(it, "houseType"),
+                        "contract_type": text_of(it, "contractType"),
+                    }
+                    for it in items[:3]
+                ]
+
             for item in items:
                 if len(collected) >= MAX_TRADES:
                     break
