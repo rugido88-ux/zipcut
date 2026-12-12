@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>집컷 (ZipCut) · 관악 TOP 3</title>
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false" defer></script>
   <style>
     :root {
       --bg: #F7F8FA;
@@ -774,6 +775,15 @@
 
     <div id="top3-list"></div>
 
+    <div class="card" id="public-rent-card" style="display:none; margin-top:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-size:14px; font-weight:800;">🏛️ 국토부 관악구 최근 실거래 시세</div>
+        <span class="safe-pill">반지하 컷 ✓</span>
+      </div>
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:10px;" id="public-rent-meta">실제 계약된 관악구 안전 시세와 비교해 보세요.</div>
+      <div id="public-rent-feed" style="display:grid; gap:8px;"></div>
+    </div>
+
     <div class="card" style="text-align:center; background:var(--surface-alt); border:none;">
       <div style="font-size:14px; font-weight:800; margin-bottom:4px;">관악구 126% 안전매물 실시간 공지방</div>
       <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">관리자만 링크를 올리는 조용한 방이에요.</div>
@@ -846,36 +856,58 @@
   let TOP3_DATA = [
     {
       rank: 1,
-      badge: "🥇 TOP 1 · 가성비 1위",
-      title: "봉천동 · 서울대입구 도보 9분 분리형 1.5룸",
-      spec: "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공",
+      badge: "🥇 가성비 추천",
+      title: "봉천동 · 서울대입구역 도보 9분 분리형 1.5룸",
+      spec: "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공 · 방2/화1",
       deposit: 22000,
       rent: 25,
       maint: 10,
-      gongsi: "126% 여유 통과 (공시가 여유 2,400만)",
-      parking: "자주식 주차 가능"
+      gongsi: "126% 여유 통과 (무융자 · HUG/버팀목 가능)",
+      parking: "주차 가능 · 엘리베이터"
     },
     {
       rank: 2,
-      badge: "🥈 TOP 2 · 신축급 투룸",
-      title: "신림동 · 역세권 투룸 (인터넷 포함)",
-      spec: "다세대 · 전용 29.7㎡(9.0평) · 2020년 준공",
-      deposit: 20000,
-      rent: 36,
-      maint: 10,
-      gongsi: "126% 통과 (HUG 보증 가능)",
-      parking: "자주식 주차 가능"
+      badge: "🥈 전세 원픽",
+      title: "봉천동 · 서울대입구역 도보 10분 넓고 깔끔한 9평",
+      spec: "다세대 · 전용 29.8㎡(9.0평) · 2018년 준공 · 단층",
+      deposit: 21500,
+      rent: 0,
+      maint: 15,
+      gongsi: "126% 여유 통과 (무융자 · HUG/버팀목 가능)",
+      parking: "주차 확인 필요"
     },
     {
       rank: 3,
-      badge: "🥉 TOP 3 · 풀옵션 오피스텔",
-      title: "봉천동 · 2022년식 신축 오피스텔",
-      spec: "오피스텔 · 전용 26.2㎡(7.9평) · 2022년 준공",
-      deposit: 18000,
+      badge: "🥉 투룸 전세",
+      title: "봉천동 · 서울대입구역 도보 11분 방2/화1 빌라",
+      spec: "다세대 · 전용 29.6㎡(8.9평) · 2015년 준공 · 방2/화1",
+      deposit: 20000,
+      rent: 0,
+      maint: 9,
+      gongsi: "126% 통과 (HUG · 일반전세대출 가능)",
+      parking: "주차 가능"
+    },
+    {
+      rank: 4,
+      badge: "✨ 적은 현금 추천",
+      title: "봉천동 · 봉천역 도보 8분 분리형 1.5룸",
+      spec: "다세대 · 전용 29.4㎡(8.9평) · 2015년 준공 · 고층",
+      deposit: 15000,
       rent: 35,
-      maint: 11,
-      gongsi: "126% 통과 (기준시가 여유)",
-      parking: "지하 자주식 주차"
+      maint: 20,
+      gongsi: "126% 통과 (보증보험 · 대출 가능)",
+      parking: "주차 가능"
+    },
+    {
+      rank: 5,
+      badge: "🏠 2룸 반전세",
+      title: "봉천동 · 낙성대역 도보 10분 2룸형 반전세",
+      spec: "다세대 · 전용 29.8㎡(9.0평) · 2016년 준공 · 방2/화1",
+      deposit: 22400,
+      rent: 35,
+      maint: 20,
+      gongsi: "126% 통과 (무융자 · 공시가 1.78억 · HUG/버팀목)",
+      parking: "주차 가능"
     }
   ];
 
@@ -906,8 +938,7 @@
           active: String(val(9)).toUpperCase() !== "FALSE"
         };
       }).filter(item => item.rank > 0 && item.title && item.active)
-        .sort((a, b) => a.rank - b.rank)
-        .slice(0, 3);
+        .sort((a, b) => a.rank - b.rank);
       if (parsed.length > 0) {
         TOP3_DATA = parsed;
         renderTop3();
@@ -915,6 +946,37 @@
     } catch (e) {
       // Fallback to bundled data when offline
     }
+  }
+
+  async function loadPublicRentFeed() {
+    try {
+      const res = await fetch("./data/gwanak-sample.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement);
+      if (!items.length) return;
+      const card = document.getElementById("public-rent-card");
+      const feed = document.getElementById("public-rent-feed");
+      const meta = document.getElementById("public-rent-meta");
+      const dStr = data.updated_at ? data.updated_at.slice(0, 10) : "최신";
+      meta.textContent = `${dStr} 국토부 실거래 기준 · 반지하 제외 상위 ${Math.min(5, items.length)}건`;
+      feed.innerHTML = items.slice(0, 5).map(x => {
+        const priceTxt = x.monthly_rent_manwon === 0
+          ? `전세 ${formatMan(x.deposit_manwon)}`
+          : `${formatMan(x.deposit_manwon)} / 월 ${x.monthly_rent_manwon}만`;
+        const stTxt = x.nearest_station && x.nearest_station.label ? ` · ${x.nearest_station.label}` : "";
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--surface-alt); border-radius:10px; font-size:12.5px;">
+            <div>
+              <div style="font-weight:700;">${x.umd_nm} · ${x.exclu_use_ar_m2}㎡ (${x.floor}층)</div>
+              <div style="color:var(--text-sub); font-size:11.5px; margin-top:2px;">${x.deal_date} 계약${stTxt}</div>
+            </div>
+            <strong style="color:var(--accent-dark); white-space:nowrap;">${priceTxt}</strong>
+          </div>
+        `;
+      }).join("");
+      card.style.display = "block";
+    } catch (e) {}
   }
 
   const LOAN_RATES = {
@@ -986,29 +1048,60 @@
     return Math.round(interest + item.rent + item.maint + carFee);
   }
 
+  let CURRENT_TOP3 = [];
+
+  function getActiveTags() {
+    return Array.from(document.querySelectorAll("#must-chips .chip-toggle.active")).map(el => el.dataset.tag);
+  }
+
+  function getFilteredTop3() {
+    const lr = LOAN_RATES[state.income];
+    const tags = getActiveTags();
+    const scored = TOP3_DATA.map(item => {
+      const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
+      const needCash = item.deposit - loanAmt;
+      const cost = calcCost(item);
+      let penalty = 0;
+      if (needCash > state.cash) penalty += 10000;
+      if (cost > state.budget) penalty += 2000;
+      if (tags.includes("parking") && item.parking.includes("확인 필요")) penalty += 500;
+      if (tags.includes("new") && !/2018|2019|202\d/.test(item.spec)) penalty += 300;
+      return { ...item, needCash, cost, penalty };
+    });
+    scored.sort((a, b) => (a.penalty - b.penalty) || (a.cost - b.cost));
+    const medals = ["🥇 내 기준 1위", "🥈 내 기준 2위", "🥉 내 기준 3위"];
+    return scored.slice(0, 3).map((item, idx) => ({
+      ...item,
+      displayRank: idx + 1,
+      displayBadge: medals[idx] || item.badge
+    }));
+  }
+
   function renderTop3() {
     const lr = LOAN_RATES[state.income];
     const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
     document.getElementById("saved-summary").innerHTML =
-      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공시가 126% 통과 + 내 조건 맞춘 TOP 3만 남겼어요.`;
+      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공시가 126% 통과 + 내 조건 맞춘 월 실부담순 TOP 3예요.`;
 
+    CURRENT_TOP3 = getFilteredTop3();
     const listEl = document.getElementById("top3-list");
-    listEl.innerHTML = TOP3_DATA.map(item => {
-      const isTop1Locked = item.rank === 1 && !state.top1Unlocked;
-      const total = calcCost(item);
+    listEl.innerHTML = CURRENT_TOP3.map(item => {
+      const isTop1Locked = item.displayRank === 1 && !state.top1Unlocked;
+      const priceLine = item.rent === 0 ? `전세 ${formatMan(item.deposit)}` : `보증금 ${formatMan(item.deposit)} / 월 ${item.rent}만`;
+      const cashNote = item.needCash > state.cash ? ` · 현금 ${formatMan(item.needCash - state.cash)} 부족` : "";
       return `
-        <div class="top-card ${item.rank === 1 ? 'top1' : ''}" onclick="${isTop1Locked ? '' : `openDetail(${item.rank})`}">
+        <div class="top-card ${item.displayRank === 1 ? 'top1' : ''}" onclick="${isTop1Locked ? '' : `openDetail(${item.displayRank})`}">
           <div class="rank-row">
-            <span class="rank-badge ${item.rank === 1 ? 'gold' : ''}">${item.badge}</span>
+            <span class="rank-badge ${item.displayRank === 1 ? 'gold' : ''}">${item.displayBadge}</span>
             <span class="safe-pill">${item.gongsi}</span>
           </div>
           <div class="blur-area ${isTop1Locked ? 'locked' : ''}">
-            <div style="font-size:18px; font-weight:800; margin:4px 0;">보증금 ${formatMan(item.deposit)} / 월 ${item.rent}만</div>
+            <div style="font-size:18px; font-weight:800; margin:4px 0;">${priceLine}</div>
             <div style="font-size:14.5px; font-weight:700; margin-bottom:3px;">${item.title}</div>
             <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">${item.spec} · 관리비 ${item.maint}만</div>
             <div style="display:flex; justify-content:space-between; padding-top:10px; border-top:1px dashed var(--border); font-size:13px;">
-              <span style="color:var(--text-sub);">내 조건 예상 월 총지출</span>
-              <strong style="color:var(--accent);">약 ${total}만 원/월</strong>
+              <span style="color:var(--text-sub);">내 조건 예상 월 총지출${cashNote ? `<span style="color:#B45309;">${cashNote}</span>` : ""}</span>
+              <strong style="color:var(--accent);">약 ${item.cost}만 원/월</strong>
             </div>
           </div>
           <div class="lock-overlay ${isTop1Locked ? '' : 'hidden'}">
@@ -1021,30 +1114,51 @@
     }).join("");
   }
 
-  function openDetail(rank) {
-    const item = TOP3_DATA.find(x => x.rank === rank);
+  function guessCoords(title) {
+    if (title.includes("봉천역")) return { lat: 37.4824, lng: 126.9419, q: "봉천역" };
+    if (title.includes("낙성대역")) return { lat: 37.4769, lng: 126.9636, q: "낙성대역" };
+    return { lat: 37.4812, lng: 126.9527, q: "서울대입구역" };
+  }
+
+  function openDetail(displayRank) {
+    const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
     if (!item) return;
     const lr = LOAN_RATES[state.income];
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const needCash = item.deposit - loanAmt;
     const interest = (((loanAmt * 10000) * lr.rate / 12) / 10000).toFixed(1);
     const total = calcCost(item);
+    const coords = guessCoords(item.title);
+    const rentTxt = item.rent === 0 ? "전세" : `${item.rent}만 원`;
 
     document.getElementById("sheet-body").innerHTML = `
       <span class="safe-pill">${item.gongsi}</span>
       <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
-      <p style="font-size:13px; color:var(--text-sub); margin:0 0 14px;">${item.spec}</p>
-      <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${item.rent}만 원</strong></div>
+      <p style="font-size:13px; color:var(--text-sub); margin:0 0 12px;">${item.spec}</p>
+      <div id="detail-kakaomap" style="width:100%; height:140px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
+      <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
       <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
       <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
       <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong style="color:var(--accent);">약 ${total}만 원 (이자 ${interest}만)</strong></div>
       <div class="fact-row"><span>주차</span><strong>${item.parking}</strong></div>
-      <div style="margin-top:16px; display:grid; gap:8px;">
+      <div style="margin-top:14px; display:grid; gap:8px;">
+        <a href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + ' 원룸')}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">카카오맵에서 역세권 위치 보기</a>
         <button class="btn-primary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
         <button class="btn-secondary" onclick="closeSheet()">닫기</button>
       </div>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
+
+    if (window.kakao && window.kakao.maps) {
+      window.kakao.maps.load(() => {
+        const mapEl = document.getElementById("detail-kakaomap");
+        if (!mapEl) return;
+        mapEl.style.display = "block";
+        const pos = new window.kakao.maps.LatLng(coords.lat, coords.lng);
+        const map = new window.kakao.maps.Map(mapEl, { center: pos, level: 4 });
+        new window.kakao.maps.Marker({ position: pos, map });
+      });
+    }
   }
 
   function closeSheet() {
@@ -1114,6 +1228,7 @@
 
   renderTop3();
   loadListingsFromSheet();
+  loadPublicRentFeed();
   if (state.saved) {
     switchTab("tab-top3");
   }
