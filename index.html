@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="집컷 | 내 예산에 딱 맞는 안전한 집만, 30초 컷!" />
   <meta name="twitter:description" content="30초면 내 소득·현금·차량으로 받을 수 있는 대출과 매달 나가는 돈이 계산돼요." />
   <meta name="twitter:image" content="https://rugido88-ux.github.io/zipcut/og-image.png" />
-  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false" defer></script>
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false" defer onerror="window.__zcKakaoFailed=true"></script>
   <style>
     /* ── Design tokens ─────────────────────────────────────────── */
     :root {
@@ -3426,7 +3426,7 @@
       try { ZC_MAP.relayout(); } catch (e) {}
       return;
     }
-    if (navigator.onLine === false) { showMapFallback(); return; }
+    if (navigator.onLine === false || window.__zcKakaoFailed) { showMapFallback(); return; }
     const started = Date.now();
     const boot = () => {
       if (ZC_MAP || ZC_MAP_FALLBACK) return;
