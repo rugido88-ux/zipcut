@@ -1713,8 +1713,147 @@
       background: var(--surface-2);
       overflow: hidden;
       position: relative;
+      z-index: 1;
     }
     @media (min-width: 560px) { .top3-map { height: min(62vh, 560px); min-height: 480px; } }
+
+    /* 지도 위 알약 필터 바 — 지도는 그대로 두고 위에 얹기만 해서 한 화면에 크게 보입니다 */
+    .map-stage { position: relative; }
+    .map-filter-bar {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 14px 10px;
+      pointer-events: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 12px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 12px), transparent 100%);
+    }
+    .map-filter-bar::-webkit-scrollbar { display: none; }
+    .map-pill {
+      pointer-events: auto;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      background: rgba(255, 255, 255, .96);
+      color: #18181B;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, .14), 0 8px 16px -12px rgba(24, 24, 27, .35);
+      transition: background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
+    }
+    .map-pill .mp-emo { font-size: 12px; line-height: 1; }
+    .map-pill.active {
+      background: var(--accent);
+      border-color: var(--deep);
+      color: var(--deep);
+      font-weight: 800;
+      box-shadow: 0 0 0 3px rgba(247, 194, 66, .30), 0 6px 14px -8px rgba(178, 128, 18, .70);
+    }
+    .map-pill:active { transform: scale(.97); }
+
+    /* 리스트에서도 어떤 역 조건이 걸려 있는지 보여주는 안내 줄 */
+    .station-notice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .station-notice b { font-weight: 800; }
+    .station-notice[hidden] { display: none; }
+    .station-notice .sn-clear {
+      margin-left: auto;
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border: 1px solid var(--deep);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 지도 아래 오픈채팅 플로팅 CTA */
+    .map-notify {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 194, 66, .45);
+      background: var(--deep);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -10px rgba(24, 24, 27, .75), 0 2px 6px rgba(24, 24, 27, .20);
+      transition: transform .14s ease, box-shadow .16s ease;
+    }
+    .map-notify:active { transform: scale(.96); }
+
+    .map-empty {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: min(260px, 80%);
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .97);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px -18px rgba(24, 24, 27, .45);
+      text-align: center;
+    }
+    .map-empty .me-ico { font-size: 20px; line-height: 1; }
+    .map-empty .me-t { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .map-empty .me-btn {
+      margin-top: 4px;
+      padding: 7px 12px;
+      border: 1px solid var(--deep);
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--deep);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .map-empty .me-btn:active { transform: scale(.97); }
+    .map-empty[hidden] { display: none; }
 
     /* 지도 위 알약 핀 — 지도 타일이 밝아서 다크 모드에서도 흰 바탕 유지 */
     .mp-wrap { transform: translate(-50%, -50%); }
@@ -2453,6 +2592,7 @@
     </div>
 
     <div id="data-notice"></div>
+    <div id="station-filter-notice" class="station-notice" hidden></div>
 
     <div id="top3-list-view">
       <div id="top3-list"></div>
@@ -2468,7 +2608,23 @@
           <span class="map-count" id="map-count"></span>
           <button class="map-fit-btn" type="button" id="map-fit-btn" onclick="toggleMapFit()" hidden>전체 핀 보기</button>
         </div>
-        <div id="top3-map" class="top3-map"></div>
+        <div class="map-stage">
+          <div id="top3-map" class="top3-map"></div>
+          <div class="map-filter-bar" id="map-station-filter" role="group" aria-label="지하철 노선·도보 조건으로 거르기">
+            <button class="map-pill active" type="button" data-station="all" aria-pressed="true" onclick="setStationFilter('all')"><span class="mp-emo">🚇</span>전체 역</button>
+            <button class="map-pill" type="button" data-station="line2" aria-pressed="false" onclick="setStationFilter('line2')"><span class="mp-emo">🚇</span>2호선</button>
+            <button class="map-pill" type="button" data-station="shinlim" aria-pressed="false" onclick="setStationFilter('shinlim')"><span class="mp-emo">🚇</span>신림선</button>
+            <button class="map-pill" type="button" data-station="walk10" aria-pressed="false" onclick="setStationFilter('walk10')"><span class="mp-emo">🚶</span>역세권 10분</button>
+          </div>
+          <a class="map-notify" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'map_float' })">
+            <span aria-hidden="true">🔔</span>새 매물 알림
+          </a>
+          <div class="map-empty" id="map-empty" hidden>
+            <span class="me-ico" aria-hidden="true">🚇</span>
+            <span class="me-t" id="map-empty-text">이 역 근처엔 아직 매물이 없어요</span>
+            <button class="me-btn" type="button" onclick="setStationFilter('all')">전체 역으로 보기</button>
+          </div>
+        </div>
         <div class="map-legend" id="map-legend">
           <i><span class="dot-live"></span>✦ 집컷 TOP 3</i>
           <i><span class="dot-safe"></span>안전 매물</i>
@@ -2922,7 +3078,7 @@
   }
 
   function closedMapItems() {
-    return CLOSED_DEALS.map((x, idx) => Object.assign({}, x, {
+    return CLOSED_DEALS.filter(x => matchesStation(x)).map((x, idx) => Object.assign({}, x, {
       displayRank: 500 + idx,
       title: `${x.umd_nm} · ${x.station}`,
       spec: `${x.area}㎡ · ${x.floorLabel}`
@@ -2935,8 +3091,10 @@
     const more = document.getElementById("closed-more");
     if (!sec || !list) return;
     if (!CLOSED_DEALS.length) { sec.hidden = true; return; }
-    const limit = closedExpanded ? CLOSED_DEALS.length : 6;
-    list.innerHTML = CLOSED_DEALS.slice(0, limit).map(x => `
+    const stationRows = CLOSED_DEALS.filter(x => matchesStation(x));
+    if (!stationRows.length) { sec.hidden = true; return; }
+    const limit = closedExpanded ? stationRows.length : 6;
+    list.innerHTML = stationRows.slice(0, limit).map(x => `
       <button class="closed-card" type="button" onclick="closedDealToast()">
         <span class="cc-main">
           <span class="cc-tag">계약완료</span>
@@ -2947,8 +3105,8 @@
       </button>
     `).join("");
     if (more) {
-      more.hidden = CLOSED_DEALS.length <= 6;
-      more.textContent = closedExpanded ? "접기" : `계약완료 매물 더 보기 (${CLOSED_DEALS.length}건)`;
+      more.hidden = stationRows.length <= 6;
+      more.textContent = closedExpanded ? "접기" : `계약완료 매물 더 보기 (${stationRows.length}건)`;
     }
     sec.hidden = false;
   }
@@ -3082,7 +3240,8 @@
     top1Unlocked: localStorage.getItem("zc_unlocked") === "true",
     saved: localStorage.getItem("zc_saved") === "true",
     alertOn: localStorage.getItem("zc_alert") !== "false",
-    loanFilter: localStorage.getItem("zc_loan_filter") || "all"
+    loanFilter: localStorage.getItem("zc_loan_filter") || "all",
+    stationFilter: localStorage.getItem("zc_station_filter") || "all"
   };
 
   /* ── GA4 퍼널 계측 ─────────────────────────────────────────── */
@@ -3453,11 +3612,75 @@
     return regions.some(r => src.indexOf(r) !== -1);
   }
 
+  /* ── 지하철 노선·도보 필터 (지도 위 알약 바) ───────────────── */
+  const LINE2_STATIONS = ["서울대입구", "봉천", "낙성대", "신림", "사당", "신대방", "구로디지털단지", "대치", "서울대"];
+  const SINLIM_STATIONS = ["서원", "신림", "당곡", "보라매", "서울대벤처타운", "관악산", "서울대공원"];
+
+  /* 제목·스팩·역 라벨에서 "역 이름 + 도보 N분"을 추출합니다 */
+  function stationInfo(item) {
+    const src = [item.title, item.spec, item.station, item.nearest_station && item.nearest_station.label]
+      .filter(Boolean).join(" ").replace(/\s+/g, " ");
+    const m = src.match(/([가-힣A-Za-z0-9]{1,10}역)(?:\s*\(([^)]+)\))?[^0-9]{0,12}?(\d+)\s*분/);
+    if (!m) return { name: "", base: "", line: "", walk: null };
+    const name = m[1];
+    const base = name.replace(/역$/, "");
+    const lines = [];
+    if (m[2] && /2호선/.test(m[2])) lines.push("2호선");
+    if (m[2] && /신림선/.test(m[2])) lines.push("신림선");
+    if (LINE2_STATIONS.indexOf(base) !== -1 && lines.indexOf("2호선") === -1) lines.push("2호선");
+    if (SINLIM_STATIONS.indexOf(base) !== -1 && lines.indexOf("신림선") === -1) lines.push("신림선");
+    return { name: name, base: base, line: lines.join("·"), walk: Number(m[3]) };
+  }
+
+  const STATION_FILTER_META = {
+    all: { label: "전체 역", short: "관악구·서울 일대" },
+    line2: { label: "2호선", short: "2호선" },
+    shinlim: { label: "신림선", short: "신림선" },
+    walk10: { label: "역세권 10분", short: "역세권 10분" }
+  };
+
+  function matchesStation(item) {
+    const f = state.stationFilter;
+    if (!f || f === "all") return true;
+    const s = stationInfo(item);
+    if (f === "walk10") return s.walk !== null && s.walk <= 10;
+    if (f === "line2") return s.line.indexOf("2호선") !== -1;
+    if (f === "shinlim") return s.line.indexOf("신림선") !== -1;
+    return true;
+  }
+
+  function stationFilterShort() {
+    return (STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).short;
+  }
+
+  function setStationFilter(key) {
+    state.stationFilter = key;
+    localStorage.setItem("zc_station_filter", key);
+    document.querySelectorAll("#map-station-filter .map-pill").forEach(b => {
+      const on = b.dataset.station === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    trackZipCut("map_station_filter", { filter: key });
+    renderTop3();
+    renderClosedDeals();
+    if (ZC_TOP3_VIEW === "map") renderMapPins(true);
+  }
+
+  function resetTop3Filters() {
+    state.loanFilter = "all";
+    localStorage.setItem("zc_loan_filter", "all");
+    document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
+      b.classList.toggle("active", b.dataset.filter === "all");
+    });
+    setStationFilter("all");
+  }
+
   function getFilteredTop3(limitOverride, sheetOnly) {
     const lr = getEffectiveLoan();
     const tags = getActiveTags();
     const regions = getActiveRegions();
-    const pool = [...TOP3_DATA].filter(item => matchesRegion(item, regions));
+    const pool = [...TOP3_DATA].filter(item => matchesRegion(item, regions) && matchesStation(item));
     const scored = pool.map(item => {
       const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
       const needCash = item.deposit - loanAmt;
@@ -3565,7 +3788,19 @@
     const filteredList = state.loanFilter === "all"
       ? scoredAll
       : scoredAll.filter(it => (it.loanTags || []).includes(state.loanFilter));
-    const totalPoolCount = Math.min(10, TOP3_DATA.length);
+    const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesStation(it)).length;
+    const totalPoolCount = Math.min(10, poolCount);
+
+    const stNotice = document.getElementById("station-filter-notice");
+    if (stNotice) {
+      if (state.stationFilter === "all") {
+        stNotice.hidden = true;
+        stNotice.innerHTML = "";
+      } else {
+        stNotice.hidden = false;
+        stNotice.innerHTML = `<span aria-hidden="true">🚇</span><span><b>${escapeHTML((STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).label)}</b> 매물만 보고 있어요</span><button class="sn-clear" type="button" onclick="setStationFilter('all')">해제</button>`;
+      }
+    }
     const moreWrap = document.getElementById("more-btn-wrap");
     const moreBtn = document.getElementById("toggle-more-btn");
     if (totalPoolCount > 3) {
@@ -3581,11 +3816,12 @@
 
     if (!filteredList.length) {
       const regionTxt = getActiveRegions().join("·");
+      const stTxt = state.stationFilter !== "all" ? `‘${escapeHTML(STATION_FILTER_META[state.stationFilter].label)}’ 조건을 빼거니 ` : "";
       listEl.innerHTML = `
         <div class="filter-empty">
           <div class="fe-title">지금 조건에 맞는 집이 없어요</div>
-          <div class="fe-desc">${regionTxt ? `[${escapeHTML(regionTxt)}] 지역 조건을 빼거나, ` : ""}현금·매달 쓸 수 있는 돈을 조금 올려보면 후보가 생겨요.</div>
-          <button class="btn-ghost" type="button" onclick="setLoanFilter('all')">전체 매물로 다시 보기</button>
+          <div class="fe-desc">${regionTxt ? `[${escapeHTML(regionTxt)}] 지역 조건을 빼거나, ` : ""}${stTxt}현금·매달 쓸 수 있는 돈을 조금 올려보면 후보가 생겨요.</div>
+          <button class="btn-ghost" type="button" onclick="resetTop3Filters()">조건 모두 풀고 다시 보기</button>
         </div>
       `;
       if (ZC_TOP3_VIEW === "map") renderMapPins(false);
@@ -3847,6 +4083,18 @@
     const items = mapPinItems();
     ZC_MAP_PINS = items;
 
+    const emptyEl = document.getElementById("map-empty");
+    if (emptyEl) {
+      const showEmpty = !items.length && state.stationFilter !== "all";
+      emptyEl.hidden = !showEmpty;
+      const et = document.getElementById("map-empty-text");
+      if (et) {
+        et.textContent = showEmpty
+          ? `${(STATION_FILTER_META[state.stationFilter] || {}).label || "선택한 역"} 근처엔 지금 조건에 맞는 매물이 없어요`
+          : "이 역 근처엔 아직 매물이 없어요";
+      }
+    }
+
     if (ZC_MAP_SELECTED && !items.some(it => it.displayRank === ZC_MAP_SELECTED)) {
       ZC_MAP_SELECTED = null;
       renderMapPreview(null);
@@ -3908,10 +4156,13 @@
 
     const cnt = document.getElementById("map-count");
     if (cnt) {
-      const filterLabel = state.loanFilter === "all"
-        ? "관악구·서울 일대"
+      const loanLabel = state.loanFilter === "all"
+        ? ""
         : ((LOAN_TAG_META[state.loanFilter] || {}).label || "선택한 조건");
-      cnt.innerHTML = `매물 <b>${items.length}</b> · 계약완료 ${CLOSED_DEALS.length} · ${escapeHTML(filterLabel)}`;
+      const parts = [`매물 <b>${items.length}</b>`, `계약완료 ${closedMapItems().length}`];
+      if (state.stationFilter !== "all") parts.push(escapeHTML(stationFilterShort()));
+      if (loanLabel) parts.push(escapeHTML(loanLabel));
+      cnt.innerHTML = parts.join(" · ");
     }
 
     if (fit) {
@@ -4439,6 +4690,11 @@
   renderBudgetPreview();
   document.querySelectorAll("#loan-filter .filter-chip").forEach(b => {
     b.classList.toggle("active", b.dataset.filter === state.loanFilter);
+  });
+  document.querySelectorAll("#map-station-filter .map-pill").forEach(b => {
+    const on = b.dataset.station === state.stationFilter;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
   });
   updateOfflineBanner();
   window.addEventListener("offline", () => {
