@@ -1257,8 +1257,16 @@
       min-height: calc(100vh - 210px);
     }
     .hero[hidden] { display: none; }
-    .hero-art { width: min(272px, 70vw); margin: 0 0 30px; }
+    .hero-art { position: relative; width: min(272px, 70vw); margin: 0 0 30px; overflow: hidden; border-radius: 58px; animation: zcFloat 4.2s ease-in-out infinite; }
     .hero-art svg { display: block; width: 100%; height: auto; }
+    .hero-art::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: zcTileShimmer 4.5s ease-in-out infinite;
+    }
+    .zc-spark { transform-box: fill-box; transform-origin: center; animation: zcTwinkle 2.4s ease-in-out infinite; }
+    .zc-spark-2 { animation-delay: 1.2s; }
     .hero-slogan {
       margin: 0 0 34px;
       font-size: 29px;
@@ -1266,17 +1274,23 @@
       letter-spacing: -0.055em;
       line-height: 1.34;
       color: var(--ink);
+      animation: zcFadeUp .55s cubic-bezier(.22,1,.36,1) both;
     }
     .hero-em {
-      /* 형광펜: 차콜 글씨 + 골드 옐로우 밑칠 */
+      /* 형광펜: 차콜 글씨 + 골드 옐로우 밑칠 스윕 */
       color: var(--deep);
       background-image: linear-gradient(180deg, transparent 56%, var(--accent) 56%, var(--accent) 93%, transparent 93%);
       background-repeat: no-repeat;
+      background-size: 0% 100%;
       padding: 0 3px;
       margin: 0 -1px;
       border-radius: 4px;
+      animation: zcHighlightSweep .75s cubic-bezier(.22,1,.36,1) .35s forwards;
     }
+    .hero-sub-anim { animation: zcFadeUp .55s cubic-bezier(.22,1,.36,1) .18s both; }
     .hero-cta {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2614,6 +2628,20 @@
     .faq-list:has(.faq-item.open) .faq-item:not(.open) { opacity: .56; }
     @media (hover: hover) {
       #top3-list:has(.pick-card:hover) .pick-card:not(:hover) { opacity: .76; }
+    @keyframes zcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes zcTileShimmer { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    @keyframes zcTwinkle { 0%, 100% { opacity: .45; transform: scale(.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.18) rotate(15deg); } }
+    @keyframes zcFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes zcHighlightSweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+    .hero-cta::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%);
+      transform: translateX(-130%);
+      animation: zcTileShimmer 3.8s ease-in-out 1.2s infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-art, .hero-art::after, .zc-spark, .hero-slogan, .hero-sub-anim, .hero-cta::after { animation: none !important; }
+      .hero-em { animation: none !important; background-size: 100% 100%; }
     }
   </style>
 </head>
@@ -2629,7 +2657,7 @@
         <span class="brand-en">ZIPCUT</span>
       </span>
     </button>
-    <span class="header-tag">관악 2030 · 전세 검증</span>
+    <span class="header-tag">서울 전월세 · 126% 검증</span>
   </header>
 
   <div class="offline-banner" id="offline-banner" role="status" hidden>
@@ -2679,12 +2707,13 @@
           </g>
 
           <!-- 포인트 스파크 -->
-          <path d="M232 52l3.2 7.4 7.4 3.2-7.4 3.2-3.2 7.4-3.2-7.4-7.4-3.2 7.4-3.2z" fill="#FFFFFF" opacity="0.85"></path>
-          <circle cx="54" cy="74" r="4" fill="#18181B" opacity="0.22"></circle>
+          <path class="zc-spark" d="M232 52l3.2 7.4 7.4 3.2-7.4 3.2-3.2 7.4-3.2-7.4-7.4-3.2 7.4-3.2z" fill="#FFFFFF" opacity="0.92"></path>
+          <path class="zc-spark zc-spark-2" d="M54 68l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z" fill="#FFFFFF" opacity="0.78"></path>
+          <circle cx="54" cy="74" r="2.5" fill="#18181B" opacity="0.16"></circle>
         </svg>
       </div>
       <h1 class="hero-slogan">내 예산에 딱 맞는<br /><span class="hero-em">안전한 집</span>만, 30초 컷!</h1>
-      <p style="margin:-14px 0 22px;font-size:14px;color:var(--ink-2);font-weight:500;">월세 대신 <b style="color:var(--ink);">안전한 저금리 대출</b>로 매달 현금을 남겨요</p>
+      <p class="hero-sub-anim" style="margin:-14px 0 22px;font-size:14px;color:var(--ink-2);font-weight:500;">월세 대신 <b style="color:var(--ink);">안전한 저금리 대출</b>로 매달 현금을 남겨요</p>
       <button class="hero-cta" type="button" onclick="startQuiz()">
         내 조건으로 안전한 집 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M13 6l6 6-6 6"></path></svg>
@@ -4396,6 +4425,7 @@
     { keys: ["서울대벤처타운"], lat: 37.4720, lng: 126.9339, q: "서울대벤처타운역" },
     { keys: ["광흥창", "신수동"], lat: 37.54745, lng: 126.93199, q: "광흥창역" },
     { keys: ["공덕", "신공덕", "도화"], lat: 37.54322, lng: 126.95158, q: "공덕역" },
+    { keys: ["효창공원", "용문동"], lat: 37.53924, lng: 126.96134, q: "효창공원앞역" },
     { keys: ["마포역", "마포"], lat: 37.53960, lng: 126.94590, q: "마포역" },
     { keys: ["대흥"], lat: 37.54771, lng: 126.94246, q: "대흥역" },
     { keys: ["애오개"], lat: 37.55370, lng: 126.95680, q: "애오개역" },
