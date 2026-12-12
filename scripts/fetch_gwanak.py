@@ -3,7 +3,7 @@
 
 수집 항목
   1) 국토교통부 연립다세대 전월세 실거래가 (관악구 11620, 최근 2개월)
-     → 보증금 3억 이하 · 월세 50만 원 이하 매물 최대 20건
+     → 보증금 3억 이하 · 월세 50만 원 이하 매물 최대 100건
   2) 국토교통부 건축HUB 건축물대장 표제부 (봉천동 32-12 등 샘플)
      → 위반건축물 여부(vltnBldYn), 주용도(mainPurpsCdNm), 사용승인일(useAprDay)
   3) 카카오 로컬 API (역세권) — 위 1)의 매물마다
@@ -41,7 +41,7 @@ DEAL_MONTHS = ["202612", "202611"]  # 최신월 → 이전월 순
 
 MAX_DEPOSIT = 30_000  # 만원 (3억 원)
 MAX_MONTHLY_RENT = 50  # 만원
-MAX_TRADES = 20
+MAX_TRADES = 100
 ROWS_PER_PAGE = 100
 MAX_PAGES = 3
 
@@ -554,7 +554,7 @@ def fetch_rent() -> dict:
                 )
                 month_stat["collected"] += 1
 
-            # 20건이 찼어도 첫 페이지는 모두 조회해 월별 전체 건수를 남긴다.
+            # 100건이 찼어도 첫 페이지는 모두 조회해 월별 전체 건수를 남긴다.
             if len(collected) >= MAX_TRADES:
                 break
             if month_stat["scanned"] >= month_stat["total_count"] or not items:
@@ -563,7 +563,7 @@ def fetch_rent() -> dict:
         log(
             f"[rent:{month}] 조회 {month_stat['scanned']}건 / 전체 {month_stat['total_count']}건 "
             f"/ 조건 통과 후 수집 {month_stat['collected']}건"
-            + (" (상한 20건 도달 후 통계만 수집)" if month_stat["collected"] and len(collected) >= MAX_TRADES else "")
+            + (" (상한 100건 도달 후 통계만 수집)" if month_stat["collected"] and len(collected) >= MAX_TRADES else "")
         )
 
     collected.sort(key=lambda x: (x["monthly_rent_manwon"], x["deposit_manwon"]))
