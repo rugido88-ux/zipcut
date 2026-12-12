@@ -4176,8 +4176,18 @@
         focusGwanak();
       } else if (wide) {
         focusGwanak();
+      } else if (items.length === 1) {
+        /* 핀이 하나뿐이면 setBounds가 골목길까지 확대돼 버려서 동네 보기로 고정 */
+        const p = positions.get(items[0].displayRank);
+        try {
+          ZC_MAP.setLevel(6);
+          if (p) ZC_MAP.setCenter(new window.kakao.maps.LatLng(p.lat, p.lng));
+        } catch (e) { focusGwanak(); }
       } else {
-        try { ZC_MAP.setBounds(bounds, 96, 64, 106, 64); } catch (e) { focusGwanak(); }
+        try {
+          ZC_MAP.setBounds(bounds, 96, 64, 106, 64);
+          if (ZC_MAP.getLevel() < 4) ZC_MAP.setLevel(5);
+        } catch (e) { focusGwanak(); }
       }
       ZC_MAP_FIT_ALL = false;
       const fitBtn = document.getElementById("map-fit-btn");
