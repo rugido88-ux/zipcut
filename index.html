@@ -421,6 +421,14 @@
     }
 
     /* ── Chips ─────────────────────────────────────────────────── */
+    .chip-group-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-3);
+      letter-spacing: -0.01em;
+      margin: 4px 0 8px;
+    }
+    .chip-group-label + .chips-wrap { margin-bottom: 18px; }
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 
     .chip-toggle {
@@ -2544,39 +2552,57 @@
       <!-- Step 2 · 집 조건 -->
       <div id="quiz-step-2" style="display:none;">
         <h1 class="q-title">어떤 집이 좋아요?</h1>
-        <div class="chips-wrap" id="must-chips">
-          <button class="chip-toggle active" type="button" data-tag="15room">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            1.5룸 이상
-          </button>
-          <button class="chip-toggle active" type="button" data-tag="nobase">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            반지하·옥탑 제외
-          </button>
-          <button class="chip-toggle" type="button" data-tag="new">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            신축급
-          </button>
-          <button class="chip-toggle" type="button" data-tag="parking">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            주차 가능
-          </button>
-          <button class="chip-toggle" type="button" data-tag="r:서울대입구">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            서울대입구
-          </button>
-          <button class="chip-toggle" type="button" data-tag="r:봉천">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            봉천
-          </button>
-          <button class="chip-toggle" type="button" data-tag="r:신림">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            신림
-          </button>
-          <button class="chip-toggle" type="button" data-tag="r:낙성대">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            낙성대
-          </button>
+        <div id="must-chips">
+          <div class="chip-group-label">집 조건</div>
+          <div class="chips-wrap">
+            <button class="chip-toggle active" type="button" data-tag="walk10">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              역 도보 10분 이내
+            </button>
+            <button class="chip-toggle active" type="button" data-tag="nobase">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              2층 이상
+            </button>
+            <button class="chip-toggle" type="button" data-tag="elev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              엘리베이터
+            </button>
+            <button class="chip-toggle active" type="button" data-tag="15room">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              1.5룸 이상
+            </button>
+            <button class="chip-toggle" type="button" data-tag="new">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              신축급
+            </button>
+            <button class="chip-toggle" type="button" data-tag="parking">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              주차 가능
+            </button>
+            <button class="chip-toggle" type="button" data-tag="pet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              반려동물 가능
+            </button>
+          </div>
+          <div class="chip-group-label">원하는 역</div>
+          <div class="chips-wrap">
+            <button class="chip-toggle" type="button" data-tag="r:서울대입구">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              서울대입구
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:봉천">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              봉천
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:신림">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              신림
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:낙성대">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              낙성대
+            </button>
+          </div>
         </div>
         <p class="hint-line">안 골라도 괜찮아요</p>
         <div class="btn-row">
@@ -3716,10 +3742,15 @@
     let fit = 0;
     if (needCash <= state.cash) fit += 8;
     if (cost <= state.budget) fit += 7;
-    let pref = 7;
-    if (tags.includes("parking") && !item.parking.includes("확인 필요")) pref += 4;
-    if (tags.includes("15room") && /1\.5룸|방2|투룸|2룸/.test(item.title + item.spec)) pref += 4;
+    let pref = 6;
+    const textAll = `${item.title || ""} ${item.spec || ""} ${item.memo || ""}`;
+    if (tags.includes("walk10") && /도보\s*([1-9]|10)분/.test(textAll)) pref += 3;
+    if (tags.includes("nobase") && !/반지하|옥탑|지하|1층/.test(textAll)) pref += 2;
+    if (tags.includes("elev") && /엘리베이터|승강기|오피스텔|[4-9]층|1\d층/.test(textAll)) pref += 2;
+    if (tags.includes("parking") && !item.parking.includes("확인 필요")) pref += 3;
+    if (tags.includes("15room") && /1\.5룸|방2|투룸|2룸/.test(textAll)) pref += 3;
     if (tags.includes("new") && /2018|2019|202\d/.test(item.spec)) pref += 2;
+    if (tags.includes("pet") && /반려|애완/.test(textAll)) pref += 2;
     const customScore = Math.min(30, fit + pref);
 
     return { baseScore, customScore, totalScore: baseScore + customScore };
