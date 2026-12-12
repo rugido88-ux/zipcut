@@ -3152,10 +3152,14 @@
       if (!match) throw new Error("sheet parse");
       const json = JSON.parse(match[1]);
       const rows = (json.table && json.table.rows) || [];
+      const sheetClosed = [];
       const parsed = rows.map(r => {
         const c = r.c || [];
         const val = i => (c[i] && c[i].v !== null && c[i].v !== undefined ? c[i].v : "");
-        return {
+        const statusRaw = String(val(9)).trim();
+        const isClosed = statusRaw === "계약완료";
+        const isActive = !isClosed && statusRaw.toUpperCase() !== "FALSE";
+        const item = {
           rank: Number(val(0)),
           badge: String(val(1)),
           title: String(val(2)),
@@ -3165,13 +3169,32 @@
           maint: Number(val(6)),
           gongsi: String(val(7)),
           parking: String(val(8)),
-          active: String(val(9)).toUpperCase() !== "FALSE",
+          active: isActive,
+          closed: isClosed,
           photoUrl: String(val(10)).trim(),
           agentPhone: String(val(11)).trim()
         };
+        if (isClosed && item.title) {
+          sheetClosed.push({
+            umd_nm: item.title,
+            jibun: "",
+            deposit_manwon: item.deposit,
+            monthly_rent_manwon: item.rent,
+            exclu_use_ar_m2: "",
+            floorLabel: item.spec ? item.spec.split("·")[0].trim() : "",
+            build_year: "",
+            deal_date: "최근 계약완료",
+            nearest_station: { label: item.title }
+          });
+        }
+        return item;
       }).filter(item => item.rank > 0 && item.title && item.active)
         .sort((a, b) => a.rank - b.rank);
       if (parsed.length > 0) TOP3_DATA = parsed;
+      if (sheetClosed.length > 0) {
+        CLOSED_DEALS = sheetClosed.concat(CLOSED_DEALS.filter(d => d.deal_date !== "최근 계약완료"));
+        renderClosedDeals();
+      }
       DATA_STATE.sheet = "ok";
       renderTop3();
       renderDataNotice();
