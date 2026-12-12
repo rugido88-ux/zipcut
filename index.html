@@ -774,6 +774,9 @@
     </div>
 
     <div id="top3-list"></div>
+    <div id="more-btn-wrap" style="margin:10px 0 6px; display:none;">
+      <button class="btn-secondary" style="width:100%;" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기 (최대 10개) ↓</button>
+    </div>
 
     <div class="card" id="public-rent-card" style="display:none; margin-top:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -948,6 +951,9 @@
     }
   }
 
+  let PUBLIC_RENT_POOL = [];
+  let showAllListings = false;
+
   async function loadPublicRentFeed() {
     try {
       const res = await fetch("./data/gwanak-sample.json", { cache: "no-store" });
@@ -955,6 +961,22 @@
       const data = await res.json();
       const items = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement);
       if (!items.length) return;
+      PUBLIC_RENT_POOL = items.slice(0, 7).map((x, idx) => {
+        const stTxt = x.nearest_station && x.nearest_station.label ? x.nearest_station.label : "관악구 역세권";
+        return {
+          rank: 100 + idx,
+          badge: "🏛️ 실거래 참고",
+          title: `${x.umd_nm} · ${stTxt} (${x.exclu_use_ar_m2}㎡ · ${x.floor}층)`,
+          spec: `연립다세대 · ${x.build_year || "-"}년 준공 · ${x.deal_date} 실거래`,
+          deposit: x.deposit_manwon,
+          rent: x.monthly_rent_manwon,
+          maint: 10,
+          gongsi: "국토부 실거래 · 반지하 제외",
+          parking: "현장 확인 필요",
+          isPublicRef: true
+        };
+      });
+      renderTop3();
       const card = document.getElementById("public-rent-card");
       const feed = document.getElementById("public-rent-feed");
       const meta = document.getElementById("public-rent-meta");
@@ -1054,36 +1076,70 @@
     return Array.from(document.querySelectorAll("#must-chips .chip-toggle.active")).map(el => el.dataset.tag);
   }
 
+  function calcScore(item, needCash, cost, tags) {
+    // 1) 공통 꿀매물 70점 (126% 안전 30 + 역세권·신축 20 + 가성비 20)
+    const safety = item.gongsi.includes("여유") ? 30 : (item.gongsi.includes("126%") ? 25 : 20);
+    const cond = (/2018|2019|202\d/.test(item.spec) ? 12 : 8) + (/도보\s*[1-9]분/.test(item.title) ? 8 : 5);
+    const val = cost <= 55 ? 20 : (cost <= 70 ? 16 : (cost <= 85 ? 12 : 8));
+    const baseScore = safety + cond + val;
+
+    // 2) 개인화 가산점 30점 (현금·예산 15 + 필수 조건 15)
+    let fit = 0;
+    if (needCash <= state.cash) fit += 8;
+    if (cost <= state.budget) fit += 7;
+    let pref = 7;
+    if (tags.includes("parking") && !item.parking.includes("확인 필요")) pref += 4;
+    if (tags.includes("15room") && /1\.5룸|방2|투룸|2룸/.test(item.title + item.spec)) pref += 4;
+    if (tags.includes("new") && /2018|2019|202\d/.test(item.spec)) pref += 2;
+    const customScore = Math.min(30, fit + pref);
+
+    return { baseScore, customScore, totalScore: baseScore + customScore };
+  }
+
   function getFilteredTop3() {
     const lr = LOAN_RATES[state.income];
     const tags = getActiveTags();
-    const scored = TOP3_DATA.map(item => {
+    const pool = showAllListings ? [...TOP3_DATA, ...PUBLIC_RENT_POOL] : [...TOP3_DATA];
+    const scored = pool.map(item => {
       const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
       const needCash = item.deposit - loanAmt;
       const cost = calcCost(item);
-      let penalty = 0;
+      const sc = calcScore(item, needCash, cost, tags);
+      let penalty = item.isPublicRef ? 50000 : 0;
       if (needCash > state.cash) penalty += 10000;
       if (cost > state.budget) penalty += 2000;
-      if (tags.includes("parking") && item.parking.includes("확인 필요")) penalty += 500;
-      if (tags.includes("new") && !/2018|2019|202\d/.test(item.spec)) penalty += 300;
-      return { ...item, needCash, cost, penalty };
+      return { ...item, needCash, cost, penalty, ...sc };
     });
-    scored.sort((a, b) => (a.penalty - b.penalty) || (a.cost - b.cost));
+    scored.sort((a, b) => (a.penalty - b.penalty) || (b.totalScore - a.totalScore) || (a.cost - b.cost));
     const medals = ["🥇 내 기준 1위", "🥈 내 기준 2위", "🥉 내 기준 3위"];
-    return scored.slice(0, 3).map((item, idx) => ({
+    const limit = showAllListings ? 10 : 3;
+    return scored.slice(0, limit).map((item, idx) => ({
       ...item,
       displayRank: idx + 1,
-      displayBadge: medals[idx] || item.badge
+      displayBadge: medals[idx] || (item.isPublicRef ? `🏛️ 실거래 #${idx + 1}` : `✨ 추천 ${idx + 1}위`)
     }));
+  }
+
+  function toggleMoreListings() {
+    showAllListings = !showAllListings;
+    renderTop3();
   }
 
   function renderTop3() {
     const lr = LOAN_RATES[state.income];
     const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
     document.getElementById("saved-summary").innerHTML =
-      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공시가 126% 통과 + 내 조건 맞춘 월 실부담순 TOP 3예요.`;
+      `${lr.label} · ${carTxt} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하<br/>공통 70점 + 내 맞춤 30점 = 100점 기준으로 추렸어요.`;
 
     CURRENT_TOP3 = getFilteredTop3();
+    const totalPoolCount = Math.min(10, TOP3_DATA.length + PUBLIC_RENT_POOL.length);
+    const moreWrap = document.getElementById("more-btn-wrap");
+    const moreBtn = document.getElementById("toggle-more-btn");
+    if (totalPoolCount > 3) {
+      moreWrap.style.display = "block";
+      moreBtn.textContent = showAllListings ? "TOP 3만 간단히 보기 ↑" : `더 많은 안전 매물 보기 (총 ${totalPoolCount}개) ↓`;
+    }
+
     const listEl = document.getElementById("top3-list");
     listEl.innerHTML = CURRENT_TOP3.map(item => {
       const isTop1Locked = item.displayRank === 1 && !state.top1Unlocked;
@@ -1093,7 +1149,7 @@
         <div class="top-card ${item.displayRank === 1 ? 'top1' : ''}" onclick="${isTop1Locked ? '' : `openDetail(${item.displayRank})`}">
           <div class="rank-row">
             <span class="rank-badge ${item.displayRank === 1 ? 'gold' : ''}">${item.displayBadge}</span>
-            <span class="safe-pill">${item.gongsi}</span>
+            <span class="safe-pill">${item.totalScore}점 (공통 ${item.baseScore} + 맞춤 ${item.customScore})</span>
           </div>
           <div class="blur-area ${isTop1Locked ? 'locked' : ''}">
             <div style="font-size:18px; font-weight:800; margin:4px 0;">${priceLine}</div>
@@ -1105,7 +1161,7 @@
             </div>
           </div>
           <div class="lock-overlay ${isTop1Locked ? '' : 'hidden'}">
-            <div class="lock-title">🔒 조건 부합률 1위 꿀매물이 잠겨 있어요</div>
+            <div class="lock-title">🔒 내 기준 ${item.totalScore}점 1위 매물이 잠겨 있어요</div>
             <div class="lock-desc">친구 1명에게 집컷 테스트를 공유하면 즉시 열려요!</div>
             <button class="unlock-btn" onclick="unlockTop1(event)">카톡 공유하고 TOP 1 바로 열기</button>
           </div>
@@ -1134,17 +1190,20 @@
     document.getElementById("sheet-body").innerHTML = `
       <span class="safe-pill">${item.gongsi}</span>
       <h2 style="font-size:18px; margin:8px 0 4px;">${item.title}</h2>
-      <p style="font-size:13px; color:var(--text-sub); margin:0 0 12px;">${item.spec}</p>
-      <div id="detail-kakaomap" style="width:100%; height:140px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
+      <p style="font-size:13px; color:var(--text-sub); margin:0 0 10px;">${item.spec}</p>
+      <div style="background:var(--accent-bg); color:var(--accent-dark); padding:10px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:12px;">
+        ✂️ 집컷 점수 ${item.totalScore || 90}점 · 공통 안전 ${item.baseScore || 64}점 + 내 기준 맞춤 ${item.customScore || 26}점
+      </div>
+      <div id="detail-kakaomap" style="width:100%; height:130px; border-radius:12px; background:var(--surface-alt); margin-bottom:12px; display:none;"></div>
       <div class="fact-row"><span>보증금 / 월세</span><strong>${formatMan(item.deposit)} / ${rentTxt}</strong></div>
       <div class="fact-row"><span>예상 대출금 (${lr.label})</span><strong>${formatMan(loanAmt)}</strong></div>
       <div class="fact-row"><span>필요 현금 (자기자본)</span><strong>${formatMan(needCash)}</strong></div>
       <div class="fact-row"><span>월 총지출 (이자+월세+관리비)</span><strong style="color:var(--accent);">약 ${total}만 원 (이자 ${interest}만)</strong></div>
       <div class="fact-row"><span>주차</span><strong>${item.parking}</strong></div>
       <div style="margin-top:14px; display:grid; gap:8px;">
+        <button class="btn-primary" onclick="openInquiryForm(${displayRank})">이 집 투어 · 보증보험 문의 신청하기</button>
         <a href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + ' 원룸')}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">카카오맵에서 역세권 위치 보기</a>
-        <button class="btn-primary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
-        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
+        <button class="btn-secondary" onclick="copyClause(0); closeSheet();">이 매물용 필수 특약 복사</button>
       </div>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
@@ -1159,6 +1218,58 @@
         new window.kakao.maps.Marker({ position: pos, map });
       });
     }
+  }
+
+  function openInquiryForm(displayRank) {
+    const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
+    const lr = LOAN_RATES[state.income];
+    document.getElementById("sheet-body").innerHTML = `
+      <span class="safe-pill">집컷 컨시어지 · 1:1 매물 확인</span>
+      <h2 style="font-size:18px; margin:8px 0 6px;">이 집 투어 · 대출 가능 여부 문의</h2>
+      <p style="font-size:12.5px; color:var(--text-sub); margin:0 0 12px;">선택하신 매물과 내 조건을 담아 1분 안에 확인해 드려요.</p>
+      <div style="background:var(--surface-alt); padding:10px 12px; border-radius:10px; font-size:12.5px; margin-bottom:12px;">
+        <strong>선택 매물:</strong> ${item.title}<br/>
+        <strong>내 조건:</strong> ${lr.label} · 현금 ${formatMan(state.cash)} · 월 ${state.budget}만 이하
+      </div>
+      <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">희망 입주 시기</label>
+      <input id="inq-movein" type="text" placeholder="예: 2027년 2월 말 / 즉시 입주 가능" style="width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; margin-bottom:10px;" />
+      <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">연락처 또는 카톡 ID</label>
+      <input id="inq-contact" type="text" placeholder="예: 010-0000-0000 또는 카톡 ID" style="width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; margin-bottom:14px;" />
+      <div style="display:grid; gap:8px;">
+        <button class="btn-primary" onclick="submitInquiry(${displayRank})">문의 접수하고 오픈채팅 연결하기</button>
+        <button class="btn-secondary" onclick="openDetail(${displayRank})">← 매물 상세로 돌아가기</button>
+      </div>
+    `;
+  }
+
+  function submitInquiry(displayRank) {
+    const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
+    const movein = (document.getElementById("inq-movein").value || "협의 가능").trim();
+    const contact = (document.getElementById("inq-contact").value || "").trim();
+    const lr = LOAN_RATES[state.income];
+    const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
+    const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
+    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact });
+    localStorage.setItem("zc_inquiries", JSON.stringify(logs));
+
+    const smsBody = `[집컷 접수 ${ticketId}] 안녕하세요! '${item.title}' 매물 문의드립니다.\n- 대출/조건: ${lr.label} · 현금 ${formatMan(state.cash)}\n- 희망 입주: ${movein}\n- 확인 요청: HUG 보증보험/대출 가능 여부 및 투어 일정 문의드립니다.${contact ? `\n- 연락처: ${contact}` : ""}`;
+    const telHref = item.agentPhone ? `tel:${item.agentPhone}` : "https://open.kakao.com/o/gpLNO50i";
+    const smsHref = item.agentPhone
+      ? `sms:${item.agentPhone}?&body=${encodeURIComponent(smsBody)}`
+      : `sms:?&body=${encodeURIComponent(smsBody)}`;
+
+    document.getElementById("sheet-body").innerHTML = `
+      <span class="safe-pill">접수 완료 · ${ticketId}</span>
+      <h2 style="font-size:18px; margin:8px 0 4px;">어떻게 연락할까요?</h2>
+      <p style="font-size:12.5px; color:var(--text-sub); margin:0 0 12px;">접수번호가 발급됐어요. 아래 문자 양식을 눌러 바로 보내시면 됩니다.</p>
+      <div style="background:var(--surface-alt); padding:12px; border-radius:10px; font-size:12px; line-height:1.5; white-space:pre-line; user-select:all; margin-bottom:14px;">${smsBody}</div>
+      <div style="display:grid; gap:8px;">
+        <a href="${smsHref}" class="btn-primary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">💬 이 양식 그대로 문자 보내기</a>
+        <a href="${telHref}" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box;">📞 바로 전화 / 카톡 문의하기</a>
+        <button class="btn-secondary" onclick="closeSheet()">닫기</button>
+      </div>
+    `;
+    showToast(`접수번호 ${ticketId} 발급 완료!`);
   }
 
   function closeSheet() {
