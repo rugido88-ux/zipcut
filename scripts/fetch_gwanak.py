@@ -245,16 +245,22 @@ def kakao_call(url: str, params: dict, label: str) -> tuple[int, dict]:
 
 
 def kakao_error_text(status: int, payload: dict) -> str:
+    detail = ", ".join(
+        str(part)
+        for part in (payload.get("errorType"), payload.get("message") or payload.get("msg"))
+        if part
+    ) if isinstance(payload, dict) else ""
     if status == 401:
-        return "카카오 인증 실패(401) — KAKAO_REST_API_KEY 값을 확인하세요"
-    if status == 403:
-        return "카카오 호출 거부(403) — 키의 사용 설정·쿼터를 확인하세요"
-    if status == 429:
-        return "카카오 호출 한도 초과(429)"
-    if status == 0:
+        base = "카카오 인증 실패(401) — KAKAO_REST_API_KEY 값·종류(REST API 키)를 확인하세요"
+    elif status == 403:
+        base = "카카오 호출 거부(403) — 앱의 카카오맵(로컬) 사용 설정·쿼터를 확인하세요"
+    elif status == 429:
+        base = "카카오 호출 한도 초과(429)"
+    elif status == 0:
         return f"카카오 연결 실패: {payload.get('error') or '네트워크 오류'}"
-    message = payload.get("message") if isinstance(payload, dict) else ""
-    return f"카카오 오류(status={status}{', ' + str(message) if message else ''})"
+    else:
+        base = f"카카오 오류(status={status})"
+    return f"{base}: {detail}" if detail else base
 
 
 def kakao_geocode(address: str) -> dict:
