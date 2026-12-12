@@ -3160,23 +3160,23 @@
       <h2 class="story-title">자주 묻는 질문<br />핵심만 3줄 정리</h2>
       <p class="story-line">어려운 부동산 용어, 궁금한 것만 눌러보세요.</p>
       <div class="faq-list">
-        <details class="faq-item">
+        <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 1 })">
           <summary>보증보험이랑 전세대출은 다른 건가요?</summary>
           <p>네! <b>전세대출</b>은 집주인에게 줄 돈을 은행에서 빌리는 거고, <b>보증보험(HUG·HF)</b>은 계약이 끝났을 때 집주인이 보증금을 안 돌려주면 보증기관이 대신 갚아주는 안전장치예요.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 2 })">
           <summary>HF 버팀목 vs 카뱅·토스, 뭐가 다른가요?</summary>
           <p><b>HF 버팀목</b>은 나라가 이자를 연 1~2%대로 깎아주는 대신 소득·자산 기준이 있어요. <b>카뱅·토스 청년 전세대출</b>은 무직·프리랜서·대학생도 앱으로 비대면 심사가 가능해 훨씬 문턱이 낮아요.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 3 })">
           <summary>왜 하필 '공시가 126%'인가요? 계속 그대로인가요?</summary>
           <p>2023년 5월 전세사기 예방을 위해 HUG가 <b>공시가격 140% × 전세가율 90% = 126%</b>로 기준을 강화했어요. 법률이 아니라 보증기관 규정이라 정책이나 매년 4월 새 공시가격에 따라 바뀔 수 있어요.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 4 })">
           <summary>무직자·대학생·프리랜서도 대출이 되나요?</summary>
           <p>네, 만 19~34세 무주택자라면 소득이 없어도 <b>카카오뱅크·토스뱅크 청년 전월세보증금 대출</b>(HF 보증)으로 한도를 조회해 볼 수 있어요.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 5 })">
           <summary>매물 안전 여부는 어떻게 검증하나요?</summary>
           <p>공시가격·선순위 채권·위반건축물 여부를 기본 체크리스트로 거르고, 실제 매물과 권리 기준 검토에는 공인중개사 실무 자문·검수가 함께 들어갑니다.</p>
         </details>
@@ -3962,6 +3962,11 @@
       must_have: getActiveTags().join(",")
     });
     renderTop3();
+    trackZipCut("public_impact_diagnostic", {
+      safe_listings_count: Array.isArray(CURRENT_TOP3) ? CURRENT_TOP3.length : 0,
+      loan_label: (getEffectiveLoan() && getEffectiveLoan().label) || "",
+      guarantee_filter_on: !!state.guaranteeOnly
+    });
     showSearchLoading(() => {
       switchTab("tab-top3");
       showToast("기준 저장 완료 · 매달 나가는 돈까지 계산했어요");
