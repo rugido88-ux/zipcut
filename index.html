@@ -3312,12 +3312,6 @@
     return MAP_ANCHORS[0];
   }
 
-  /* 상세 시트 지도용 좌표 */
-  function guessCoords(title) {
-    const a = listingAnchor(title);
-    return { lat: a.lat, lng: a.lng, q: a.q };
-  }
-
   /* 같은 동/역 매물은 그 지점 둘레에 부채살처럼 펼쳐 핀이 겹치지 않게 합니다
      (순번·지역만으로 정해지는 결정적 배치) */
   function layoutPins(items) {
