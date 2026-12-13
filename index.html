@@ -57,6 +57,12 @@
       --amber: #B45309;
       --amber-soft: #FEF3C7;
 
+      /* 지형(평지/언덕) 배지 */
+      --flat: #0E7C4A;
+      --flat-soft: #E6F5EC;
+      --hill: #9A3412;
+      --hill-soft: #FDEBE2;
+
       --shadow-card: 0 1px 2px rgba(17, 24, 39, .04), 0 14px 32px -22px rgba(17, 24, 39, .30);
       --shadow-pop: 0 2px 6px rgba(17, 24, 39, .06), 0 24px 60px -24px rgba(17, 24, 39, .35);
       --shadow-accent: 0 10px 24px -12px rgba(24, 24, 27, .50);
@@ -100,6 +106,11 @@
 
         --amber: #FBBF24;
         --amber-soft: rgba(251, 191, 36, 0.16);
+
+        --flat: #4ADE9B;
+        --flat-soft: rgba(52, 211, 153, 0.16);
+        --hill: #FDBA74;
+        --hill-soft: rgba(251, 146, 60, 0.16);
 
         --shadow-card: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 32px -22px rgba(0, 0, 0, .8);
         --shadow-pop: 0 2px 8px rgba(0, 0, 0, .6), 0 24px 60px -24px rgba(0, 0, 0, .9);
@@ -584,6 +595,12 @@
     .chip.safe { background: var(--accent-soft); color: var(--accent-ink); }
     .chip.warn { background: var(--amber-soft); color: var(--amber); }
     .chip.muted { background: var(--surface-2); color: var(--ink-3); }
+    /* 역 대비 고도차로 매긴 지형 배지 */
+    .chip.terrain { padding: 5px 9px; }
+    .chip.terrain .t-ico { font-size: 10px; line-height: 1; }
+    .chip.terrain.flat { background: var(--flat-soft); color: var(--flat); }
+    .chip.terrain.slope { background: var(--amber-soft); color: var(--amber); }
+    .chip.terrain.hill { background: var(--hill-soft); color: var(--hill); }
 
     /* ── Buttons ───────────────────────────────────────────────── */
     .btn-row { display: flex; gap: 10px; }
@@ -4037,6 +4054,7 @@
           photoUrl: String(val(10)).trim(),
           agentPhone: String(val(11)).trim(),
           articleId: String(val(13) || "").trim(),
+          terrain: String(val(14) || "").trim(),
           customCoords
         };
         if (isClosed && item.title) {
@@ -5058,6 +5076,22 @@
     return `<div class="saving-badge plus">가용 월 현금 ${budget}만보다 · ${-diff}만 초과</div>`;
   }
 
+  /* 지형 배지 — 시트 O열(terrain) 값. 역 대비 고도차로 매긴 분류예요. */
+  function terrainMeta(terrain) {
+    const s = String(terrain || "").trim();
+    if (!s) return null;
+    if (s.indexOf("언덕길") !== -1) return { key: "hill", ico: "⛰️", label: "언덕길", tip: "역에서 집까지 고도차 15m 초과" };
+    if (s.indexOf("완만") !== -1) return { key: "slope", ico: "🟡", label: "완만한 언덕", tip: "역에서 집까지 고도차 5~15m" };
+    if (s.indexOf("평지") !== -1) return { key: "flat", ico: "🟢", label: "완전 평지", tip: "역에서 집까지 고도차 5m 이내" };
+    return { key: "slope", ico: "🟡", label: s, tip: "역에서 집까지 지형" };
+  }
+
+  function terrainChipHTML(item) {
+    const m = terrainMeta(item && item.terrain);
+    if (!m) return "";
+    return `<span class="chip terrain ${m.key}" title="${escapeHTML(m.tip)}" aria-label="${escapeHTML(m.tip)}"><span class="t-ico" aria-hidden="true">${m.ico}</span>${escapeHTML(m.label)}</span>`;
+  }
+
   /* 안전 칩은 딱 두 개만 */
   function safeChipsHTML(item) {
     const chips = [];
@@ -5158,7 +5192,7 @@
             ${savingsBadgeHTML(item)}
             <h2 class="l-title one-line">${escapeHTML(cleanText(item.title))}</h2>
             ${specGrid4HTML(item)}
-            <div class="l-chips">${safeChipsHTML(item)}<button class="cmp-add-chip${inCart ? " is-in" : ""}" type="button" data-cart-key="${escapeHTML(lk)}" aria-pressed="${inCart ? "true" : "false"}" onclick="event.stopPropagation(); toggleCartFromButton(this)">${inCart ? "✓ 비교함에 담김" : "＋ 비교함 담기"}</button></div>
+            <div class="l-chips">${terrainChipHTML(item)}${safeChipsHTML(item)}<button class="cmp-add-chip${inCart ? " is-in" : ""}" type="button" data-cart-key="${escapeHTML(lk)}" aria-pressed="${inCart ? "true" : "false"}" onclick="event.stopPropagation(); toggleCartFromButton(this)">${inCart ? "✓ 비교함에 담김" : "＋ 비교함 담기"}</button></div>
             <div class="l-foot">
               <div>
                 <span class="l-foot-label">매달 나가는 돈</span>
@@ -6292,6 +6326,7 @@
         ${qaMetaBarHTML(Object.assign({}, item, { totalScore: score }))}
         ${scoreBarHTML(Object.assign({}, item, { totalScore: score }))}
         <div class="score-panel-chips">
+          ${terrainChipHTML(item)}
           ${item.isPublicRef
             ? '<span class="chip muted">국토부 실거래 참고</span>'
             : '<span class="chip safe">보증금 안전한 집 (공시가 126% 이내)</span>'}
@@ -6326,6 +6361,7 @@
           <strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + 관리비 ${item.maint || 0}만</strong>
         </div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
+        ${terrainMeta(item.terrain) ? `<div class="fact-row" style="border-bottom:none;"><span>역에서 집까지 지형</span><strong>${terrainChipHTML(item)}</strong></div>` : ""}
       </div>
 
       <div class="sheet-actions">
