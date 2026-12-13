@@ -1810,6 +1810,262 @@
       letter-spacing: -0.02em;
       text-decoration: none;
     }
+    .cc-lock {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 2px 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      color: var(--ink-3);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      vertical-align: 1px;
+    }
+
+    /* ── 오늘의 컷 카운터 (검증 → 컷 → 안전 통과) ─────────────── */
+    .cut-banner {
+      margin: 2px 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+    .cb-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .cb-part {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .cb-part b {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .cb-part.is-cut b { color: var(--accent-ink); }
+    .cb-part.is-safe {
+      margin-left: auto;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--deep);
+      color: var(--on-deep);
+    }
+    .cb-part.is-safe b { color: var(--accent); }
+    .cb-sep { font-size: 11px; font-weight: 800; color: var(--ink-3); }
+    .cb-note { margin-top: 8px; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: var(--ink-3); }
+
+    /* ── 인근 권역 안전 대안 ─────────────────────────────────── */
+    .alt-sec {
+      margin: 4px 0 16px;
+      padding: 14px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface-3);
+    }
+    .alt-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .alt-sub { margin: 5px 0 10px; font-size: 11px; font-weight: 500; line-height: 1.55; color: var(--ink-3); }
+    .alt-list { display: grid; gap: 7px; }
+    .alt-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .alt-card:active { background: var(--surface-2); }
+    .alt-no {
+      flex: 0 0 auto;
+      width: 20px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .alt-main { min-width: 0; flex: 1 1 auto; }
+    .alt-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .alt-meta {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .alt-price {
+      flex: 0 0 auto;
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .alt-price span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-3); }
+
+    /* ── 최근 30일 동네 실거래 레퍼런스 ───────────────────────── */
+    .ref-sec { margin: 24px 0 16px; }
+    .ref-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .ref-eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--ink-3);
+    }
+    .ref-title { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.04em; }
+    .ref-count { color: var(--ink-3); font-weight: 800; }
+    .ref-link { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
+    .ref-sub { margin: 6px 0 11px; font-size: 11px; line-height: 1.55; color: var(--ink-3); }
+    .ref-list {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .ref-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    .ref-row:first-child { border-top: none; }
+    .ref-main { min-width: 0; flex: 1 1 auto; }
+    .ref-name { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .ref-meta {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ref-price {
+      flex: 0 0 auto;
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .ref-price span { display: block; font-size: 9.5px; font-weight: 700; color: var(--ink-3); }
+    .ref-more {
+      width: 100%;
+      margin-top: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ── 분석 스캔 오버레이 (진단 → 결과) ─────────────────────── */
+    .scan-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .scan-logo {
+      width: 62px;
+      height: 62px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(24, 24, 27, .18);
+      animation: zcPulse 1.6s ease-in-out infinite;
+    }
+    .scan-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .scan-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .scan-sub { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+    .scan-steps { display: grid; gap: 8px; width: 100%; max-width: 306px; margin-top: 22px; text-align: left; }
+    .scan-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--ink-3);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      transition: background .24s ease, color .24s ease;
+    }
+    .scan-step b { font-weight: 900; font-variant-numeric: tabular-nums; }
+    .scan-step .ss-ico {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .scan-step.is-on { background: var(--accent-soft); color: var(--ink); }
+    .scan-step.is-on .ss-ico { border-color: var(--accent-ink); color: var(--accent-ink); }
+    .scan-step.is-done { background: var(--surface-2); color: var(--ink-2); }
+    .scan-step.is-done .ss-ico { background: var(--deep); border-color: var(--deep); color: var(--accent); }
+    .scan-bar {
+      width: 100%;
+      max-width: 306px;
+      height: 3px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .scan-bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width .55s linear;
+    }
+    .scan-note { margin-top: 13px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+    @keyframes zcPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-logo { animation: none; }
+      .scan-step, .scan-bar i { transition: none; }
+    }
 
     /* ── Map: 계약완료 회색 핀 ───────────────────────────────── */
     .mp-closed {
@@ -3553,6 +3809,8 @@
     <h1 class="page-title">오늘의 TOP 3</h1>
     <p class="page-sub">위험한 집은 잘라내고, 남은 집만 보여드려요.</p>
 
+    <div class="cut-banner" id="cut-banner" hidden></div>
+
     <div class="filter-scroll" id="loan-filter" role="group" aria-label="보증보험·대출 종류로 거르기">
       <button class="filter-chip active" type="button" data-filter="all" onclick="setLoanFilter('all')">전체</button>
       <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험</button>
@@ -3578,6 +3836,7 @@
 
     <div id="top3-list-view">
       <div id="top3-list"></div>
+      <div id="alt-sec"></div>
 
       <div id="more-btn-wrap" style="margin:4px 0 16px; display:none;">
         <button class="btn-secondary" type="button" id="toggle-more-btn" onclick="toggleMoreListings()">더 많은 안전 매물 보기</button>
@@ -3635,6 +3894,19 @@
       <div class="closed-list" id="closed-list"></div>
       <button class="closed-more" type="button" id="closed-more" onclick="toggleClosedDeals()" hidden>계약완료 매물 더 보기</button>
       <a class="closed-cta" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'closed_deals' })">카톡방에서 다음 매물 알림 받기</a>
+    </div>
+
+    <div class="ref-sec" id="public-ref-sec" hidden>
+      <div class="ref-head">
+        <div>
+          <span class="ref-eyebrow">국토부 신고 실거래</span>
+          <div class="ref-title">최근 30일 이 동네 실거래 레퍼런스 <span class="ref-count" id="ref-count"></span></div>
+        </div>
+        <a class="ref-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('public_ref_source', {})">원본 보기</a>
+      </div>
+      <p class="ref-sub">실제로 계약된 신고가예요. 내 조건과 견줘 보세요. 반지하는 뺐어요.</p>
+      <div class="ref-list" id="ref-list"></div>
+      <button class="ref-more" type="button" id="ref-more" onclick="toggleRefs()" hidden>최근 30일 실거래 더 보기</button>
     </div>
 
     <div class="card">
@@ -4119,7 +4391,7 @@
       const header = allRows[0].map(h => String(h).trim());
       const rows = /^rank$/i.test(header[0] || "") ? allRows.slice(1) : allRows;
       const sheetClosed = [];
-      const parsed = rows.map(c => {
+      const allItems = rows.map(c => {
         const val = i => (c[i] === undefined || c[i] === null ? "" : String(c[i]));
         const statusRaw = String(val(9)).trim();
         const isClosed = statusRaw === "계약완료";
@@ -4166,8 +4438,13 @@
           });
         }
         return item;
-      }).filter(item => item.rank > 0 && item.title && item.active)
-        .sort((a, b) => a.rank - b.rank);
+      });
+      const validItems = allItems.filter(item => item.rank > 0 && item.title);
+      const parsed = validItems.filter(item => item.active).sort((a, b) => a.rank - b.rank);
+      /* 오늘의 컷 카운터는 시트 전체 행(비활성·계약완료 포함)을 분모로 세요 */
+      SHEET_STATS.total = validItems.length;
+      SHEET_STATS.active = parsed.length;
+      SHEET_STATS.closed = sheetClosed.length;
       if (parsed.length > 0) TOP3_DATA = parsed;
       if (sheetClosed.length > 0) {
         CLOSED_DEALS = sheetClosed.concat(CLOSED_DEALS.filter(d => d.deal_date !== "최근 계약완료"));
@@ -4191,6 +4468,51 @@
   let CLOSED_DEALS = [];
   let closedExpanded = false;
   let showAllListings = false;
+
+  /* 오늘의 컷 카운터 — 실제로 불러온 건수만 쌓아요 */
+  const SHEET_STATS = { total: 0, active: 0, closed: 0 };
+  const PUBLIC_FEED = { count: 0, items: [] };
+  let REF_ROWS = [];
+  let refExpanded = false;
+
+  /* 내 현금·가용 월 현금으로 통과하는 활성 안전 매물 수 (카드 점수와 같은 계산) */
+  function safePassCount() {
+    const lr = getEffectiveLoan();
+    return TOP3_DATA.reduce((n, item) => {
+      if (!item || item.active === false) return n;
+      const deposit = Number(item.deposit) || 0;
+      const loanAmt = Math.min(deposit * 0.8, lr.maxLoan);
+      const needCash = deposit - loanAmt;
+      const cost = calcCost(item);
+      return (needCash <= state.cash && cost <= state.budget) ? n + 1 : n;
+    }, 0);
+  }
+
+  function cutStats() {
+    const pass = safePassCount();
+    const publicCount = PUBLIC_FEED.count;
+    const sheetTotal = SHEET_STATS.total || TOP3_DATA.length;
+    const total = publicCount + sheetTotal;
+    return { total: total, excluded: Math.max(0, total - pass), pass: pass };
+  }
+
+  function renderCutBanner() {
+    const el = document.getElementById("cut-banner");
+    if (!el) return;
+    const s = cutStats();
+    if (!s.total) { el.hidden = true; return; }
+    el.innerHTML = `
+      <div class="cb-flow">
+        <span class="cb-part">오늘 <b>${s.total.toLocaleString()}</b>건 검증</span>
+        <span class="cb-sep" aria-hidden="true">→</span>
+        <span class="cb-part is-cut">기준 외 <b>${s.excluded.toLocaleString()}</b>건 컷</span>
+        <span class="cb-sep" aria-hidden="true">→</span>
+        <span class="cb-part is-safe">안전 통과 <b>${s.pass.toLocaleString()}</b>건</span>
+      </div>
+      <div class="cb-note">국토부 실거래와 등록 매물을 오늘 기준으로 다시 훑었어요</div>
+    `;
+    el.hidden = false;
+  }
 
   /* 국토부 실거래 피드 — 반지하 제외 + 같은 지번·금액은 층수로 묶어 1건 처리 */
   function groupPublicItems(items) {
@@ -4256,13 +4578,15 @@
     const more = document.getElementById("closed-more");
     if (!sec || !list) return;
     if (!CLOSED_DEALS.length) { sec.hidden = true; return; }
-    const stationRows = CLOSED_DEALS.filter(x => matchesStation(x));
+    /* 고른 역에 계약완료가 적으면 전체 동네 계약완료로 채워 항상 3건 이상 보여줘요 */
+    let stationRows = CLOSED_DEALS.filter(x => matchesStation(x));
+    if (stationRows.length < 3) stationRows = CLOSED_DEALS.slice();
     if (!stationRows.length) { sec.hidden = true; return; }
-    const limit = closedExpanded ? stationRows.length : 6;
+    const limit = closedExpanded ? stationRows.length : 5;
     list.innerHTML = stationRows.slice(0, limit).map(x => `
-      <button class="closed-card" type="button" onclick="closedDealToast()">
+      <button class="closed-card" type="button" onclick="closedDealToast()" aria-label="계약완료 매물 · 문의 마감">
         <span class="cc-main">
-          <span class="cc-tag">계약완료</span>
+          <span class="cc-tag">계약완료</span><span class="cc-lock">문의 마감</span>
           <span class="cc-title">${escapeHTML(x.umd_nm)} ${escapeHTML(x.jibun)} · ${escapeHTML(String(x.area))}㎡ · ${escapeHTML(x.floorLabel)}</span>
           <span class="cc-meta">${escapeHTML(x.station)} · ${x.deal_date === "최근 계약완료" ? "최근 계약완료" : escapeHTML(String(x.deal_date || "").slice(5)) + " 계약"}</span>
         </span>
@@ -4270,7 +4594,7 @@
       </button>
     `).join("");
     if (more) {
-      more.hidden = stationRows.length <= 6;
+      more.hidden = stationRows.length <= 5;
       more.textContent = closedExpanded ? "접기" : `계약완료 매물 더 보기 (${stationRows.length}건)`;
     }
     sec.hidden = false;
@@ -4290,7 +4614,13 @@
   async function loadPublicRentFeed() {
     try {
       const data = await getPublicRentData();
-      const raw = ((data.rent_trades && data.rent_trades.items) || []).filter(x => !x.is_basement && Number(x.deposit_manwon || 0) >= 3000);
+      const items = (data.rent_trades && data.rent_trades.items) || [];
+      PUBLIC_FEED.count = items.length;
+      PUBLIC_FEED.items = items;
+      REF_ROWS = publicRefRows(items);
+      renderPublicRefs();
+      renderCutBanner();
+      const raw = items.filter(x => !x.is_basement && Number(x.deposit_manwon || 0) >= 3000);
       if (!raw.length) return;
       const grouped = groupPublicItems(raw);
       grouped.sort((a, b) => String(b.deal_date || "").localeCompare(String(a.deal_date || "")));
@@ -4309,6 +4639,54 @@
       renderClosedDeals();
       renderTop3();
     } catch (e) {}
+  }
+
+  /* ── 최근 30일 동네 실거래 레퍼런스 ─────────────────────────
+     국토부 신고 실거래만 씁니다. 개인정보 없이 동·전용면적·보증금/월세·거래월만. */
+  function publicRefRows(items) {
+    const cutoff = Date.now() - 30 * 86400000;
+    return groupPublicItems((items || []).filter(x => !x.is_basement))
+      .filter(x => {
+        const t = Date.parse(String(x.deal_date || "").replace(/\./g, "-"));
+        return !isNaN(t) && t >= cutoff;
+      })
+      .sort((a, b) => String(b.deal_date || "").localeCompare(String(a.deal_date || "")));
+  }
+
+  function refPriceText(x) {
+    return formatMan(Number(x.deposit_manwon) || 0);
+  }
+
+  function renderPublicRefs() {
+    const sec = document.getElementById("public-ref-sec");
+    const list = document.getElementById("ref-list");
+    const cnt = document.getElementById("ref-count");
+    const more = document.getElementById("ref-more");
+    if (!sec || !list) return;
+    const rows = REF_ROWS;
+    if (!rows.length) { sec.hidden = true; return; }
+    if (cnt) cnt.textContent = `(${rows.length}건)`;
+    const limit = refExpanded ? rows.length : 8;
+    list.innerHTML = rows.slice(0, limit).map(x => `
+      <div class="ref-row">
+        <span class="ref-main">
+          <span class="ref-name">${escapeHTML(x.umd_nm)} · ${escapeHTML(x.house_type || "전월세")}</span>
+          <span class="ref-meta">전용 ${escapeHTML(String(x.exclu_use_ar_m2 || "-"))}㎡ · ${escapeHTML(x.floorLabel || "층수 미상")} · ${escapeHTML(String(x.deal_date || "").slice(2))}</span>
+        </span>
+        <span class="ref-price">${escapeHTML(refPriceText(x))}<span>${Number(x.monthly_rent_manwon) > 0 ? `월 ${Number(x.monthly_rent_manwon)}만` : "전세"}</span></span>
+      </div>
+    `).join("");
+    if (more) {
+      more.hidden = rows.length <= 8;
+      more.textContent = refExpanded ? "접기" : `최근 30일 실거래 더 보기 (${rows.length}건)`;
+    }
+    sec.hidden = false;
+  }
+
+  function toggleRefs() {
+    refExpanded = !refExpanded;
+    trackZipCut("public_ref_toggle", { expanded: refExpanded });
+    renderPublicRefs();
   }
 
   /* ── 로딩 · 오류 · 오프라인 상태 화면 ─────────────────────── */
@@ -4376,14 +4754,16 @@
   }
 
   /* 스켈레톤을 먼저 보여주고, 시트·실거래가 도착하거나 2.6초가 지나면 실제 매물로 바꿉니다 */
+  let ZC_DATA_READY = null;
   async function bootListings(skipSkeleton) {
     renderTop3();
     if (!skipSkeleton) renderSkeleton(3);
     const started = Date.now();
-    await Promise.race([
+    ZC_DATA_READY = Promise.race([
       Promise.allSettled([loadListingsFromSheet(), loadPublicRentFeed()]),
       new Promise(resolve => setTimeout(resolve, 2600))
     ]);
+    await ZC_DATA_READY;
     const wait = Math.max(0, 420 - (Date.now() - started));
     if (wait) await new Promise(resolve => setTimeout(resolve, wait));
     renderTop3();
@@ -4714,49 +5094,110 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  /* ── 분석 스캔 오버레이 ───────────────────────────────────────
+     실제로 불러온 실거래·등록 매물 건수를 하나씩 세며 3단계로 점검합니다.
+     한 번 결과를 본 뒤 다시 들어오거나 reduced-motion 이면 바로 넘어가요. */
+  let ZC_SCAN_TIMERS = [];
+  let ZC_SCAN_SEEN = false;
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function scanClearTimers() {
+    ZC_SCAN_TIMERS.forEach(t => clearTimeout(t));
+    ZC_SCAN_TIMERS = [];
+  }
+
+  /* 숫자 카운트업 — 0에서 실제 건수까지 올라가며 점검하는 느낌을 줍니다 */
+  function countUp(el, to, dur) {
+    if (!el) return;
+    const target = Math.max(0, Math.round(Number(to) || 0));
+    if (prefersReducedMotion()) { el.textContent = target.toLocaleString(); return; }
+    const started = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - started) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString();
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString();
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function scanOverlayHTML() {
+    return `
+      <div class="scan-logo"><img src="og-image.png?v=4" alt="" /></div>
+      <div class="scan-title">내 조건으로 안전한 집 찾는 중...</div>
+      <div class="scan-sub">국토부 실거래와 등록 매물을 한 건씩 대조하고 있어요</div>
+      <div class="scan-steps">
+        <div class="scan-step is-on" data-step="1"><span class="ss-ico">•</span><span class="ss-tx">실거래·등록 매물 <b class="ss-n">0</b>건 불러오는 중...</span></div>
+        <div class="scan-step" data-step="2"><span class="ss-ico">○</span><span class="ss-tx">기준 미달·보증보험/예산 조건 제외 <b class="ss-n">0</b>건 컷(Cut)...</span></div>
+        <div class="scan-step" data-step="3"><span class="ss-ico">○</span><span class="ss-tx">내 조건 맞춤 안전매물 <b class="ss-n">0</b>건 중 TOP 3 선정 완료!</span></div>
+      </div>
+      <div class="scan-bar"><i></i></div>
+      <div class="scan-note">지우거나 숨긴 매물은 없어요 · 기준에 못 미친 건수만 셌어요</div>
+    `;
+  }
+
   function showSearchLoading(done) {
+    /* 이미 결과를 본 뒤에는 기다리지 않고 바로 결과로 넘어가요 */
+    if (prefersReducedMotion() || ZC_SCAN_SEEN) { if (done) done(); return; }
+    scanClearTimers();
+
     let ov = document.getElementById("zc-search-loading");
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "zc-search-loading";
-      ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;";
-      ov.innerHTML = `
-        <div style="width:68px;height:68px;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(24,24,27,0.18);margin-bottom:18px;animation:zcPulse 1.1s ease-in-out infinite;">
-          <img src="og-image.png?v=3" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-        </div>
-        <div style="font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);margin-bottom:6px;">내 조건으로 안전한 집 찾는 중...</div>
-        <div style="font-size:13px;color:var(--ink-2);margin-bottom:22px;">위험한 집은 입구컷하고 있어요</div>
-        <div id="zc-load-steps" style="display:grid;gap:10px;width:100%;max-width:260px;text-align:left;font-size:13.5px;font-weight:700;">
-          <div class="zc-ls" data-step="1" style="padding:10px 14px;border-radius:12px;background:#FFF6DC;color:#18181B;transition:all .2s;">✓ 보증금 126% 안전 필터 적용</div>
-          <div class="zc-ls" data-step="2" style="padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink-3);transition:all .2s;">○ 내 현금 + 대출 한도 계산</div>
-          <div class="zc-ls" data-step="3" style="padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink-3);transition:all .2s;">○ 딱 맞는 TOP 3 추리는 중</div>
-        </div>`;
-      if (!document.getElementById("zc-pulse-style")) {
-        const st = document.createElement("style");
-        st.id = "zc-pulse-style";
-        st.textContent = "@keyframes zcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}";
-        document.head.appendChild(st);
-      }
+      ov.className = "scan-ov";
+      ov.setAttribute("role", "status");
+      ov.setAttribute("aria-live", "polite");
       document.body.appendChild(ov);
     }
-    const steps = ov.querySelectorAll(".zc-ls");
-    if (steps[0]) { steps[0].style.background = "#FFF6DC"; steps[0].style.color = "#18181B"; steps[0].textContent = "✓ 보증금 126% 안전 필터 적용"; }
-    if (steps[1]) { steps[1].style.background = "#F4F4F5"; steps[1].style.color = "#A1A1AA"; steps[1].textContent = "○ 내 현금 + 대출 한도 계산"; }
-    if (steps[2]) { steps[2].style.background = "#F4F4F5"; steps[2].style.color = "#A1A1AA"; steps[2].textContent = "○ 딱 맞는 TOP 3 추리는 중"; }
+    ov.innerHTML = scanOverlayHTML();
     ov.style.display = "flex";
-    setTimeout(() => {
-      if (steps[1]) { steps[1].style.background = "#FFF6DC"; steps[1].style.color = "#18181B"; steps[1].textContent = "✓ 내 현금 + 대출 한도 계산"; }
-    }, 420);
-    setTimeout(() => {
-      if (steps[2]) { steps[2].style.background = "#F7C242"; steps[2].style.color = "#18181B"; steps[2].textContent = "✓ 오늘의 TOP 3 찾았어요!"; }
-    }, 850);
-    setTimeout(() => {
-      ov.style.display = "none";
+
+    const steps = Array.from(ov.querySelectorAll(".scan-step"));
+    const bar = ov.querySelector(".scan-bar i");
+    const numOf = i => (steps[i] ? steps[i].querySelector(".ss-n") : null);
+    const reveal = idx => steps.forEach((s, i) => {
+      s.classList.toggle("is-on", i === idx);
+      s.classList.toggle("is-done", i < idx);
+      const ico = s.querySelector(".ss-ico");
+      if (ico) ico.textContent = i < idx ? "✓" : (i === idx ? "•" : "○");
+    });
+
+    const first = cutStats();
+    reveal(0);
+    countUp(numOf(0), first.total, 820);
+    if (bar) bar.style.width = "30%";
+
+    ZC_SCAN_TIMERS.push(setTimeout(() => {
+      const s = cutStats();
+      reveal(1);
+      countUp(numOf(1), s.excluded, 860);
+      if (bar) bar.style.width = "64%";
+    }, 950));
+
+    ZC_SCAN_TIMERS.push(setTimeout(() => {
+      const s = cutStats();
+      reveal(2);
+      countUp(numOf(2), s.pass, 780);
+      if (bar) bar.style.width = "100%";
+    }, 1900));
+
+    ZC_SCAN_TIMERS.push(setTimeout(() => {
+      const s = cutStats();
+      if (ov) ov.style.display = "none";
+      ZC_SCAN_SEEN = true;
+      trackZipCut("scan_overlay_done", { total: s.total, excluded: s.excluded, pass: s.pass, ms: 2950 });
       if (done) done();
-    }, 1300);
+    }, 2950));
   }
 
-  function saveAndShowTop3() {
+  async function saveAndShowTop3() {
+    if (window._zcSaving) return;
+    window._zcSaving = true;
     state.saved = true;
     localStorage.setItem("zc_saved", "true");
     state.stationFilter = "all";
@@ -4773,6 +5214,10 @@
       budget: state.budget,
       must_have: getActiveTags().join(",")
     });
+    /* 스캔에 찍히는 숫자가 실제 로드 건수와 맞도록 데이터 로딩을 잠깐 기다려요 */
+    if (ZC_DATA_READY) {
+      await Promise.race([ZC_DATA_READY, new Promise(resolve => setTimeout(resolve, 700))]);
+    }
     renderTop3();
     trackZipCut("public_impact_diagnostic", {
       safe_listings_count: Array.isArray(CURRENT_TOP3) ? CURRENT_TOP3.length : 0,
@@ -4780,6 +5225,7 @@
       guarantee_filter_on: !!state.guaranteeOnly
     });
     showSearchLoading(() => {
+      window._zcSaving = false;
       switchTab("tab-top3");
       showToast("기준 저장 완료 · 매달 나가는 돈까지 계산했어요");
     });
@@ -5217,6 +5663,7 @@
   }
 
   function renderTop3() {
+    renderCutBanner();
     const lr = getEffectiveLoan();
     const converted = state.car === "over" && state.income !== "over5";
     const carTxt = state.car === "none" ? "차량 없음" : (state.car === "over" ? "차량 3,708만 초과" : "차량 보유");
@@ -5277,6 +5724,7 @@
         </div>
       `;
       if (ZC_TOP3_VIEW === "map") renderMapPins(false);
+      renderAltSuggestions([]);
       return;
     }
 
@@ -5334,9 +5782,92 @@
     }).join("");
 
     syncCartButtons();
+    renderAltSuggestions(filteredList);
 
     /* 지도 뷰가 열려 있으면 핀도 같은 조건으로 다시 그립니다 */
     if (ZC_TOP3_VIEW === "map") renderMapPins(false);
+  }
+
+  /* ── 인근 권역 안전 대안 ─────────────────────────────────────
+     고른 역·권역에 매물이 3건 미만이면, 조건을 살짝 넓힌 안전 통과
+     매물을 역에서 가까운 순서로 3~5건 이어 붙입니다. */
+  function altCandidatePool(shownKeys, keepConditions) {
+    const lr = getEffectiveLoan();
+    const tags = getActiveTags();
+    return TOP3_DATA
+      .filter(it => it && it.active !== false && !shownKeys.has(cartKeyOf(it)))
+      .filter(it => matchesLoanFilter(it))
+      .filter(it => (keepConditions ? matchesConditions(it, tags) : true))
+      .map(it => {
+        const deposit = Number(it.deposit) || 0;
+        const loanAmt = Math.min(deposit * 0.8, lr.maxLoan);
+        const needCash = deposit - loanAmt;
+        const cost = calcCost(it);
+        const sc = calcScore(it, needCash, cost, tags);
+        let penalty = 0;
+        if (needCash > state.cash) penalty += 10000;
+        if (cost > state.budget) penalty += 2000;
+        return Object.assign({}, it, { loanAmt: loanAmt, needCash: needCash, cost: cost, penalty: penalty }, sc);
+      })
+      .sort((a, b) =>
+        (a.penalty - b.penalty) ||
+        ((stationInfo(a).walk === null ? 99 : stationInfo(a).walk) - (stationInfo(b).walk === null ? 99 : stationInfo(b).walk)) ||
+        (b.totalScore - a.totalScore)
+      );
+  }
+
+  function renderAltSuggestions(shown) {
+    const sec = document.getElementById("alt-sec");
+    if (!sec) return;
+    const shownItems = shown || [];
+    if (shownItems.length >= 3) { sec.innerHTML = ""; sec.hidden = true; return; }
+    const shownKeys = new Set(shownItems.map(cartKeyOf));
+    let pool = altCandidatePool(shownKeys, true);
+    if (pool.length < 3) pool = altCandidatePool(shownKeys, false);
+    const picks = pool.slice(0, 5);
+    if (!picks.length) { sec.innerHTML = ""; sec.hidden = true; return; }
+    const regionTxt = getActiveRegions().join("·");
+    const label = state.stationFilter !== "all"
+      ? (STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).label
+      : regionTxt;
+    sec.hidden = false;
+    sec.innerHTML = `
+      <div class="alt-sec">
+        <div class="alt-title">선택한 역 근처 · 인근 권역 안전 대안</div>
+        <p class="alt-sub">${label ? `‘${escapeHTML(label)}’ 조건에 맞는 안전 매물이 ${shownItems.length}건이라, ` : ""}역에서 가까운 순서로 안전 통과 매물을 더 모았어요.</p>
+        <div class="alt-list">
+          ${picks.map((it, i) => {
+            const qs = extractQuickSpecs(it);
+            const key = cartKeyOf(it);
+            return `
+            <button class="alt-card" type="button" data-alt-key="${escapeHTML(key)}" onclick="openAltDetail(this.dataset.altKey)">
+              <span class="alt-no">${String(i + 1).padStart(2, "0")}</span>
+              <span class="alt-main">
+                <span class="alt-name">${escapeHTML(cleanText(it.title))}</span>
+                <span class="alt-meta">${escapeHTML(shortLocation(it))} · ${escapeHTML(qs.area)} · ${escapeHTML(qs.walk)} · ${Math.round(Number(it.totalScore) || 0)}점</span>
+              </span>
+              <span class="alt-price">${escapeHTML(formatMan(Number(it.deposit) || 0))}<span>${it.rent === 0 ? "전세" : `월 ${it.rent}만`}</span></span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+
+  function openAltDetail(key) {
+    const item = TOP3_DATA.find(x => x && cartKeyOf(x) === key);
+    if (!item) return;
+    const lr = getEffectiveLoan();
+    const deposit = Number(item.deposit) || 0;
+    const loanAmt = Math.min(deposit * 0.8, lr.maxLoan);
+    const needCash = deposit - loanAmt;
+    const cost = calcCost(item);
+    const sc = calcScore(item, needCash, cost, getActiveTags());
+    const enriched = Object.assign({}, item, { loanAmt: loanAmt, needCash: needCash, cost: cost }, sc, {
+      displayRank: 900 + (Number(item.rank) || 0),
+      displayBadge: "인근 권역 안전 대안"
+    });
+    trackZipCut("alt_offer_open", { rank: item.rank });
+    openDetailItem(enriched);
   }
 
   /* ══════════ 비교함 (drag to cart) ═══════════════════════════
