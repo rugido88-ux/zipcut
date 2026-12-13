@@ -4330,12 +4330,23 @@
 
   function listingPhotoHTML(item) {
     if (item.photoUrl) {
-      return `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.outerHTML=listingPlaceholderHTML('${escapeHTML(item.title)}')" />`;
+      return `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.outerHTML=listingPlaceholderHTML('${escapeHTML(item.title)}','${escapeHTML(item.spec || "")}')" />`;
     }
-    return listingPlaceholderHTML(item.title || "");
+    return listingPlaceholderHTML(item.title || "", item.spec || "", item.area || "");
   }
 
-  function listingPlaceholderHTML(title) {
+  function extractPyeong(src) {
+    const pm = src.match(/(\d+(?:\.\d+)?)\s*평/);
+    if (pm) return Math.round(Number(pm[1]) * 10) / 10;
+    const mm = src.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²)/i);
+    if (mm) return Math.round((Number(mm[1]) / 3.3058) * 10) / 10;
+    return null;
+  }
+
+  function listingPlaceholderHTML(title, spec, area) {
+    const src = `${title || ""} ${spec || ""} ${area || ""}`;
+    const py = extractPyeong(src);
+    const sizeTier = py ? (py <= 6.5 ? `콤팩트 · 약 ${Math.round(py)}평` : (py <= 9.5 ? `표준 · 약 ${Math.round(py)}평` : `여유 · 약 ${Math.round(py)}평`)) : "";
     let typeLabel = "원룸 구조";
     let floorplanSvg = `
         <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.75;">
@@ -4380,11 +4391,12 @@
           <path d="M14 48h32"></path>
         </svg>`;
     }
+    const metaLabel = sizeTier ? `${typeLabel} · ${sizeTier}` : typeLabel;
     return `
       <div class="l-photo-empty">
         <div class="l-photo-empty-meta">
           <div class="l-photo-empty-tag">📷 현장 사진 요청중</div>
-          <div class="l-photo-empty-sub">${typeLabel} · 눌러서 <br/>외관 로드뷰·위치 확인</div>
+          <div class="l-photo-empty-sub">${metaLabel}<br/>눌러서 외관 로드뷰·위치 확인</div>
         </div>
         ${floorplanSvg}
       </div>`;
