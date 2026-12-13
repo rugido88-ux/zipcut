@@ -2822,7 +2822,7 @@
           </div>
           <div class="chip-group-label">원하는 역</div>
           <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg-soft,#f7f8fa);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45;">
-            📍 현재 베타 버전은 <b>관악구(서울대입구·봉천·신림·낙성대)</b> 중심으로 지원해요. 동작·영등포·공덕도 곧 넓혀갈게요!
+            📍 <b>관악구(서울대입구·봉천·신림·낙성대)</b> 중심으로, <b>마포·동작·영등포</b> 안전한 집도 함께 모아 보여드려요!
           </div>
           <div class="chips-wrap">
             <button class="chip-toggle" type="button" data-tag="r:서울대입구">
@@ -2943,7 +2943,7 @@
   </section>
   <!-- ══════════ TAB 2 · 오늘의 TOP 3 ══════════ -->
   <section id="tab-top3" class="page">
-    <span class="eyebrow accent">TODAY&nbsp;&nbsp;·&nbsp;&nbsp;관악구</span>
+    <span class="eyebrow accent">TODAY&nbsp;&nbsp;·&nbsp;&nbsp;서울 4대 권역</span>
     <h1 class="page-title">오늘의 TOP 3</h1>
     <p class="page-sub">위험한 집은 잘라내고, 남은 집만 보여드려요.</p>
 
@@ -3004,7 +3004,6 @@
         <div class="map-legend" id="map-legend">
           <i><span class="dot-live"></span>✦ 집컷 TOP 3</i>
           <i><span class="dot-safe"></span>안전 매물</i>
-          <i><span class="dot-gone"></span>계약완료</i>
         </div>
         <div id="map-fallback" class="map-fallback" hidden>
           <div class="mf-ico">🗺️</div>
@@ -3548,7 +3547,7 @@
         <span class="cc-main">
           <span class="cc-tag">계약완료</span>
           <span class="cc-title">${escapeHTML(x.umd_nm)} ${escapeHTML(x.jibun)} · ${escapeHTML(String(x.area))}㎡ · ${escapeHTML(x.floorLabel)}</span>
-          <span class="cc-meta">${escapeHTML(x.station)} · ${escapeHTML(String(x.deal_date || "").slice(5))} 계약</span>
+          <span class="cc-meta">${escapeHTML(x.station)} · ${x.deal_date === "최근 계약완료" ? "최근 계약완료" : escapeHTML(String(x.deal_date || "").slice(5)) + " 계약"}</span>
         </span>
         <span class="cc-price">${escapeHTML(closedPrice(x))}</span>
       </button>
@@ -4042,6 +4041,13 @@
   function saveAndShowTop3() {
     state.saved = true;
     localStorage.setItem("zc_saved", "true");
+    state.stationFilter = "all";
+    localStorage.setItem("zc_station_filter", "all");
+    document.querySelectorAll("#map-station-filter .map-pill").forEach(b => {
+      const on = b.dataset.station === "all";
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     trackZipCut("quiz_complete", {
       income: state.income,
       car: state.car,
@@ -4306,7 +4312,7 @@
       <div class="l-photo-empty">
         <div class="l-photo-empty-meta">
           <div class="l-photo-empty-tag">📷 현장 사진 요청중</div>
-          <div class="l-photo-empty-sub">${typeLabel} · 눌러서<br/>외관 로드뷰·위치 확인</div>
+          <div class="l-photo-empty-sub">${typeLabel} · 눌러서 <br/>외관 로드뷰·위치 확인</div>
         </div>
         <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65;">
           <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
@@ -5081,7 +5087,7 @@
         <div class="fact-row" style="border-bottom:none;padding-bottom:6px;"><span>매달 나가는 돈 (총합)</span><strong class="em">약 ${total}만 원</strong></div>
         <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span>└ 위 총합 포함 내역</span>
-          <strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + 관리비 ${item.mgmt || 0}만</strong>
+          <strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + 관리비 ${item.maint || 0}만</strong>
         </div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
       </div>
