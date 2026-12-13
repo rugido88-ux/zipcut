@@ -2949,10 +2949,10 @@
 
     <div class="filter-scroll" id="loan-filter" role="group" aria-label="보증보험·대출 종류로 거르기">
       <button class="filter-chip active" type="button" data-filter="all" onclick="setLoanFilter('all')">전체</button>
-      <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험 되나요</button>
+      <button class="filter-chip" type="button" data-filter="guarantee" onclick="setLoanFilter('guarantee')">보증보험</button>
       <button class="filter-chip" type="button" data-filter="hf" onclick="setLoanFilter('hf')">HF 버팀목</button>
       <button class="filter-chip" type="button" data-filter="kakao" onclick="setLoanFilter('kakao')">카뱅·토스</button>
-      <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반 전세대출</button>
+      <button class="filter-chip" type="button" data-filter="general" onclick="setLoanFilter('general')">일반대출</button>
     </div>
     <div class="filter-tip" id="loan-filter-tip" aria-live="polite"></div>
 
@@ -4791,7 +4791,7 @@
       const score = Math.round(Number(item.totalScore) || 0);
       const label = isLocked
         ? `✦ 1위 픽 · 🔒`
-        : (isTop3 ? `✦ ${item.displayRank}위 · ${pinPriceLabel(item)}` : `${pinPriceLabel(item)} · ${score}점`);
+        : (isTop3 ? `✦ ${item.displayRank}위 · ${pinPriceLabel(item)} · ${score}점` : `${pinPriceLabel(item)} · ${score}점`);
       const cls = ["mp"];
       if (isTop3) cls.push("mp-top");
       else cls.push("mp-safe");
@@ -4807,20 +4807,7 @@
       ZC_OVERLAYS.push(overlay);
     });
 
-    /* 계약완료 실거래 — 회색 핀 (클릭하면 알림 안내) */
-    const closed = closedMapItems().slice(0, 14);
-    if (closed.length) {
-      const cpos = layoutPins(closed, { baseR: 780, stepR: 80, arc: 340 });
-      closed.forEach(item => {
-        const pos = cpos.get(item.displayRank);
-        if (!pos) return;
-        const latlng = new window.kakao.maps.LatLng(pos.lat, pos.lng);
-        const html = `<div class="mp-wrap"><button type="button" class="mp mp-closed" onclick="closedDealToast()" aria-label="계약완료 ${escapeHTML(closedPrice(item))}">${escapeHTML(closedShortPrice(item))}</button></div>`;
-        const overlay = new window.kakao.maps.CustomOverlay({ position: latlng, content: html, zIndex: 20 });
-        overlay.setMap(ZC_MAP);
-        ZC_OVERLAYS.push(overlay);
-      });
-    }
+    /* 계약완료 매물은 지도 핀 혼동을 막기 위해 하단 '계약완료 · 12월 실거래' 목록에만 표시합니다 */
 
     ZC_MAP_BOUNDS = bounds;
 
@@ -4832,7 +4819,7 @@
         if (LOAN_TAG_META[k]) activeLoans.push(LOAN_TAG_META[k].label);
       });
       const loanLabel = activeLoans.join("·");
-      const parts = [`매물 <b>${items.length}</b>`, `계약완료 ${closedMapItems().length}`];
+      const parts = [`안전 매물 <b>${items.length}</b>`];
       if (state.stationFilter !== "all") parts.push(escapeHTML(stationFilterShort()));
       if (loanLabel) parts.push(escapeHTML(loanLabel));
       cnt.innerHTML = parts.join(" · ");
