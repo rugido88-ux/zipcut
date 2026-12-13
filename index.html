@@ -5716,7 +5716,7 @@
 
     if (!filteredList.length) {
       const regionTxt = getActiveRegions().join("·");
-      const stTxt = state.stationFilter !== "all" ? `‘${escapeHTML(STATION_FILTER_META[state.stationFilter].label)}’ 조건을 빼거니 ` : "";
+      const stTxt = state.stationFilter !== "all" ? `‘${escapeHTML(STATION_FILTER_META[state.stationFilter].label)}’ 조건을 빼거나 ` : "";
       listEl.innerHTML = `
         <div class="filter-empty">
           <div class="fe-title">지금 조건에 맞는 집이 없어요</div>
