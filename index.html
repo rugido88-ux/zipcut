@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="assets/core.min.js"></script>
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />
   <title>집컷 (ZipCut) · 관악 TOP 3</title>
@@ -3990,7 +3992,7 @@
     }
   ];
 
-  const SHEET_GVIZ_URL = "https://docs.google.com/spreadsheets/d/1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM/gviz/tq?tqx=out:json";
+  const SHEET_GVIZ_URL = window._zcSheetUrl ? window._zcSheetUrl() : "";
 
   /* 화면 상태(sheet=구글 시트, local=같은 주소의 실거래 파일) — 오류 안내 노출 판단에 써요 */
   const DATA_STATE = { sheet: "pending", local: "pending" };
@@ -4767,29 +4769,7 @@
     return Array.from(document.querySelectorAll("#must-chips .chip-toggle.active")).map(el => el.dataset.tag);
   }
 
-  /* 공통 70점 + 개인화 30점 = 100점 */
-  function calcScore(item, needCash, cost, tags) {
-    const safety = item.gongsi.includes("여유") ? 30 : (item.gongsi.includes("126%") ? 25 : 20);
-    const cond = (/2018|2019|202\d/.test(item.spec) ? 12 : 8) + (/도보\s*[1-9]분/.test(item.title) ? 8 : 5);
-    const val = cost <= 55 ? 20 : (cost <= 70 ? 16 : (cost <= 85 ? 12 : 8));
-    const baseScore = safety + cond + val;
-
-    let fit = 0;
-    if (needCash <= state.cash) fit += 8;
-    if (cost <= state.budget) fit += 7;
-    let pref = 6;
-    const textAll = `${item.title || ""} ${item.spec || ""} ${item.memo || ""}`;
-    if (tags.includes("walk10") && /도보\s*([1-9]|10)분/.test(textAll)) pref += 3;
-    if (tags.includes("nobase") && !/반지하|옥탑|지하|1층/.test(textAll)) pref += 2;
-    if (tags.includes("elev") && /엘리베이터|승강기|오피스텔|[4-9]층|1\d층/.test(textAll)) pref += 2;
-    if (tags.includes("parking") && !item.parking.includes("확인 필요")) pref += 3;
-    if (tags.includes("15room") && /1\.5룸|방2|투룸|2룸/.test(textAll)) pref += 3;
-    if (tags.includes("new") && /2018|2019|202\d/.test(item.spec)) pref += 2;
-    if (tags.includes("pet") && /반려|애완/.test(textAll)) pref += 2;
-    const customScore = Math.min(30, fit + pref);
-
-    return { baseScore, customScore, totalScore: baseScore + customScore };
-  }
+  /* 점수 계산 엔진은 assets/core.min.js에서 로드됩니다 */
 
   function getActiveRegions() {
     return getActiveTags().filter(t => t.indexOf("r:") === 0).map(t => t.slice(2));
@@ -6975,15 +6955,7 @@
     try { return localStorage.getItem(ZC_QA_KEY) === "1"; } catch (e) { return false; }
   }
 
-  function getTierInfo(item) {
-    const sc = Math.round(Number(item.totalScore) || 0);
-    const needCash = Number(item.needCash) || 0;
-    const cost = Number(item.cost) || 0;
-    const withinBudget = needCash <= state.cash && cost <= state.budget;
-    if (sc >= 85 && withinBudget) return { cls: "t1", label: "1티어" };
-    if (sc >= 72) return { cls: "t2", label: "2티어" };
-    return { cls: "t3", label: "3티어" };
-  }
+  /* 티어 판별은 assets/core.min.js에서 로드됩니다 */
 
   function qaTierBadgeHTML(item) {
     const t = getTierInfo(item);
@@ -7077,7 +7049,7 @@
   function submitQaPin() {
     const inp = document.getElementById("qa-pin-input");
     const val = (inp ? inp.value : "").trim();
-    if (val === "0919") {
+    if (window._zcVerifyPin && window._zcVerifyPin(val)) {
       try { localStorage.setItem(ZC_QA_KEY, "1"); } catch (e) {}
       closeQaPinModal();
       syncAdminQaUI();
@@ -7095,7 +7067,7 @@
   (function initAdminQaFromQuery() {
     try {
       const sp = new URLSearchParams(location.search);
-      if (sp.get("qa") === "0919") localStorage.setItem(ZC_QA_KEY, "1");
+      if (window._zcVerifyPin && window._zcVerifyPin(sp.get("qa"))) localStorage.setItem(ZC_QA_KEY, "1");
       if (sp.get("qa") === "off") localStorage.removeItem(ZC_QA_KEY);
     } catch (e) {}
     syncAdminQaUI();
