@@ -2821,9 +2821,9 @@
               반려동물 가능
             </button>
           </div>
-          <div class="chip-group-label">원하는 역</div>
+          <div class="chip-group-label">원하는 역 · 권역</div>
           <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg-soft,#f7f8fa);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45;">
-            📍 <b>관악구(서울대입구·봉천·신림·낙성대)</b> 중심으로, <b>마포·동작·영등포</b> 안전한 집도 함께 모아 보여드려요!
+            📍 <b>관악구</b>를 기본으로 <b>마포·동작·영등포</b>까지 서울 4대 권역의 안전한 집을 골라드려요.
           </div>
           <div class="chips-wrap">
             <button class="chip-toggle" type="button" data-tag="r:서울대입구">
@@ -2841,6 +2841,18 @@
             <button class="chip-toggle" type="button" data-tag="r:낙성대">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
               낙성대
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:마포·공덕">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              마포·공덕·광흥창
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:동작·사당">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              동작·사당·이수
+            </button>
+            <button class="chip-toggle" type="button" data-tag="r:영등포·당산">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              영등포·당산·신길
             </button>
           </div>
         </div>
@@ -4193,10 +4205,19 @@
     return getActiveTags().filter(t => t.indexOf("r:") === 0).map(t => t.slice(2));
   }
 
+  const REGION_KEYWORDS = {
+    "마포·공덕": ["마포", "공덕", "광흥창", "신수동", "대흥", "용문", "효창", "창전"],
+    "동작·사당": ["동작", "사당", "이수", "상도", "흑석", "노량진", "남현동", "사당동"],
+    "영등포·당산": ["영등포", "당산", "신길", "문래", "여의도", "양평"]
+  };
+
   function matchesRegion(item, regions) {
     if (!regions.length) return true;
-    const src = `${item.title || ""} ${item.spec || ""}`;
-    return regions.some(r => src.indexOf(r) !== -1);
+    const src = `${item.title || ""} ${item.spec || ""} ${item.station || ""} ${item.memo || ""}`;
+    return regions.some(r => {
+      const keys = REGION_KEYWORDS[r] || [r];
+      return keys.some(k => src.indexOf(k) !== -1);
+    });
   }
 
   /* ── 지하철 노선·도보 필터 (지도 위 알약 바) ───────────────── */
