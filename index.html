@@ -3005,12 +3005,12 @@
           <div class="slider-field">
             <div class="slider-head">
               <div>
-                <span class="slider-label">매달 쓸 수 있는 돈</span>
-                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">월세 + 대출이자 + 관리비 합계</div>
+                <span class="slider-label">가용 월 현금</span>
+                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">매달 주거비로 쓸 수 있는 돈 (월세 + 이자 + 관리비)</div>
               </div>
               <span class="slider-val" id="q-budget-val">75만 원</span>
             </div>
-            <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="매달 쓸 수 있는 돈" />
+            <input type="range" id="q-budget" min="40" max="120" step="5" value="75" aria-label="가용 월 현금" />
             <div class="quick-add-row">
               <button class="quick-add-btn" type="button" onclick="addBudget(-5)">-5만</button>
               <button class="quick-add-btn" type="button" onclick="addBudget(5)">+5만</button>
@@ -4071,8 +4071,9 @@
     const interest = ((maxLoan * 10000) * lr.rate / 12) / 10000;
     el.textContent = `${formatMan(maxDep)} 원`;
     if (subEl) {
-      const saveVsRent = Math.max(0, Math.round(80 - interest));
-      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + 대출 <b>${formatMan(maxLoan)}</b> = 총 보증금 <b>${formatMan(maxDep)}</b><div style="margin-top:4px;color:var(--accent-ink);">예상 대출이자 월 <b>${fmtMan1(interest)}만</b> · 월세 80만 대비 <b>매달 약 ${saveVsRent}만 원 세이브</b></div>`;
+      const budget = Number(state.budget) || 75;
+      const saveVsBudget = Math.round(budget - interest);
+      subEl.innerHTML = `내 현금 <b>${formatMan(state.cash)}</b> + 대출 <b>${formatMan(maxLoan)}</b> = 총 보증금 <b>${formatMan(maxDep)}</b><div style="margin-top:4px;color:var(--accent-ink);">예상 대출이자 월 <b>${fmtMan1(interest)}만</b> · 가용 월 현금 ${budget}만 대비 <b>${saveVsBudget >= 0 ? `매달 약 ${saveVsBudget}만 원 여유` : `매달 약 ${-saveVsBudget}만 원 초과`}</b></div>`;
     }
   }
 
@@ -4618,13 +4619,13 @@
     return [dong, st ? st[1] : ""].filter(Boolean).join(" · ") || t;
   }
 
-  /* 월세 80만 원 기준 대비 */
-  const RENT_BASELINE = 80;
+  /* 입력한 가용 월 현금 대비 여유 */
   function savingsBadgeHTML(item) {
-    const diff = RENT_BASELINE - (Number(item.cost) || 0);
-    if (diff > 0) return `<div class="saving-badge">월세 80만 대비 · ${diff}만 절약↓</div>`;
-    if (diff === 0) return `<div class="saving-badge">월세 80만과 같은 돈</div>`;
-    return `<div class="saving-badge plus">월세 80만보다 · ${-diff}만 더</div>`;
+    const budget = Number(state.budget) || 75;
+    const diff = budget - (Number(item.cost) || 0);
+    if (diff > 0) return `<div class="saving-badge">가용 월 현금 ${budget}만 대비 · ${diff}만 여유↓</div>`;
+    if (diff === 0) return `<div class="saving-badge">가용 월 현금 ${budget}만 딱 맞춤</div>`;
+    return `<div class="saving-badge plus">가용 월 현금 ${budget}만보다 · ${-diff}만 초과</div>`;
   }
 
   /* 안전 칩은 딱 두 개만 */
@@ -4654,7 +4655,7 @@
         <span class="chip">${carTxt}</span>
         ${converted ? '<span class="chip warn">은행 대출로 계산</span>' : ""}
       </div>
-      <p class="criteria-desc">내 현금 <b>${formatMan(state.cash)}</b> · 매달 나가는 돈 <b>${state.budget}만 원</b> 이하</p>
+      <p class="criteria-desc">내 현금 <b>${formatMan(state.cash)}</b> · 가용 월 현금 <b>${state.budget}만 원</b></p>
     `;
 
     document.getElementById("my-loan-report").innerHTML = `
@@ -5336,7 +5337,7 @@
 
       <div style="padding:13px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink);">
         <b>💡 이 집의 현금흐름 · 안전 요약</b><br/>
-        월세 80만 대비 <b>${80 - total >= 0 ? `매달 약 ${80 - total}만 원 세이브` : `매달 ${total - 80}만 원 차이`}</b> · ${item.isPublicRef ? "국토부 실거래 참고" : "공시가 126% 이내 보증보험으로 보증금 보호"}
+        가용 월 현금 ${state.budget}만 대비 <b>${state.budget - total >= 0 ? `매달 약 ${state.budget - total}만 원 여유` : `매달 ${total - state.budget}만 원 초과`}</b> · ${item.isPublicRef ? "국토부 실거래 참고" : "공시가 126% 이내 보증보험으로 보증금 보호"}
       </div>
 
       <div class="facts">
