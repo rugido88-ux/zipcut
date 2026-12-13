@@ -4296,11 +4296,18 @@
     setStationFilter("all");
   }
 
+  function matchesConditions(item, tags) {
+    if (!tags || !tags.length) return true;
+    const textAll = `${item.title || ""} ${item.spec || ""} ${item.memo || ""}`;
+    if (tags.includes("15room") && !/1\.5룸|투룸|2룸|방2|쓰리룸|3룸|방3/.test(textAll)) return false;
+    return true;
+  }
+
   function getFilteredTop3(limitOverride, sheetOnly) {
     const lr = getEffectiveLoan();
     const tags = getActiveTags();
     const regions = getActiveRegions();
-    const pool = [...TOP3_DATA].filter(item => matchesRegion(item, regions) && matchesStation(item));
+    const pool = [...TOP3_DATA].filter(item => matchesRegion(item, regions) && matchesConditions(item, tags) && matchesStation(item));
     const scored = pool.map(item => {
       const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
       const needCash = item.deposit - loanAmt;
@@ -4439,7 +4446,7 @@
     const scoredAll = getFilteredTop3();
     CURRENT_TOP3 = scoredAll;
     const filteredList = scoredAll.filter(matchesLoanFilter);
-    const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesStation(it)).length;
+    const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesConditions(it, getActiveTags()) && matchesStation(it)).length;
     const totalPoolCount = Math.min(10, poolCount);
 
     updateStationNotice();
@@ -4587,16 +4594,17 @@
 
   /* 시트 M열(위도·경도)이 있으면 실제 건물 좌표 기준 300m 권역으로 우선 사용합니다 */
   function resolveCoords(item) {
+    const anchor = listingAnchor(item ? item.title : "", item ? item.spec : "");
     if (item && item.customCoords) {
       return {
         lat: item.customCoords.lat,
         lng: item.customCoords.lng,
-        q: cleanText(item.title),
+        q: anchor.q,
         exact: false,
         hasBuildingCoords: true
       };
     }
-    return listingAnchor(item ? item.title : "", item ? item.spec : "");
+    return anchor;
   }
 
   /* 같은 동/역 매물은 그 지점 둘레에 부채살처럼 펼쳐 핀이 겹치지 않게 합니다
@@ -5120,7 +5128,7 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
           네이버부동산 주변 매물 확인
         </a>
-        <a class="btn-secondary" href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + " 원룸")}" target="_blank" rel="noopener noreferrer">
+        <a class="btn-secondary" href="https://map.kakao.com/link/map/${encodeURIComponent(coords.q + " 주변 매물")},${coords.lat},${coords.lng}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           카카오맵에서 위치 보기
         </a>
