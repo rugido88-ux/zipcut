@@ -1003,6 +1003,29 @@
     .ai-modal p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
     .ai-modal-list { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 12px; line-height: 1.55; color: var(--ink); }
     .ai-modal-list b { color: var(--ink); }
+    .maint-alert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      margin-left: 4px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #FFF1D6;
+      color: #B45309;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    .maint-alert:active { transform: scale(.94); }
+    @media (prefers-color-scheme: dark) {
+      .maint-alert { background: rgba(180,83,9,.24); color: #FBBF24; }
+    }
 
     .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .price-kind {
@@ -3903,6 +3926,20 @@
   </div>
 </div>
 
+<!-- 관리비 미확인 안내 팝업 -->
+<div class="ai-modal-backdrop" id="maint-guide-modal" onclick="closeMaintModal()">
+  <div class="ai-modal" onclick="event.stopPropagation()">
+    <h3>관리비 미확인 · 별도 문의 필요</h3>
+    <p>원본 매물 정보에 관리비가 적혀 있지 않아서, 비슷한 평형의 평균 관리비 <b>7만 원</b>을 추정치로 넣어 '매달 나가는 돈'을 계산했어요.</p>
+    <div class="ai-modal-list">
+      • 실제 관리비는 건물·층·포함 항목에 따라 달라질 수 있어요.<br/>
+      • 정확한 금액은 문의하실 때 <b>집컷</b>이 직접 확인해서 알려드려요.<br/>
+      • 원본에 <b>관리비 포함·없음</b>으로 적힌 집은 0원으로 계산했어요.
+    </div>
+    <button class="btn-primary" type="button" style="width:100%;" onclick="closeMaintModal()">확인했어요</button>
+  </div>
+</div>
+
 <!-- Bottom sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()">
   <div class="sheet" id="sheet-panel" onclick="event.stopPropagation()">
@@ -4012,7 +4049,62 @@
     }
   ];
 
-  const SHEET_GVIZ_URL = window._zcSheetUrl ? window._zcSheetUrl() : "";
+  /* 시트는 CSV로 읽어요 — gviz JSON은 열 타입을 자동 추론하다 문자열/숫자가 섞이면 값을 null로 떨어뜨려요 */
+  const SHEET_CSV_BASE = (window._zcSheetUrl ? window._zcSheetUrl() : "").split("?")[0];
+  const SHEET_CSV_URL = SHEET_CSV_BASE ? SHEET_CSV_BASE + "?tqx=out=csv&sheet=" + encodeURIComponent("시트1") : "";
+
+  /* 관리비가 공란·0인데 '포함/없음' 표기가 없으면 비슷한 평형 평균(7만 원)을 추정치로 넣어요 */
+  const MAINT_ESTIMATE = 7;
+  function hasMaintIncluded(txt) { return /관리비\s*(포함|없음|없슴|무료)/.test(String(txt || "")); }
+  function resolveMaint(raw, texts) {
+    const base = toNum(raw);
+    if (base > 0) return { maint: base, maintUnconfirmed: false };
+    if (hasMaintIncluded((texts || []).join(" "))) return { maint: 0, maintUnconfirmed: false };
+    return { maint: MAINT_ESTIMATE, maintUnconfirmed: true };
+  }
+
+  /* RFC 4180 호환 CSV 파서 — 따옴표 안 쉼표·줄바꿈, "" 이스케이프를 그대로 살려요 */
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    const s = String(text || "").replace(/\r\n?/g, "\n");
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (s[i + 1] === '"') { field += '"'; i++; } else quoted = false;
+        } else field += ch;
+      } else if (ch === '"') {
+        quoted = true;
+      } else if (ch === ",") {
+        row.push(field); field = "";
+      } else if (ch === "\n") {
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += ch;
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(c => String(c).trim() !== ""));
+  }
+
+  function toNum(v) {
+    const s = String(v === undefined || v === null ? "" : v).replace(/,/g, "").replace(/[^\d.\-]/g, "");
+    if (!s || s === "-" || s === ".") return 0;
+    const n = Number(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  /* gviz가 가끔 JSON으로 응답할 때가 있어요 — 그때는 표 형태로 바꿔 같은 파서에 태워요 */
+  function sheetRowsFromText(text) {
+    const raw = String(text || "");
+    const wrapped = raw.match(/setResponse\(([\s\S]*)\);?\s*$/);
+    if (!wrapped) return parseCSV(raw);
+    let json;
+    try { json = JSON.parse(wrapped[1]); } catch (e) { return parseCSV(raw); }
+    const table = json.table || {};
+    const labels = (table.cols || []).map(c => String(c.label === undefined || c.label === null ? "" : c.label).trim());
+    const body = (table.rows || []).map(r => (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? String(cell.v) : "")));
+    return /^rank$/i.test(labels[0] || "") ? [labels].concat(body) : body;
+  }
 
   /* 화면 상태(sheet=구글 시트, local=같은 주소의 실거래 파일) — 오류 안내 노출 판단에 써요 */
   const DATA_STATE = { sheet: "pending", local: "pending" };
@@ -4020,20 +4112,19 @@
   /* Google Sheet 12열(rank ~ agent_phone) 로드 */
   async function loadListingsFromSheet() {
     try {
-      const res = await fetch(SHEET_GVIZ_URL, { cache: "no-store" });
+      const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("sheet http " + res.status);
-      const text = await res.text();
-      const match = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
-      if (!match) throw new Error("sheet parse");
-      const json = JSON.parse(match[1]);
-      const rows = (json.table && json.table.rows) || [];
+      const allRows = sheetRowsFromText(await res.text());
+      if (!allRows.length) throw new Error("sheet parse");
+      const header = allRows[0].map(h => String(h).trim());
+      const rows = /^rank$/i.test(header[0] || "") ? allRows.slice(1) : allRows;
       const sheetClosed = [];
-      const parsed = rows.map(r => {
-        const c = r.c || [];
-        const val = i => (c[i] && c[i].v !== null && c[i].v !== undefined ? c[i].v : "");
+      const parsed = rows.map(c => {
+        const val = i => (c[i] === undefined || c[i] === null ? "" : String(c[i]));
         const statusRaw = String(val(9)).trim();
         const isClosed = statusRaw === "계약완료";
         const isActive = !isClosed && statusRaw.toUpperCase() !== "FALSE";
+        const maintInfo = resolveMaint(val(6), [val(2), val(3), val(7), val(8)]);
         const coordsRaw = String(val(12)).trim();
         let customCoords = null;
         if (coordsRaw) {
@@ -4047,9 +4138,10 @@
           badge: String(val(1)),
           title: String(val(2)),
           spec: String(val(3)),
-          deposit: Number(val(4)),
-          rent: Number(val(5)),
-          maint: Number(val(6)),
+          deposit: toNum(val(4)),
+          rent: toNum(val(5)),
+          maint: maintInfo.maint,
+          maintUnconfirmed: maintInfo.maintUnconfirmed,
           gongsi: String(val(7)),
           parking: String(val(8)),
           active: isActive,
@@ -4929,6 +5021,22 @@
     if (m) m.classList.remove("open");
   }
 
+  /* 관리비 미확인 매물 — 월 지출 열에 붙는 느낌표 버튼과 안내 팝업 */
+  function maintAlertBtnHTML(item) {
+    if (!item || !item.maintUnconfirmed) return "";
+    return `<button class="maint-alert" type="button" onclick="event.stopPropagation(); openMaintModal(event)" aria-label="관리비 미확인 안내">!</button>`;
+  }
+  function openMaintModal(e) {
+    if (e) e.stopPropagation();
+    const m = document.getElementById("maint-guide-modal");
+    if (m) m.classList.add("open");
+    if (typeof trackZipCut === "function") trackZipCut("maint_estimate_open", {});
+  }
+  function closeMaintModal() {
+    const m = document.getElementById("maint-guide-modal");
+    if (m) m.classList.remove("open");
+  }
+
   function extractAreaInfo(item) {
     const src = `${item.title || ""} ${item.spec || ""} ${item.area || ""}`;
     const mm = src.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²)/i);
@@ -5198,8 +5306,8 @@
             <div class="l-chips">${terrainChipHTML(item)}${safeChipsHTML(item)}<button class="cmp-add-chip${inCart ? " is-in" : ""}" type="button" data-cart-key="${escapeHTML(lk)}" aria-pressed="${inCart ? "true" : "false"}" onclick="event.stopPropagation(); toggleCartFromButton(this)">${inCart ? "✓ 비교함에 담김" : "＋ 비교함 담기"}</button></div>
             <div class="l-foot">
               <div>
-                <span class="l-foot-label">매달 나가는 돈</span>
-                <span class="l-foot-note">이자 ${fmtMan1(item.interest)}만 포함</span>
+                <span class="l-foot-label">매달 나가는 돈${maintAlertBtnHTML(item)}</span>
+                <span class="l-foot-note">${item.maintUnconfirmed ? `이자 ${fmtMan1(item.interest)}만 + 관리비 ${item.maint}만 추정` : `이자 ${fmtMan1(item.interest)}만 포함`}</span>
               </div>
               <div class="l-foot-v">${item.cost}<span>만</span></div>
             </div>
@@ -5252,6 +5360,7 @@
       deposit: Number(item.deposit) || 0,
       rent: Number(item.rent) || 0,
       maint: Number(item.maint) || 0,
+      maintUnconfirmed: !!item.maintUnconfirmed,
       gongsi: item.gongsi || "",
       parking: item.parking || "",
       photoUrl: item.photoUrl || "",
@@ -5465,7 +5574,7 @@
             ${rowHTML("보증금", `${formatMan(it.deposit)}`, it.deposit === bestDeposit, "최저")}
             ${rowHTML("필요 현금", `${formatMan(m.needCash)}`, m.needCash === bestCash, "최저")}
             ${rowHTML("가용 월 현금 대비", diffTxt, m.diff === bestDiff, "최대")}
-            ${rowHTML("매달 나가는 돈", `${m.cost}만`, m.cost === bestCost, "최저")}
+            ${rowHTML("매달 나가는 돈", `${m.cost}만${it.maintUnconfirmed ? `<span style="font-size:9.5px;font-weight:700;color:var(--ink-3);"> · 관리비 추정</span>` : ""}`, m.cost === bestCost, "최저")}
             ${rowHTML("126% 안전도", escapeHTML(m.safety), bestSafety > 0 && m.safetyRank === bestSafety, bestSafety > 0 && m.safetyRank === bestSafety ? "안전" : "")}
             ${rowHTML("전용면적", `${areaTxt}<span style="font-size:9.5px;font-weight:700;color:var(--ink-3);">${pyTxt}</span>`, bestArea > 0 && (m.area.sqm || 0) === bestArea, "넓음")}
             ${rowHTML("주차", escapeHTML(m.parking), m.parking === "가능", "")}
@@ -6227,9 +6336,10 @@
     }
 
     const kind = item.rent === 0 ? "전세" : "보증금";
+    const maintTxt = item.maintUnconfirmed ? `관리비 ${item.maint}만(추정)` : `관리비 ${item.maint || 0}만`;
     const priceSub = item.rent === 0
-      ? `관리비 ${item.maint}만 · 매달 약 ${item.cost}만`
-      : `월세 ${item.rent}만 · 관리비 ${item.maint}만 · 매달 약 ${item.cost}만`;
+      ? `${maintTxt} · 매달 약 ${item.cost}만`
+      : `월세 ${item.rent}만 · ${maintTxt} · 매달 약 ${item.cost}만`;
     const chips = [];
     if (/126%|보증보험|HUG/.test(item.gongsi || "")) chips.push('<span class="chip safe">보증금 안전</span>');
     if (item.needCash > state.cash) chips.push(`<span class="chip warn">현금 ${formatMan(item.needCash - state.cash)} 부족</span>`);
@@ -6249,7 +6359,7 @@
           <span class="price-kind">${kind}</span>
           <span class="price">${formatMan(item.deposit)}</span>
         </div>
-        <div class="price-sub">${priceSub}</div>
+        <div class="price-sub">${priceSub}${maintAlertBtnHTML(item)}</div>
         <h3 class="l-title">${escapeHTML(cleanText(item.title))}</h3>
         <div class="l-chips">${chips.join("")}<button class="cmp-add-chip${isInCart(cartKeyOf(item)) ? " is-in" : ""}" type="button" data-cart-key="${escapeHTML(cartKeyOf(item))}" aria-pressed="${isInCart(cartKeyOf(item)) ? "true" : "false"}" onclick="event.stopPropagation(); toggleCartFromButton(this)">${isInCart(cartKeyOf(item)) ? "✓ 비교함에 담김" : "＋ 비교함 담기"}</button></div>
         <div class="mpc-foot">
@@ -6330,6 +6440,7 @@
         ${scoreBarHTML(Object.assign({}, item, { totalScore: score }))}
         <div class="score-panel-chips">
           ${terrainChipHTML(item)}
+          ${item.maintUnconfirmed ? `<button class="chip warn" type="button" style="border:none;cursor:pointer;" onclick="openMaintModal(event)">관리비 미확인 · 추정 ${item.maint}만 ⓘ</button>` : ""}
           ${item.isPublicRef
             ? '<span class="chip muted">국토부 실거래 참고</span>'
             : '<span class="chip safe">보증금 안전한 집 (공시가 126% 이내)</span>'}
@@ -6361,7 +6472,7 @@
         <div class="fact-row" style="border-bottom:none;padding-bottom:6px;"><span>매달 나가는 돈 (총합)</span><strong class="em">약 ${total}만 원</strong></div>
         <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span>└ 위 총합 포함 내역</span>
-          <strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + 관리비 ${item.maint || 0}만</strong>
+          <span style="display:inline-flex;align-items:center;gap:4px;"><strong style="color:var(--ink);font-weight:700;">이자 ${fmtMan1(interest)}만 + 월세 ${item.rent || 0}만 + ${item.maintUnconfirmed ? `관리비 ${item.maint}만(추정)` : `관리비 ${item.maint || 0}만`}</strong>${maintAlertBtnHTML(item)}</span>
         </div>
         <div class="fact-row"><span>주차</span><strong>${escapeHTML(cleanText(item.parking))}</strong></div>
         ${terrainMeta(item.terrain) ? `<div class="fact-row" style="border-bottom:none;"><span>역에서 집까지 지형</span><strong>${terrainChipHTML(item)}</strong></div>` : ""}
@@ -6616,7 +6727,7 @@
 
       <div class="summary-box" style="margin-top:12px;">
         <b>📋 요청하신 매물 즉시 요약</b><br />
-        • 조건: 보증금 ${formatMan(item.deposit)} · 월 ${item.rent}만 (관리비 ${item.maint}만)<br />
+        • 조건: 보증금 ${formatMan(item.deposit)} · 월 ${item.rent}만 (${item.maintUnconfirmed ? `관리비 확인 필요 · 추정 ${item.maint}만` : `관리비 ${item.maint || 0}만`})<br />
         • 안전: ${escapeHTML(cleanText(item.gongsi || "공시가 126% 안전 기준 확인"))}<br />
         • 주차: ${escapeHTML(cleanText(item.parking || "상세 문의"))}<br />
         • 문의처: <b>집컷 전담 매니저 · 오픈채팅방</b>
