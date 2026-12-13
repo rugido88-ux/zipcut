@@ -3375,16 +3375,16 @@
           agentPhone: String(val(11)).trim()
         };
         if (isClosed && item.title) {
+          const areaMatch = (item.spec || "").match(/([\d.]+)\s*㎡/);
           sheetClosed.push({
-            umd_nm: item.title,
+            umd_nm: item.title.split("·")[0].trim(),
             jibun: "",
-            deposit_manwon: item.deposit,
-            monthly_rent_manwon: item.rent,
-            exclu_use_ar_m2: "",
+            deposit: item.deposit,
+            rent: item.rent,
+            area: areaMatch ? areaMatch[1] : "-",
             floorLabel: item.spec ? item.spec.split("·")[0].trim() : "",
-            build_year: "",
-            deal_date: "최근 계약완료",
-            nearest_station: { label: item.title }
+            station: item.title,
+            deal_date: "최근 계약완료"
           });
         }
         return item;
