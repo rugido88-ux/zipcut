@@ -212,7 +212,104 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--surface);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
+    .header-tag.is-qa {
+      background: #18181B;
+      color: #FACC15;
+      border-color: #18181B;
+    }
+    .qa-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      flex: 0 0 auto;
+    }
+    .qa-tier-pill.t1 { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .qa-tier-pill.t2 { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .qa-tier-pill.t3 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .user-pick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      flex: 0 0 auto;
+    }
+    .qa-meta-bar {
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #18181B;
+      color: #E4E4E7;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .qa-meta-bar b { color: #FACC15; }
+    .qa-pin-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, .48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .qa-pin-backdrop.open { display: flex; }
+    .qa-pin-card {
+      width: min(320px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, .22);
+    }
+    .qa-pin-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+    .qa-pin-card p { margin: 0 0 12px; font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+    .qa-pin-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .qa-pin-actions { display: flex; gap: 8px; }
+    .qa-pin-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qa-pin-actions .ok { background: #18181B; color: #FACC15; border-color: #18181B; }
 
     /* ── Pages ─────────────────────────────────────────────────── */
     .page { display: none; padding: 22px var(--pad) 28px; }
@@ -3153,7 +3250,7 @@
         <span class="brand-en">ZIPCUT</span>
       </span>
     </button>
-    <span class="header-tag">서울 전월세 · 126% 검증</span>
+    <span class="header-tag" id="header-qa-trigger" onclick="handleHeaderQaTap()">서울 전월세 · 126% 검증</span>
   </header>
 
   <div class="offline-banner" id="offline-banner" role="status" hidden>
@@ -5055,6 +5152,7 @@
             <div class="l-head ${item.displayRank > 3 ? "is-plain" : ""}">
               <span class="rank-no">${String(item.displayRank).padStart(2, "0")}</span>
               <span class="rank-label">${escapeHTML(shortLocation(item))}</span>
+              ${qaTierBadgeHTML(item)}
               <span class="score-pill">${item.totalScore}<span>점</span></span>
             </div>
             ${listingPhotoHTML(item)}
@@ -5074,6 +5172,7 @@
               </div>
               <div class="l-foot-v">${item.cost}<span>만</span></div>
             </div>
+            ${qaMetaBarHTML(item)}
           </div>
           <div class="lock ${isLocked ? "" : "hidden"}" onclick="event.stopPropagation()">
             <div class="lock-inner">
@@ -6111,6 +6210,7 @@
         <div class="l-head" style="margin-bottom:10px;">
           <span class="rank-no">${String(item.displayRank).padStart(2, "0")}</span>
           <span class="rank-label">${escapeHTML(cleanText(item.displayBadge))}</span>
+          ${qaTierBadgeHTML(item)}
           <span class="score-pill">${score}<span>점</span></span>
         </div>
         ${scoreBarHTML(item)}
@@ -6192,9 +6292,10 @@
 
       <div class="score-panel">
         <div class="score-panel-top">
-          <span class="eyebrow accent">ZIPCUT SCORE</span>
+          <span class="eyebrow accent">ZIPCUT SCORE ${qaTierBadgeHTML(Object.assign({}, item, { totalScore: score }))}</span>
           <div class="score-big">${score}<span>/100</span></div>
         </div>
+        ${qaMetaBarHTML(Object.assign({}, item, { totalScore: score }))}
         ${scoreBarHTML(Object.assign({}, item, { totalScore: score }))}
         <div class="score-panel-chips">
           ${item.isPublicRef
@@ -6850,6 +6951,130 @@
     const top3List = document.getElementById("top3-list");
     if (top3List) mo.observe(top3List, { childList: true });
   })();
+
+  /* ── 운영자 QA 모드 (PIN 0919 / URL ?qa=0919) ── */
+  const ZC_QA_KEY = "zc_admin_qa";
+  let ZC_QA_TAPS = 0;
+  let ZC_QA_TAP_TIMER = null;
+
+  function isAdminQA() {
+    try { return localStorage.getItem(ZC_QA_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function getTierInfo(item) {
+    const sc = Math.round(Number(item.totalScore) || 0);
+    const needCash = Number(item.needCash) || 0;
+    const cost = Number(item.cost) || 0;
+    const withinBudget = needCash <= state.cash && cost <= state.budget;
+    if (sc >= 85 && withinBudget) return { cls: "t1", label: "1티어" };
+    if (sc >= 72) return { cls: "t2", label: "2티어" };
+    return { cls: "t3", label: "3티어" };
+  }
+
+  function qaTierBadgeHTML(item) {
+    const t = getTierInfo(item);
+    if (isAdminQA()) return `<span class="qa-tier-pill ${t.cls}">${t.label}</span>`;
+    if (t.cls === "t1") return `<span class="user-pick-pill">🔥 꿀매물</span>`;
+    return "";
+  }
+
+  function qaMetaBarHTML(item) {
+    if (!isAdminQA()) return "";
+    const t = getTierInfo(item);
+    const parts = [`<b>QA ${t.label}</b>`];
+    if (item.rank) parts.push(`시트 #${item.rank}`);
+    if (item.sourceUrl) {
+      const m = String(item.sourceUrl).match(/articles\/(\d+)/);
+      if (m) parts.push(`매물 ${m[1]}`);
+    }
+    if (item.agentPhone) parts.push(`중개 ${escapeHTML(String(item.agentPhone))}`);
+    if (item.isPublicRef) parts.push(`실거래참고`);
+    return `<div class="qa-meta-bar">${parts.join(" · ")}</div>`;
+  }
+
+  function syncAdminQaUI() {
+    const el = document.getElementById("header-qa-trigger");
+    if (!el) return;
+    if (isAdminQA()) {
+      el.classList.add("is-qa");
+      el.textContent = "QA ON · 1/2/3티어";
+    } else {
+      el.classList.remove("is-qa");
+      el.textContent = "서울 전월세 · 126% 검증";
+    }
+  }
+
+  function handleHeaderQaTap() {
+    if (isAdminQA()) {
+      try { localStorage.removeItem(ZC_QA_KEY); } catch (e) {}
+      syncAdminQaUI();
+      if (typeof renderTop3 === "function") renderTop3();
+      if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
+        const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+        if (sel) renderMapPreview(sel);
+      }
+      return;
+    }
+    ZC_QA_TAPS += 1;
+    clearTimeout(ZC_QA_TAP_TIMER);
+    ZC_QA_TAP_TIMER = setTimeout(() => { ZC_QA_TAPS = 0; }, 1600);
+    if (ZC_QA_TAPS >= 5) {
+      ZC_QA_TAPS = 0;
+      openQaPinModal();
+    }
+  }
+
+  function openQaPinModal() {
+    const modal = document.getElementById("qa-pin-modal");
+    const inp = document.getElementById("qa-pin-input");
+    if (!modal || !inp) return;
+    inp.value = "";
+    modal.classList.add("open");
+    setTimeout(() => inp.focus(), 40);
+  }
+
+  function closeQaPinModal() {
+    const modal = document.getElementById("qa-pin-modal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  function submitQaPin() {
+    const inp = document.getElementById("qa-pin-input");
+    const val = (inp ? inp.value : "").trim();
+    if (val === "0919") {
+      try { localStorage.setItem(ZC_QA_KEY, "1"); } catch (e) {}
+      closeQaPinModal();
+      syncAdminQaUI();
+      if (typeof renderTop3 === "function") renderTop3();
+      if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
+        const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+        if (sel) renderMapPreview(sel);
+      }
+    } else if (inp) {
+      inp.value = "";
+      inp.placeholder = "PIN 오류";
+    }
+  }
+
+  (function initAdminQaFromQuery() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get("qa") === "0919") localStorage.setItem(ZC_QA_KEY, "1");
+      if (sp.get("qa") === "off") localStorage.removeItem(ZC_QA_KEY);
+    } catch (e) {}
+    syncAdminQaUI();
+  })();
 </script>
+<div class="qa-pin-backdrop" id="qa-pin-modal" onclick="if(event.target===this)closeQaPinModal()">
+  <div class="qa-pin-card">
+    <h3>운영자 QA 모드</h3>
+    <p>일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·중개사 연락처를 표시합니다.</p>
+    <input class="qa-pin-input" id="qa-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 입력" onkeydown="if(event.key==='Enter')submitQaPin()" />
+    <div class="qa-pin-actions">
+      <button type="button" onclick="closeQaPinModal()">취소</button>
+      <button type="button" class="ok" onclick="submitQaPin()">켜기</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
