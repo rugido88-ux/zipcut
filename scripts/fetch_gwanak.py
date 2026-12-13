@@ -37,7 +37,6 @@ from datetime import datetime, timezone, timedelta
 # ---------------------------------------------------------------- 설정
 
 LAWD_CD = "11620"  # 서울특별시 관악구
-DEAL_MONTHS = ["202612", "202611"]  # 최신월 → 이전월 순
 
 MAX_DEPOSIT = 30_000  # 만원 (3억 원)
 MAX_MONTHLY_RENT = 50  # 만원
@@ -116,7 +115,12 @@ def to_int(value: str, default: int = 0) -> int:
 
 
 def http_get(url: str, params: dict) -> tuple[int, bytes]:
-    """URL 인코딩된 쿼리로 GET. HTTPError 도 본문을 그대로 돌려준다."""
+    """URL 인코딩된 쿼리로 GET. HTTPError 도 본문을 그대로 돌려준다.
+
+    연결 실패·타임아웃은 status 0 으로 돌려주고 호출한 쪽(request_with_retry)이 재시도한다.
+    2026-12-13 스케줄 실행이 단발 타임아웃(URLError: timed out)으로 스크립트째 죽어서
+    워크플로우가 실패한 뒤, 예외를 밖으로 던지지 않도록 바꿨다.
+    """
     query = urllib.parse.urlencode(params, safe="")  # serviceKey 는 Decoding 키 → 반드시 encode
     req = urllib.request.Request(
         f"{url}?{query}",
@@ -127,6 +131,9 @@ def http_get(url: str, params: dict) -> tuple[int, bytes]:
             return resp.status, resp.read()
     except urllib.error.HTTPError as exc:
         return exc.code, exc.read() or b""
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        log(f"[http] 연결 실패: {exc}")
+        return 0, b""
 
 
 def parse_payload(body: bytes) -> tuple[ET.Element | None, dict]:
@@ -174,10 +181,11 @@ def total_count_of(root: ET.Element) -> int:
 
 
 def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
-    """정상(000/00) 응답인데 결과가 비어 있으면 잠시 뒤 다시 시도한다.
+    """정상(000/00) 응답인데 결과가 비어 있거나 연결이 실패하면 잠시 뒤 다시 시도한다.
 
     공공데이터포털은 연속 호출에서 totalCount=0 인 빈 뼈대를 돌려주는 경우가 있어
     (202612 는 111건인데 바로 뒤 202611 이 0건으로 오는 식) 재시도를 넣었다.
+    연결 실패·타임아웃·5xx 도 같은 횟수 안에서 재시도한다(간격은 시도할수록 늘린다).
     인증 오류처럼 재시도가 무의미한 응답은 바로 돌려준다.
     """
     root = None
@@ -185,14 +193,26 @@ def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
     status = 0
     for attempt in range(1, attempts + 1):
         status, body = http_get(url, params)
-        root, meta = parse_payload(body)
-        if root is None:
-            return root, meta, status
-        if items_of(root) or total_count_of(root) > 0:
-            return root, meta, status
-        if attempt < attempts:
-            log(f"[{label}] 빈 응답(totalCount=0) — {RETRY_DELAY:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
-            time.sleep(RETRY_DELAY)
+        if status == 0 or status >= 500:
+            root = None
+            meta = {"code": "NETWORK", "message": f"네트워크 오류/타임아웃 (status={status or '-'})"}
+        else:
+            root, meta = parse_payload(body)
+
+        if root is not None:
+            if items_of(root) or total_count_of(root) > 0:
+                return root, meta, status
+            if attempt < attempts:
+                log(f"[{label}] 빈 응답(totalCount=0) — {RETRY_DELAY:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
+                time.sleep(RETRY_DELAY)
+            continue
+
+        if meta.get("code") == "NETWORK" and attempt < attempts:
+            wait = RETRY_DELAY * attempt
+            log(f"[{label}] 네트워크 오류 — {wait:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
+            time.sleep(wait)
+            continue
+        return root, meta, status
     return root, meta, status
 
 
@@ -459,6 +479,28 @@ def enrich_stations(items: list[dict], max_errors: int = 5) -> dict:
 # ---------------------------------------------------------------- 수집
 
 
+def recent_months(count: int = 2) -> list[str]:
+    """이번 달부터 거슬러 올라간 'YYYYMM' 목록 (KST 기준).
+
+    월을 코드에 박아 두면 해가 바뀌는 순간 조용히 옛 달만 조회하게 되므로,
+    실행 시점 기준으로 만든다. DEAL_MONTHS 환경변수로 덮어쓸 수 있다.
+    """
+    now = datetime.now(KST)
+    months: list[str] = []
+    year, month = now.year, now.month
+    for _ in range(count):
+        months.append(f"{year}{month:02d}")
+        month -= 1
+        if month == 0:
+            year, month = year - 1, 12
+    return months
+
+
+DEAL_MONTHS = [
+    m.strip() for m in os.environ.get("DEAL_MONTHS", "").split(",") if m.strip()
+] or recent_months(2)  # 최신월 → 이전월 순
+
+
 def fetch_rent() -> dict:
     """연립다세대 전월세 실거래가 — 조건 통과 매물만 추린다."""
     result = {
@@ -645,6 +687,7 @@ def main() -> int:
         return 1
     log(f"인증키 확인: 설정됨 (길이 {len(SECRET)}자)")
 
+    log(f"조회 대상 월: {', '.join(DEAL_MONTHS)}")
     rent = fetch_rent()
 
     if KAKAO_REST_KEY:
@@ -666,6 +709,13 @@ def main() -> int:
 
     bldg_ok = any(b["ok"] for b in buildings)
     rent_ok = not rent["errors"] or bool(rent["items"])
+
+    # 두 달 모두 "정상 응답인데 0건"이면 API가 빈 뼈대만 준 것으로 보고 기존 스냅샷을 지우지 않는다.
+    if not rent["items"] and all(m.get("total_count", 0) == 0 for m in rent["months"].values()):
+        log("오류: 실거래가 두 달 모두 0건 — API 응답 이상으로 판단해 파일을 갱신하지 않습니다.")
+        for month, stat in rent["months"].items():
+            log(f"  {month}: 조회 {stat['scanned']}건 / 전체 {stat['total_count']}건")
+        return 1
 
     payload = {
         "region": {"lawd_cd": LAWD_CD, "name": "서울특별시 관악구"},

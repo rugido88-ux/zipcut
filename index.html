@@ -7125,18 +7125,44 @@
     return "";
   }
 
+  /* 문자 초안 한 줄 — 중개사가 네이버부동산에서 바로 대조할 수 있는 실제 스펙만 적어요 */
+  function qaSmsSpecLine(item) {
+    const dongRaw = cleanText(String(item.title || "").split("·")[0]).trim();
+    const dong = dongRaw && dongRaw.length <= 12 ? dongRaw : "";
+    const priceTxt = item.rent === 0
+      ? `전세 ${formatMan(item.deposit)}`
+      : `보증금 ${formatMan(item.deposit)} / 월 ${item.rent}만`;
+    const qs = extractQuickSpecs(item);
+    const areaTxt = qs.area && qs.area !== "확인중" ? `전용 ${qs.area}` : "";
+    /* extractQuickSpecs 는 층수를 못 찾으면 '지상층'으로 채우므로, 확인된 층만 적어요 */
+    const floorTxt = qs.floor && !/^(지상층|확인중)$/.test(qs.floor) ? qs.floor : "";
+    return [dong, priceTxt, areaTxt, floorTxt].filter(Boolean).join(" · ");
+  }
+
+  /* 네이버부동산 원문 직링크 — 시트의 매물번호(article_id)가 있을 때만 만들어요 */
+  function qaSmsArticleRef(item) {
+    const aid = String(item.articleId || "").replace(/\D/g, "");
+    return aid ? { aid: aid, url: `https://fin.land.naver.com/articles/${aid}` } : null;
+  }
+
   function buildQaSmsText(item) {
-    const aid = (item.articleId || "").replace(/\D/g, "");
-    const priceTxt = item.rent === 0 ? `전세 ${formatMan(item.deposit)}` : `${formatMan(item.deposit)} / 월 ${item.rent}만`;
-    const refTxt = aid ? ` (매물번호 ${aid})` : "";
-    return [
-      `안녕하세요, 네이버부동산 보고 연락드립니다.`,
-      `${cleanText(item.title)} ${priceTxt}${refTxt} 매물 아직 계약 가능할까요?`,
+    const specLine = qaSmsSpecLine(item);
+    const ref = qaSmsArticleRef(item);
+    const lines = [
+      `안녕하세요, 네이버부동산에서 보고 연락드립니다.`,
+      `${specLine} 매물 아직 계약 가능할까요?`
+    ];
+    if (ref) {
+      lines.push(`네이버부동산 매물번호 ${ref.aid}`);
+      lines.push(ref.url);
+    }
+    lines.push(
       ``,
       `제가 버팀목 대상은 되지 않아 시중은행 전세대출과 전세보증보험(공시가 126% 이내) 가능 여부를 알아보고 있고, 차량(SUV) 자주식 주차 가능 여부와 관리비 포함 항목도 함께 여쭙고 싶습니다.`,
       ``,
       `평일 저녁 8시 이후나 주말에 시간 맞춰 방문 가능할지 편하신 때 답장 주시면 감사하겠습니다!`
-    ].join("\n");
+    );
+    return lines.join("\n");
   }
 
   function qaMetaBarHTML(item) {
