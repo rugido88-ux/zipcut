@@ -264,6 +264,14 @@
       align-items: center;
     }
     .qa-meta-bar b { color: #FACC15; }
+    .qa-meta-bar a {
+      color: #38BDF8;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, .14);
+    }
     .qa-pin-backdrop {
       position: fixed;
       inset: 0;
@@ -4021,6 +4029,7 @@
           closed: isClosed,
           photoUrl: String(val(10)).trim(),
           agentPhone: String(val(11)).trim(),
+          articleId: String(val(13) || "").trim(),
           customCoords
         };
         if (isClosed && item.title) {
@@ -6983,11 +6992,17 @@
     const t = getTierInfo(item);
     const parts = [`<b>QA ${t.label}</b>`];
     if (item.rank) parts.push(`시트 #${item.rank}`);
-    if (item.sourceUrl) {
-      const m = String(item.sourceUrl).match(/articles\/(\d+)/);
-      if (m) parts.push(`매물 ${m[1]}`);
+    const aid = (item.articleId || "").replace(/\D/g, "");
+    if (aid) {
+      parts.push(`<a href="https://fin.land.naver.com/articles/${aid}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">네이버 원문 #${aid} ↗</a>`);
+    } else if (typeof resolveCoords === "function") {
+      const c = resolveCoords(item);
+      parts.push(`<a href="https://fin.land.naver.com/map?center=${c.lng}-${c.lat}&zoom=16&tradeTypes=B1-B2" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">네이버 지도 ↗</a>`);
     }
-    if (item.agentPhone) parts.push(`중개 ${escapeHTML(String(item.agentPhone))}`);
+    if (item.agentPhone) {
+      const tel = String(item.agentPhone).replace(/[^0-9+]/g, "");
+      parts.push(`<a href="tel:${tel}" onclick="event.stopPropagation()">📞 ${escapeHTML(String(item.agentPhone))}</a>`);
+    }
     if (item.isPublicRef) parts.push(`실거래참고`);
     return `<div class="qa-meta-bar">${parts.join(" · ")}</div>`;
   }
