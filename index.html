@@ -971,12 +971,26 @@
       to { transform: none; opacity: 1; }
     }
 
+    .sheet-handle-area {
+      width: 100%;
+      padding: 4px 0 12px;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
     .sheet-handle {
-      width: 40px;
-      height: 4px;
+      width: 44px;
+      height: 5px;
       border-radius: 999px;
       background: var(--line-strong);
-      margin: 4px auto 16px;
+      transition: background 0.15s ease, width 0.15s ease;
+    }
+    .sheet-handle-area:active .sheet-handle {
+      background: var(--ink-3);
+      width: 52px;
     }
 
     .sheet-head {
@@ -3236,8 +3250,10 @@
 
 <!-- Bottom sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()">
-  <div class="sheet" onclick="event.stopPropagation()">
-    <div class="sheet-handle"></div>
+  <div class="sheet" id="sheet-panel" onclick="event.stopPropagation()">
+    <div class="sheet-handle-area" id="sheet-handle-area">
+      <div class="sheet-handle"></div>
+    </div>
     <div id="sheet-body"></div>
   </div>
 </div>
@@ -4953,11 +4969,19 @@
 
       <div class="sheet-actions">
         <button class="btn-primary" type="button" onclick="openInquiryForm(${displayRank})">영업 전화 없이 카톡·문자 문의하기</button>
+        <a class="btn-secondary" href="https://m.land.naver.com/search/result/${encodeURIComponent(coords.q)}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          네이버부동산 원문 매물 확인
+        </a>
         <a class="btn-secondary" href="https://map.kakao.com/link/search/${encodeURIComponent(coords.q + " 원룸")}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           카카오맵에서 위치 보기
         </a>
       </div>
+      <p style="margin-top:12px;font-size:11.5px;line-height:1.45;color:var(--ink-3);text-align:center;">
+        ※ 본 분석은 공개 데이터를 자체 알고리즘으로 분석한 1차 참고 리포트입니다.<br />
+        매물 정보 수정 및 비노출 요청: <a href="mailto:rugido88@gmail.com?subject=[집컷] 매물 정보 수정/비노출 요청" style="color:var(--ink-2);text-decoration:underline;">비노출 요청 접수</a>
+      </p>
     `;
     document.getElementById("sheet-backdrop").classList.add("open");
 
@@ -5196,8 +5220,85 @@
   }
 
   function closeSheet() {
-    document.getElementById("sheet-backdrop").classList.remove("open");
+    const backdrop = document.getElementById("sheet-backdrop");
+    const sheet = document.getElementById("sheet-panel");
+    if (sheet) {
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      sheet.style.transition = "";
+    }
+    if (backdrop) {
+      backdrop.style.opacity = "";
+      backdrop.classList.remove("open");
+    }
   }
+
+  /* 바텀시트 스와이프 다운 닫기 (Swipe-down to dismiss) */
+  (function initSheetGesture() {
+    const backdrop = document.getElementById("sheet-backdrop");
+    const sheet = document.getElementById("sheet-panel");
+    if (!sheet) return;
+
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+    let canDrag = false;
+
+    function onTouchStart(e) {
+      if (!backdrop || !backdrop.classList.contains("open")) return;
+      const touch = e.touches[0];
+      startY = touch.clientY;
+      currentY = startY;
+      // 상단 핸들 영역이거나, 시트 스크롤이 맨 위에 있을 때만 아래 드래그 허용
+      canDrag = (e.target.closest("#sheet-handle-area") !== null) || (sheet.scrollTop <= 0);
+      isDragging = false;
+    }
+
+    function onTouchMove(e) {
+      if (!canDrag) return;
+      const touch = e.touches[0];
+      currentY = touch.clientY;
+      const deltaY = currentY - startY;
+
+      if (deltaY > 0 && sheet.scrollTop <= 0) {
+        if (!isDragging) isDragging = true;
+        if (e.cancelable) e.preventDefault();
+        sheet.style.transition = "none";
+        sheet.style.transform = `translateY(${deltaY}px)`;
+        if (backdrop) backdrop.style.opacity = String(Math.max(0.2, 1 - (deltaY / 380)));
+      }
+    }
+
+    function onTouchEnd() {
+      if (!canDrag || !isDragging) {
+        canDrag = false;
+        isDragging = false;
+        return;
+      }
+      const deltaY = currentY - startY;
+      canDrag = false;
+      isDragging = false;
+
+      // 70px 이상 아래로 내렸으면 닫기
+      if (deltaY > 70) {
+        sheet.style.transition = "transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s ease-out";
+        sheet.style.transform = "translateY(100%)";
+        sheet.style.opacity = "0";
+        setTimeout(() => {
+          closeSheet();
+        }, 180);
+      } else {
+        sheet.style.transition = "transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1)";
+        sheet.style.transform = "";
+        if (backdrop) backdrop.style.opacity = "";
+      }
+    }
+
+    sheet.addEventListener("touchstart", onTouchStart, { passive: true });
+    sheet.addEventListener("touchmove", onTouchMove, { passive: false });
+    sheet.addEventListener("touchend", onTouchEnd, { passive: true });
+    sheet.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  })();
 
   function switchTab(id) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
