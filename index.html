@@ -5537,7 +5537,18 @@
     if (!body) return;
     if (!CART.length) { closeCompare(); return; }
 
-    const rows = CART.map(item => ({ item: item, m: cartMetrics(item) }));
+    /* 저장된 비교함은 담을 당시 값이라, 지금 시트 기준으로 관리비·안전 문구를 다시 맞춰요 */
+    const rows = CART.map(item => {
+      const fresh = findListingByKey(cartKeyOf(item));
+      const src = fresh ? Object.assign({}, item, {
+        maint: Number(fresh.maint) || 0,
+        maintUnconfirmed: !!fresh.maintUnconfirmed,
+        gongsi: fresh.gongsi || item.gongsi,
+        parking: fresh.parking || item.parking,
+        spec: fresh.spec || item.spec
+      }) : item;
+      return { item: src, m: cartMetrics(src) };
+    });
     const minOf = fn => Math.min.apply(null, rows.map(fn));
     const maxOf = fn => Math.max.apply(null, rows.map(fn));
     const bestDeposit = minOf(r => r.item.deposit);
