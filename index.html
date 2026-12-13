@@ -5791,13 +5791,17 @@
   /* ── 인근 권역 안전 대안 ─────────────────────────────────────
      고른 역·권역에 매물이 3건 미만이면, 조건을 살짝 넓힌 안전 통과
      매물을 역에서 가까운 순서로 3~5건 이어 붙입니다. */
-  function altCandidatePool(shownKeys, keepConditions) {
+  function altCandidatePool(shownKeys, opts) {
+    const opt = opts || {};
     const lr = getEffectiveLoan();
     const tags = getActiveTags();
+    const regions = getActiveRegions();
+    const wantLines = selectedRegionLines();
     return TOP3_DATA
       .filter(it => it && it.active !== false && !shownKeys.has(cartKeyOf(it)))
       .filter(it => matchesLoanFilter(it))
-      .filter(it => (keepConditions ? matchesConditions(it, tags) : true))
+      .filter(it => (opt.keepConditions ? matchesConditions(it, tags) : true))
+      .filter(it => (opt.keepRegion ? matchesRegion(it, regions) : true))
       .map(it => {
         const deposit = Number(it.deposit) || 0;
         const loanAmt = Math.min(deposit * 0.8, lr.maxLoan);
@@ -5811,9 +5815,29 @@
       })
       .sort((a, b) =>
         (a.penalty - b.penalty) ||
+        (lineRank(a, wantLines) - lineRank(b, wantLines)) ||
         ((stationInfo(a).walk === null ? 99 : stationInfo(a).walk) - (stationInfo(b).walk === null ? 99 : stationInfo(b).walk)) ||
         (b.totalScore - a.totalScore)
       );
+  }
+
+  /* 고른 권역이 쓰는 노선 — 같은 노선 매물을 '가까운 대안'으로 먼저 보여줘요 */
+  function selectedRegionLines() {
+    const out = [];
+    getActiveRegions().forEach(r => {
+      if (/서울대입구|봉천|낙성대/.test(r)) out.push("2호선");
+      else if (/신림/.test(r)) out.push("2호선", "신림선");
+      else if (/동작/.test(r)) out.push("2호선", "4호선");
+      else if (/마포/.test(r)) out.push("5호선", "6호선", "경의중앙");
+      else if (/영등포/.test(r)) out.push("2호선", "5호선", "9호선");
+    });
+    return out;
+  }
+
+  function lineRank(item, wantLines) {
+    if (!wantLines.length) return 0;
+    const line = stationInfo(item).line || "";
+    return wantLines.some(l => line.indexOf(l) !== -1) ? 0 : 1;
   }
 
   function renderAltSuggestions(shown) {
@@ -5822,8 +5846,9 @@
     const shownItems = shown || [];
     if (shownItems.length >= 3) { sec.innerHTML = ""; sec.hidden = true; return; }
     const shownKeys = new Set(shownItems.map(cartKeyOf));
-    let pool = altCandidatePool(shownKeys, true);
-    if (pool.length < 3) pool = altCandidatePool(shownKeys, false);
+    let pool = altCandidatePool(shownKeys, { keepConditions: true, keepRegion: true });
+    if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: true });
+    if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: false });
     const picks = pool.slice(0, 5);
     if (!picks.length) { sec.innerHTML = ""; sec.hidden = true; return; }
     const regionTxt = getActiveRegions().join("·");
