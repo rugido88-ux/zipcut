@@ -640,7 +640,7 @@
       border: 1px solid var(--line);
       border-radius: var(--r-xl);
       padding: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-card);
       cursor: pointer;
       overflow: hidden;
@@ -681,7 +681,7 @@
     .score-pill {
       margin-left: auto;
       flex: 0 0 auto;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--accent-text);
@@ -4484,6 +4484,11 @@
   /* ── 지도 좌표 · 지도 뷰 ──────────────────────────────────── */
   /* 역/동 이름 → 실제 위경도 (지오코딩된 기준점) */
   const MAP_ANCHORS = [
+    /* 실제 건물·번지 좌표가 확인된 매물 (핀 + 외관 로드뷰) */
+    { keys: ["효창목길", "공덕동 11-204"], lat: 37.5478903, lng: 126.9616677, q: "공덕동 11-204", exact: true },
+    { keys: ["은성오피스텔"], lat: 37.484243, lng: 126.929419, q: "신림동 은성오피스텔", exact: true },
+    { keys: ["나우빌"], lat: 37.4779671, lng: 126.9534883, q: "봉천동 나우빌", exact: true },
+    { keys: ["경원하이츠텔"], lat: 37.4631968, lng: 126.9358124, q: "신림동 경원하이츠텔", exact: true },
     /* 역 이름을 먼저 — "신림동 · 신대방역" 같은 제목에서 역이 이깁니다 */
     { keys: ["서울대입구"], lat: 37.482479, lng: 126.953844, q: "서울대입구역" },
     { keys: ["봉천역"], lat: 37.482476, lng: 126.941574, q: "봉천역" },
@@ -5048,6 +5053,7 @@
       </div>
       <div id="detail-kakaomap" class="map-box" style="display:none;height:156px;"></div>
       <div id="detail-roadview" class="map-box" style="display:none;height:156px;"></div>
+      ${coords.exact ? "" : `<p style="margin:-6px 0 14px;font-size:11.5px;color:var(--ink-3);font-weight:600;">📍 ${escapeHTML(coords.q)} 인근 반경 300m 권역이에요 (상세 주소는 문의 시 안내)</p>`}
 
       <div style="padding:13px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink);">
         <b>💡 이 집의 현금흐름 · 안전 요약</b><br/>
@@ -5094,8 +5100,22 @@
         mapEl.style.display = "block";
         try {
           const pos = new window.kakao.maps.LatLng(coords.lat, coords.lng);
-          const map = new window.kakao.maps.Map(mapEl, { center: pos, level: 4 });
-          new window.kakao.maps.Marker({ position: pos, map });
+          const map = new window.kakao.maps.Map(mapEl, { center: pos, level: coords.exact ? 4 : 5 });
+          if (coords.exact) {
+            new window.kakao.maps.Marker({ position: pos, map });
+          } else {
+            new window.kakao.maps.Circle({
+              center: pos,
+              radius: 300,
+              strokeWeight: 2,
+              strokeColor: "#D97706",
+              strokeOpacity: 0.8,
+              strokeStyle: "dashed",
+              fillColor: "#FBBF24",
+              fillOpacity: 0.18,
+              map
+            });
+          }
           window._zcMap = map;
           const rv = new window.kakao.maps.Roadview(rvEl);
           const rvClient = new window.kakao.maps.RoadviewClient();
