@@ -3408,6 +3408,14 @@
         const statusRaw = String(val(9)).trim();
         const isClosed = statusRaw === "계약완료";
         const isActive = !isClosed && statusRaw.toUpperCase() !== "FALSE";
+        const coordsRaw = String(val(12)).trim();
+        let customCoords = null;
+        if (coordsRaw) {
+          const parts = coordsRaw.split(/[,/]/).map(s => Number(s.trim()));
+          if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1]) && parts[0] !== 0 && parts[1] !== 0) {
+            customCoords = { lat: parts[0], lng: parts[1] };
+          }
+        }
         const item = {
           rank: Number(val(0)),
           badge: String(val(1)),
@@ -3421,7 +3429,8 @@
           active: isActive,
           closed: isClosed,
           photoUrl: String(val(10)).trim(),
-          agentPhone: String(val(11)).trim()
+          agentPhone: String(val(11)).trim(),
+          customCoords
         };
         if (isClosed && item.title) {
           const areaMatch = (item.spec || "").match(/([\d.]+)\s*㎡/);
@@ -4544,6 +4553,20 @@
     return MAP_ANCHORS[0];
   }
 
+  /* 시트 M열(위도·경도)이 있으면 실제 건물 좌표 기준 300m 권역으로 우선 사용합니다 */
+  function resolveCoords(item) {
+    if (item && item.customCoords) {
+      return {
+        lat: item.customCoords.lat,
+        lng: item.customCoords.lng,
+        q: cleanText(item.title),
+        exact: false,
+        hasBuildingCoords: true
+      };
+    }
+    return listingAnchor(item ? item.title : "", item ? item.spec : "");
+  }
+
   /* 같은 동/역 매물은 그 지점 둘레에 부채살처럼 펼쳐 핀이 겹치지 않게 합니다
      (순번·지역만으로 정해지는 결정적 배치) */
   function layoutPins(items, opts) {
@@ -4554,7 +4577,7 @@
     const groups = new Map();
     const keys = [];
     items.forEach(it => {
-      const a = listingAnchor(it.title, it.spec);
+      const a = resolveCoords(it);
       const key = a.lat.toFixed(4) + "," + a.lng.toFixed(4);
       if (!groups.has(key)) { groups.set(key, { anchor: a, items: [] }); keys.push(key); }
       groups.get(key).items.push(it);
@@ -5003,7 +5026,7 @@
     const needCash = item.deposit - loanAmt;
     const interest = (((loanAmt * 10000) * lr.rate / 12) / 10000).toFixed(1);
     const total = calcCost(item);
-    const coords = listingAnchor(item.title, item.spec);
+    const coords = resolveCoords(item);
     const rentTxt = item.rent === 0 ? "전세" : `${item.rent}만 원`;
     const score = Number(item.totalScore) || 90;
 
@@ -5040,7 +5063,7 @@
       </div>
       <div id="detail-kakaomap" class="map-box" style="display:none;height:156px;"></div>
       <div id="detail-roadview" class="map-box" style="display:none;height:156px;"></div>
-      ${coords.exact ? "" : `<p style="margin:-6px 0 14px;font-size:11.5px;color:var(--ink-3);font-weight:600;">📍 ${escapeHTML(coords.q)} 인근 반경 300m 권역이에요 (상세 주소는 문의 시 안내)</p>`}
+      ${coords.exact ? "" : `<p style="margin:-6px 0 14px;font-size:11.5px;color:var(--ink-3);font-weight:600;">📍 ${coords.hasBuildingCoords ? "실제 위치 기준 반경 300m 권역이에요" : escapeHTML(coords.q) + " 인근 반경 300m 권역이에요"} (상세 주소는 문의 시 안내)</p>`}
 
       <div style="padding:13px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink);">
         <b>💡 이 집의 현금흐름 · 안전 요약</b><br/>
