@@ -2935,7 +2935,7 @@
           <span class="map-count" id="map-count"></span>
           <button class="map-fit-btn" type="button" id="map-fit-btn" onclick="toggleMapFit()" hidden>전체 핀 보기</button>
         </div>
-        <div class="map-stage">
+        <div class="map-stage" id="map-stage">
           <div id="top3-map" class="top3-map"></div>
           <div class="map-filter-bar" id="map-station-filter" role="group" aria-label="지하철 노선·도보 조건으로 거르기">
             <button class="map-pill active" type="button" data-station="all" aria-pressed="true" onclick="setStationFilter('all')"><span class="mp-emo">🚇</span>전체 역</button>
@@ -2959,9 +2959,11 @@
         </div>
         <div id="map-fallback" class="map-fallback" hidden>
           <div class="mf-ico">🗺️</div>
-          <div class="mf-t">미니앱에서는 지도가 제한돼요</div>
-          <div class="mf-d">웹 링크에서 지도 뷰를 볼 수 있어요.</div>
-          <a class="btn-secondary" href="https://rugido88-ux.github.io/zipcut/?v=ui12" target="_blank" rel="noopener noreferrer">웹에서 지도로 보기</a>
+          <div class="mf-t" id="mf-title">미니앱에서는 지도가 제한돼요</div>
+          <div class="mf-d" id="mf-desc">웹 링크에서 지도 뷰를 볼 수 있어요.</div>
+          <div id="mf-action">
+            <a class="btn-secondary" href="https://rugido88-ux.github.io/zipcut/?v=3" target="_blank" rel="noopener noreferrer">웹에서 지도로 보기</a>
+          </div>
         </div>
       </div>
       <div id="map-preview"></div>
@@ -4619,7 +4621,7 @@
       clearTimeout(ZC_MAP_WATCH);
       ZC_MAP_WATCH = setTimeout(() => {
         if (ZC_TOP3_VIEW === "map" && !ZC_MAP_READY) showMapFallback();
-      }, 2600);
+      }, 6000);
     };
     boot();
   }
@@ -4627,16 +4629,56 @@
   function showMapFallback() {
     if (ZC_MAP_FALLBACK) return;
     ZC_MAP_FALLBACK = true;
+    const stageEl = document.getElementById("map-stage");
     const mapEl = document.getElementById("top3-map");
     const fb = document.getElementById("map-fallback");
     const bar = document.getElementById("map-toolbar");
     const pv = document.getElementById("map-preview");
     const lg = document.getElementById("map-legend");
+    if (stageEl) stageEl.hidden = true;
     if (mapEl) mapEl.hidden = true;
     if (bar) bar.hidden = true;
     if (lg) lg.hidden = true;
-    if (fb) fb.hidden = false;
+    if (fb) {
+      const isPublicWeb = /github\.io|zipcut/i.test(location.hostname);
+      const tEl = document.getElementById("mf-title");
+      const dEl = document.getElementById("mf-desc");
+      const aEl = document.getElementById("mf-action");
+      if (isPublicWeb) {
+        if (tEl) tEl.textContent = "지도를 잠시 못 불러왔어요";
+        if (dEl) dEl.textContent = "모바일 네트워크가 불안정할 때 일시적으로 생길 수 있어요.";
+        if (aEl) aEl.innerHTML = `<button class="btn-secondary" type="button" onclick="retryTop3Map()">지도 다시 불러오기</button>`;
+      } else {
+        if (tEl) tEl.textContent = "미니앱에서는 지도가 제한돼요";
+        if (dEl) dEl.textContent = "웹 링크에서 지도 뷰를 볼 수 있어요.";
+        if (aEl) aEl.innerHTML = `<a class="btn-secondary" href="https://rugido88-ux.github.io/zipcut/?v=3" target="_blank" rel="noopener noreferrer">웹에서 지도로 보기</a>`;
+      }
+      fb.hidden = false;
+    }
     if (pv) { pv.hidden = true; pv.innerHTML = ""; }
+  }
+
+  function retryTop3Map() {
+    ZC_MAP_FALLBACK = false;
+    window.__zcKakaoFailed = false;
+    const stageEl = document.getElementById("map-stage");
+    const mapEl = document.getElementById("top3-map");
+    const fb = document.getElementById("map-fallback");
+    const bar = document.getElementById("map-toolbar");
+    const lg = document.getElementById("map-legend");
+    if (stageEl) stageEl.hidden = false;
+    if (mapEl) mapEl.hidden = false;
+    if (bar) bar.hidden = false;
+    if (lg) lg.hidden = false;
+    if (fb) fb.hidden = true;
+
+    if (!(window.kakao && window.kakao.maps)) {
+      const s = document.createElement("script");
+      s.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false";
+      s.onerror = () => { window.__zcKakaoFailed = true; };
+      document.head.appendChild(s);
+    }
+    ensureTop3Map();
   }
 
   /* 지도에 올릴 매물 — 시트 전체를 점수순으로, 대출 필터가 있으면 그 매물만 */
