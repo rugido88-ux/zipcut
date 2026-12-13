@@ -1341,6 +1341,14 @@
 
     /* ── Onboarding: compact rows ─────────────────────────────── */
     .mini-q + .mini-q { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .mini-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .mini-q-head .mini-q-label { margin-bottom: 0; }
     .mini-q-label {
       display: block;
       margin-bottom: 11px;
@@ -1348,6 +1356,34 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink-2);
+    }
+    .mini-help-btn {
+      padding: 4px 8px;
+      border: none;
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .mini-help-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .mini-help-box a {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-toggle.selected {
@@ -2868,19 +2904,32 @@
         <p style="margin:-10px 0 14px;font-size:12.5px;font-weight:600;color:var(--ink-3);">나라 싼 대출 대상인지 확인해요</p>
         <div class="card">
           <div class="mini-q" data-opt-group="car">
-            <span class="mini-q-label">차량 가액</span>
+            <div class="mini-q-head">
+              <span class="mini-q-label">차량 가액</span>
+              <button class="mini-help-btn" type="button" aria-expanded="false" onclick="toggleQuizHelp('help-car', this)">내 차 얼마지? ⓘ</button>
+            </div>
             <div class="chip-row">
               <button class="chip-toggle" type="button" onclick="selectOpt('car', 'none', this)">없음</button>
               <button class="chip-toggle" type="button" onclick="selectOpt('car', 'under', this)">3,708만 이하</button>
               <button class="chip-toggle" type="button" onclick="selectOpt('car', 'over', this)">3,708만 초과</button>
             </div>
+            <div class="mini-help-box" id="help-car" hidden>
+              중고차 시세가 아니라 <strong>보험개발원 기준가액</strong>이에요. 국산 3년 미만 신차급이나 수입차가 아니면 대부분 3,708만 원 이하예요.<br />
+              <a href="https://www.kidi.or.kr/user/car/carprice.do" target="_blank" rel="noopener noreferrer">보험개발원 차량기준가액 바로 조회 →</a>
+            </div>
           </div>
           <div class="mini-q" data-opt-group="income">
-            <span class="mini-q-label">연소득</span>
+            <div class="mini-q-head">
+              <span class="mini-q-label">연소득</span>
+              <button class="mini-help-btn" type="button" aria-expanded="false" onclick="toggleQuizHelp('help-income', this)">세전? 세후? ⓘ</button>
+            </div>
             <div class="chip-row">
               <button class="chip-toggle" type="button" onclick="selectOpt('income', 'under5', this)">연 5천 이하</button>
               <button class="chip-toggle" type="button" onclick="selectOpt('income', 'junggi', this)">중소기업 다녀요</button>
               <button class="chip-toggle" type="button" onclick="selectOpt('income', 'over5', this)">연 5천 초과</button>
+            </div>
+            <div class="mini-help-box" id="help-income" hidden>
+              작년 <strong>세전 총급여</strong>(원천징수영수증) 기준이에요. 올해 입사자는 세전 월급 × 12로 보시면 돼요.
             </div>
           </div>
           <div class="live-note" id="car-live" role="status" aria-live="polite"></div>
@@ -3794,6 +3843,14 @@
 
   const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui12";
   const SHARE_TEXT = "30초면 내 예산에 딱 맞는 안전한 집만 골라줘요. 보증금 안전한 관악구 TOP 3 확인하기";
+
+  function toggleQuizHelp(id, btn) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const open = box.hidden;
+    box.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  }
 
   function selectOpt(key, val, el) {
     state[key] = val;
