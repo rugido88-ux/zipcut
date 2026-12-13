@@ -4347,6 +4347,7 @@
     const src = `${title || ""} ${spec || ""} ${area || ""}`;
     const py = extractPyeong(src);
     const sizeTier = py ? (py <= 6.5 ? `콤팩트 · 약 ${Math.round(py)}평` : (py <= 9.5 ? `표준 · 약 ${Math.round(py)}평` : `여유 · 약 ${Math.round(py)}평`)) : "";
+    const scale = py ? (py <= 6.5 ? 0.80 : (py <= 9.5 ? 0.98 : 1.16)) : 0.96;
     let typeLabel = "원룸 구조";
     let floorplanSvg = `
         <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.75;">
@@ -4398,7 +4399,9 @@
           <div class="l-photo-empty-tag">📷 현장 사진 요청중</div>
           <div class="l-photo-empty-sub">${metaLabel}<br/>눌러서 외관 로드뷰·위치 확인</div>
         </div>
-        ${floorplanSvg}
+        <div style="width:98px;height:66px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div style="transform:scale(${scale});transform-origin:center right;">${floorplanSvg}</div>
+        </div>
       </div>`;
   }
 
