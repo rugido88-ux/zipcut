@@ -3025,6 +3025,7 @@
       padding: 3px 20px 8px;
     }
     .cmp-cols { display: flex; align-items: stretch; gap: 9px; min-height: 100%; }
+    .cmp-cols.is-few .cmp-col { max-width: none; }
     .cmp-col {
       position: relative;
       flex: 1 0 140px;
@@ -5356,7 +5357,7 @@
       </div>
       <p class="cmp-sub">보증금 · 필요 현금 · 가용 월 현금 대비 · 126% 안전도 · 전용면적 · 주차를 같은 줄에서 비교해요. ${escapeHTML(rentTagOf(first))} 기준.</p>
       <div class="cmp-scroll">
-        <div class="cmp-cols" id="cmp-cols">${cols}</div>
+        <div class="cmp-cols${CART.length <= 2 ? " is-few" : ""}" id="cmp-cols">${cols}</div>
       </div>
       <div class="cmp-foot">
         <button class="btn-primary" type="button" onclick="inquiryFromCompare(document.getElementById('cmp-cols').firstElementChild.dataset.key)">1순위 ${escapeHTML(shortLocation(first))} 투어 문의</button>
