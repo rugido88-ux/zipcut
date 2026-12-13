@@ -723,37 +723,162 @@
     .l-photo-empty {
       position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      height: 112px;
-      padding: 14px 16px;
+      flex-direction: column;
+      padding: 14px 14px 10px;
       border-radius: var(--r-md);
-      background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
-      border: 1px dashed var(--line-strong);
+      background: #FFFFFF;
+      border: 1px solid var(--line);
       margin-bottom: 13px;
       overflow: hidden;
     }
-    .l-photo-empty-meta { min-width: 0; }
-    .l-photo-empty-tag {
+    .l-iso-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+    .l-area-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      line-height: 1;
+    }
+    .l-area-num {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .l-area-unit {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .l-type-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
+      margin-top: 6px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--accent);
+      color: var(--on-accent);
       font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-2);
-      margin-bottom: 6px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .l-photo-empty-sub {
-      font-size: 12px;
+    .ai-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(24,24,27,.06);
+      flex-shrink: 0;
+    }
+    .ai-guide-btn:active { transform: scale(.96); }
+    .ai-guide-btn .ai-i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .l-iso-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 0;
+      width: 100%;
+      height: 148px;
+      overflow: hidden;
+    }
+    .l-iso-img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .25s ease;
+    }
+    .spec-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0 12px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .sg4-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .sg4-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--ink-2);
+    }
+    .sg4-lbl {
+      font-size: 10px;
       font-weight: 600;
       color: var(--ink-3);
-      line-height: 1.4;
+      letter-spacing: -0.02em;
     }
+    .sg4-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .ai-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(24,24,27,.48);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ai-modal-backdrop.open { display: flex; }
+    .ai-modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 20px 44px rgba(0,0,0,.22);
+      border: 1px solid var(--line);
+    }
+    .ai-modal h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .ai-modal p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+    .ai-modal-list { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 12px; line-height: 1.55; color: var(--ink); }
+    .ai-modal-list b { color: var(--ink); }
 
     .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .price-kind {
@@ -3315,6 +3440,20 @@
   </nav>
 </div>
 
+<!-- AI 예시 도면 안내 팝업 -->
+<div class="ai-modal-backdrop" id="ai-guide-modal" onclick="closeAiGuideModal()">
+  <div class="ai-modal" onclick="event.stopPropagation()">
+    <h3>✨ AI 예시 도면 안내</h3>
+    <p>아직 현장 실사진이 등록되기 전이라, 한눈에 집 크기와 구조를 가늠하실 수 있도록 준비한 <b>가상 예시 이미지</b>예요.</p>
+    <div class="ai-modal-list">
+      • <b>전용면적(㎡)·방 개수</b>는 실제 매물 데이터를 기준으로 맞췄어요.<br/>
+      • <b>가구 배치·창문 위치·마감</b>은 AI가 상상해 그려 넣은 예시로, 실제 현장과 다를 수 있어요.<br/>
+      • 매물을 누르면 <b>외관 로드뷰와 반경 300m 위치</b>를 바로 확인할 수 있어요.
+    </div>
+    <button class="btn-primary" type="button" style="width:100%;" onclick="closeAiGuideModal()">확인했어요</button>
+  </div>
+</div>
+
 <!-- Bottom sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet()">
   <div class="sheet" id="sheet-panel" onclick="event.stopPropagation()">
@@ -4328,6 +4467,66 @@
     }));
   }
 
+  function openAiGuideModal(e) {
+    if (e) e.stopPropagation();
+    const m = document.getElementById("ai-guide-modal");
+    if (m) m.classList.add("open");
+  }
+  function closeAiGuideModal() {
+    const m = document.getElementById("ai-guide-modal");
+    if (m) m.classList.remove("open");
+  }
+
+  function extractAreaInfo(item) {
+    const src = `${item.title || ""} ${item.spec || ""} ${item.area || ""}`;
+    const mm = src.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²)/i);
+    const pm = src.match(/(\d+(?:\.\d+)?)\s*평/);
+    const sqm = mm ? Number(mm[1]) : (pm ? Math.round(Number(pm[1]) * 3.3058 * 10) / 10 : null);
+    const py = pm ? Number(pm[1]) : (sqm ? Math.round((sqm / 3.3058) * 10) / 10 : null);
+    return { sqm, py };
+  }
+
+  function extractQuickSpecs(item) {
+    const info = extractAreaInfo(item);
+    const src = `${item.title || ""} ${item.spec || ""} ${item.station || ""} ${item.parking || ""}`;
+    const floorM = src.match(/([1-9]\d?\/[1-9]\d?층|[1-9]\d?층|고층|중층|저층|반지하|옥탑)/);
+    const walkM = src.match(/도보\s*(\d+)\s*분/);
+    const parkOk = item.parking && !/불가|없음|확인 필요/.test(item.parking);
+    return {
+      area: info.sqm ? `${info.sqm}㎡` : (info.py ? `약 ${Math.round(info.py)}평` : "확인중"),
+      floor: floorM ? floorM[1] : (/오피스텔/.test(src) ? "중·고층" : "지상층"),
+      walk: walkM ? `도보 ${walkM[1]}분` : (stationInfo(item).name ? "역세권" : "인근"),
+      parking: parkOk ? "가능" : (/확인 필요/.test(item.parking || "") ? "문의" : "불가")
+    };
+  }
+
+  function specGrid4HTML(item) {
+    const s = extractQuickSpecs(item);
+    return `
+      <div class="spec-grid-4">
+        <div class="sg4-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 9h16"></path></svg>
+          <span class="sg4-lbl">전용면적</span>
+          <strong class="sg4-val">${escapeHTML(s.area)}</strong>
+        </div>
+        <div class="sg4-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 12h6"></path></svg>
+          <span class="sg4-lbl">층수</span>
+          <strong class="sg4-val">${escapeHTML(s.floor)}</strong>
+        </div>
+        <div class="sg4-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M9 20l2-6 3 2v4"></path><path d="M10 10l2-2 3 3"></path></svg>
+          <span class="sg4-lbl">역 도보</span>
+          <strong class="sg4-val">${escapeHTML(s.walk)}</strong>
+        </div>
+        <div class="sg4-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="8" rx="2"></rect><path d="M6 10l2-4h8l2 4"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+          <span class="sg4-lbl">주차</span>
+          <strong class="sg4-val">${escapeHTML(s.parking)}</strong>
+        </div>
+      </div>`;
+  }
+
   function listingPhotoHTML(item) {
     if (item.photoUrl) {
       return `<img class="l-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.outerHTML=listingPlaceholderHTML('${escapeHTML(item.title)}','${escapeHTML(item.spec || "")}')" />`;
@@ -4343,64 +4542,41 @@
     return null;
   }
 
-  function listingPlaceholderHTML(title, spec, area) {
-    const src = `${title || ""} ${spec || ""} ${area || ""}`;
-    const py = extractPyeong(src);
-    const sizeTier = py ? (py <= 6.5 ? `콤팩트 · 약 ${Math.round(py)}평` : (py <= 9.5 ? `표준 · 약 ${Math.round(py)}평` : `여유 · 약 ${Math.round(py)}평`)) : "";
-    const scale = py ? (py <= 6.5 ? 0.80 : (py <= 9.5 ? 0.98 : 1.16)) : 0.96;
-    let typeLabel = "원룸 구조";
-    let floorplanSvg = `
-        <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.75;">
-          <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
-          <path d="M60 6v20h22"></path>
-          <rect x="14" y="14" width="28" height="20" rx="3" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-          <path d="M14 48h34"></path>
-          <circle cx="71" cy="16" r="3"></circle>
-        </svg>`;
+  function pickIsoAsset(title, py) {
     if (/투룸|2룸|방2|쓰리룸|3룸/.test(title)) {
-      typeLabel = /쓰리룸|3룸|방3/.test(title) ? "쓰리룸 구조" : "투룸 · 방 2개";
-      floorplanSvg = `
-        <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.8;">
-          <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
-          <line x1="44" y1="6" x2="44" y2="34"></line>
-          <line x1="6" y1="34" x2="34" y2="34"></line>
-          <line x1="54" y1="34" x2="82" y2="34"></line>
-          <rect x="12" y="12" width="24" height="16" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-          <rect x="52" y="12" width="24" height="16" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-          <path d="M14 46h28M56 46h18"></path>
-        </svg>`;
-    } else if (/1\.5룸|분리형/.test(title)) {
-      typeLabel = "1.5룸 · 분리형";
-      floorplanSvg = `
-        <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.78;">
-          <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
-          <line x1="46" y1="6" x2="46" y2="38"></line>
-          <line x1="46" y1="48" x2="46" y2="58"></line>
-          <path d="M46 38l8 6"></path>
-          <rect x="13" y="14" width="25" height="18" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-          <rect x="54" y="14" width="20" height="14" rx="2"></rect>
-          <path d="M14 48h22M54 48h18"></path>
-        </svg>`;
-    } else if (/오피스텔/.test(title)) {
-      typeLabel = "오피스텔 구조";
-      floorplanSvg = `
-        <svg viewBox="0 0 88 64" width="84" height="60" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.78;">
-          <rect x="6" y="6" width="76" height="52" rx="6" fill="var(--surface)" stroke="var(--line-strong)"></rect>
-          <line x1="16" y1="6" x2="72" y2="6" stroke="var(--accent-line)" stroke-width="3"></line>
-          <rect x="14" y="16" width="32" height="22" rx="3" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-          <path d="M56 16v30M66 16h8v14h-8z"></path>
-          <path d="M14 48h32"></path>
-        </svg>`;
+      return { typeLabel: /쓰리룸|3룸|방3/.test(title) ? "쓰리룸" : "투룸", img: "assets/room-2.png" };
     }
-    const metaLabel = sizeTier ? `${typeLabel} · ${sizeTier}` : typeLabel;
+    if (/1\.5룸|분리형/.test(title)) {
+      return { typeLabel: "1.5룸 · 분리형", img: "assets/room-15.png" };
+    }
+    if (/오피스텔/.test(title) || (py && py >= 6.8)) {
+      return { typeLabel: /오피스텔/.test(title) ? "오피스텔" : "원룸 · 여유", img: "assets/room-studio-std.png" };
+    }
+    return { typeLabel: "원룸", img: "assets/room-studio-compact.png" };
+  }
+
+  function listingPlaceholderHTML(title, spec, area, isDetail) {
+    const src = `${title || ""} ${spec || ""} ${area || ""}`;
+    const mm = src.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²)/i);
+    const py = extractPyeong(src);
+    const sqmTxt = mm ? Number(mm[1]).toFixed(1).replace(/\.0$/, "") : (py ? (py * 3.3058).toFixed(1) : "");
+    const asset = pickIsoAsset(title || "", py);
+    const pillTxt = py ? `${asset.typeLabel} · 약 ${Math.round(py)}평` : asset.typeLabel;
+    const scale = py ? (py <= 6.5 ? 0.88 : (py <= 9.5 ? 0.98 : 1.08)) : 0.96;
     return `
-      <div class="l-photo-empty">
-        <div class="l-photo-empty-meta">
-          <div class="l-photo-empty-tag">📷 현장 사진 요청중</div>
-          <div class="l-photo-empty-sub">${metaLabel}<br/>눌러서 외관 로드뷰·위치 확인</div>
+      <div class="l-photo-empty" ${isDetail ? 'style="margin-bottom:14px;"' : ""}>
+        <div class="l-iso-top">
+          <div>
+            ${sqmTxt ? `<div class="l-area-hero"><span class="l-area-num">${sqmTxt}</span><span class="l-area-unit">㎡</span></div>` : `<div class="l-area-hero"><span class="l-area-num" style="font-size:20px;">${escapeHTML(asset.typeLabel)}</span></div>`}
+            <span class="l-type-pill">${escapeHTML(pillTxt)}</span>
+          </div>
+          <button class="ai-guide-btn" type="button" onclick="openAiGuideModal(event)">
+            <span>✨ AI 예시 도면</span>
+            <span class="ai-i">i</span>
+          </button>
         </div>
-        <div style="width:98px;height:66px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-          <div style="transform:scale(${scale});transform-origin:center right;">${floorplanSvg}</div>
+        <div class="l-iso-stage">
+          <img class="l-iso-img" src="${asset.img}" alt="${escapeHTML(asset.typeLabel)} 예시 도면" style="transform:scale(${scale});" loading="lazy" />
         </div>
       </div>`;
   }
@@ -4547,6 +4723,7 @@
             </div>
             ${savingsBadgeHTML(item)}
             <h2 class="l-title one-line">${escapeHTML(cleanText(item.title))}</h2>
+            ${specGrid4HTML(item)}
             <div class="l-chips">${safeChipsHTML(item)}</div>
             <div class="l-foot">
               <div>
@@ -5146,7 +5323,8 @@
         <p class="score-note">${escapeHTML(cleanText(item.gongsi))}</p>
       </div>
 
-      ${item.photoUrl ? `<img class="sheet-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" onerror="this.remove()" />` : ""}
+      ${item.photoUrl ? `<img class="sheet-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" onerror="this.remove()" />` : listingPlaceholderHTML(item.title || "", item.spec || "", item.area || "", true)}
+      ${specGrid4HTML(item)}
 
       <div id="map-toggle-wrap" class="segmented" style="display:none;">
         <button id="btn-view-map" class="seg-btn active" type="button" onclick="switchMapView('map')">지도</button>
