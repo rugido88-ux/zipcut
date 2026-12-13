@@ -5020,6 +5020,10 @@
         <input type="hidden" id="inq-movein" value="즉시 입주" />
       </div>
       <div class="field">
+        <label class="field-label" for="inq-name">이름 또는 닉네임 <span style="font-weight:500;color:var(--ink-3);">(선택 · 호칭용)</span></label>
+        <input id="inq-name" type="text" placeholder="예: 도경 / 콜리" autocomplete="nickname" />
+      </div>
+      <div class="field">
         <label class="field-label" for="inq-phone">휴대폰 번호 <span style="font-weight:500;color:var(--ink-3);">(카톡 ID와 둘 중 1개 필수)</span></label>
         <input id="inq-phone" type="tel" placeholder="예: 010-0000-0000" autocomplete="tel" inputmode="tel" />
       </div>
@@ -5035,7 +5039,7 @@
       <div class="field" style="background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
         <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;">
           <input id="inq-consent-privacy" type="checkbox" style="margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;" />
-          <span><strong style="color:var(--ink);">[필수] 개인정보 수집·이용 동의</strong><br />상담 회신·매물 확인을 위해 연락처(번호/카톡 ID)·희망 입주시기·예산 조건을 수집·이용하며, 목적 달성 또는 삭제 요청 시 지체 없이 파기합니다.</span>
+          <span><strong style="color:var(--ink);">[필수] 개인정보 수집·이용 동의</strong><br />상담 회신·매물 확인을 위해 이름(닉네임)·연락처(번호/카톡 ID)·희망 입주시기·예산 조건을 수집·이용하며, 목적 달성 또는 삭제 요청 시 지체 없이 파기합니다.</span>
         </label>
         <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;">
           <input id="inq-consent-disclaimer" type="checkbox" style="margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;" />
@@ -5084,12 +5088,14 @@
 
   function submitInquiry(displayRank) {
     const item = CURRENT_TOP3.find(x => x.displayRank === displayRank) || TOP3_DATA[0];
+    const nameEl = document.getElementById("inq-name");
     const moveinEl = document.getElementById("inq-movein");
     const phoneEl = document.getElementById("inq-phone");
     const kakaoEl = document.getElementById("inq-kakao");
     const memoEl = document.getElementById("inq-memo");
     const errEl = document.getElementById("inq-contact-err");
     const prefEl = document.getElementById("inq-pref");
+    const userName = ((nameEl && nameEl.value) || "").trim();
     const movein = ((moveinEl && moveinEl.value) || "즉시 입주").trim();
     const phone = ((phoneEl && phoneEl.value) || "").trim();
     const kakao = ((kakaoEl && kakaoEl.value) || "").trim();
@@ -5121,9 +5127,9 @@
     const lr = getEffectiveLoan();
     const ticketId = "ZC-" + String(Math.floor(1000 + Math.random() * 9000));
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
-    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, memo, pref });
+    logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, userName, memo, pref });
     localStorage.setItem("zc_inquiries", JSON.stringify(logs));
-    const noteStr = `${memo ? `[특이사항:${memo}] / ` : ""}선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`;
+    const noteStr = `${userName ? `[닉네임:${userName}] / ` : ""}${memo ? `[특이사항:${memo}] / ` : ""}선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`;
     try {
       fetch(LEAD_WEBHOOK_URL, {
         method: "POST",
@@ -5133,6 +5139,7 @@
           receiptId: ticketId,
           listingTitle: cleanText(item.title),
           phone: contact,
+          userName: userName,
           cash: state.cash,
           budget: state.budget,
           moveIn: movein,
