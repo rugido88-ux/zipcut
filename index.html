@@ -2006,19 +2006,20 @@
     .scan-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .scan-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
     .scan-sub { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
-    .scan-steps { display: grid; gap: 8px; width: 100%; max-width: 306px; margin-top: 22px; text-align: left; }
+    .scan-steps { display: grid; gap: 7px; width: 100%; max-width: 344px; margin-top: 22px; text-align: left; }
     .scan-step {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 8px;
       padding: 10px 12px;
       border-radius: 12px;
       background: var(--surface-2);
       color: var(--ink-3);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.5;
       letter-spacing: -0.02em;
+      word-break: keep-all;
       transition: background .24s ease, color .24s ease;
     }
     .scan-step b { font-weight: 900; font-variant-numeric: tabular-nums; }
@@ -2042,11 +2043,11 @@
     .scan-step.is-done .ss-ico { background: var(--deep); border-color: var(--deep); color: var(--accent); }
     .scan-bar {
       width: 100%;
-      max-width: 306px;
-      height: 3px;
+      max-width: 344px;
+      height: 4px;
       margin-top: 18px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: var(--line);
       overflow: hidden;
     }
     .scan-bar i {
@@ -5136,7 +5137,7 @@
         <div class="scan-step" data-step="3"><span class="ss-ico">○</span><span class="ss-tx">내 조건 맞춤 안전매물 <b class="ss-n">0</b>건 중 TOP 3 선정 완료!</span></div>
       </div>
       <div class="scan-bar"><i></i></div>
-      <div class="scan-note">지우거나 숨긴 매물은 없어요 · 기준에 못 미친 건수만 셌어요</div>
+      <div class="scan-note">매물은 지우지 않아요 · 기준에 못 미친 건수만 셌어요</div>
     `;
   }
 
