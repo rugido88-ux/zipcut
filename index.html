@@ -1775,6 +1775,41 @@
       letter-spacing: -0.02em;
     }
     .saving-badge.plus { background: var(--amber-soft); color: var(--amber); }
+
+    /* 동네 실거래 대비 — 국토부 전월세 실거래 최근 6개월 중앙값(표본 4건 이상)하고만 비교해요 */
+    .market-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--flat-soft);
+      color: var(--flat);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .market-badge .mb-sub { font-size: 11px; font-weight: 700; opacity: .78; }
+    .market-evidence {
+      margin: 0 0 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--flat-soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .market-evidence .me-head {
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--flat);
+    }
+    .market-evidence .me-body b { color: var(--ink); font-weight: 800; }
+    .market-evidence .me-foot { margin-top: 7px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
     .l-title.one-line {
       margin: 12px 0 0;
       font-size: 13px;
@@ -4625,6 +4660,116 @@
     return null;
   }
 
+  /* ── 동네 실거래 대비 저렴 배지 ───────────────────────────────
+     scripts/fetch_gwanak.py 가 국토부 전월세 실거래(관악·동작·마포·영등포 × 최근 6개월)로
+     판정한 결과를 읽어요. 같은 법정동 · 같은 건물유형 · 같은 연식대 · 순수 전세(반전세 제외) 중
+     전용면적이 가장 가까운 실거래(±7% → 모자라면 ±12%·±15%) 표본이 4건 이상이고,
+     중앙값보다 1,500만·7% 넘게 싸야만 붙어요(25% 넘게 싸면 오히려 '확인 필요'로 뺍니다).
+     판정 파일이 갱신되지 않으면 워크플로우가 매일 커밋하는 gwanak-sample.json 사본을 씁니다. */
+  const MARKET_BENCH_PATHS = ["./data/market-benchmarks.json", "https://rugido88-ux.github.io/zipcut/data/market-benchmarks.json"];
+  const GWANAK_SAMPLE_PATHS = ["./data/gwanak-sample.json", "https://rugido88-ux.github.io/zipcut/data/gwanak-sample.json"];
+  const MARKET_BENCH = { byKey: new Map(), meta: null, checkedAt: 0 };
+
+  /* 같은 오리진 파일을 먼저, 그다음 GitHub Pages 절대 주소를 시도해요(피클 미니앱 대비) */
+  function benchJSONUrls(paths) {
+    const isWeb = /^https?:$/.test(String((window.location && window.location.protocol) || ""));
+    const q = "?v=" + encodeURIComponent(LISTINGS_DATA_V);
+    const out = [];
+    paths.forEach(p => {
+      if (p.charAt(0) === "." && !isWeb) return;
+      let href = p + q;
+      try { href = new URL(p, document.baseURI).href + q; } catch (e) {}
+      if (out.indexOf(href) === -1) out.push(href);
+    });
+    return out;
+  }
+
+  async function fetchBenchJSON(paths) {
+    const urls = benchJSONUrls(paths);
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: "no-store" });
+        if (!res.ok) continue;
+        return await res.json();
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function benchPayloadFresh(payload) {
+    const at = Date.parse(String((payload && payload.generated_at) || ""));
+    if (!isFinite(at)) return false;
+    return Date.now() - at < 36 * 3600 * 1000; // 36시간 넘게 갱신이 없으면 사본을 우선해요
+  }
+
+  function applyBenchPayload(payload) {
+    MARKET_BENCH.byKey = new Map();
+    const entries = payload && payload.entries ? payload.entries : null;
+    if (entries) Object.keys(entries).forEach(k => { MARKET_BENCH.byKey.set(k, entries[k]); });
+    MARKET_BENCH.meta = payload ? { generated_at: payload.generated_at, window: payload.window, stats: payload.stats } : null;
+    MARKET_BENCH.loaded = true;
+    return MARKET_BENCH.byKey.size;
+  }
+
+  async function loadMarketBenchmarks() {
+    try {
+      let payload = await fetchBenchJSON(MARKET_BENCH_PATHS);
+      if (!payload || !payload.entries || !benchPayloadFresh(payload)) {
+        const sample = await fetchBenchJSON(GWANAK_SAMPLE_PATHS);
+        const embedded = sample && sample.market_benchmarks;
+        if (embedded && embedded.entries) payload = embedded;
+      }
+      return applyBenchPayload(payload);
+    } catch (e) {
+      MARKET_BENCH.loaded = true;
+      return 0;
+    }
+  }
+
+  /* 매물 ↔ 판정 연결 키 — 매물번호(article_id)가 없으면 제목·스펙으로 맞춰요 */
+  function benchKeyOf(item) {
+    const aid = String((item && item.articleId) || "").trim();
+    return aid || (String((item && item.title) || "") + "|" + String((item && item.spec) || ""));
+  }
+
+  /* 시트에서 가격이 바뀌면(보증금 불일치) 옛 판정은 쓰지 않아요 */
+  function marketBenchEntry(item) {
+    if (!item || !MARKET_BENCH.byKey.size) return null;
+    if (Number(item.rent) !== 0) return null;
+    const e = MARKET_BENCH.byKey.get(benchKeyOf(item));
+    if (!e || Number(e.deposit) !== Number(item.deposit)) return null;
+    return e;
+  }
+
+  function marketBadgeHTML(item) {
+    const e = marketBenchEntry(item);
+    if (!e) return "";
+    const diff = Number(e.diffManwon) || 0;
+    const title = [e.cohortLabel, e.basisLabel].filter(Boolean).join(" · ");
+    return `<div class="market-badge" title="${escapeHTML(title)}">📉 동네 실거래 대비 -${Math.abs(diff).toLocaleString()}만<span class="mb-sub">· 표본 ${Number(e.sampleCount) || 0}건</span></div>`;
+  }
+
+  /* 상세 시트 — 배지 + 근거 한 블록 */
+  function marketEvidenceHTML(item) {
+    const e = marketBenchEntry(item);
+    if (!e) return "";
+    const diff = Math.abs(Number(e.diffManwon) || 0);
+    const median = formatMan(Number(e.medianDepositManwon) || 0);
+    const pct = Math.abs(Number(e.diffPct) || 0).toFixed(1).replace(/\.0$/, "");
+    const months = MARKET_BENCH.meta && MARKET_BENCH.meta.window && MARKET_BENCH.meta.window.monthRange
+      ? MARKET_BENCH.meta.window.monthRange
+      : "최근 6개월";
+    return `
+      <div class="market-evidence">
+        <div class="me-head">📉 동네 실거래 대비 ${diff.toLocaleString()}만 원 낮아요</div>
+        <div class="me-body">
+          ${escapeHTML(e.cohortLabel || "")} 순수 전세 <b>${Number(e.sampleCount) || 0}건</b>의 중앙값
+          <b>${median}</b>보다 <b>${diff.toLocaleString()}만 원(${pct}%)</b> 낮은 보증금이에요.
+        </div>
+        <div class="me-foot">국토교통부 실거래 신고가 기준(호가 아님) · ${escapeHTML(months)} · 해제 계약·반지하·반전세 제외</div>
+      </div>`;
+  }
+
   function toNum(v) {
     const s = String(v === undefined || v === null ? "" : v).replace(/,/g, "").replace(/[^\d.\-]/g, "");
     if (!s || s === "-" || s === ".") return 0;
@@ -5020,7 +5165,7 @@
     if (!skipSkeleton) renderSkeleton(3);
     const started = Date.now();
     ZC_DATA_READY = Promise.race([
-      Promise.allSettled([loadListings(), loadPublicRentFeed()]),
+      Promise.allSettled([loadListings(), loadPublicRentFeed(), loadMarketBenchmarks()]),
       new Promise(resolve => setTimeout(resolve, 2600))
     ]);
     await ZC_DATA_READY;
@@ -6277,6 +6422,7 @@
               <span class="dp-rent">${rentTag}</span>
             </div>
             ${savingsBadgeHTML(item)}
+            ${marketBadgeHTML(item)}
             <h2 class="l-title one-line">${escapeHTML(cleanText(item.title))}</h2>
             ${specGrid4HTML(item)}
             <div class="l-chips">${terrainChipHTML(item)}${safeChipsHTML(item)}<button class="cmp-add-chip${inCart ? " is-in" : ""}" type="button" data-cart-key="${escapeHTML(lk)}" aria-pressed="${inCart ? "true" : "false"}" onclick="event.stopPropagation(); toggleCartFromButton(this)">${inCart ? "✓ 비교함에 담김" : "＋ 비교함 담기"}</button></div>
@@ -7542,6 +7688,8 @@
         </div>
         <p class="score-note">${escapeHTML(cleanText(item.gongsi))}</p>
       </div>
+
+      ${marketEvidenceHTML(item)}
 
       ${item.photoUrl ? `<img class="sheet-photo" src="${escapeHTML(item.photoUrl)}" alt="${escapeHTML(item.title)}" onerror="this.remove()" />` : listingPlaceholderHTML(item.title || "", item.spec || "", item.area || "", true)}
       ${specGrid4HTML(item)}
