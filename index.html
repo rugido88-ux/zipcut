@@ -31,6 +31,7 @@
       color-scheme: light;
 
       --bg: #F7F8FA;
+      --bg-soft: #F7F8FA;
       --surface: #FFFFFF;
       --surface-2: #F2F4F6;
       --surface-3: #FAFBFC;
@@ -39,7 +40,7 @@
 
       --ink: #191F28;
       --ink-2: #4E5968;
-      --ink-3: #6B7684;   /* 흰 배경 대비 4.6:1 (기존 #8B95A1은 3.0:1로 캡션 가독 미달) */
+      --ink-3: #66707C;   /* 페이지 바탕(#F7F8FA) 대비 4.6:1 (기존 #8B95A1은 3.0:1로 캡션 가독 미달) */
 
       /* 브랜드: 골드 옐로우 + 딥 차콜 (집컷 앱 아이콘과 동일) */
       --accent: #F7C242;
@@ -53,6 +54,7 @@
       --btn-bg: #18181B;
       --btn-fg: #FFFFFF;
       --wrong: #F04452;
+      --wrong-ink: #C81E1E;   /* 작은 경고 글자용 — 흰·회색 바탕 대비 5:1 이상 */
       --icon-on-accent: #18181B;
 
       --amber: #B45309;
@@ -88,6 +90,7 @@
       :root {
         color-scheme: dark;
         --bg: #0B0E14;
+        --bg-soft: #1B2330;
         --surface: #151B24;
         --surface-2: #1F2734;
         --surface-3: #10151D;
@@ -109,6 +112,7 @@
         --btn-bg: #F7C242;
         --btn-fg: #18181B;
         --wrong: #FF7B87;
+        --wrong-ink: #FF7B87;
         --icon-on-accent: #18181B;
 
         --amber: #FBBF24;
@@ -596,7 +600,7 @@
       padding: 11px 16px;
       border-radius: 999px;
       border: 0;
-      background: #F2F4F6;
+      background: var(--surface-2);
       color: var(--ink-2);
       font-family: inherit;
       font-size: 13px;
@@ -891,6 +895,11 @@
       margin-bottom: 13px;
     }
     .l-photo-empty {
+      /* 다크 모드에서도 도면 캔버스는 흰색 이미지처럼 두고, 안쪽 글자만 라이트 팔레트로 고정 */
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --surface-2: #F2F4F6;
+      --line-strong: #DDE1E6;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -2293,7 +2302,7 @@
       padding: 11px 16px;
       border-radius: 999px;
       border: 0;
-      background: #F2F4F6;
+      background: var(--surface-2);
       color: var(--ink-2);
       font-family: inherit;
       font-size: 12.5px;
@@ -3714,6 +3723,24 @@
       .is-pressed { scale: 1 !important; }
       .sheet, .sheet-backdrop.open { animation: none !important; }
     }
+
+    /* ── 다크 모드 대비 보정 (기본 규칙보다 뒤에 있어야 이김) ───────────
+       라이트 전용으로 굳어 있던 배경·글자색만 다크에서 다시 잡아요. */
+    @media (prefers-color-scheme: dark) {
+      .hero-em {
+        color: #18181B;
+        background-image: linear-gradient(180deg, var(--accent) 0, var(--accent) 100%);
+        padding: 0 6px;
+        border-radius: 6px;
+      }
+      .vt-btn.active { background: rgba(247, 194, 66, .18); border-color: rgba(247, 194, 66, .45); color: #FDE047; }
+      .vt-btn.active:active { color: #FDE047; }
+      .rank-no { color: #FDE047; }
+      .l-head.is-plain .rank-no { color: var(--ink-3); }
+      /* 도면 자리(흰 캔버스)는 이미지처럼 밝게 두고, 안쪽 글자만 라이트 팔레트로 고정 */
+      .l-photo-empty { background: #FFFFFF; }
+      .story-icon text { fill: #18181B; }
+    }
   </style>
 </head>
 <body>
@@ -3824,7 +3851,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
               엘리베이터
             </button>
-            <button class="chip-toggle active" type="button" data-tag="15room">
+            <button class="chip-toggle" type="button" data-tag="15room">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
               1.5룸 이상
             </button>
@@ -3876,7 +3903,7 @@
             </button>
           </div>
         </div>
-        <p class="hint-line">안 골라도 괜찮아요</p>
+        <p class="hint-line">고르신 조건을 우선으로 TOP 3를 뽑아드려요 · 안 골라도 전체 매물을 볼 수 있어요</p>
         <button class="btn-primary" type="button" onclick="goStep(2)">다음</button>
       </div>
 
@@ -4203,7 +4230,7 @@
       <h2 class="story-title">위험한 건 컷,<br />좋은 집만 추천해요</h2>
       <div style="display:grid;gap:10px;margin-top:14px;">
         <div style="padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);">
-          <div style="font-size:12px;font-weight:800;color:var(--wrong);margin-bottom:8px;">✂️ 이런 건 바로 입구컷</div>
+          <div style="font-size:12px;font-weight:800;color:var(--wrong-ink);margin-bottom:8px;">✂️ 이런 건 바로 입구컷</div>
           <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;">• 깡통전세 · 위험 매물 <span style="font-weight:500;color:var(--ink-2);">(집값 126% 초과)</span></div>
           <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:4px;">• 내 조건에 막히는 대출 <span style="font-weight:500;color:var(--ink-2);">(헛걸음 차단)</span></div>
         </div>
@@ -4292,7 +4319,7 @@
           <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
         </svg>
       </div>
-      <h2 class="story-title">자주 묻는 질문<br />핵심만 3줄 정리</h2>
+      <h2 class="story-title">자주 묻는 질문<br />궁금한 것만 골라 보기</h2>
       <p class="story-line">어려운 부동산 용어, 궁금한 것만 눌러보세요.</p>
       <div class="faq-list">
         <details class="faq-item" ontoggle="if(this.open) trackZipCut('faq_open', { q: 0 })">
@@ -4543,7 +4570,7 @@
      예전에는 브라우저가 구글 시트 gviz를 직접 읽었는데, 그 응답에는 중개사 직통 번호까지
      공개로 실려 있었어요. 이제 시트는 내보내기 스크립트(scripts/export_listings.py)만 읽고,
      앱은 연락처·내부 컬럼을 뺀 JSON만 봅니다. LISTINGS_DATA_V는 그 스크립트가 갱신해요(캐시 버스팅). */
-  const LISTINGS_DATA_V = "20261215021500";
+  const LISTINGS_DATA_V = "20261215021306";
   const LISTINGS_JSON_PATHS = ["./data/listings.json", "https://rugido88-ux.github.io/zipcut/data/listings.json"];
 
   /* 관리비가 공란·0인데 '포함/없음' 표기가 없으면 비슷한 평형 평균(7만 원)을 추정치로 넣어요 */
@@ -4700,6 +4727,7 @@
   let CLOSED_DEALS = [];
   let closedExpanded = false;
   let showAllListings = false;
+  let extraListings = 10;   /* '더 보기'로 한 번에 보여줄 개수(누를 때마다 10개씩) */
 
   /* 오늘의 컷 카운터 — 실제로 불러온 건수만 쌓아요 */
   const LISTING_STATS = { total: 0, active: 0, closed: 0 };
@@ -5026,6 +5054,8 @@
     guaranteeOnly: localStorage.getItem("zc_guarantee_only") === "true",
     stationFilter: localStorage.getItem("zc_station_filter") || "all"
   };
+  /* 점수 엔진(assets/core.min.js)은 window.state를 읽어요(let 선언은 window에 안 붙음) */
+  window.state = state;
 
   /* ── GA4 퍼널 계측 ─────────────────────────────────────────── */
   /* 측정 ID를 넣으면 바로 전송되고, 비어 있으면 아무 것도 보내지 않아요. */
@@ -5051,7 +5081,7 @@
   }
 
   function trackZipCut(eventName, params) {
-    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui16" }, params || {});
+    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui17" }, params || {});
     if (!GA_MEASUREMENT_ID) {
       try { console.debug("[ZipCut:GA]", eventName, payload); } catch (e) {}
       return;
@@ -5092,15 +5122,17 @@
   }
 
   function matchesLoanFilter(item) {
-    const tags = item.loanTags || [];
+    const tags = itemLoanTags(item);
     if (state.guaranteeOnly && !tags.includes("guarantee")) return false;
     if (state.loanFilters.length && !state.loanFilters.some(f => tags.includes(f))) return false;
+    /* HF 버팀목은 보증금 3억 원이 상한 — 넘는 매물은 버팀목으로 안 잡혀요 */
+    if (state.loanFilters.includes("hf") && (Number(item.deposit) || 0) > 30000) return false;
     return true;
   }
 
   const LOAN_FILTER_TIPS = {
     guarantee: "<b>🛡️ 보증보험 되나요</b> 집값×126% 이내라 나라가 내 보증금을 지켜주는 안전한 집만 모아봐요.",
-    hf: "<b>🏦 HF 버팀목</b> 나라가 이자를 연 1~2%대로 깎아주는 청년·신혼부부 저금리 전세대출 가능 매물이에요.",
+    hf: "<b>🏦 HF 버팀목</b> 나라가 이자를 연 1~2%대로 깎아주는 청년·신혼부부 저금리 전세대출. 보증금 3억 원 이하 매물만 골랐어요.",
     kakao: "<b>📱 카뱅·토스</b> 무직자·대학생·프리랜서도 앱으로 간편하게 심사할 수 있는 청년 전월세대출 가능 매물이에요.",
     general: "<b>🏢 일반 전세대출</b> 시중 은행 일반 전세자금대출로 진행할 수 있는 매물이에요."
   };
@@ -5182,7 +5214,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui16";
+  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui17";
   const SHARE_TEXT = "30초면 내 예산에 딱 맞는 안전한 집만 골라줘요. 보증금 안전한 관악구 TOP 3 확인하기";
 
   function toggleQuizHelp(id, btn) {
@@ -5269,18 +5301,40 @@
 
   function resetCriteria() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    ["zc_income", "zc_car", "zc_cash", "zc_budget", "zc_saved", "zc_unlocked", "zc_station_filter", "zc_loan_filters", "zc_guarantee_only"].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
     state.saved = false;
-    state.income = "mid";
+    state.income = "over5";
     state.car = "none";
     state.cash = 4000;
-    state.monthly = 75;
-    state.conditions = ["15room", "ground"];
-    state.area = "all";
+    state.budget = 75;
     state.loanFilters = [];
     state.guaranteeOnly = false;
+    state.stationFilter = "all";
     saveLoanFilterState();
     syncLoanFilterUI();
-    syncQuizUI();
+    /* Step 1 조건·권역 칩과 Step 3 차량·소득 칩을 처음 상태로 되돌려요 */
+    document.querySelectorAll("#must-chips .chip-toggle").forEach(c => c.classList.remove("active"));
+    ["walk10", "nobase"].forEach(t => {
+      const chip = document.querySelector(`#must-chips .chip-toggle[data-tag="${t}"]`);
+      if (chip) chip.classList.add("active");
+    });
+    if (typeof syncQuizSelection === "function") syncQuizSelection();
+    qCash.value = state.cash;
+    qBudget.value = state.budget;
+    document.getElementById("q-cash-val").textContent = formatMan(state.cash) + " 원";
+    document.getElementById("q-budget-val").textContent = state.budget + "만 원";
+    updateRangeFill(qCash);
+    updateRangeFill(qBudget);
+    document.querySelectorAll("#map-station-filter .map-pill").forEach(b => {
+      const on = b.dataset.station === "all";
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderCarFeedback();
+    renderBudgetPreview();
+    renderTop3();
     goHome();
     if (typeof showToast === "function") showToast("기준을 초기화했어요");
   }
@@ -5904,7 +5958,7 @@
     });
     scored.sort((a, b) => (a.penalty - b.penalty) || (b.totalScore - a.totalScore) || (a.cost - b.cost));
     const labels = ["내 기준 1위", "내 기준 2위", "내 기준 3위"];
-    const limit = limitOverride || (showAllListings ? 10 : 3);
+    const limit = limitOverride || (showAllListings ? Math.max(extraListings, 10) : 3);
     return scored.slice(0, limit).map((item, idx) => Object.assign({}, item, {
       displayRank: idx + 1,
       displayBadge: labels[idx] || `추천 ${idx + 1}위`
@@ -6042,7 +6096,17 @@
   }
 
   function toggleMoreListings() {
-    showAllListings = !showAllListings;
+    const pool = document.getElementById("toggle-more-btn");
+    const total = Number(pool && pool.dataset.pool ? pool.dataset.pool : 0) || 0;
+    if (!showAllListings) {
+      showAllListings = true;
+      extraListings = 10;
+    } else if (extraListings < total) {
+      extraListings += 10;
+    } else {
+      showAllListings = false;
+      extraListings = 10;
+    }
     renderTop3();
     if (!showAllListings) {
       requestAnimationFrame(() => {
@@ -6082,9 +6146,9 @@
   function savingsBadgeHTML(item) {
     const budget = Number(state.budget) || 75;
     const diff = budget - (Number(item.cost) || 0);
-    if (diff > 0) return `<div class="saving-badge">가용 월 현금 ${budget}만 대비 · ${diff}만 여유↓</div>`;
+    if (diff > 0) return `<div class="saving-badge">가용 월 현금 ${budget}만 대비 · ${Math.round(diff)}만 여유</div>`;
     if (diff === 0) return `<div class="saving-badge">가용 월 현금 ${budget}만 딱 맞춤</div>`;
-    return `<div class="saving-badge plus">가용 월 현금 ${budget}만보다 · ${-diff}만 초과</div>`;
+    return `<div class="saving-badge plus">가용 월 현금 ${budget}만보다 · ${Math.round(-diff)}만 초과</div>`;
   }
 
   /* 지형 배지 — 시트 O열(terrain) 값. 역 대비 고도차로 매긴 분류예요. */
@@ -6147,20 +6211,28 @@
       </div>
     `;
 
-    const scoredAll = getFilteredTop3();
-    CURRENT_TOP3 = scoredAll;
-    const filteredList = scoredAll.filter(matchesLoanFilter);
+    const scoredAll = getFilteredTop3(99, true);
+    /* 대출 필터는 TOP 10 안에서만 걸러내면 3억대 넓은 방처럼 순위 밖 매물이 영영 안 보여요.
+       전체 풀에서 먼저 거르고, 그 안에서 다시 1·2·3위를 매깁니다. */
+    const filteredAll = scoredAll.filter(matchesLoanFilter);
+    const visibleLimit = showAllListings ? Math.max(extraListings, 10) : 3;
+    const filteredList = filteredAll.slice(0, visibleLimit).map((it, idx) => Object.assign({}, it, { displayRank: idx + 1 }));
+    CURRENT_TOP3 = filteredList;
     const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesConditions(it, getActiveTags()) && matchesStation(it)).length;
-    const totalPoolCount = Math.min(10, poolCount);
+    const totalPoolCount = Math.min(99, poolCount);
 
     updateStationNotice();
     const moreWrap = document.getElementById("more-btn-wrap");
     const moreBtn = document.getElementById("toggle-more-btn");
+    moreBtn.dataset.pool = String(totalPoolCount);
     if (totalPoolCount > 3) {
       moreWrap.style.display = "block";
-      moreBtn.textContent = showAllListings
-        ? "TOP 3만 간단히 보기"
-        : `더 많은 안전 매물 보기 (총 ${totalPoolCount}개)`;
+      const shownNow = Math.min(extraListings, totalPoolCount);
+      moreBtn.textContent = !showAllListings
+        ? `더 많은 안전 매물 보기 (총 ${totalPoolCount}개)`
+        : (shownNow < totalPoolCount
+            ? `안전 매물 ${Math.min(10, totalPoolCount - shownNow)}개 더 보기 (${shownNow} / ${totalPoolCount})`
+            : `TOP 3만 간단히 보기`);
     } else {
       moreWrap.style.display = "none";
     }
@@ -7630,12 +7702,12 @@
     const opts = ["즉시 입주"];
     for (let i = 1; i <= 3; i++) {
       const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-      const yy = String(d.getFullYear()).slice(-2);
+      const yy = String(d.getFullYear());
       const mm = d.getMonth() + 1;
       opts.push(`${yy}년 ${mm}월`);
     }
     const d4 = new Date(now.getFullYear(), now.getMonth() + 4, 1);
-    opts.push(`${String(d4.getFullYear()).slice(-2)}년 ${d4.getMonth() + 1}월 이후`);
+    opts.push(`${String(d4.getFullYear())}년 ${d4.getMonth() + 1}월 이후`);
     opts.push("협의 가능");
     return opts;
   }
