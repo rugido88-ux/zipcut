@@ -2510,11 +2510,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 2861,
-      "cohorts": 141,
+      "transactions": 3064,
+      "cohorts": 144,
       "listingsChecked": 31,
-      "badged": 7,
-      "skipped": 54
+      "badged": 6,
+      "suspects": 2,
+      "skipped": 53
     },
     "entries": {
       "2661700122": {
@@ -2537,28 +2538,33 @@
         ],
         "houseTypes": [
           "다세대"
-        ]
-      },
-      "2664977618": {
-        "key": "2664977618",
-        "articleId": "2664977618",
-        "rank": "30",
-        "title": "신길동 · 여의대방로 인근 2026년 신축 1.5룸 전세",
-        "deposit": 20000,
-        "medianDepositManwon": 27350,
-        "diffManwon": -7350,
-        "diffPct": -26.9,
-        "sampleCount": 28,
-        "buildingCount": 10,
-        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 20.5~26.6㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 28건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -7,350만 (표본 28건)",
-        "buildYearRange": [
-          2020,
-          2026
         ],
-        "houseTypes": [
-          "다세대"
+        "cohortDepositRange": [
+          9000,
+          29000
+        ],
+        "nearest": [
+          {
+            "area": 27.7,
+            "year": 2016,
+            "deposit": 17000,
+            "month": "202612",
+            "jibun": "262-5"
+          },
+          {
+            "area": 27.4,
+            "year": 2016,
+            "deposit": 21000,
+            "month": "202607",
+            "jibun": "202-28"
+          },
+          {
+            "area": 28.2,
+            "year": 2016,
+            "deposit": 24000,
+            "month": "202608",
+            "jibun": "47-8"
+          }
         ]
       },
       "2662056956": {
@@ -2581,29 +2587,82 @@
         ],
         "houseTypes": [
           "다세대"
+        ],
+        "cohortDepositRange": [
+          19000,
+          35100
+        ],
+        "nearest": [
+          {
+            "area": 25.1,
+            "year": 2026,
+            "deposit": 25000,
+            "month": "202610",
+            "jibun": "4-70"
+          },
+          {
+            "area": 24.9,
+            "year": 2020,
+            "deposit": 24000,
+            "month": "202612",
+            "jibun": "10-31"
+          },
+          {
+            "area": 24.9,
+            "year": 2020,
+            "deposit": 23500,
+            "month": "202610",
+            "jibun": "10-31"
+          }
         ]
       },
-      "2667548860": {
-        "key": "2667548860",
-        "articleId": "2667548860",
-        "rank": "44",
-        "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
-        "deposit": 14000,
-        "medianDepositManwon": 24250,
-        "diffManwon": -10250,
-        "diffPct": -42.3,
-        "sampleCount": 40,
-        "buildingCount": 23,
-        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 24.6~31.0㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 40건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -10,250만 (표본 40건)",
+      "2667997382": {
+        "key": "2667997382",
+        "articleId": "2667997382",
+        "rank": "43",
+        "title": "공덕동 · 공덕신비빌B 5층 투룸 전세",
+        "deposit": 26000,
+        "medianDepositManwon": 29000,
+        "diffManwon": -3000,
+        "diffPct": -10.3,
+        "sampleCount": 4,
+        "buildingCount": 3,
+        "cohortLabel": "공덕동 다세대·빌라 · 2018년 이후 · 전용 28.4~29.8㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 4건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -3,000만 (표본 4건)",
         "buildYearRange": [
-          2018,
-          2024
+          2019,
+          2022
         ],
         "houseTypes": [
-          "다세대",
-          "연립"
+          "다세대"
+        ],
+        "cohortDepositRange": [
+          26000,
+          32700
+        ],
+        "nearest": [
+          {
+            "area": 29.1,
+            "year": 2020,
+            "deposit": 26000,
+            "month": "202608",
+            "jibun": "112-6"
+          },
+          {
+            "area": 28.7,
+            "year": 2022,
+            "deposit": 28000,
+            "month": "202611",
+            "jibun": "11-204"
+          },
+          {
+            "area": 28.4,
+            "year": 2019,
+            "deposit": 32700,
+            "month": "202608",
+            "jibun": "111-201"
+          }
         ]
       },
       "2663681638": {
@@ -2626,6 +2685,33 @@
         ],
         "houseTypes": [
           "다세대"
+        ],
+        "cohortDepositRange": [
+          23100,
+          35100
+        ],
+        "nearest": [
+          {
+            "area": 29.2,
+            "year": 2019,
+            "deposit": 26050,
+            "month": "202607",
+            "jibun": "158-28"
+          },
+          {
+            "area": 29.2,
+            "year": 2026,
+            "deposit": 25500,
+            "month": "202611",
+            "jibun": "4-75"
+          },
+          {
+            "area": 29.2,
+            "year": 2026,
+            "deposit": 25500,
+            "month": "202611",
+            "jibun": "4-75"
+          }
         ]
       },
       "2666824595": {
@@ -2648,6 +2734,33 @@
         ],
         "houseTypes": [
           "다세대"
+        ],
+        "cohortDepositRange": [
+          22000,
+          40900
+        ],
+        "nearest": [
+          {
+            "area": 27.8,
+            "year": 2021,
+            "deposit": 31300,
+            "month": "202610",
+            "jibun": "44-179"
+          },
+          {
+            "area": 27.9,
+            "year": 2022,
+            "deposit": 25200,
+            "month": "202607",
+            "jibun": "180-24"
+          },
+          {
+            "area": 28.1,
+            "year": 2023,
+            "deposit": 37000,
+            "month": "202609",
+            "jibun": "1004-40"
+          }
         ]
       },
       "2667551738": {
@@ -2670,9 +2783,62 @@
         ],
         "houseTypes": [
           "다세대"
+        ],
+        "cohortDepositRange": [
+          19000,
+          48000
+        ],
+        "nearest": [
+          {
+            "area": 52.7,
+            "year": 2023,
+            "deposit": 40000,
+            "month": "202611",
+            "jibun": "44-107"
+          },
+          {
+            "area": 52.7,
+            "year": 2023,
+            "deposit": 19000,
+            "month": "202611",
+            "jibun": "44-107"
+          },
+          {
+            "area": 52.3,
+            "year": 2018,
+            "deposit": 40000,
+            "month": "202608",
+            "jibun": "316-289"
+          }
         ]
       }
     },
+    "suspects": [
+      {
+        "rank": "30",
+        "title": "신길동 · 여의대방로 인근 2026년 신축 1.5룸 전세",
+        "sampleCount": 28,
+        "buildingCount": 10,
+        "deposit": 20000,
+        "medianDepositManwon": 27350,
+        "diffManwon": -7350,
+        "diffPct": -26.9,
+        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 20.5~26.6㎡ · 순수 전세",
+        "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
+      },
+      {
+        "rank": "44",
+        "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
+        "sampleCount": 40,
+        "buildingCount": 23,
+        "deposit": 14000,
+        "medianDepositManwon": 24250,
+        "diffManwon": -10250,
+        "diffPct": -42.3,
+        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 24.6~31.0㎡ · 순수 전세",
+        "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
+      }
+    ],
     "skipped": [
       {
         "rank": "1",
@@ -2734,8 +2900,8 @@
       {
         "rank": "17",
         "title": "신공덕동 · 공덕역 초역세권 신축 1.5룸 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
+        "sampleCount": 1,
+        "buildingCount": 1,
         "reason": "표본 부족"
       },
       {
@@ -2746,8 +2912,8 @@
       {
         "rank": "19",
         "title": "신수동 · 광흥창역 도보 8분 신축 원룸 전세",
-        "sampleCount": 2,
-        "buildingCount": 2,
+        "sampleCount": 3,
+        "buildingCount": 3,
         "reason": "표본 부족"
       },
       {
@@ -2818,13 +2984,6 @@
         "title": "공덕동 · 애오개역 인근 신축 1.5룸 전세",
         "sampleCount": 0,
         "buildingCount": 0,
-        "reason": "표본 부족"
-      },
-      {
-        "rank": "43",
-        "title": "공덕동 · 공덕신비빌B 5층 투룸 전세",
-        "sampleCount": 3,
-        "buildingCount": 2,
         "reason": "표본 부족"
       },
       {
@@ -2993,6 +3152,148 @@
         "reason": "준공연도 없음"
       }
     ],
+    "sources": {
+      "관악구 202607 연립다세대": {
+        "reported": 438,
+        "received": 438,
+        "pure_jeonse": 119
+      },
+      "관악구 202608 연립다세대": {
+        "reported": 459,
+        "received": 459,
+        "pure_jeonse": 100
+      },
+      "관악구 202609 연립다세대": {
+        "reported": 366,
+        "received": 366,
+        "pure_jeonse": 77
+      },
+      "관악구 202610 연립다세대": {
+        "reported": 462,
+        "received": 462,
+        "pure_jeonse": 78
+      },
+      "관악구 202611 연립다세대": {
+        "reported": 328,
+        "received": 328,
+        "pure_jeonse": 80
+      },
+      "관악구 202612 연립다세대": {
+        "reported": 135,
+        "received": 135,
+        "pure_jeonse": 36
+      },
+      "동작구 202607 연립다세대": {
+        "reported": 484,
+        "received": 484,
+        "pure_jeonse": 171
+      },
+      "동작구 202608 연립다세대": {
+        "reported": 432,
+        "received": 432,
+        "pure_jeonse": 158
+      },
+      "동작구 202609 연립다세대": {
+        "reported": 417,
+        "received": 417,
+        "pure_jeonse": 161
+      },
+      "동작구 202610 연립다세대": {
+        "reported": 414,
+        "received": 414,
+        "pure_jeonse": 164
+      },
+      "동작구 202611 연립다세대": {
+        "reported": 348,
+        "received": 348,
+        "pure_jeonse": 135
+      },
+      "동작구 202612 연립다세대": {
+        "reported": 112,
+        "received": 112,
+        "pure_jeonse": 34
+      },
+      "마포구 202607 연립다세대": {
+        "reported": 641,
+        "received": 641,
+        "pure_jeonse": 238
+      },
+      "마포구 202608 연립다세대": {
+        "reported": 629,
+        "received": 629,
+        "pure_jeonse": 242
+      },
+      "마포구 202609 연립다세대": {
+        "reported": 568,
+        "received": 568,
+        "pure_jeonse": 243
+      },
+      "마포구 202610 연립다세대": {
+        "reported": 616,
+        "received": 616,
+        "pure_jeonse": 263
+      },
+      "마포구 202611 연립다세대": {
+        "reported": 490,
+        "received": 490,
+        "pure_jeonse": 203
+      },
+      "마포구 202612 연립다세대": {
+        "reported": 190,
+        "received": 190,
+        "pure_jeonse": 80
+      },
+      "영등포구 202607 연립다세대": {
+        "reported": 344,
+        "received": 344,
+        "pure_jeonse": 94
+      },
+      "영등포구 202608 연립다세대": {
+        "reported": 370,
+        "received": 370,
+        "pure_jeonse": 123
+      },
+      "영등포구 202609 연립다세대": {
+        "reported": 259,
+        "received": 259,
+        "pure_jeonse": 66
+      },
+      "영등포구 202610 연립다세대": {
+        "reported": 316,
+        "received": 316,
+        "pure_jeonse": 103
+      },
+      "영등포구 202611 연립다세대": {
+        "reported": 273,
+        "received": 273,
+        "pure_jeonse": 70
+      },
+      "영등포구 202612 연립다세대": {
+        "reported": 96,
+        "received": 96,
+        "pure_jeonse": 26
+      }
+    },
+    "apiErrors": [
+      {
+        "source": "관악구 202612 오피스텔",
+        "status": 403,
+        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
+        "message": "등록되지 않은 서비스키",
+        "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202612 아파트",
+        "status": 403,
+        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
+        "message": "등록되지 않은 서비스키",
+        "reasonCode": "30"
+      }
+    ],
+    "notSubscribedTypes": [
+      "apt",
+      "officetel"
+    ],
     "errors": [
       {
         "source": "관악구 202612 오피스텔",
@@ -3007,29 +3308,9 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
-      },
-      {
-        "source": "관악구 202611 오피스텔",
-        "status": 0,
-        "code": "NETWORK",
-        "message": "네트워크 오류/타임아웃 (status=-)"
-      },
-      {
-        "source": "관악구 202611 아파트",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
-      },
-      {
-        "source": "관악구 202610 오피스텔",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
       }
     ],
-    "generated_at": "2026-12-15T08:35:50+09:00"
+    "generated_at": "2026-12-15T08:41:50+09:00"
   },
-  "updated_at": "2026-12-15T08:35:50+09:00"
+  "updated_at": "2026-12-15T08:41:50+09:00"
 }
