@@ -704,7 +704,10 @@ BENCH_PAGE_ROWS = 1000
 BENCH_MAX_PAGES = 8
 BENCH_CALL_GAP = 0.12  # 연속 호출 사이 간격(초) — 공공데이터포털 초당 한도 보호
 
-AREA_TOLERANCE = 0.15  # 전용면적 ±15%
+AREA_TOLERANCE = 0.15  # 전용면적 ±15% (바깥 한계)
+# 전용면적이 가까운 실거래를 먼저 쓰고, 표본이 모자랄 때만 바깥 한계까지 넓힌다.
+# 같은 ±15% 안이라도 7평과 9평은 값이 다르기 때문에, 넓은 밴드는 표본이 많을 때만 인정한다.
+AREA_BANDS = [(0.07, 4), (0.12, 6), (0.15, 10)]
 MIN_COHORT_SAMPLES = 4  # 표본 4건 미만이면 판단하지 않는다
 MIN_COHORT_BUILDINGS = 2  # 같은 건물 거래만으로는 코호트로 인정하지 않는다
 MIN_DIFF_MANWON = 1500  # 중앙값 대비 최소 1,500만 원 저렴
@@ -747,6 +750,19 @@ def median_of(values: list[float]) -> float:
     if n % 2:
         return float(ordered[mid])
     return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+def quantile_of(values: list[float], q: float) -> float:
+    """정렬된 값들의 q 분위(0~1). 표본 분포를 함께 보여 주려고 쓴다."""
+    ordered = sorted(values)
+    if not ordered:
+        return 0.0
+    pos = (len(ordered) - 1) * q
+    low = int(math.floor(pos))
+    high = min(low + 1, len(ordered) - 1)
+    if low == high:
+        return float(ordered[low])
+    return ordered[low] + (ordered[high] - ordered[low]) * (pos - low)
 
 
 def era_of(year: int) -> tuple[str, str]:
@@ -926,13 +942,15 @@ def resolve_dong(title: str, known_dongs: set[str]) -> str | None:
     return best
 
 
-def cohort_of(rows_by_key: dict, cls: str, umd: str, era_key: str, area: float) -> list[dict]:
-    window = area * AREA_TOLERANCE
-    out = []
-    for row in rows_by_key.get((cls, umd, era_key), []):
-        if abs(row["area"] - area) <= window:
-            out.append(row)
-    return out
+def cohort_of(rows_by_key: dict, cls: str, umd: str, era_key: str, area: float) -> tuple[list[dict], float]:
+    """같은 동·유형·연식대에서 전용면적이 가장 가까운 실거래부터 모은다."""
+    pool = [r for r in rows_by_key.get((cls, umd, era_key), []) if r["area"] > 0]
+    for tolerance, need in AREA_BANDS:
+        band = [r for r in pool if abs(r["area"] - area) <= area * tolerance]
+        if len(band) >= need:
+            return band, tolerance
+    outer = AREA_BANDS[-1][0]
+    return [r for r in pool if abs(r["area"] - area) <= area * outer], outer
 
 
 def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
@@ -978,7 +996,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
 
         checked += 1
         era_key, era_label = era_of(terms["year"])
-        cohort = cohort_of(rows_by_key, cls, umd, era_key, terms["area"])
+        cohort, used_tol = cohort_of(rows_by_key, cls, umd, era_key, terms["area"])
         buildings = {(r["jibun"] or f"{r['month']}-{i}") for i, r in enumerate(cohort)}
         base = {
             "rank": terms["rank"],
@@ -1034,12 +1052,16 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             "diffPct": round(pct, 1),
             "sampleCount": len(cohort),
             "buildingCount": len(buildings),
+            "areaBandPct": round(used_tol * 100),
             "cohortLabel": cohort_label,
             "basisLabel": f"최근 {len(BENCH_MONTHS)}개월 동일 조건 {len(cohort)}건 중앙값 기준",
             "badgeText": f"실거래 중앙값 대비 -{abs(diff_rounded):,}만 (표본 {len(cohort)}건)",
             "buildYearRange": [years[0], years[-1]],
             "houseTypes": sorted({r["house"] for r in cohort if r["house"]}),
             "cohortDepositRange": [min(deposits), max(deposits)],
+            "cohortDeciles": [
+                int(round(quantile_of(deposits, q) / 10.0) * 10) for q in (0.1, 0.25, 0.5, 0.75, 0.9)
+            ],
             "nearest": [
                 {"area": round(r["area"], 1), "year": r["year"], "deposit": r["deposit"], "month": r["month"], "jibun": r["jibun"]}
                 for r in nearest
@@ -1060,6 +1082,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         "rules": {
             "pureJeonseOnly": True,
             "areaTolerancePct": int(AREA_TOLERANCE * 100),
+            "areaBands": [{"pct": int(t * 100), "minSamples": n} for t, n in AREA_BANDS],
             "eraBuckets": [{"key": k, "label": l, "since": c} for c, k, l in ERA_BUCKETS],
             "minSamples": MIN_COHORT_SAMPLES,
             "minBuildings": MIN_COHORT_BUILDINGS,
