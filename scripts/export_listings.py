@@ -65,6 +65,46 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = REPO_ROOT / "data" / "listings.json"
 JS_PATH = REPO_ROOT / "data" / "listings.js"
 HTML_PATH = REPO_ROOT / "index.html"
+BENCH_PATH = REPO_ROOT / "data" / "market-benchmarks.json"
+SAMPLE_PATH = REPO_ROOT / "data" / "gwanak-sample.json"
+
+
+def load_market_benchmarks() -> dict | None:
+    """실거래 시세 배지 판정(fetch_gwanak.py 결과)을 읽는다.
+
+    data/market-benchmarks.json → 없으면 워크플로우가 매일 커밋하는
+    data/gwanak-sample.json의 market_benchmarks 사본을 쓴다.
+    """
+    for path in (BENCH_PATH, SAMPLE_PATH):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        bench = data if path == BENCH_PATH else data.get("market_benchmarks")
+        if isinstance(bench, dict) and isinstance(bench.get("entries"), dict):
+            return bench
+    return None
+
+
+def benchmark_script_block(bench: dict | None) -> str:
+    """미니앱·오프라인 화면이 쓸 배지 스냅샷 — entries만 추려 페이지 옆에 싣는다."""
+    if not bench or not bench.get("entries"):
+        return ""
+    window = bench.get("window") or {}
+    compact = {
+        "generated_at": bench.get("generated_at"),
+        "window": {"monthRange": window.get("monthRange")},
+        "stats": bench.get("stats"),
+        "entries": bench["entries"],
+    }
+    return (
+        "/* 실거래 시세 배지 스냅샷 — scripts/fetch_gwanak.py 판정을 그대로 싣습니다. */\n"
+        "window.ZC_MARKET_BENCH_EMBED = "
+        + json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+        + ";\n"
+    )
 
 PHONE_RE = re.compile(r"(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4})")
 
@@ -276,14 +316,15 @@ def main() -> int:
     print(f"[ok] {JSON_PATH.relative_to(REPO_ROOT)} ({JSON_PATH.stat().st_size:,} bytes)")
 
     if not args.no_js:
-        JS_PATH.write_text(
+        js_text = (
             "/* 집컷 매물 스냅샷 — 네트워크가 막힌 화면(피클 미니앱·오프라인) 폴백용. "
             "scripts/export_listings.py가 생성합니다. */\n"
             "window.ZC_LISTINGS_BOOT = "
             + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-            + ";\n",
-            encoding="utf-8",
+            + ";\n"
         )
+        js_text += benchmark_script_block(load_market_benchmarks())
+        JS_PATH.write_text(js_text, encoding="utf-8")
         print(f"[ok] {JS_PATH.relative_to(REPO_ROOT)} ({JS_PATH.stat().st_size:,} bytes)")
 
     changed = update_html_stamp(stamp)

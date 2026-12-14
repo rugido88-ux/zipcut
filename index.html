@@ -4716,7 +4716,7 @@
       let payload = await fetchBenchJSON(MARKET_BENCH_PATHS);
       if (!payload || !payload.entries || !benchPayloadFresh(payload)) {
         const sample = await fetchBenchJSON(GWANAK_SAMPLE_PATHS);
-        const embedded = sample && sample.market_benchmarks;
+        const embedded = (sample && sample.market_benchmarks) || window.ZC_MARKET_BENCH_EMBED || null;
         if (embedded && embedded.entries) payload = embedded;
       }
       return applyBenchPayload(payload);
