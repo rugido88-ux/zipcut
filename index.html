@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <script src="assets/core.min.js"></script>
+  <script src="data/listings.js"></script>
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />
   <title>집컷 (ZipCut) · 관악 TOP 3</title>
@@ -4391,9 +4392,12 @@
     }
   ];
 
-  /* 시트는 CSV로 읽어요 — gviz JSON은 열 타입을 자동 추론하다 문자열/숫자가 섞이면 값을 null로 떨어뜨려요 */
-  const SHEET_CSV_BASE = (window._zcSheetUrl ? window._zcSheetUrl() : "").split("?")[0];
-  const SHEET_CSV_URL = SHEET_CSV_BASE ? SHEET_CSV_BASE + "?tqx=out=csv&sheet=" + encodeURIComponent("시트1") : "";
+  /* 매물은 정적 JSON(data/listings.json)으로 받아요.
+     예전에는 브라우저가 구글 시트 gviz를 직접 읽었는데, 그 응답에는 중개사 직통 번호까지
+     공개로 실려 있었어요. 이제 시트는 내보내기 스크립트(scripts/export_listings.py)만 읽고,
+     앱은 연락처·내부 컬럼을 뺀 JSON만 봅니다. LISTINGS_DATA_V는 그 스크립트가 갱신해요(캐시 버스팅). */
+  const LISTINGS_DATA_V = "20261214165612";
+  const LISTINGS_JSON_PATHS = ["./data/listings.json", "https://rugido88-ux.github.io/zipcut/data/listings.json"];
 
   /* 관리비가 공란·0인데 '포함/없음' 표기가 없으면 비슷한 평형 평균(7만 원)을 추정치로 넣어요 */
   const MAINT_ESTIMATE = 7;
@@ -4405,27 +4409,46 @@
     return { maint: MAINT_ESTIMATE, maintUnconfirmed: true };
   }
 
-  /* RFC 4180 호환 CSV 파서 — 따옴표 안 쉼표·줄바꿈, "" 이스케이프를 그대로 살려요 */
-  function parseCSV(text) {
-    const rows = [];
-    let row = [], field = "", quoted = false;
-    const s = String(text || "").replace(/\r\n?/g, "\n");
-    for (let i = 0; i < s.length; i++) {
-      const ch = s[i];
-      if (quoted) {
-        if (ch === '"') {
-          if (s[i + 1] === '"') { field += '"'; i++; } else quoted = false;
-        } else field += ch;
-      } else if (ch === '"') {
-        quoted = true;
-      } else if (ch === ",") {
-        row.push(field); field = "";
-      } else if (ch === "\n") {
-        row.push(field); rows.push(row); row = []; field = "";
-      } else field += ch;
+  /* JSON → 예전 시트 파서가 먹던 [헤더, ...행] 배열로 되돌려요.
+     컬럼 이름으로 찾으므로 시트에서 열이 늘거나 빠져도(예: 중개사 번호 열 제외) 그대로 동작합니다. */
+  function sheetRowsFromJSON(payload) {
+    const cols = payload && Array.isArray(payload.columns) ? payload.columns : null;
+    const list = payload && Array.isArray(payload.listings) ? payload.listings : null;
+    if (!cols || !list || !cols.length) return null;
+    return [cols.slice()].concat(list.map(row => cols.map(k => {
+      const v = row ? row[k] : "";
+      return v === undefined || v === null ? "" : String(v);
+    })));
+  }
+
+  /* 같은 오리진(GitHub Pages·로컬) 파일을 먼저, 그다음 GitHub Pages 절대 주소를 시도해요 */
+  function listingsJSONUrls() {
+    const q = "?v=" + encodeURIComponent(LISTINGS_DATA_V);
+    const isWeb = /^https?:$/.test(String((window.location && window.location.protocol) || ""));
+    const out = [];
+    LISTINGS_JSON_PATHS.forEach(p => {
+      if (p.charAt(0) === "." && !isWeb) return; // pickle:// 미니앱 화면에는 상대 경로 파일이 없어요
+      let href = p + q;
+      try { href = new URL(p, document.baseURI).href + q; } catch (e) {}
+      if (out.indexOf(href) === -1) out.push(href);
+    });
+    return out;
+  }
+
+  async function fetchListingsRows() {
+    const urls = listingsJSONUrls();
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: "no-store" });
+        if (!res.ok) throw new Error("http " + res.status);
+        const rows = sheetRowsFromJSON(await res.json());
+        if (rows && rows.length > 1) return { rows: rows, via: urls[i] };
+      } catch (e) {}
     }
-    if (field.length || row.length) { row.push(field); rows.push(row); }
-    return rows.filter(r => r.some(c => String(c).trim() !== ""));
+    /* 네트워크가 막힌 화면(피클 미니앱)에서는 페이지와 함께 실린 스냅샷(data/listings.js)을 써요 */
+    const boot = sheetRowsFromJSON(window.ZC_LISTINGS_BOOT || null);
+    if (boot && boot.length > 1) return { rows: boot, via: "bootstrap" };
+    return null;
   }
 
   function toNum(v) {
@@ -4435,39 +4458,31 @@
     return isFinite(n) ? n : 0;
   }
 
-  /* gviz가 가끔 JSON으로 응답할 때가 있어요 — 그때는 표 형태로 바꿔 같은 파서에 태워요 */
-  function sheetRowsFromText(text) {
-    const raw = String(text || "");
-    const wrapped = raw.match(/setResponse\(([\s\S]*)\);?\s*$/);
-    if (!wrapped) return parseCSV(raw);
-    let json;
-    try { json = JSON.parse(wrapped[1]); } catch (e) { return parseCSV(raw); }
-    const table = json.table || {};
-    const labels = (table.cols || []).map(c => String(c.label === undefined || c.label === null ? "" : c.label).trim());
-    const body = (table.rows || []).map(r => (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? String(cell.v) : "")));
-    return /^rank$/i.test(labels[0] || "") ? [labels].concat(body) : body;
-  }
+  /* 화면 상태(listings=매물 JSON·스냅샷, local=같은 주소의 실거래 파일) — 오류 안내 노출 판단에 써요 */
+  const DATA_STATE = { listings: "pending", local: "pending" };
 
-  /* 화면 상태(sheet=구글 시트, local=같은 주소의 실거래 파일) — 오류 안내 노출 판단에 써요 */
-  const DATA_STATE = { sheet: "pending", local: "pending" };
-
-  /* Google Sheet 12열(rank ~ agent_phone) 로드 */
-  async function loadListingsFromSheet() {
+  /* 매물 컬럼(rank ~ terrain) 로드 — 연락처 컬럼은 데이터에 담기지 않아요 */
+  async function loadListings() {
     try {
-      const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-      if (!res.ok) throw new Error("sheet http " + res.status);
-      const allRows = sheetRowsFromText(await res.text());
-      if (!allRows.length) throw new Error("sheet parse");
-      const header = allRows[0].map(h => String(h).trim());
+      const got = await fetchListingsRows();
+      if (!got) throw new Error("listings unavailable");
+      const allRows = got.rows;
+      const header = allRows[0].map(h => String(h).trim().toLowerCase());
+      const col = name => header.indexOf(name);
+      const iRank = col("rank"), iBadge = col("badge"), iTitle = col("title"), iSpec = col("spec"),
+        iDeposit = col("deposit"), iRent = col("rent"), iMaint = col("maint"), iGongsi = col("gongsi"),
+        iParking = col("parking"), iStatus = col("active"), iPhoto = col("photo_url"),
+        iCoords = col("coords"), iArticle = col("article_id"), iTerrain = col("terrain");
+      if (iRank < 0 || iTitle < 0) throw new Error("listings schema");
       const rows = /^rank$/i.test(header[0] || "") ? allRows.slice(1) : allRows;
       const sheetClosed = [];
       const allItems = rows.map(c => {
-        const val = i => (c[i] === undefined || c[i] === null ? "" : String(c[i]));
-        const statusRaw = String(val(9)).trim();
+        const val = i => (i < 0 || c[i] === undefined || c[i] === null ? "" : String(c[i]));
+        const statusRaw = val(iStatus).trim();
         const isClosed = statusRaw === "계약완료";
         const isActive = !isClosed && statusRaw.toUpperCase() !== "FALSE";
-        const maintInfo = resolveMaint(val(6), [val(2), val(3), val(7), val(8)]);
-        const coordsRaw = String(val(12)).trim();
+        const maintInfo = resolveMaint(val(iMaint), [val(iTitle), val(iSpec), val(iGongsi), val(iParking)]);
+        const coordsRaw = val(iCoords).trim();
         let customCoords = null;
         if (coordsRaw) {
           const parts = coordsRaw.split(/[,/]/).map(s => Number(s.trim()));
@@ -4476,22 +4491,22 @@
           }
         }
         const item = {
-          rank: Number(val(0)),
-          badge: String(val(1)),
-          title: String(val(2)),
-          spec: String(val(3)),
-          deposit: toNum(val(4)),
-          rent: toNum(val(5)),
+          rank: Number(val(iRank)),
+          badge: val(iBadge),
+          title: val(iTitle),
+          spec: val(iSpec),
+          deposit: toNum(val(iDeposit)),
+          rent: toNum(val(iRent)),
           maint: maintInfo.maint,
           maintUnconfirmed: maintInfo.maintUnconfirmed,
-          gongsi: String(val(7)),
-          parking: String(val(8)),
+          gongsi: val(iGongsi),
+          parking: val(iParking),
           active: isActive,
           closed: isClosed,
-          photoUrl: String(val(10)).trim(),
-          agentPhone: String(val(11)).trim(),
-          articleId: String(val(13) || "").trim(),
-          terrain: String(val(14) || "").trim(),
+          photoUrl: val(iPhoto).trim(),
+          agentPhone: "", // 중개사 직통 번호는 공개 데이터에서 받지 않아요(집컷 단일 창구)
+          articleId: val(iArticle).trim(),
+          terrain: val(iTerrain).trim(),
           customCoords
         };
         if (isClosed && item.title) {
@@ -4511,22 +4526,22 @@
       });
       const validItems = allItems.filter(item => item.rank > 0 && item.title);
       const parsed = validItems.filter(item => item.active).sort((a, b) => a.rank - b.rank);
-      /* 오늘의 컷 카운터는 시트 전체 행(비활성·계약완료 포함)을 분모로 세요 */
-      SHEET_STATS.total = validItems.length;
-      SHEET_STATS.active = parsed.length;
-      SHEET_STATS.closed = sheetClosed.length;
+      /* 오늘의 컷 카운터는 전체 행(비활성·계약완료 포함)을 분모로 세요 */
+      LISTING_STATS.total = validItems.length;
+      LISTING_STATS.active = parsed.length;
+      LISTING_STATS.closed = sheetClosed.length;
       if (parsed.length > 0) TOP3_DATA = parsed;
       if (sheetClosed.length > 0) {
         CLOSED_DEALS = sheetClosed.concat(CLOSED_DEALS.filter(d => d.deal_date !== "최근 계약완료"));
         renderClosedDeals();
       }
-      DATA_STATE.sheet = "ok";
+      DATA_STATE.listings = "ok";
       renderTop3();
       renderDataNotice();
       return true;
     } catch (e) {
-      // 시트를 못 읽으면 번들 데이터로 계속 동작하고, 화면에만 다시 시도 안내를 띄웁니다
-      DATA_STATE.sheet = "error";
+      // 데이터를 못 읽으면 번들 데이터로 계속 동작하고, 화면에만 다시 시도 안내를 띄웁니다
+      DATA_STATE.listings = "error";
       renderDataNotice();
       return false;
     }
@@ -4540,7 +4555,7 @@
   let showAllListings = false;
 
   /* 오늘의 컷 카운터 — 실제로 불러온 건수만 쌓아요 */
-  const SHEET_STATS = { total: 0, active: 0, closed: 0 };
+  const LISTING_STATS = { total: 0, active: 0, closed: 0 };
   const PUBLIC_FEED = { count: 0, items: [] };
   let REF_ROWS = [];
   let refExpanded = false;
@@ -4561,7 +4576,7 @@
   function cutStats() {
     const pass = safePassCount();
     const publicCount = PUBLIC_FEED.count;
-    const sheetTotal = SHEET_STATS.total || TOP3_DATA.length;
+    const sheetTotal = LISTING_STATS.total || TOP3_DATA.length;
     const total = publicCount + sheetTotal;
     return { total: total, excluded: Math.max(0, total - pass), pass: pass };
   }
@@ -4787,13 +4802,13 @@
     el.innerHTML = Array.from({ length: n || 3 }, skeletonCardHTML).join("");
   }
 
-  /* 같은 주소의 실거래 파일은 열리는데 시트만 실패했을 때만 오류 안내를 띄웁니다
+  /* 같은 주소의 실거래 파일은 열리는데 매물 JSON만 실패했을 때만 오류 안내를 띄웁니다
      (미니앱 화면처럼 네트워크가 막힌 곳에서는 안내 대신 저장된 매물만 보여줘요) */
   function renderDataNotice() {
     const el = document.getElementById("data-notice");
     if (!el) return;
     const offline = navigator.onLine === false;
-    const show = DATA_STATE.sheet === "error" && DATA_STATE.local === "ok" && !offline;
+    const show = DATA_STATE.listings === "error" && DATA_STATE.local === "ok" && !offline;
     if (!show) { el.innerHTML = ""; return; }
     el.innerHTML = `
       <div class="data-error">
@@ -4809,9 +4824,9 @@
   async function retryListings() {
     const btn = document.querySelector("#data-notice .btn-retry");
     if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
-    DATA_STATE.sheet = "pending";
+    DATA_STATE.listings = "pending";
     renderDataNotice();
-    const ok = await loadListingsFromSheet();
+    const ok = await loadListings();
     renderDataNotice();
     renderTop3();
     if (ok) showToast("매물 목록을 새로 불러왔어요");
@@ -4823,14 +4838,14 @@
     el.hidden = navigator.onLine !== false;
   }
 
-  /* 스켈레톤을 먼저 보여주고, 시트·실거래가 도착하거나 2.6초가 지나면 실제 매물로 바꿉니다 */
+  /* 스켈레톤을 먼저 보여주고, 매물 JSON·실거래가 도착하거나 2.6초가 지나면 실제 매물로 바꿉니다 */
   let ZC_DATA_READY = null;
   async function bootListings(skipSkeleton) {
     renderTop3();
     if (!skipSkeleton) renderSkeleton(3);
     const started = Date.now();
     ZC_DATA_READY = Promise.race([
-      Promise.allSettled([loadListingsFromSheet(), loadPublicRentFeed()]),
+      Promise.allSettled([loadListings(), loadPublicRentFeed()]),
       new Promise(resolve => setTimeout(resolve, 2600))
     ]);
     await ZC_DATA_READY;
@@ -4889,7 +4904,7 @@
   }
 
   function trackZipCut(eventName, params) {
-    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui13" }, params || {});
+    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui14" }, params || {});
     if (!GA_MEASUREMENT_ID) {
       try { console.debug("[ZipCut:GA]", eventName, payload); } catch (e) {}
       return;
@@ -7984,7 +7999,7 @@
 <div class="qa-pin-backdrop" id="qa-pin-modal" onclick="if(event.target===this)closeQaPinModal()">
   <div class="qa-pin-card">
     <h3>운영자 QA 모드</h3>
-    <p id="qa-pin-desc">일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·중개사 연락처를 표시합니다.</p>
+    <p id="qa-pin-desc">일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·네이버 원문 링크를 표시합니다.</p>
     <input class="qa-pin-input" id="qa-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 입력" onkeydown="if(event.key==='Enter')submitQaPin()" />
     <div class="qa-pin-actions">
       <button type="button" id="qa-pin-off" hidden onclick="disableAdminQa()">QA 끄기</button>
