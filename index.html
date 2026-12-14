@@ -4715,9 +4715,16 @@
     try {
       let payload = await fetchBenchJSON(MARKET_BENCH_PATHS);
       if (!payload || !payload.entries || !benchPayloadFresh(payload)) {
-        const sample = await fetchBenchJSON(GWANAK_SAMPLE_PATHS);
-        const embedded = (sample && sample.market_benchmarks) || window.ZC_MARKET_BENCH_EMBED || null;
-        if (embedded && embedded.entries) payload = embedded;
+        /* 판정 파일이 없거나 오래됐으면, 매일 갱신되는 data/listings.js에 실린 사본을 먼저 써요
+           (피클 미니앱처럼 네트워크가 막힌 화면도 여기서 걸립니다) */
+        const embedded = window.ZC_MARKET_BENCH_EMBED;
+        if (embedded && embedded.entries) {
+          payload = embedded;
+        } else {
+          const sample = await fetchBenchJSON(GWANAK_SAMPLE_PATHS);
+          const alt = sample && sample.market_benchmarks;
+          if (alt && alt.entries) payload = alt;
+        }
       }
       return applyBenchPayload(payload);
     } catch (e) {
