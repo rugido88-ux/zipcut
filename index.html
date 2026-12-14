@@ -7887,17 +7887,22 @@
     }
   }
 
-  function handleHeaderQaTap() {
-    if (isAdminQA()) {
-      try { localStorage.removeItem(ZC_QA_KEY); } catch (e) {}
-      syncAdminQaUI();
-      if (typeof renderTop3 === "function") renderTop3();
-      if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
-        const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
-        if (sel) renderMapPreview(sel);
-      }
-      return;
+  /* QA 모드 끄기 — 이제 헤더 한 번 누르기는 '운영자 도구 열기'라서 끄기는 모달에서 해요 */
+  function disableAdminQa() {
+    try { localStorage.removeItem(ZC_QA_KEY); } catch (e) {}
+    closeQaPinModal();
+    syncAdminQaUI();
+    syncQaAdminBox();
+    if (typeof renderTop3 === "function") renderTop3();
+    if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
+      const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+      if (sel) renderMapPreview(sel);
     }
+  }
+
+  function handleHeaderQaTap() {
+    /* QA가 켜져 있으면 헤더 한 번으로 운영자 도구(리드 선점함)를 열어요 */
+    if (isAdminQA()) { openQaPinModal(); return; }
     ZC_QA_TAPS += 1;
     clearTimeout(ZC_QA_TAP_TIMER);
     ZC_QA_TAP_TIMER = setTimeout(() => { ZC_QA_TAPS = 0; }, 1600);
@@ -7913,10 +7918,12 @@
     const inp = document.getElementById("qa-pin-input");
     const okBtn = document.getElementById("qa-pin-ok");
     const cancelBtn = document.getElementById("qa-pin-cancel");
+    const offBtn = document.getElementById("qa-pin-off");
     const on = isAdminQA();
     if (box) box.hidden = !on;
     if (inp) inp.hidden = on;
     if (okBtn) okBtn.hidden = on;
+    if (offBtn) offBtn.hidden = !on;
     if (cancelBtn) cancelBtn.textContent = on ? "닫기" : "취소";
     if (desc) {
       desc.textContent = on
@@ -7945,9 +7952,10 @@
     const val = (inp ? inp.value : "").trim();
     if (window._zcVerifyPin && window._zcVerifyPin(val)) {
       try { localStorage.setItem(ZC_QA_KEY, "1"); } catch (e) {}
-      closeQaPinModal();
+      /* PIN이 맞으면 모달을 닫지 않고 운영자 도구를 그 자리에서 보여줘요 */
       syncAdminQaUI();
       syncQaAdminBox();
+      showToast("QA 모드 켜짐 · 리드 선점함을 바로 열 수 있어요");
       if (typeof renderTop3 === "function") renderTop3();
       if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
         const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
@@ -7966,7 +7974,11 @@
       if (sp.get("qa") === "off") localStorage.removeItem(ZC_QA_KEY);
     } catch (e) {}
     syncAdminQaUI();
-    syncQaAdminBox();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", syncQaAdminBox);
+    } else {
+      syncQaAdminBox();
+    }
   })();
 </script>
 <div class="qa-pin-backdrop" id="qa-pin-modal" onclick="if(event.target===this)closeQaPinModal()">
@@ -7975,6 +7987,7 @@
     <p id="qa-pin-desc">일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·중개사 연락처를 표시합니다.</p>
     <input class="qa-pin-input" id="qa-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 입력" onkeydown="if(event.key==='Enter')submitQaPin()" />
     <div class="qa-pin-actions">
+      <button type="button" id="qa-pin-off" hidden onclick="disableAdminQa()">QA 끄기</button>
       <button type="button" id="qa-pin-cancel" onclick="closeQaPinModal()">취소</button>
       <button type="button" class="ok" id="qa-pin-ok" onclick="submitQaPin()">켜기</button>
     </div>
