@@ -709,6 +709,7 @@ MIN_COHORT_SAMPLES = 4  # 표본 4건 미만이면 판단하지 않는다
 MIN_COHORT_BUILDINGS = 2  # 같은 건물 거래만으로는 코호트로 인정하지 않는다
 MIN_DIFF_MANWON = 1500  # 중앙값 대비 최소 1,500만 원 저렴
 MIN_DIFF_PCT = 7.0  # 그리고 최소 7% 저렴
+MAX_DIFF_PCT = 25.0  # 25% 넘게 싸면 배지 대신 '확인 필요'로 돌린다 (대개 입력 오류·다른 조건)
 MIN_JEONSE_DEPOSIT = 3000  # 만원 — 이보다 낮은 '전세'는 실거래 신고 오류로 본다
 MAX_JEONSE_DEPOSIT = 100000  # 만원
 
@@ -812,13 +813,19 @@ def fetch_benchmark_trades() -> dict:
         "errors": [],
         "calls": 0,
     }
+    unsubscribed: set[str] = set()
     for lawd, gungu in BENCH_DISTRICTS:
         for month in BENCH_MONTHS:
             for cls, label, url in BENCH_TYPES:
                 tag = f"{gungu} {month} {label}"
+                if cls in unsubscribed:
+                    # 같은 유형이 이미 '미등록 서비스키'로 되돌아왔으면 남은 달은 부르지 않는다
+                    result["sources"][tag] = {"reported": 0, "received": 0, "pure_jeonse": 0, "not_subscribed": True}
+                    continue
                 kept = 0
                 total = 0
                 page = 1
+                fetched = 0
                 while page <= BENCH_MAX_PAGES:
                     params = {
                         "serviceKey": SECRET,
@@ -831,7 +838,11 @@ def fetch_benchmark_trades() -> dict:
                     result["calls"] += 1
                     if root is None:
                         result["errors"].append({"source": tag, "status": status, **meta})
-                        log(f"[bench:{tag}] 오류 status={status} code={meta.get('code')} msg={meta.get('message')}")
+                        if str(meta.get("code")) == "SERVICE_KEY_IS_NOT_REGISTERED_ERROR":
+                            unsubscribed.add(cls)
+                            log(f"[bench:{tag}] 이 인증키로는 '{label}' 전월세 API가 등록되어 있지 않습니다 — 이 유형은 건너뜁니다.")
+                        else:
+                            log(f"[bench:{tag}] 오류 status={status} code={meta.get('code')} msg={meta.get('message')}")
                         break
                     items = items_of(root)
                     total = total_count_of(root) or total
@@ -840,16 +851,20 @@ def fetch_benchmark_trades() -> dict:
                         if row is not None:
                             result["rows"].append(row)
                             kept += 1
-                    if not items or page * BENCH_PAGE_ROWS >= total:
+                    fetched += len(items)
+                    # 서버가 numOfRows 를 100으로 깎아 주는 경우가 있어 받은 건수로 판단한다
+                    if not items or fetched >= total:
                         break
                     page += 1
                     time.sleep(BENCH_CALL_GAP)
-                result["sources"][tag] = {"reported": total, "pure_jeonse": kept}
+                result["sources"][tag] = {"reported": total, "received": fetched, "pure_jeonse": kept}
                 time.sleep(BENCH_CALL_GAP)
     log(
         f"[bench] 실거래 {len(result['rows'])}건 수집 "
         f"(호출 {result['calls']}회 · 오류 {len(result['errors'])}건)"
+        + (f" · 미등록 유형: {', '.join(sorted(unsubscribed))}" if unsubscribed else "")
     )
+    result["not_subscribed"] = sorted(unsubscribed)
     return result
 
 
@@ -931,6 +946,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
     known_dongs = {r["umd"] for r in rows if r["umd"]}
     entries: dict = {}
     skipped: list = []
+    suspects: list = []
     checked = 0
 
     for row in listings:
@@ -980,17 +996,32 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         med = median_of([r["deposit"] for r in cohort])
         diff = terms["deposit"] - med
         pct = (diff / med * 100.0) if med else 0.0
-        if diff > -MIN_DIFF_MANWON or pct > -MIN_DIFF_PCT:
-            skipped.append({**base, "reason": f"할인 폭 미달({diff:+,.0f}만 · {pct:+.1f}%)"})
-            continue
-
         areas = [r["area"] for r in cohort]
-        diff_rounded = int(round(diff / 10.0) * 10)
-        years = sorted({r["year"] for r in cohort})
+        deposits = [r["deposit"] for r in cohort]
         cohort_label = (
             f"{umd} {CLASS_LABELS.get(cls, cls)} · {era_label} · "
             f"전용 {min(areas):.1f}~{max(areas):.1f}㎡ · 순수 전세"
         )
+        if diff > -MIN_DIFF_MANWON or pct > -MIN_DIFF_PCT:
+            skipped.append({**base, "reason": f"할인 폭 미달({diff:+,.0f}만 · {pct:+.1f}%)"})
+            continue
+        if pct <= -MAX_DIFF_PCT:
+            # 중앙값보다 25% 넘게 싸면 대개 시트 값 오류·다른 계약 조건이다. 사용자에게는 안 보여 주고 확인 대상으로 남긴다.
+            suspects.append({
+                **base,
+                "deposit": terms["deposit"],
+                "medianDepositManwon": int(round(med / 10.0) * 10),
+                "diffManwon": int(round(diff / 10.0) * 10),
+                "diffPct": round(pct, 1),
+                "cohortLabel": cohort_label,
+                "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요",
+            })
+            log(f"[bench] 확인 필요 {label} → {diff:+,.0f}만({pct:+.1f}%) · {cohort_label}")
+            continue
+
+        diff_rounded = int(round(diff / 10.0) * 10)
+        years = sorted({r["year"] for r in cohort})
+        nearest = sorted(cohort, key=lambda r: abs(r["area"] - terms["area"]))[:3]
         key = terms["article_id"] or f"{terms['title']}|{terms['spec']}"
         entries[key] = {
             "key": key,
@@ -1008,6 +1039,11 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             "badgeText": f"실거래 중앙값 대비 -{abs(diff_rounded):,}만 (표본 {len(cohort)}건)",
             "buildYearRange": [years[0], years[-1]],
             "houseTypes": sorted({r["house"] for r in cohort if r["house"]}),
+            "cohortDepositRange": [min(deposits), max(deposits)],
+            "nearest": [
+                {"area": round(r["area"], 1), "year": r["year"], "deposit": r["deposit"], "month": r["month"], "jibun": r["jibun"]}
+                for r in nearest
+            ],
         }
         log(f"[bench] 배지 {label} → {entries[key]['badgeText']} · {cohort_label}")
 
@@ -1035,10 +1071,17 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             "cohorts": len(rows_by_key),
             "listingsChecked": checked,
             "badged": len(entries),
+            "suspects": len(suspects),
             "skipped": len(skipped),
         },
         "entries": entries,
+        "suspects": suspects,
         "skipped": skipped,
+        "sources": {
+            tag: stat for tag, stat in sorted(trades.get("sources", {}).items()) if stat.get("reported")
+        },
+        "apiErrors": trades.get("errors", [])[:8],
+        "notSubscribedTypes": trades.get("not_subscribed", []),
     }
 
 
