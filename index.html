@@ -6118,9 +6118,10 @@
   }
 
   function scoreBarHTML(item) {
-    const base = Math.max(0, Math.min(70, Number(item.baseScore) || 0));
     const fit = Math.max(0, Math.min(30, Number(item.customScore) || 0));
-    const total = Number(item.totalScore) || (base + fit);
+    const total = Math.min(100, Number(item.totalScore) || ((Number(item.baseScore) || 0) + fit));
+    /* 공통 칸에는 평수 가중치가 함께 들어가요 — 총점에서 맞춤을 뺀 값이라 막대 합이 100점 기준으로 맞아떨어져요 */
+    const base = Math.max(0, total - fit);
     return `
       <div class="scorebar" role="img" aria-label="공통 ${base}점, 맞춤 ${fit}점, 100점 만점에 ${total}점">
         <span class="scorebar-base" style="width:${base}%"></span>
