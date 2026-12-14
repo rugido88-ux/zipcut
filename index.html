@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="집컷 | 내 예산에 딱 맞는 안전한 집만, 30초 컷!" />
+  <meta property="og:title" content="집컷 | 위험한 집은 입구컷, 안전한 집만 30초 컷." />
   <meta property="og:description" content="30초면 내 소득·현금·차량으로 받을 수 있는 대출과 매달 나가는 돈이 계산돼요. 보증금 안전한 관악구 매물 TOP 3만 골라 보여드려요." />
   <meta property="og:url" content="https://rugido88-ux.github.io/zipcut/" />
   <meta property="og:image" content="https://rugido88-ux.github.io/zipcut/og-image.png?v=3" />
@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="1254" />
   <meta property="og:image:alt" content="집컷 - 보증금 안전한 집만 골라주는 30초 진단" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="집컷 | 내 예산에 딱 맞는 안전한 집만, 30초 컷!" />
+  <meta name="twitter:title" content="집컷 | 위험한 집은 입구컷, 안전한 집만 30초 컷." />
   <meta name="twitter:description" content="30초면 내 소득·현금·차량으로 받을 수 있는 대출과 매달 나가는 돈이 계산돼요." />
   <meta name="twitter:image" content="https://rugido88-ux.github.io/zipcut/og-image.png?v=3" />
   <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=30bba681759c5d8cf7ceb8f7da8dca0d&autoload=false" defer onerror="window.__zcKakaoFailed=true"></script>
@@ -39,7 +39,7 @@
 
       --ink: #191F28;
       --ink-2: #4E5968;
-      --ink-3: #8B95A1;
+      --ink-3: #6B7684;   /* 흰 배경 대비 4.6:1 (기존 #8B95A1은 3.0:1로 캡션 가독 미달) */
 
       /* 브랜드: 골드 옐로우 + 딥 차콜 (집컷 앱 아이콘과 동일) */
       --accent: #F7C242;
@@ -74,8 +74,14 @@
       --r-md: 16px;
       --r-sm: 12px;
 
-      --pad: 20px;
+      /* HIG: 레이아웃 마진 · 터치 타겟 · 모션 커브 토큰 */
+      --pad: clamp(18px, 5vw, 22px);   /* 340px→18px, 390px→19.5px, 520px→22px */
+      --pad-y: 22px;
+      --tap: 44px;                     /* HIG 최소 터치 타겟 44×44 */
       --tabbar-h: 62px;
+      --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);    /* WWDC 감속 커브 */
+      --ease-spring: cubic-bezier(0.2, 1.12, 0.32, 1); /* 되돌아올 때 살짝 튀는 스프링 */
+      --dur-sheet: 460ms;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -136,9 +142,12 @@
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
       letter-spacing: -0.01em;
       padding-bottom: calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -157,9 +166,9 @@
 
     .eyebrow {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: .14em;
+      letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--ink-3);
     }
@@ -174,7 +183,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px var(--pad) 12px;
+      min-height: 56px;
+      padding: 12px var(--pad);
       background: color-mix(in srgb, var(--bg) 86%, transparent);
       backdrop-filter: saturate(180%) blur(14px);
       -webkit-backdrop-filter: saturate(180%) blur(14px);
@@ -208,21 +218,25 @@
       color: var(--ink);
     }
     .brand-en {
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: .16em;
+      letter-spacing: .14em;
       color: var(--ink-3);
       margin-top: 3px;
       line-height: 1;
     }
 
     .header-tag {
+      position: relative;
       flex: 0 0 auto;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--ink-2);
-      padding: 6px 10px;
+      min-height: 36px;
+      padding: 8px 12px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--surface);
@@ -230,6 +244,8 @@
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
     }
+    /* 시각 크기는 36px, 히트 영역은 44px로 넓혀요 */
+    .header-tag::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; }
     .header-tag.is-qa {
       background: #18181B;
       color: #FACC15;
@@ -241,7 +257,7 @@
       gap: 3px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       flex: 0 0 auto;
@@ -255,7 +271,7 @@
       gap: 3px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       background: #FEF3C7;
@@ -269,7 +285,7 @@
       border-radius: 8px;
       background: #18181B;
       color: #E4E4E7;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.45;
       display: flex;
@@ -335,7 +351,7 @@
 
     /* QA 모드에서만 보이는 운영자 도구 */
     .qa-admin-box { margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line-strong); }
-    .qa-admin-label { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 7px; }
+    .qa-admin-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 7px; }
     .qa-admin-link {
       display: flex;
       align-items: center;
@@ -352,10 +368,10 @@
       text-decoration: none;
       word-break: keep-all;
     }
-    .qa-admin-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--ink-3); }
+    .qa-admin-note { margin: 7px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
 
     /* ── Pages ─────────────────────────────────────────────────── */
-    .page { display: none; padding: 22px var(--pad) 28px; }
+    .page { display: none; padding: var(--pad-y) var(--pad) 28px; }
     .page.active { display: block; animation: pageIn .22s ease both; }
 
     @keyframes pageIn {
@@ -391,7 +407,7 @@
       margin-bottom: 9px;
     }
     .step-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: .10em;
       color: var(--accent-text);
@@ -428,7 +444,7 @@
     }
     .note-label {
       display: block;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: .10em;
       color: var(--accent-ink);
@@ -576,7 +592,8 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 10px 15px;
+      min-height: var(--tap);
+      padding: 11px 16px;
       border-radius: 999px;
       border: 0;
       background: #F2F4F6;
@@ -605,7 +622,7 @@
       gap: 4px;
       padding: 5px 9px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.01em;
       background: var(--surface-2);
@@ -619,7 +636,7 @@
     .chip.muted { background: var(--surface-2); color: var(--ink-3); }
     /* 역 대비 고도차로 매긴 지형 배지 */
     .chip.terrain { padding: 5px 9px; }
-    .chip.terrain .t-ico { font-size: 10px; line-height: 1; }
+    .chip.terrain .t-ico { font-size: 11px; line-height: 1; }
     .chip.terrain.flat { background: var(--flat-soft); color: var(--flat); }
     .chip.terrain.slope { background: var(--amber-soft); color: var(--amber); }
     .chip.terrain.hill { background: var(--hill-soft); color: var(--hill); }
@@ -661,7 +678,10 @@
     .btn-secondary:active { background: var(--surface-2); }
 
     .btn-ghost {
+      position: relative;
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
       border: none;
       background: transparent;
@@ -669,23 +689,27 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 4px;
+      min-height: var(--tap);
+      padding: 10px 8px;
       cursor: pointer;
     }
 
     .icon-btn {
+      position: relative;
       border: none;
       background: var(--surface-2);
       color: var(--ink-2);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       cursor: pointer;
       flex: 0 0 auto;
     }
-    .icon-btn svg { width: 16px; height: 16px; }
+    /* 닫기 아이콘: 보이는 원은 34px, 실제 히트 영역은 44×44 */
+    .icon-btn::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+    .icon-btn svg { width: 17px; height: 17px; }
 
     /* ── Saved criteria card ───────────────────────────────────── */
     .criteria-head {
@@ -717,7 +741,7 @@
       border-radius: var(--r-sm);
       padding: 12px;
     }
-    .loan-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
+    .loan-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
     .loan-value {
       display: block;
       margin-top: 5px;
@@ -727,7 +751,7 @@
       color: var(--ink);
     }
     .loan-value.em { color: var(--accent-text); font-size: 19px; }
-    .loan-sub { display: block; margin-top: 3px; font-size: 10.5px; color: var(--ink-3); }
+    .loan-sub { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
 
     /* ── Alert switch card ─────────────────────────────────────── */
     .switch-row {
@@ -737,7 +761,7 @@
       gap: 14px;
     }
     .switch-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
-    .switch-desc { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+    .switch-desc { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 
     .switch { position: relative; width: 46px; height: 27px; flex: 0 0 auto; }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -776,7 +800,7 @@
       color: var(--ink-2);
     }
     .push-mock.show { display: block; }
-    .push-mock strong { display: block; font-size: 10.5px; letter-spacing: .1em; color: var(--ink-3); margin-bottom: 4px; }
+    .push-mock strong { display: block; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3); margin-bottom: 4px; }
     .push-mock b { color: var(--ink); }
 
     /* ── Listing cards ─────────────────────────────────────────── */
@@ -817,7 +841,7 @@
     .rank-label {
       flex: 1 1 auto;
       min-width: 0;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-2);
       white-space: nowrap;
@@ -832,7 +856,7 @@
       letter-spacing: -0.03em;
       color: var(--accent-text);
     }
-    .score-pill span { font-size: 10px; font-weight: 700; color: var(--ink-3); margin-left: 1px; }
+    .score-pill span { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-left: 1px; }
 
     /* 100-point mini bar */
     .scorebar {
@@ -850,7 +874,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--ink-3);
       margin-bottom: 14px;
     }
@@ -910,7 +934,7 @@
       border-radius: 999px;
       background: var(--accent);
       color: var(--on-accent);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -924,7 +948,7 @@
       border: 1px solid var(--line-strong);
       color: var(--ink);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       cursor: pointer;
@@ -941,7 +965,7 @@
       border-radius: 50%;
       background: var(--ink);
       color: #fff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
     }
     .l-iso-stage {
@@ -984,13 +1008,13 @@
       color: var(--ink-2);
     }
     .sg4-lbl {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-3);
       letter-spacing: -0.02em;
     }
     .sg4-val {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.02em;
@@ -1038,7 +1062,7 @@
       background: #FFF1D6;
       color: #B45309;
       font-family: inherit;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
       line-height: 1;
       vertical-align: middle;
@@ -1064,7 +1088,7 @@
     }
     .price-sub {
       margin-top: 5px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--ink-3);
     }
 
@@ -1088,8 +1112,8 @@
       padding-top: 13px;
       border-top: 1px solid var(--line);
     }
-    .l-foot-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
-    .l-foot-note { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-3); }
+    .l-foot-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
+    .l-foot-note { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
     .l-foot-v {
       font-size: 21px;
       font-weight: 800;
@@ -1155,7 +1179,7 @@
       margin-bottom: 4px;
     }
     .feed-title { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; }
-    .feed-meta { margin: 4px 0 12px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+    .feed-meta { margin: 4px 0 12px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
     .feed-list { display: grid; gap: 8px; }
     .feed-row {
       display: flex;
@@ -1167,7 +1191,7 @@
       border-radius: var(--r-sm);
     }
     .feed-l-t { font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; }
-    .feed-l-s { margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+    .feed-l-s { margin-top: 2px; font-size: 12px; color: var(--ink-3); }
     .feed-price {
       flex: 0 0 auto;
       font-size: 13px;
@@ -1207,7 +1231,7 @@
     }
     .clause-no {
       display: block;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: .12em;
       color: var(--accent-text);
@@ -1224,7 +1248,7 @@
       background: var(--surface);
       color: var(--ink-2);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       padding: 7px 10px;
       border-radius: 8px;
@@ -1245,6 +1269,7 @@
       background: rgba(15, 20, 25, .45);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
+      overscroll-behavior: contain;
     }
     .sheet-backdrop.open { display: flex; }
 
@@ -1254,20 +1279,28 @@
       max-height: 88vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       background: var(--surface);
       border-radius: 26px 26px 0 0;
-      padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+      padding: 10px var(--pad) calc(24px + env(safe-area-inset-bottom));
       box-shadow: var(--shadow-pop);
-      animation: sheetIn .26s cubic-bezier(.22, .8, .3, 1) both;
+      will-change: transform;
+      animation: sheetIn var(--dur-sheet) var(--ease-apple) backwards;
     }
+    /* 애플 감속 커브로 아래에서 올라와요 (fill backwards = 끝난 뒤 인라인 transform 허용) */
     @keyframes sheetIn {
-      from { transform: translateY(24px); opacity: .7; }
-      to { transform: none; opacity: 1; }
+      from { transform: translate3d(0, 100%, 0); }
+      to { transform: translate3d(0, 0, 0); }
     }
+    /* 시트가 떠 있는 동안 배경 페이지는 잠궈요 */
+    body.sheet-open { overflow: hidden; }
 
     .sheet-handle-area {
       width: 100%;
-      padding: 4px 0 12px;
+      min-height: 44px;
+      margin: -6px 0 4px;
+      padding: 8px 0 12px;
       cursor: grab;
       touch-action: none;
       display: flex;
@@ -1275,6 +1308,7 @@
       align-items: center;
       -webkit-tap-highlight-color: transparent;
     }
+    .sheet-handle-area:active { cursor: grabbing; }
     .sheet-handle {
       width: 44px;
       height: 5px;
@@ -1329,7 +1363,7 @@
     .score-panel .score-legend { margin-bottom: 0; }
     .score-panel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
     .score-panel-chips .chip { white-space: normal; line-height: 1.45; text-align: left; }
-    .score-note { margin: 9px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.55; }
+    .score-note { margin: 9px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.55; }
 
     .sheet-photo {
       display: block;
@@ -1354,7 +1388,8 @@
       flex: 1;
       border: none;
       background: transparent;
-      padding: 9px 0;
+      min-height: 40px;
+      padding: 11px 0;
       border-radius: 10px;
       font-family: inherit;
       font-size: 12.5px;
@@ -1456,7 +1491,7 @@
       letter-spacing: -0.02em;
       color: var(--accent-ink);
     }
-    .ticket-meta { margin-top: 6px; font-size: 11.5px; color: var(--accent-ink); opacity: .85; line-height: 1.5; }
+    .ticket-meta { margin-top: 6px; font-size: 12.5px; color: var(--accent-ink); opacity: .85; line-height: 1.5; }
 
     .sms-preview {
       background: var(--surface-3);
@@ -1522,14 +1557,15 @@
       background: transparent;
       color: var(--ink-3);
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: -0.035em;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      padding: 6px 0 4px;
+      min-height: var(--tap);
+      padding: 6px 0 5px;
       min-width: 0;
       border-radius: 12px;
       cursor: pointer;
@@ -1538,7 +1574,7 @@
     .tab-btn > span:not(.dot) { white-space: nowrap; }
     .tab-btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
     @media (max-width: 359px) {
-      .tab-btn { font-size: 9.5px; letter-spacing: -0.04em; gap: 3px; }
+      .tab-btn { font-size: 11px; letter-spacing: -0.04em; gap: 3px; }
       .tab-btn svg { width: 20px; height: 20px; }
     }
     .tab-btn .dot {
@@ -1657,7 +1693,7 @@
       border-radius: 999px;
       background: var(--surface-2);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-2);
       cursor: pointer;
@@ -1687,7 +1723,7 @@
       font-weight: 700;
       box-shadow: 0 2px 6px rgba(247, 194, 66, .28);
     }
-    .hint-line { margin: -8px 0 20px; font-size: 11px; color: var(--ink-3); }
+    .hint-line { margin: -8px 0 20px; font-size: 12px; color: var(--ink-3); }
     .budget-line {
       margin: 16px 0 20px;
       font-size: 13px;
@@ -1705,7 +1741,7 @@
 
     /* ── Listing card (diet) ──────────────────────────────────── */
     .diet-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .dp-kind { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+    .dp-kind { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
     .dp-v { font-size: 30px; font-weight: 800; letter-spacing: -0.055em; line-height: 1.05; }
     .dp-rent {
       font-size: 13px;
@@ -1746,15 +1782,15 @@
     .closed-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
     .closed-eyebrow {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .12em;
       color: var(--ink-3);
       text-transform: uppercase;
     }
     .closed-title { margin-top: 4px; font-size: 16px; font-weight: 800; letter-spacing: -0.04em; }
-    .closed-link { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
-    .closed-sub { margin: 6px 0 12px; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); }
+    .closed-link { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
+    .closed-sub { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
     .closed-list { display: grid; gap: 8px; }
     .closed-card {
       display: flex;
@@ -1782,7 +1818,7 @@
       border-radius: 5px;
       background: var(--line);
       color: var(--ink-2);
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .02em;
     }
@@ -1796,7 +1832,7 @@
       text-overflow: ellipsis;
       color: var(--ink-2);
     }
-    .cc-meta { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-3); }
+    .cc-meta { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
     .cc-price {
       flex: 0 0 auto;
       font-size: 12.5px;
@@ -1839,7 +1875,7 @@
       border: 1px solid var(--line-strong);
       border-radius: 5px;
       color: var(--ink-3);
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .01em;
       vertical-align: 1px;
@@ -1859,7 +1895,7 @@
       display: inline-flex;
       align-items: baseline;
       gap: 2px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: var(--ink-2);
@@ -1881,8 +1917,8 @@
       color: var(--on-deep);
     }
     .cb-part.is-safe b { color: var(--accent); }
-    .cb-sep { font-size: 11px; font-weight: 800; color: var(--ink-3); }
-    .cb-note { margin-top: 8px; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: var(--ink-3); }
+    .cb-sep { font-size: 12px; font-weight: 800; color: var(--ink-3); }
+    .cb-note { margin-top: 8px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-3); }
 
     /* ── 인근 권역 안전 대안 ─────────────────────────────────── */
     .alt-sec {
@@ -1893,7 +1929,7 @@
       background: var(--surface-3);
     }
     .alt-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-    .alt-sub { margin: 5px 0 10px; font-size: 11px; font-weight: 500; line-height: 1.55; color: var(--ink-3); }
+    .alt-sub { margin: 5px 0 10px; font-size: 12px; font-weight: 500; line-height: 1.55; color: var(--ink-3); }
     .alt-list { display: grid; gap: 7px; }
     .alt-card {
       display: flex;
@@ -1913,7 +1949,7 @@
     .alt-no {
       flex: 0 0 auto;
       width: 20px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--ink-3);
       font-variant-numeric: tabular-nums;
@@ -1931,7 +1967,7 @@
     .alt-meta {
       display: block;
       margin-top: 2px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--ink-3);
       white-space: nowrap;
       overflow: hidden;
@@ -1940,27 +1976,27 @@
     .alt-price {
       flex: 0 0 auto;
       text-align: right;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .alt-price span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-3); }
+    .alt-price span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); }
 
     /* ── 최근 30일 동네 실거래 레퍼런스 ───────────────────────── */
     .ref-sec { margin: 24px 0 16px; }
     .ref-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
     .ref-eyebrow {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .06em;
       color: var(--ink-3);
     }
     .ref-title { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.04em; }
     .ref-count { color: var(--ink-3); font-weight: 800; }
-    .ref-link { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
-    .ref-sub { margin: 6px 0 11px; font-size: 11px; line-height: 1.55; color: var(--ink-3); }
+    .ref-link { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
+    .ref-sub { margin: 6px 0 11px; font-size: 12px; line-height: 1.55; color: var(--ink-3); }
     .ref-list {
       border: 1px solid var(--line);
       border-radius: 15px;
@@ -1970,11 +2006,11 @@
     .ref-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
     .ref-row:first-child { border-top: none; }
     .ref-main { min-width: 0; flex: 1 1 auto; }
-    .ref-name { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .ref-name { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; }
     .ref-meta {
       display: block;
       margin-top: 2px;
-      font-size: 10px;
+      font-size: 11px;
       color: var(--ink-3);
       white-space: nowrap;
       overflow: hidden;
@@ -1983,12 +2019,12 @@
     .ref-price {
       flex: 0 0 auto;
       text-align: right;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .ref-price span { display: block; font-size: 9.5px; font-weight: 700; color: var(--ink-3); }
+    .ref-price span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); }
     .ref-more {
       width: 100%;
       margin-top: 9px;
@@ -1998,7 +2034,7 @@
       background: var(--surface);
       color: var(--ink-2);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -2055,7 +2091,7 @@
       margin-top: 1px;
       border: 1.5px solid currentColor;
       border-radius: 50%;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 900;
       line-height: 1;
     }
@@ -2080,7 +2116,7 @@
       background: var(--accent);
       transition: width .55s linear;
     }
-    .scan-note { margin-top: 13px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+    .scan-note { margin-top: 13px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
     @keyframes zcPulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.05); }
@@ -2095,7 +2131,7 @@
       background: rgba(241, 243, 245, 0.92);
       border: 1px dashed #CBD5E1;
       color: #94A3B8;
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 3.5px 6.5px;
       box-shadow: 0 1px 2px rgba(17, 24, 39, .06);
@@ -2106,7 +2142,7 @@
       align-items: center;
       gap: 12px;
       padding: 9px 5px 0;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--ink-3);
     }
     .map-legend i { display: inline-flex; align-items: center; gap: 5px; font-style: normal; }
@@ -2124,7 +2160,7 @@
     .clause-more { margin-top: 10px; }
     .clause-more summary {
       cursor: pointer;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink-3);
       list-style: none;
@@ -2134,11 +2170,11 @@
       margin: 9px 0 0;
       padding-top: 9px;
       border-top: 1px solid var(--line);
-      font-size: 11.5px;
+      font-size: 12.5px;
       line-height: 1.7;
       color: var(--ink-2);
     }
-    .safe-note { margin: 16px 0 0; text-align: center; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+    .safe-note { margin: 16px 0 0; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
 
     /* ── Live feedback (onboarding) ────────────────────────────── */
     .live-note {
@@ -2170,7 +2206,7 @@
       padding-top: 16px;
       border-top: 1px solid var(--line);
     }
-    .bp-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
+    .bp-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; }
     .bp-value {
       display: block;
       margin-top: 6px;
@@ -2180,7 +2216,7 @@
       line-height: 1.15;
       color: var(--accent-text);
     }
-    .bp-sub { margin-top: 7px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .bp-sub { margin-top: 7px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
     /* ── Beginner tip (전세대출이 처음이라면) ────────────────── */
     .tip-toggle {
@@ -2210,7 +2246,7 @@
       border-radius: 50%;
       background: var(--accent);
       color: var(--on-accent);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1;
     }
@@ -2253,7 +2289,8 @@
 
     .filter-chip {
       flex: 0 0 auto;
-      padding: 8px 14px;
+      min-height: var(--tap);
+      padding: 11px 16px;
       border-radius: 999px;
       border: 0;
       background: #F2F4F6;
@@ -2352,7 +2389,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 4px;
+      min-height: 38px;
+      padding: 10px 4px;
       border: 1px solid transparent;
       border-radius: 10px;
       background: transparent;
@@ -2412,7 +2450,7 @@
     }
     .share-bar-sub {
       margin-top: 2px;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       color: var(--ink-3);
       letter-spacing: -0.02em;
@@ -2424,7 +2462,8 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 11px 12px;
+      min-height: var(--tap);
+      padding: 12px 12px;
       border: none;
       border-radius: 11px;
       background: var(--btn-bg);
@@ -2462,7 +2501,7 @@
     }
     .map-count {
       min-width: 0;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink-3);
@@ -2480,7 +2519,7 @@
       background: var(--surface-3);
       color: var(--ink-2);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.02em;
       cursor: pointer;
@@ -2530,7 +2569,7 @@
       background: rgba(255, 255, 255, .96);
       color: #18181B;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -2538,7 +2577,7 @@
       box-shadow: 0 2px 8px rgba(24, 24, 27, .14), 0 8px 16px -12px rgba(24, 24, 27, .35);
       transition: background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
     }
-    .map-pill .mp-emo { font-size: 11px; line-height: 1; }
+    .map-pill .mp-emo { font-size: 12px; line-height: 1; }
     .map-pill.active {
       background: var(--accent);
       border-color: var(--deep);
@@ -2574,7 +2613,7 @@
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -2630,7 +2669,7 @@
       background: var(--accent);
       color: var(--deep);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -2649,7 +2688,7 @@
       background: #FFFFFF;
       color: #191F28;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -2669,7 +2708,7 @@
       background: #F7C242;
       border: 1.5px solid #18181B;
       color: #18181B;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: -0.02em;
       padding: 6px 11px;
@@ -2700,7 +2739,7 @@
     }
     .mp-sel { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(247, 194, 66, .40), 0 12px 22px -8px rgba(24, 24, 27, .50); }
     .mp-sel.mp-locked { box-shadow: 0 0 0 4px rgba(24, 24, 27, .22), 0 12px 22px -8px rgba(24, 24, 27, .55); }
-    .mp-lockmark { font-size: 10px; }
+    .mp-lockmark { font-size: 11px; }
 
     /* 지도 자체가 막힌 화면(미니앱·오프라인) 안내 */
     .map-fallback {
@@ -2759,7 +2798,7 @@
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-3);
       letter-spacing: -0.01em;
     }
@@ -2769,7 +2808,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-ink);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
     }
 
@@ -2825,7 +2864,7 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .lock-score span { font-size: 10px; font-weight: 700; opacity: .8; }
+    .lock-score span { font-size: 11px; font-weight: 700; opacity: .8; }
     .lock-actions { display: flex; gap: 7px; margin-top: 13px; }
     .lock-actions .lock-btn { flex: 1 1 0; min-width: 0; padding: 11px 4px; font-size: 12px; white-space: nowrap; }
     .lock-btn.line {
@@ -2865,7 +2904,7 @@
       border: 1px dashed var(--line-strong);
     }
     .data-error .de-t { font-size: 13px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
-    .data-error .de-d { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+    .data-error .de-d { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
     .btn-retry {
       flex: 0 0 auto;
       border: 1px solid var(--accent);
@@ -2923,7 +2962,7 @@
       display: inline-block;
       margin-top: 10px;
       color: var(--accent-ink);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       text-decoration: none;
@@ -2962,13 +3001,13 @@
       padding: 2px 2px 0;
     }
     .letter-brand {
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .18em;
       color: var(--accent-text);
     }
     .letter-vol {
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .10em;
       color: var(--ink-3);
@@ -3053,7 +3092,7 @@
       color: var(--accent-text);
     }
     .story-list b { font-size: 16px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
-    .story-list .sl-d { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+    .story-list .sl-d { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); }
     .story-line { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
     .story-card .btn-primary { margin-top: 20px; }
 
@@ -3067,20 +3106,20 @@
       background: var(--deep);
       color: var(--accent);
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       line-height: 1.55;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
     .kcmd-b { display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-    .kcmd-d { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
+    .kcmd-d { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
 
     /* ── 1초 O/X 퀴즈 ────────────────────────────────── */
     .ox-card { overflow: hidden; }
     .ox-kicker {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: .14em;
       color: var(--accent-text);
@@ -3158,7 +3197,7 @@
     .letter-sign {
       margin: 24px 0 0;
       text-align: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: .1em;
       color: var(--ink-3);
@@ -3176,7 +3215,7 @@
       border: 1px solid var(--line);
       background: var(--bg-soft, #f7f8fa);
       color: var(--ink-2);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s, background 0.15s;
@@ -3218,7 +3257,7 @@
       transition-delay: .16s;
     }
     .bar-bubble {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
@@ -3235,7 +3274,7 @@
     }
     .bar-rect.rent { height: 96px; background: #e11d48; }
     .bar-rect.zipcut { height: 68px; background: #2563eb; }
-    .bar-cap { font-size: 11.5px; font-weight: 700; color: var(--ink-2); text-align: center; }
+    .bar-cap { font-size: 12.5px; font-weight: 700; color: var(--ink-2); text-align: center; }
 
     /* ── 전 권역 마이크로 UX 모션 (스크롤 리빌 & 터치 피드백) ── */
     .ux-reveal {
@@ -3377,7 +3416,7 @@
     .cart-txt span {
       display: block;
       margin-top: 1px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-3);
       white-space: nowrap;
@@ -3460,7 +3499,7 @@
     }
     .cart-ghost-in .cg-rank {
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--deep);
       background: var(--accent);
@@ -3482,7 +3521,7 @@
     .cart-ghost-in span.cg-sub {
       display: block;
       margin-top: 2px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-3);
       white-space: nowrap;
@@ -3506,7 +3545,7 @@
       background: var(--surface);
       color: var(--ink-2);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.3;
@@ -3525,13 +3564,13 @@
     .cmp-panel { max-height: 91vh; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
     .cmp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .cmp-title { margin: 4px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.28; }
-    .cmp-sub { margin: 6px 0 12px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
+    .cmp-sub { margin: 6px 0 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.5; }
     .cmp-scroll {
       overflow-x: auto;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
-      margin: 0 -20px;
-      padding: 3px 20px 8px;
+      margin: 0 calc(-1 * var(--pad));
+      padding: 3px var(--pad) 8px;
     }
     .cmp-cols { display: flex; align-items: stretch; gap: 9px; min-height: 100%; }
     .cmp-cols.is-few .cmp-col { max-width: none; }
@@ -3557,7 +3596,7 @@
     .cmp-pri {
       flex: 1 1 auto;
       min-width: 0;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--accent-text);
@@ -3590,7 +3629,7 @@
     .cmp-ico:active { background: var(--surface-2); color: var(--ink); }
     .cmp-name {
       margin: 2px 0 0;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.03em;
@@ -3602,10 +3641,10 @@
       overflow: hidden;
     }
     .cmp-score { font-size: 18px; font-weight: 800; letter-spacing: -0.05em; color: var(--accent-text); line-height: 1; }
-    .cmp-score span { font-size: 10px; font-weight: 700; color: var(--ink-3); margin-left: 1px; letter-spacing: 0; }
+    .cmp-score span { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-left: 1px; letter-spacing: 0; }
     .cmp-rows { margin: 3px 0 0; display: block; }
     .cmp-row { padding: 6px 0; border-top: 1px solid var(--line); min-height: 43px; }
-    .cmp-row dt { font-size: 9.5px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; line-height: 1.3; }
+    .cmp-row dt { font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: -0.01em; line-height: 1.3; }
     .cmp-row dd { margin: 2px 0 0; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.35; word-break: keep-all; }
     .cmp-row.is-best dd { color: var(--accent-text); }
     .cmp-best {
@@ -3615,7 +3654,7 @@
       border-radius: 5px;
       background: var(--accent);
       color: var(--deep);
-      font-size: 8.5px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0;
       vertical-align: 1px;
@@ -3629,7 +3668,7 @@
       background: var(--deep);
       color: #fff;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       cursor: pointer;
@@ -3638,7 +3677,7 @@
     .cmp-cta:active { transform: scale(.97); }
     .cmp-col.is-first .cmp-cta { background: var(--accent); color: var(--deep); }
     .cmp-foot { margin-top: 12px; display: grid; gap: 9px; }
-    .cmp-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 11px; font-weight: 600; color: var(--ink-2); line-height: 1.55; }
+    .cmp-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.55; }
     .cmp-note b { color: var(--ink); }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3647,6 +3686,33 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-art, .hero-art::after, .zc-spark, .hero-slogan, .hero-sub-anim, .hero-cta::after { animation: none !important; }
       .hero-em { animation: none !important; background-size: 100% 100%; }
+    }
+
+    /* ══ Apple HIG · Designing Fluid Interfaces 레이어 ═══════════
+       1) 터치 타겟 & 적극 피드백  2) 레이아웃 마진/안전영역  3) 타이포 위계 */
+    button, a, .chip, .listing, .opt, [role="button"] {
+      touch-action: manipulation;   /* 두번탭 확대 대기 지연을 없애 터치에 바로 반응 */
+    }
+    button, .tab-btn, .filter-chip, .vt-btn, .seg-btn, .chip-toggle, .header-tag {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* 누르는 순간 즉시 살짝 눌리는 물리감.
+       독립 scale 속성이라 기존 transform 키프레임과 섞이지 않아요. */
+    .is-pressed { scale: 0.972; }
+    .listing.is-pressed, .opt.is-pressed, .pick-card.is-pressed,
+    .story-card.is-pressed, .ox-card.is-pressed, .card.is-pressed,
+    .pick-photo.is-pressed { scale: 0.988; }
+    /* 시트를 직접 끌고 있는 동안은 손가락을 1:1로 따라가기만 해요 (open 애니메이션은 JS에서 끔) */
+
+    /* 본문·캡션 위계 통일 (13px 본문 / 12.5px 보조 / 11.5px 캡션) */
+    .sheet-sub { font-size: 13px; line-height: 1.6; }
+    .chip { line-height: 1.35; }
+    .fact-row { line-height: 1.5; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-pressed { scale: 1 !important; }
+      .sheet, .sheet-backdrop.open { animation: none !important; }
     }
   </style>
 </head>
@@ -3717,7 +3783,7 @@
           <circle cx="54" cy="74" r="2.5" fill="#18181B" opacity="0.16"></circle>
         </svg>
       </div>
-      <h1 class="hero-slogan">내 예산에 딱 맞는<br /><span class="hero-em">안전한 집</span>만, 30초 컷!</h1>
+      <h1 class="hero-slogan">위험한 집은 <span class="hero-em">입구컷</span>,<br />안전한 집만 30초 컷.</h1>
       <p class="hero-sub-anim" style="margin:-14px 0 22px;font-size:14px;color:var(--ink-2);font-weight:500;line-height:1.5;">어려운 대출·정보 비대칭 없이,<br /><b style="color:var(--ink);">2030의 월 지출을 지키는</b> 안전한 집 찾기</p>
       <button class="hero-cta" type="button" onclick="startQuiz()">
         내 조건으로 안전한 집 찾기
@@ -3776,7 +3842,7 @@
             </button>
           </div>
           <div class="chip-group-label">원하는 역 · 권역</div>
-          <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg-soft,#f7f8fa);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45;">
+          <div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg-soft,#f7f8fa);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;">
             📍 <b>관악구</b>를 기본으로 <b>마포·동작·영등포</b>까지 서울 4대 권역의 안전한 집을 골라드려요.<br /><b>숭실대·중앙대(흑석)·이수·상도</b>처럼 학교 앞 동네도 같은 기준으로 봐요.
           </div>
           <div class="chips-wrap">
@@ -3836,7 +3902,7 @@
             <div class="slider-head">
               <div>
                 <span class="slider-label">가용 월 현금</span>
-                <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">매달 주거비로 쓸 수 있는 돈 (월세 + 이자 + 관리비)</div>
+                <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;">매달 주거비로 쓸 수 있는 돈 (월세 + 이자 + 관리비)</div>
               </div>
               <span class="slider-val" id="q-budget-val">75만 원</span>
             </div>
@@ -3913,7 +3979,7 @@
   <section id="tab-top3" class="page">
     <span class="eyebrow accent">TODAY&nbsp;&nbsp;·&nbsp;&nbsp;서울 4대 권역</span>
     <h1 class="page-title">오늘의 TOP 3</h1>
-    <p class="page-sub">위험한 집은 잘라내고, 남은 집만 보여드려요.</p>
+    <p class="page-sub">위험한 집은 입구컷! 통과한 안전 매물만 남겼어요.</p>
 
     <div class="cut-banner" id="cut-banner" hidden></div>
 
@@ -4121,7 +4187,7 @@
           <span class="sc-v"><span style="font-size:13px;font-weight:700;margin-right:3px;">월</span>20만대 ○</span>
         </div>
       </div>
-      <p style="margin:10px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.45;">* 예시: 버팀목 1억 5천만 원 · 연 2.1% 기준 (월 약 26만 원)</p>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.45;">* 예시: 버팀목 1억 5천만 원 · 연 2.1% 기준 (월 약 26만 원)</p>
     </article>
 
     <article class="story-card">
@@ -4985,7 +5051,7 @@
   }
 
   function trackZipCut(eventName, params) {
-    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui15" }, params || {});
+    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui16" }, params || {});
     if (!GA_MEASUREMENT_ID) {
       try { console.debug("[ZipCut:GA]", eventName, payload); } catch (e) {}
       return;
@@ -5116,7 +5182,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui15";
+  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui16";
   const SHARE_TEXT = "30초면 내 예산에 딱 맞는 안전한 집만 골라줘요. 보증금 안전한 관악구 TOP 3 확인하기";
 
   function toggleQuizHelp(id, btn) {
@@ -5456,7 +5522,7 @@
         <button class="btn-secondary" type="button" onclick="closeSheet()">나중에 할게요</button>
       </div>
     `;
-    document.getElementById("sheet-backdrop").classList.add("open");
+    showSheetPanel();
   }
 
   function shareAndOpen(e, score) {
@@ -5487,31 +5553,51 @@
   }
 
   function top3ShareLine(item, idx) {
-    const medal = ["🥇", "🥈", "🥉"][idx] || `${idx + 1}위`;
+    /* 카톡 한 말풍선에 3개가 다 보이는 1줄 요약 (동네+타입 · 보증금/월 · 면적) */
     const qs = extractQuickSpecs(item);
-    /* 제목 끝에 붙은 (보증금 1억2,000) 괄호는 아래 줄과 겹쳐서 뗀다 */
-    const loc = (cleanText(item.title || "") || shortLocation(item))
-      .replace(/\s*\((?:보증금|월세|전세)[^)]*\)\s*$/, "")
-      .trim();
     const deposit = Number(item.deposit) || 0;
-    const rent = Number(item.rent) || 0;
-    const maint = Number(item.maint) || 0;
-    const priceBits = [`보증금 ${formatMan(deposit)}`, rent === 0 ? "전세" : `월세 ${rent}만`];
-    if (maint > 0) priceBits.push(`관리비 ${maint}만`);
-    const costBits = [`월 ${Number(item.cost) || 0}만`];
-    if (qs.area && qs.area !== "확인중") costBits.push(`전용 ${qs.area}`);
-    if (/126%|여유|보증보험|HUG/i.test(item.gongsi || "")) costBits.push("보증보험 통과");
-    return `${medal} ${loc}\n   ${priceBits.join(" · ")}\n   ${costBits.join(" · ")}`;
+    const cost = Number(item.cost) || 0;
+    const areaRaw = qs.area && qs.area !== "확인중" ? qs.area.replace(/(\d+(?:\.\d+)?)/, m => String(Math.round(Number(m)))) : "";
+    const area = areaRaw ? ` · ${areaRaw}` : "";
+    return `${idx + 1}. ${shortShareTitle(item)} · ${compactMan(deposit)} / 월${cost}만${area}`;
+  }
+
+  /* 보증금을 2억 · 1.2억 · 8,000만처럼 짧게 */
+  function compactMan(v) {
+    const n = Number(v) || 0;
+    if (n >= 10000) {
+      const eok = n / 10000;
+      return `${Number.isInteger(eok) ? eok : eok.toFixed(1).replace(/\.0$/, "")}억`;
+    }
+    return `${n.toLocaleString()}만`;
+  }
+
+  /* 제목에서 동네명 + 핵심 타입만 (예: 봉천동 1.5룸) */
+  function shortShareTitle(item) {
+    const title = cleanText(item.title || "");
+    const src = `${title} ${cleanText(item.spec || "")}`;
+    const dong = (title.split("·")[0] || "").trim() || shortLocation(item);
+    const pick = (re, label) => {
+      const m = src.match(re);
+      return m ? label(m) : "";
+    };
+    const type =
+      pick(/(\d+(?:\.\d)?)\s*룸/, m => `${m[1]}룸`) ||
+      pick(/원룸/, () => "원룸") ||
+      pick(/투룸/, () => "2룸") ||
+      pick(/쓰리룸/, () => "3룸") ||
+      pick(/방\s*(\d+)\s*\/\s*화/, m => `${m[1]}룸`) ||
+      pick(/오피스텔/, () => "오피스텔") ||
+      pick(/아파트/, () => "아파트") ||
+      pick(/빌라|다세대|연립/, () => "빌라");
+    return type ? `${dong} ${type}` : dong;
   }
 
   function buildTop3ShareText(picks) {
     const list = (picks && picks.length) ? picks : currentSharePicks();
-    const head = [
-      "[집컷] 내 조건 딱 맞는 전세 TOP 3 비교",
-      "이 중에 어디가 제일 나아 보여? 🙏"
-    ].join("\n");
-    const body = list.map((it, i) => top3ShareLine(it, i)).join("\n\n");
-    return `${head}\n\n${body}\n\n👉 내 조건으로 다시 뽑아보기: ${TOP3_SHARE_URL}`;
+    const body = list.map((it, i) => top3ShareLine(it, i)).join("\n");
+    const head = `집컷에서 안전 매물 ${list.length}개 뽑아봤는데 뭐가 나아 보여?`;
+    return `${head}\n\n${body}\n\n👉 ${TOP3_SHARE_URL}`;
   }
 
   function syncTop3ShareBar(list) {
@@ -5615,8 +5701,7 @@
         <button class="btn-primary" type="button" onclick="closeSheet()">확인했어요</button>
       </div>
     `;
-    const backdrop = document.getElementById("sheet-backdrop");
-    if (backdrop) backdrop.classList.add("open");
+    showSheetPanel();
   }
 
   function getEffectiveLoan() {
@@ -6449,13 +6534,12 @@
       return;
     }
     renderCompare();
-    document.getElementById("cmp-backdrop").classList.add("open");
+    showComparePanel();
     trackZipCut("compare_open", { count: CART.length });
   }
 
   function closeCompare() {
-    const el = document.getElementById("cmp-backdrop");
-    if (el) el.classList.remove("open");
+    closePanel("cmp-backdrop", "cmp-panel");
   }
 
   /* 비교 시트 본문 — 열마다 같은 줄 구조라 값이 가로로 정렬됩니다 */
@@ -6512,9 +6596,9 @@
             ${rowHTML("보증금", `${formatMan(it.deposit)}`, it.deposit === bestDeposit, "최저")}
             ${rowHTML("필요 현금", `${formatMan(m.needCash)}`, m.needCash === bestCash, "최저")}
             ${rowHTML("가용 월 현금 대비", diffTxt, m.diff === bestDiff, "최대")}
-            ${rowHTML("매달 나가는 돈", `${m.cost}만${it.maintUnconfirmed ? `<span style="font-size:9.5px;font-weight:700;color:var(--ink-3);"> · 관리비 추정</span>` : ""}`, m.cost === bestCost, "최저")}
+            ${rowHTML("매달 나가는 돈", `${m.cost}만${it.maintUnconfirmed ? `<span style="font-size:11px;font-weight:700;color:var(--ink-3);"> · 관리비 추정</span>` : ""}`, m.cost === bestCost, "최저")}
             ${rowHTML("126% 안전도", escapeHTML(m.safety), bestSafety > 0 && m.safetyRank === bestSafety, bestSafety > 0 && m.safetyRank === bestSafety ? "안전" : "")}
-            ${rowHTML("전용면적", `${areaTxt}<span style="font-size:9.5px;font-weight:700;color:var(--ink-3);">${pyTxt}</span>`, bestArea > 0 && (m.area.sqm || 0) === bestArea, "넓음")}
+            ${rowHTML("전용면적", `${areaTxt}<span style="font-size:11px;font-weight:700;color:var(--ink-3);">${pyTxt}</span>`, bestArea > 0 && (m.area.sqm || 0) === bestArea, "넓음")}
             ${rowHTML("주차", escapeHTML(m.parking), m.parking === "가능", "")}
           </div>
           <button class="cmp-cta" type="button" onclick="inquiryFromCompare(this.closest('.cmp-col').dataset.key)">투어 문의</button>
@@ -6570,8 +6654,7 @@
     const item = ensureSheetItem(snap);
     trackZipCut("compare_inquiry", { key: key, priority: CART.findIndex(x => x.key === key) + 1 });
     closeCompare();
-    const backdrop = document.getElementById("sheet-backdrop");
-    if (backdrop) backdrop.classList.add("open");
+    showSheetPanel();
     openInquiryForm(item.displayRank);
   }
 
@@ -7396,7 +7479,7 @@
       </div>
       <div id="detail-kakaomap" class="map-box" style="display:none;height:156px;"></div>
       <div id="detail-roadview" class="map-box" style="display:none;height:156px;"></div>
-      ${coords.exact ? "" : `<p style="margin:-6px 0 14px;font-size:11.5px;color:var(--ink-3);font-weight:600;">📍 ${coords.hasBuildingCoords ? "실제 위치 기준 반경 300m 권역이에요" : escapeHTML(coords.q) + " 인근 반경 300m 권역이에요"} (상세 주소는 문의 시 안내)</p>`}
+      ${coords.exact ? "" : `<p style="margin:-6px 0 14px;font-size:12.5px;color:var(--ink-3);font-weight:600;">📍 ${coords.hasBuildingCoords ? "실제 위치 기준 반경 300m 권역이에요" : escapeHTML(coords.q) + " 인근 반경 300m 권역이에요"} (상세 주소는 문의 시 안내)</p>`}
 
       <div style="padding:13px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink);">
         <b>💡 이 집의 현금흐름 · 안전 요약</b><br/>
@@ -7427,12 +7510,12 @@
           카카오맵에서 위치 보기
         </a>
       </div>
-      <p style="margin-top:12px;font-size:11.5px;line-height:1.45;color:var(--ink-3);text-align:center;">
+      <p style="margin-top:12px;font-size:12.5px;line-height:1.45;color:var(--ink-3);text-align:center;">
         ※ 본 분석은 공개 데이터를 자체 알고리즘으로 분석한 1차 참고 리포트입니다.<br />
         매물 정보 수정 및 비노출 요청: <a href="mailto:rugido88@gmail.com?subject=[집컷] 매물 정보 수정/비노출 요청" style="color:var(--ink-2);text-decoration:underline;">비노출 요청 접수</a>
       </p>
     `;
-    document.getElementById("sheet-backdrop").classList.add("open");
+    showSheetPanel();
 
     if (window.kakao && window.kakao.maps) {
       window.kakao.maps.load(() => {
@@ -7682,85 +7765,268 @@
     showToast(`접수번호 #${ticketId} 발급 완료`);
   }
 
-  function closeSheet() {
-    const backdrop = document.getElementById("sheet-backdrop");
-    const sheet = document.getElementById("sheet-panel");
+  /* ── 바텀시트 열기/닫기 ───────────────────────────────────────
+     열 때는 아래에서 애플 감속 커브로 올라오고, 이미 열려 있으면 내용만 갈아 끼워요. */
+  function showPanel(backdropId, sheetId) {
+    const backdrop = document.getElementById(backdropId);
+    const sheet = document.getElementById(sheetId);
+    if (sheetId === "sheet-panel") SHEET_EPOCH++;
     if (sheet) {
+      sheet.style.transition = "";
       sheet.style.transform = "";
       sheet.style.opacity = "";
+      sheet.style.animation = "";
+      sheet.classList.remove("dragging");
+    }
+    if (backdrop) {
+      backdrop.style.background = "";
+      backdrop.style.transition = "";
+    }
+    document.body.classList.add("sheet-open");
+    if (!backdrop || backdrop.classList.contains("open")) return;
+    if (sheet) sheet.scrollTop = 0;
+    backdrop.classList.add("open");
+    /* 딤은 시트와 같은 감속 커브로 같이 짙어져요 */
+    if (backdrop.animate) {
+      try {
+        backdrop.animate(
+          [{ backgroundColor: "rgba(15, 20, 25, 0)" }, { backgroundColor: "rgba(15, 20, 25, 0.45)" }],
+          { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
+        );
+      } catch (_) {}
+    }
+  }
+  function showSheetPanel() { showPanel("sheet-backdrop", "sheet-panel"); }
+  function showComparePanel() { showPanel("cmp-backdrop", "cmp-panel"); }
+
+  function closePanel(backdropId, sheetId) {
+    const backdrop = document.getElementById(backdropId);
+    const sheet = document.getElementById(sheetId);
+    if (sheet) {
       sheet.style.transition = "";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      sheet.style.animation = "";
+      sheet.classList.remove("dragging");
     }
     if (backdrop) {
       backdrop.style.opacity = "";
+      backdrop.style.background = "";
+      backdrop.style.transition = "";
       backdrop.classList.remove("open");
+    }
+    if (!document.querySelector(".sheet-backdrop.open")) document.body.classList.remove("sheet-open");
+  }
+
+  function closeSheet(instant) {
+    if (ZC_GESTURE_CANCEL) ZC_GESTURE_CANCEL();
+    const sheet = document.getElementById("sheet-panel");
+    const backdrop = document.getElementById("sheet-backdrop");
+    if (instant === true || !sheet || !backdrop || !backdrop.classList.contains("open")) {
+      closePanel("sheet-backdrop", "sheet-panel");
+      return;
+    }
+    /* 손으로 끌어 닫을 때와 같은 감속 커브로 아래로 내려 보내요 */
+    const token = ++SHEET_EPOCH;
+    const h = sheet.offsetHeight || window.innerHeight;
+    sheet.style.transition = "transform 300ms cubic-bezier(0.32, 0.72, 0, 1)";
+    sheet.style.transform = "translate3d(0, " + h + "px, 0)";
+    backdrop.style.transition = "background-color 280ms cubic-bezier(0.32, 0.72, 0, 1)";
+    backdrop.style.background = "rgba(15, 20, 25, 0)";
+    window.setTimeout(() => {
+      if (token !== SHEET_EPOCH) return;   /* 그 사이 다시 열렸으면 그대로 둬요 */
+      closePanel("sheet-backdrop", "sheet-panel");
+    }, 300);
+  }
+
+  /* ── 인터럽트 가능한 스프링 바텀시트 (WWDC Designing Fluid Interfaces) ──
+     · 핸들(또는 시트 맨 위)을 잡고 아래로 끌면 손가락을 1:1로 따라 내려가요.
+     · 놓는 순간 "내려간 거리 + 속도"로 닫힘/복귀를 정하고 감속 커브로 붙어요.
+     · 닫히는 도중 다시 잡으면 그 위치에서 즉시 이어집니다(중단 가능). */
+  let ZC_GESTURE_CANCEL = null;
+  let SHEET_EPOCH = 0;
+
+  function initSheetGesture(cfg) {
+    const sheet = document.getElementById(cfg.sheetId);
+    const backdrop = document.getElementById(cfg.backdropId);
+    if (!sheet || !backdrop) return;
+
+    const DIM = 0.45;
+    const CLOSE_RATIO = 0.34;   /* 시트 높이의 34% 이상 내려가면 닫기 */
+    const CLOSE_PX = 176;       /* 또는 176px 이상 */
+    const FLICK_V = 0.5;        /* px/ms — 빠르게 튕기면 짧아도 닫기 */
+    const MOVE_SLOP = 6;
+
+    let drag = null;
+    let offset = 0;
+    let token = 0;
+    let suppressClick = false;
+    let settleTimer = 0;
+
+    function height() { return sheet.offsetHeight || window.innerHeight || 1; }
+    function isOpen() { return backdrop.classList.contains("open"); }
+
+    /* 지금 화면에 보이는 translateY — 닫히는 중에 다시 잡으면 여기서 이어가요 */
+    function readOffset() {
+      const t = getComputedStyle(sheet).transform;
+      if (!t || t === "none") return 0;
+      const m = t.match(/matrix(3d)?\(([^)]+)\)/);
+      if (!m) return 0;
+      const n = m[2].split(",").map(Number);
+      return m[1] ? (n[13] || 0) : (n[5] || 0);
+    }
+
+    function paint(y) {
+      offset = y;
+      sheet.style.transform = y ? "translate3d(0, " + (Math.round(y * 100) / 100) + "px, 0)" : "";
+      const k = Math.min(1, Math.max(0, 1 - Math.max(0, y) / height()));
+      backdrop.style.background = "rgba(15, 20, 25, " + (DIM * k).toFixed(3) + ")";
+    }
+
+    function startClose() {
+      const t = ++token;
+      const h = height();
+      sheet.classList.remove("dragging");
+      sheet.style.transition = "transform 340ms cubic-bezier(0.32, 0.72, 0, 1)";
+      sheet.style.transform = "translate3d(0, " + h + "px, 0)";
+      backdrop.style.transition = "background-color 300ms cubic-bezier(0.32, 0.72, 0, 1)";
+      backdrop.style.background = "rgba(15, 20, 25, 0)";
+      window.setTimeout(() => {
+        if (t !== token) return;   /* 도중에 다시 잡았으면 닫지 않아요 */
+        cfg.close(true);   /* 이미 시작된 하강 애니메이션을 끝까지 보고 바로 닫아요 */
+      }, 340);
+    }
+
+    function settleBack() {
+      ++token;                     /* 진행 중이던 닫기를 취소 */
+      window.clearTimeout(settleTimer);
+      sheet.classList.remove("dragging");
+      sheet.style.transition = "transform 440ms cubic-bezier(0.2, 1.12, 0.32, 1)";
+      sheet.style.transform = "";
+      backdrop.style.transition = "background-color 300ms cubic-bezier(0.32, 0.72, 0, 1)";
+      backdrop.style.background = "rgba(15, 20, 25, " + DIM + ")";
+      offset = 0;
+      settleTimer = window.setTimeout(() => {
+        if (drag) return;
+        sheet.style.transition = "";
+        backdrop.style.transition = "";
+        backdrop.style.background = "";
+      }, 460);
+    }
+
+    function onDown(clientY, target, mode) {
+      if (!isOpen()) return;
+      const handleArea = target && target.closest ? target.closest(".sheet-handle-area") : null;
+      const atTop = sheet.scrollTop <= 0;
+      if (!handleArea && !atTop) return;
+      const from = readOffset();
+      drag = {
+        mode: mode,
+        startY: clientY,
+        startT: performance.now(),
+        lastY: clientY,
+        lastT: performance.now(),
+        from: from,
+        handle: !!handleArea,
+        moved: false
+      };
+      offset = from;
+      token++;                                  /* 열리는 중이면 그 지점에서 붙잡아요 */
+      window.clearTimeout(settleTimer);
+      /* 열리는 애니메이션을 인라인으로 끄면, 놓을 때 transform을 지워도 다시 슬라이드하지 않아요 */
+      sheet.style.animation = "none";
+      sheet.classList.add("dragging");
+      sheet.style.transition = "none";
+      if (backdrop.animate) { try { backdrop.getAnimations().forEach(a => a.cancel()); } catch (_) {} }
+    }
+
+    function onMove(clientY, evt) {
+      if (!drag) return;
+      const dy = clientY - drag.startY;
+      let y = drag.from + dy;
+      if (y < 0) y = drag.handle ? -Math.pow(Math.min(-y, 140), 0.72) : 0;  /* 위로는 짧은 저항만 */
+      if (Math.abs(dy) > MOVE_SLOP) drag.moved = true;
+      if (dy > 0 && evt && evt.cancelable) evt.preventDefault();
+      drag.lastY = clientY;
+      drag.lastT = performance.now();
+      paint(y);
+    }
+
+    function onUp(cancelled) {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      const y = offset;
+      const dt = Math.max(1, d.lastT - d.startT);
+      const v = (d.lastY - d.startY) / dt;       /* px/ms (아래로 +) */
+      if (d.moved) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 400);
+      }
+      const h = height();
+      const shouldClose = !cancelled && (y > Math.min(h * CLOSE_RATIO, CLOSE_PX) || (v > FLICK_V && y > 28));
+      if (shouldClose) startClose(); else settleBack();
+    }
+
+    /* 터치 (iOS Safari — preventDefault로 스크롤·바운스를 막고 손가락을 그대로 따라가요) */
+    sheet.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) onDown(e.touches[0].clientY, e.target, "touch");
+    }, { passive: true });
+    sheet.addEventListener("touchmove", e => {
+      if (drag && drag.mode === "touch") onMove(e.touches[0].clientY, e);
+    }, { passive: false });
+    sheet.addEventListener("touchend", () => { if (drag && drag.mode === "touch") onUp(false); }, { passive: true });
+    sheet.addEventListener("touchcancel", () => { if (drag && drag.mode === "touch") onUp(true); }, { passive: true });
+
+    /* 마우스 (데스크톱 미리보기) */
+    sheet.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button === 0) onDown(e.clientY, e.target, "mouse");
+    });
+    document.addEventListener("pointermove", e => {
+      if (drag && drag.mode === "mouse") { if (e.cancelable) e.preventDefault(); onMove(e.clientY, null); }
+    });
+    document.addEventListener("pointerup", () => { if (drag && drag.mode === "mouse") onUp(false); });
+
+    /* 끌어서 닫은 뒤 따라오는 click은 문서 단계에서 삼켜요 (카드가 다시 열리는 것 방지) */
+    document.addEventListener("click", e => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+
+    if (cfg.primary) {
+      ZC_GESTURE_CANCEL = () => { ++token; if (drag) drag = null; };
     }
   }
 
-  /* 바텀시트 스와이프 다운 닫기 (Swipe-down to dismiss) */
-  (function initSheetGesture() {
-    const backdrop = document.getElementById("sheet-backdrop");
-    const sheet = document.getElementById("sheet-panel");
-    if (!sheet) return;
+  initSheetGesture({ sheetId: "sheet-panel", backdropId: "sheet-backdrop", close: closeSheet, primary: true });
+  initSheetGesture({ sheetId: "cmp-panel", backdropId: "cmp-backdrop", close: closeCompare });
 
-    let startY = 0;
-    let currentY = 0;
-    let isDragging = false;
-    let canDrag = false;
-
-    function onTouchStart(e) {
-      if (!backdrop || !backdrop.classList.contains("open")) return;
-      const touch = e.touches[0];
-      startY = touch.clientY;
-      currentY = startY;
-      // 상단 핸들 영역이거나, 시트 스크롤이 맨 위에 있을 때만 아래 드래그 허용
-      canDrag = (e.target.closest("#sheet-handle-area") !== null) || (sheet.scrollTop <= 0);
-      isDragging = false;
+  /* ── 즉각 터치 피드백 (HIG · Fluid Interfaces) ─────────────────
+     pointerdown 순간 바로 눌린 느낌을 주고, 손을 떼면 즉시 돌아와요. */
+  (function initPressFeedback() {
+    const SEL = "button, a.btn-primary, a.btn-secondary, .chip, .chip-toggle, .filter-chip, .opt, .listing, .pick-card, .story-card, .ox-card, .card, .seg-btn, .tab-btn, .vt-btn, .header-tag, .copy-btn, .share-bar-btn, .icon-btn, .btn-ghost, [role='button']";
+    let pressed = null;
+    function release() {
+      if (pressed) { pressed.classList.remove("is-pressed"); pressed = null; }
     }
-
-    function onTouchMove(e) {
-      if (!canDrag) return;
-      const touch = e.touches[0];
-      currentY = touch.clientY;
-      const deltaY = currentY - startY;
-
-      if (deltaY > 0 && sheet.scrollTop <= 0) {
-        if (!isDragging) isDragging = true;
-        if (e.cancelable) e.preventDefault();
-        sheet.style.transition = "none";
-        sheet.style.transform = `translateY(${deltaY}px)`;
-        if (backdrop) backdrop.style.opacity = String(Math.max(0.2, 1 - (deltaY / 380)));
-      }
-    }
-
-    function onTouchEnd() {
-      if (!canDrag || !isDragging) {
-        canDrag = false;
-        isDragging = false;
-        return;
-      }
-      const deltaY = currentY - startY;
-      canDrag = false;
-      isDragging = false;
-
-      // 70px 이상 아래로 내렸으면 닫기
-      if (deltaY > 70) {
-        sheet.style.transition = "transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s ease-out";
-        sheet.style.transform = "translateY(100%)";
-        sheet.style.opacity = "0";
-        setTimeout(() => {
-          closeSheet();
-        }, 180);
-      } else {
-        sheet.style.transition = "transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1)";
-        sheet.style.transform = "";
-        if (backdrop) backdrop.style.opacity = "";
-      }
-    }
-
-    sheet.addEventListener("touchstart", onTouchStart, { passive: true });
-    sheet.addEventListener("touchmove", onTouchMove, { passive: false });
-    sheet.addEventListener("touchend", onTouchEnd, { passive: true });
-    sheet.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    document.addEventListener("pointerdown", e => {
+      const t = e.target;
+      const el = t && t.closest ? t.closest(SEL) : null;
+      if (!el || el.disabled) return;
+      release();
+      pressed = el;
+      el.classList.add("is-pressed");
+    }, { passive: true });
+    document.addEventListener("pointerup", release, { passive: true });
+    document.addEventListener("pointercancel", release, { passive: true });
+    document.addEventListener("pointermove", e => {
+      if (!pressed) return;
+      const r = pressed.getBoundingClientRect();
+      if (e.clientX < r.left - 20 || e.clientX > r.right + 20 || e.clientY < r.top - 20 || e.clientY > r.bottom + 20) release();
+    }, { passive: true });
+    window.addEventListener("blur", release);
   })();
 
   function switchTab(id) {
