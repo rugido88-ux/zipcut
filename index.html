@@ -2375,6 +2375,70 @@
     .vt-btn:active { color: var(--ink); }
     .vt-btn.active:active { color: var(--deep); }
 
+    /* ── 후보 3개 요약 공유 바 ─────────────────────────────────── */
+    #top3-share-bar[hidden] { display: none !important; }
+    .share-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+      margin: 0 0 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .share-bar-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .share-bar-ico {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent-ink);
+      font-size: 15px;
+      line-height: 1;
+    }
+    .share-bar-txt { flex: 1 1 auto; min-width: 0; }
+    .share-bar-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .share-bar-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--ink-3);
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .share-bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 11px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      cursor: pointer;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    .share-bar-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .share-bar-btn:active { transform: scale(.985); opacity: .92; }
+
     /* ── 지도 뷰 ───────────────────────────────────────────────── */
     .map-view { display: block; margin-bottom: 14px; }
     #top3-list-view[hidden],
@@ -3885,6 +3949,23 @@
       </div>
     </div>
 
+    <!-- 후보 3개 요약 공유 — 가족·친구·애인에게 “뭐가 나아?” 물어보는 동선 -->
+    <div id="top3-share-bar" hidden>
+      <div class="share-bar">
+        <div class="share-bar-head">
+          <span class="share-bar-ico" aria-hidden="true">💬</span>
+          <div class="share-bar-txt">
+            <div class="share-bar-title">이 3개 중에 뭐가 나아?</div>
+            <div class="share-bar-sub" id="top3-share-sub">후보 3개 요약을 그대로 보내보세요</div>
+          </div>
+        </div>
+        <button class="share-bar-btn" type="button" onclick="shareTop3Summary(event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+          후보 3개 요약 공유하기
+        </button>
+      </div>
+    </div>
+
     <div class="map-view" id="zipcut-map-view" hidden>
       <div class="map-card">
         <div class="map-toolbar" id="map-toolbar">
@@ -4904,7 +4985,7 @@
   }
 
   function trackZipCut(eventName, params) {
-    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui14" }, params || {});
+    const payload = Object.assign({ page: GA_PAGE, ui_version: "ui15" }, params || {});
     if (!GA_MEASUREMENT_ID) {
       try { console.debug("[ZipCut:GA]", eventName, payload); } catch (e) {}
       return;
@@ -5035,7 +5116,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui12";
+  const SHARE_URL = "https://rugido88-ux.github.io/zipcut/?v=ui15";
   const SHARE_TEXT = "30초면 내 예산에 딱 맞는 안전한 집만 골라줘요. 보증금 안전한 관악구 TOP 3 확인하기";
 
   function toggleQuizHelp(id, btn) {
@@ -5390,6 +5471,152 @@
     } else {
       go();
     }
+  }
+
+  /* ── 내 후보 3개 요약 공유 ──────────────────────────────────
+     오픈채팅방 유입을 강요하지 않고, 지금 화면에 남은 TOP 3를
+     가족·친구·애인에게 그대로 보내 “뭐가 나아?” 묻는 동선. */
+  const TOP3_SHARE_URL = "https://rugido88-ux.github.io/zipcut/";
+
+  function currentSharePicks() {
+    const pool = (Array.isArray(CURRENT_TOP3) && CURRENT_TOP3.length) ? CURRENT_TOP3 : getFilteredTop3(3);
+    const mine = pool.filter(it => it && matchesLoanFilter(it));
+    const list = (mine.length ? mine : pool).slice()
+      .sort((a, b) => (Number(a.displayRank) || 99) - (Number(b.displayRank) || 99));
+    return list.slice(0, 3);
+  }
+
+  function top3ShareLine(item, idx) {
+    const medal = ["🥇", "🥈", "🥉"][idx] || `${idx + 1}위`;
+    const qs = extractQuickSpecs(item);
+    /* 제목 끝에 붙은 (보증금 1억2,000) 괄호는 아래 줄과 겹쳐서 뗀다 */
+    const loc = (cleanText(item.title || "") || shortLocation(item))
+      .replace(/\s*\((?:보증금|월세|전세)[^)]*\)\s*$/, "")
+      .trim();
+    const deposit = Number(item.deposit) || 0;
+    const rent = Number(item.rent) || 0;
+    const maint = Number(item.maint) || 0;
+    const priceBits = [`보증금 ${formatMan(deposit)}`, rent === 0 ? "전세" : `월세 ${rent}만`];
+    if (maint > 0) priceBits.push(`관리비 ${maint}만`);
+    const costBits = [`월 ${Number(item.cost) || 0}만`];
+    if (qs.area && qs.area !== "확인중") costBits.push(`전용 ${qs.area}`);
+    if (/126%|여유|보증보험|HUG/i.test(item.gongsi || "")) costBits.push("보증보험 통과");
+    return `${medal} ${loc}\n   ${priceBits.join(" · ")}\n   ${costBits.join(" · ")}`;
+  }
+
+  function buildTop3ShareText(picks) {
+    const list = (picks && picks.length) ? picks : currentSharePicks();
+    const head = [
+      "[집컷] 내 조건 딱 맞는 전세 TOP 3 비교",
+      "이 중에 어디가 제일 나아 보여? 🙏"
+    ].join("\n");
+    const body = list.map((it, i) => top3ShareLine(it, i)).join("\n\n");
+    return `${head}\n\n${body}\n\n👉 내 조건으로 다시 뽑아보기: ${TOP3_SHARE_URL}`;
+  }
+
+  function syncTop3ShareBar(list) {
+    const bar = document.getElementById("top3-share-bar");
+    if (!bar) return;
+    const shown = (list || []).filter(it => it && matchesLoanFilter(it));
+    const cnt = Math.min(3, shown.length);
+    if (!cnt) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const sub = document.getElementById("top3-share-sub");
+    if (sub) {
+      sub.textContent = cnt >= 3
+        ? "후보 3개 요약을 카톡에 붙여넣어 물어보세요"
+        : `지금 조건 후보 ${cnt}개 요약을 보내보세요`;
+    }
+  }
+
+  async function copyTextToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* 권한·비보안 컨텍스트 → execCommand 폼백 */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (err) { return false; }
+  }
+
+  async function copyTop3Summary(text, picks, reason) {
+    const ok = await copyTextToClipboard(text);
+    trackZipCut("share_top3", {
+      method: "copy",
+      result: ok ? "copied" : "manual",
+      reason: reason || "",
+      count: picks.length,
+      ranks: picks.map(it => it.displayRank).join(",")
+    });
+    if (ok) {
+      showToast("후보 3개 요약이 복사됐어요! 카톡방에 붙여넣어 물어보세요", 3800);
+    } else {
+      openTop3ShareFallback(text);
+    }
+  }
+
+  async function shareTop3Summary(e) {
+    if (e) e.stopPropagation();
+    const picks = currentSharePicks();
+    if (!picks.length) {
+      showToast("먼저 내 조건으로 TOP 3를 뽑아 주세요");
+      return;
+    }
+    const text = buildTop3ShareText(picks);
+    const ranks = picks.map(it => it.displayRank).join(",");
+    const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+    if (canShare) {
+      try {
+        await navigator.share({ title: "집컷 · 내 조건 전세 TOP 3", text: text });
+        trackZipCut("share_top3", { method: "share_sheet", result: "shared", count: picks.length, ranks: ranks });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          /* 사용자가 공유 시트를 그냥 닫은 경우 → 조용히 무시 */
+          trackZipCut("share_top3", { method: "share_sheet", result: "canceled", count: picks.length, ranks: ranks });
+          return;
+        }
+        /* 공유 시트가 열리지 않는 화면(미니앱·일부 인앱 브라우저) → 복사로 폴백 */
+      }
+    }
+    await copyTop3Summary(text, picks, canShare ? "share_failed" : "no_share_api");
+  }
+
+  /* 복사까지 막힌 화면에서는 요약을 그대로 보여줘 길게 눌러 복사하게 해요 */
+  function openTop3ShareFallback(text) {
+    const body = document.getElementById("sheet-body");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="sheet-head">
+        <span class="eyebrow accent">후보 3개 요약</span>
+        <button class="icon-btn" type="button" onclick="closeSheet()" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <h2 class="sheet-title">아래 내용을 길게 눌러 복사해 보내세요</h2>
+      <p class="sheet-sub">카톡방에 그대로 붙여넣으면 친구·가족이 바로 비교해 줄 수 있어요.</p>
+      <div class="sms-preview" style="white-space:pre-wrap; -webkit-user-select:all; user-select:all;">${escapeHTML(text)}</div>
+      <div class="sheet-actions">
+        <button class="btn-primary" type="button" onclick="closeSheet()">확인했어요</button>
+      </div>
+    `;
+    const backdrop = document.getElementById("sheet-backdrop");
+    if (backdrop) backdrop.classList.add("open");
   }
 
   function getEffectiveLoan() {
@@ -5867,6 +6094,7 @@
       `;
       if (ZC_TOP3_VIEW === "map") renderMapPins(false);
       renderAltSuggestions([]);
+      syncTop3ShareBar([]);
       return;
     }
 
@@ -5925,6 +6153,7 @@
 
     syncCartButtons();
     renderAltSuggestions(filteredList);
+    syncTop3ShareBar(filteredList);
 
     /* 지도 뷰가 열려 있으면 핀도 같은 조건으로 다시 그립니다 */
     if (ZC_TOP3_VIEW === "map") renderMapPins(false);
@@ -7547,12 +7776,12 @@
     requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 
-  function showToast(msg) {
+  function showToast(msg, ms) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => t.classList.remove("show"), 2300);
+    window._tt = setTimeout(() => t.classList.remove("show"), ms || 2300);
   }
 
   /* 1초 O/X 퀴즈 — 바로 색이 바뀌고, 맞히면 폭죽이 터져요 */
