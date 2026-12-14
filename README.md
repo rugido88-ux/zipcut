@@ -5,6 +5,27 @@
 - 라이브: https://rugido88-ux.github.io/zipcut/
 - 구조: HTML/CSS/JS 한 파일, 외부 의존성 없음. GitHub Pages(`main` / 루트)로 배포.
 
+## 실거래 시세 대비 배지
+
+`scripts/fetch_gwanak.py`가 같은 워크플로우(`sync-public-data.yml`)에서 국토교통부 전월세 실거래를
+추가로 읽어(관악·동작·마포·영등포 × 최근 6개월 × 연립다세대) 매물별로 "동네 실거래 대비 -2,100만" 배지를 판정합니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `data/market-benchmarks.json` | 앱이 `fetch`하는 판정 결과. `python3 scripts/export_benchmarks.py`로 아래 사본에서 떼어 냅니다. |
+| `data/gwanak-sample.json`의 `market_benchmarks` | 워크플로우가 매일 커밋하는 원본 판정(같은 실행에서 생성). |
+| `data/listings.js`의 `window.ZC_MARKET_BENCH_EMBED` | 피클 미니앱·오프라인 폴백용 스냅샷(`export_listings.py`가 함께 씀). |
+
+판정 규칙 — 하나라도 어긋나면 배지를 붙이지 않습니다.
+
+- 같은 법정동 · 같은 건물유형 · 같은 연식대(2018~ / 2013~2017 / ~2012) · **순수 전세**(반전세·해제 계약·반지하 제외)
+- 전용면적이 가까운 실거래부터(±7% → 모자라면 ±12%·±15%), 표본 4건 이상 · 서로 다른 건물 2동 이상
+- 중앙값 대비 **1,500만 원 이상 그리고 7% 이상** 저렴할 때만 배지
+- 25% 넘게 싸면 배지 대신 `suspects`(확인 필요 — 시트 보증금/월세 입력 오류가 대부분)로 남김
+
+오피스텔·아파트 전월세 API는 현재 인증키로 활용신청이 안 돼 있어(`403 SERVICE_KEY_IS_NOT_REGISTERED_ERROR`)
+연립다세대만 판정됩니다. data.go.kr에서 두 API를 신청하면 다음 실행부터 자동으로 함께 읽습니다.
+
 ## 매물 데이터
 
 앱은 구글 시트를 직접 읽지 않습니다. 시트 → 정적 JSON → 앱 순서로만 흐릅니다.
