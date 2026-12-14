@@ -672,6 +672,396 @@ def fetch_building(sample: dict) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- 실거래 시세 벤치마크 (배지)
+#
+# 목적: 집컷 매물이 '같은 동네·같은 조건 실거래'의 중앙값보다 확실히 싼지 판정해
+#       매물 카드에 '실거래 대비 -2,100만' 배지를 붙인다. 노이즈 제로가 최우선이라,
+#       조건이 하나라도 어긋나면 배지를 붙이지 않고 이유를 남긴다.
+#
+# 비교군(코호트) = 같은 법정동 + 같은 건물유형 + 전용면적 ±15% + 같은 연식대 + 순수 전세
+#                  (월세 0원 · 반전세 제외) + 지하/반지하 제외 · 해제 계약 제외
+# 배지 조건 = 표본 4건 이상 · 서로 다른 건물 2동 이상 · 중앙값 대비 1,500만 원 이상
+#             그리고 7% 이상 저렴
+
+BENCH_DISTRICTS = [
+    ("11620", "관악구"),
+    ("11590", "동작구"),
+    ("11440", "마포구"),
+    ("11560", "영등포구"),
+]
+BENCH_MONTH_COUNT = 6
+BENCH_MONTHS = [
+    m.strip() for m in os.environ.get("BENCH_MONTHS", "").split(",") if m.strip()
+] or recent_months(BENCH_MONTH_COUNT)
+
+BENCH_TYPES = [
+    ("villa", "연립다세대", "https://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent"),
+    ("officetel", "오피스텔", "https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent/getRTMSDataSvcOffiRent"),
+    ("apt", "아파트", "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"),
+]
+
+BENCH_PAGE_ROWS = 1000
+BENCH_MAX_PAGES = 8
+BENCH_CALL_GAP = 0.12  # 연속 호출 사이 간격(초) — 공공데이터포털 초당 한도 보호
+
+AREA_TOLERANCE = 0.15  # 전용면적 ±15%
+MIN_COHORT_SAMPLES = 4  # 표본 4건 미만이면 판단하지 않는다
+MIN_COHORT_BUILDINGS = 2  # 같은 건물 거래만으로는 코호트로 인정하지 않는다
+MIN_DIFF_MANWON = 1500  # 중앙값 대비 최소 1,500만 원 저렴
+MIN_DIFF_PCT = 7.0  # 그리고 최소 7% 저렴
+MIN_JEONSE_DEPOSIT = 3000  # 만원 — 이보다 낮은 '전세'는 실거래 신고 오류로 본다
+MAX_JEONSE_DEPOSIT = 100000  # 만원
+
+# 연식대 — 신축/준신축/구축을 섞으면 시세 비교가 무너진다
+ERA_BUCKETS = [
+    (2018, "new", "2018년 이후"),
+    (2013, "semi", "2013~2017년"),
+    (0, "old", "2012년 이전"),
+]
+
+# 매물 시트의 건물유형 표기 → 비교군 건물유형
+CLASS_LABELS = {
+    "villa": "다세대·빌라",
+    "officetel": "오피스텔",
+    "apt": "아파트",
+}
+
+LISTINGS_PATH = os.path.join("data", "listings.json")
+BENCH_OUT_PATH = os.path.join("data", "market-benchmarks.json")
+
+
+def to_float(value, default: float = 0.0) -> float:
+    try:
+        return float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def median_of(values: list[float]) -> float:
+    ordered = sorted(values)
+    n = len(ordered)
+    if not n:
+        return 0.0
+    mid = n // 2
+    if n % 2:
+        return float(ordered[mid])
+    return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+def era_of(year: int) -> tuple[str, str]:
+    for cutoff, key, label in ERA_BUCKETS:
+        if year >= cutoff:
+            return key, label
+    return "old", "2012년 이전"
+
+
+def class_of_listing_type(type_text: str) -> str | None:
+    """매물 spec 첫 칸의 건물유형 표기를 비교군 유형으로 옮긴다."""
+    s = re.sub(r"\s+", "", str(type_text or ""))
+    if not s:
+        return None
+    if "오피스텔" in s:
+        return "officetel"
+    if "아파트" in s or "주상복합" in s:
+        return "apt"
+    if "도시형" in s:
+        # 원룸형 도시형생활주택은 연립·다세대 계열로 신고되는 경우가 많아 같은 유형으로 본다
+        return "villa"
+    if any(k in s for k in ("다세대", "빌라", "연립", "연립주택")):
+        return "villa"
+    return None
+
+
+def parse_bench_row(item, cls: str, lawd: str, month: str) -> dict | None:
+    """전월세 실거래 1건 → 비교군 원장 행. 순수 전세가 아니면 None."""
+    if to_int(text_of(item, "monthlyRent")) != 0:
+        return None  # 순수 전세만 (반전세는 전월세전환율 왜곡으로 제외)
+    deposit = to_int(text_of(item, "deposit"))
+    if deposit < MIN_JEONSE_DEPOSIT or deposit > MAX_JEONSE_DEPOSIT:
+        return None
+    area = to_float(text_of(item, "excluUseAr"))
+    year = to_int(text_of(item, "buildYear"))
+    if area <= 0 or year <= 0:
+        return None
+    floor = text_of(item, "floor")
+    if is_basement_floor(floor) or "옥탑" in floor:
+        return None  # 지하·반지하·옥탑은 같은 건물 안에서도 시세가 다르다
+    if text_of(item, "cdealType") or text_of(item, "cdealDay"):
+        return None  # 해제(취소) 신고분
+    return {
+        "cls": cls,
+        "lawd": lawd,
+        "month": month,
+        "umd": text_of(item, "umdNm"),
+        "jibun": text_of(item, "jibun"),
+        "area": area,
+        "year": year,
+        "deposit": deposit,
+        "house": text_of(item, "houseType"),
+        "contract": text_of(item, "contractType"),
+    }
+
+
+def fetch_benchmark_trades() -> dict:
+    """4개 구 × 최근 6개월 × 3유형 전월세 실거래 — 배지 비교군 원장."""
+    result: dict = {
+        "months": BENCH_MONTHS,
+        "districts": [{"lawd_cd": c, "name": n} for c, n in BENCH_DISTRICTS],
+        "rows": [],
+        "sources": {},
+        "errors": [],
+        "calls": 0,
+    }
+    for lawd, gungu in BENCH_DISTRICTS:
+        for month in BENCH_MONTHS:
+            for cls, label, url in BENCH_TYPES:
+                tag = f"{gungu} {month} {label}"
+                kept = 0
+                total = 0
+                page = 1
+                while page <= BENCH_MAX_PAGES:
+                    params = {
+                        "serviceKey": SECRET,
+                        "LAWD_CD": lawd,
+                        "DEAL_YMD": month,
+                        "numOfRows": BENCH_PAGE_ROWS,
+                        "pageNo": page,
+                    }
+                    root, meta, status = request_with_retry(url, params, tag, attempts=2)
+                    result["calls"] += 1
+                    if root is None:
+                        result["errors"].append({"source": tag, "status": status, **meta})
+                        log(f"[bench:{tag}] 오류 status={status} code={meta.get('code')} msg={meta.get('message')}")
+                        break
+                    items = items_of(root)
+                    total = total_count_of(root) or total
+                    for item in items:
+                        row = parse_bench_row(item, cls, lawd, month)
+                        if row is not None:
+                            result["rows"].append(row)
+                            kept += 1
+                    if not items or page * BENCH_PAGE_ROWS >= total:
+                        break
+                    page += 1
+                    time.sleep(BENCH_CALL_GAP)
+                result["sources"][tag] = {"reported": total, "pure_jeonse": kept}
+                time.sleep(BENCH_CALL_GAP)
+    log(
+        f"[bench] 실거래 {len(result['rows'])}건 수집 "
+        f"(호출 {result['calls']}회 · 오류 {len(result['errors'])}건)"
+    )
+    return result
+
+
+def load_bench_listings() -> list[dict]:
+    """매물 시트 내보내기(data/listings.json)에서 '지금 노출 중' 매물만 읽는다."""
+    try:
+        with open(LISTINGS_PATH, encoding="utf-8") as fp:
+            payload = json.load(fp)
+    except (OSError, json.JSONDecodeError) as exc:
+        log(f"[bench] 매물 JSON을 읽지 못했습니다: {exc}")
+        return []
+    rows = payload.get("listings") if isinstance(payload, dict) else None
+    return [r for r in (rows or []) if isinstance(r, dict)]
+
+
+def is_active_listing(row: dict) -> bool:
+    status = str(row.get("active") or "").strip()
+    if status == "계약완료":
+        return False
+    return status.upper() != "FALSE"
+
+
+def parse_listing_terms(row: dict) -> dict:
+    """매물 제목·스펙 문자열에서 법정동·유형·전용면적·준공연도를 뽑는다."""
+    title = str(row.get("title") or "")
+    spec = str(row.get("spec") or "")
+    type_text = spec.split("·")[0].strip()
+    area_m = re.search(r"전용\s*([\d.]+)\s*㎡", spec)
+    year_m = re.search(r"((?:19|20)\d{2})\s*년", spec)
+    return {
+        "title": title,
+        "spec": spec,
+        "type_text": type_text,
+        "area": to_float(area_m.group(1)) if area_m else 0.0,
+        "year": to_int(year_m.group(1)) if year_m else 0,
+        "rank": row.get("rank"),
+        "article_id": str(row.get("article_id") or "").strip(),
+        "deposit": to_int(row.get("deposit")),
+        "rent": to_int(row.get("rent")),
+    }
+
+
+def resolve_dong(title: str, known_dongs: set[str]) -> str | None:
+    """제목에서 실제 법정동을 고른다.
+
+    중개사가 '봉천동 인헌동 · …'처럼 상위 동네와 실제 법정동을 함께 적는 경우가 있어,
+    실거래 데이터에 실제로 존재하는 법정동 중 제목에서 가장 뒤에 나온 것을 쓴다.
+    """
+    best = None
+    best_key = (-1, -1)
+    for dong in known_dongs:
+        pos = title.rfind(dong)
+        if pos < 0:
+            continue
+        # 긴 이름을 먼저(신공덕동 > 공덕동), 같으면 제목 뒤쪽에 나온 쪽(봉천동 인헌동 > 봉천동)
+        key = (len(dong), pos)
+        if key > best_key:
+            best, best_key = dong, key
+    return best
+
+
+def cohort_of(rows_by_key: dict, cls: str, umd: str, era_key: str, area: float) -> list[dict]:
+    window = area * AREA_TOLERANCE
+    out = []
+    for row in rows_by_key.get((cls, umd, era_key), []):
+        if abs(row["area"] - area) <= window:
+            out.append(row)
+    return out
+
+
+def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
+    """실거래 원장 + 매물 목록 → 매물별 배지 판정 결과."""
+    rows = trades["rows"]
+    rows_by_key: dict = {}
+    for row in rows:
+        era_key, _ = era_of(row["year"])
+        rows_by_key.setdefault((row["cls"], row["umd"], era_key), []).append(row)
+
+    known_dongs = {r["umd"] for r in rows if r["umd"]}
+    entries: dict = {}
+    skipped: list = []
+    checked = 0
+
+    for row in listings:
+        if not is_active_listing(row):
+            continue
+        terms = parse_listing_terms(row)
+        label = f"#{terms['rank']} {terms['title'][:40]}"
+
+        if terms["rent"] != 0:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "전세가 아님(월세)"})
+            continue
+        cls = class_of_listing_type(terms["type_text"])
+        if not cls:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": f"건물유형 판정 불가({terms['type_text']})"})
+            continue
+        if terms["area"] <= 0:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "전용면적 없음"})
+            continue
+        if terms["year"] <= 0:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "준공연도 없음"})
+            continue
+        umd = resolve_dong(terms["title"], known_dongs)
+        if not umd:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "수집 4개 구 밖이거나 법정동 미확인"})
+            continue
+        if terms["deposit"] < MIN_JEONSE_DEPOSIT:
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": f"보증금 {terms['deposit']}만 — 전세로 보기 어려움"})
+            continue
+
+        checked += 1
+        era_key, era_label = era_of(terms["year"])
+        cohort = cohort_of(rows_by_key, cls, umd, era_key, terms["area"])
+        buildings = {(r["jibun"] or f"{r['month']}-{i}") for i, r in enumerate(cohort)}
+        base = {
+            "rank": terms["rank"],
+            "title": terms["title"],
+            "sampleCount": len(cohort),
+            "buildingCount": len(buildings),
+        }
+        if len(cohort) < MIN_COHORT_SAMPLES:
+            skipped.append({**base, "reason": "표본 부족"})
+            continue
+        if len(buildings) < MIN_COHORT_BUILDINGS:
+            skipped.append({**base, "reason": "표본이 한 건물에 몰림"})
+            continue
+
+        med = median_of([r["deposit"] for r in cohort])
+        diff = terms["deposit"] - med
+        pct = (diff / med * 100.0) if med else 0.0
+        if diff > -MIN_DIFF_MANWON or pct > -MIN_DIFF_PCT:
+            skipped.append({**base, "reason": f"할인 폭 미달({diff:+,.0f}만 · {pct:+.1f}%)"})
+            continue
+
+        areas = [r["area"] for r in cohort]
+        diff_rounded = int(round(diff / 10.0) * 10)
+        years = sorted({r["year"] for r in cohort})
+        cohort_label = (
+            f"{umd} {CLASS_LABELS.get(cls, cls)} · {era_label} · "
+            f"전용 {min(areas):.1f}~{max(areas):.1f}㎡ · 순수 전세"
+        )
+        key = terms["article_id"] or f"{terms['title']}|{terms['spec']}"
+        entries[key] = {
+            "key": key,
+            "articleId": terms["article_id"],
+            "rank": terms["rank"],
+            "title": terms["title"],
+            "deposit": terms["deposit"],
+            "medianDepositManwon": int(round(med / 10.0) * 10),
+            "diffManwon": diff_rounded,
+            "diffPct": round(pct, 1),
+            "sampleCount": len(cohort),
+            "buildingCount": len(buildings),
+            "cohortLabel": cohort_label,
+            "basisLabel": f"최근 {len(BENCH_MONTHS)}개월 동일 조건 {len(cohort)}건 중앙값 기준",
+            "badgeText": f"실거래 중앙값 대비 -{abs(diff_rounded):,}만 (표본 {len(cohort)}건)",
+            "buildYearRange": [years[0], years[-1]],
+            "houseTypes": sorted({r["house"] for r in cohort if r["house"]}),
+        }
+        log(f"[bench] 배지 {label} → {entries[key]['badgeText']} · {cohort_label}")
+
+    month_min, month_max = min(BENCH_MONTHS), max(BENCH_MONTHS)
+    return {
+        "schema": "zipcut.market-benchmarks.v1",
+        "source": "국토교통부 전월세 실거래가 (공공데이터포털)",
+        "window": {
+            "months": sorted(BENCH_MONTHS),
+            "monthRange": f"{month_min}~{month_max}",
+            "districts": [{"lawd_cd": c, "name": n} for c, n in BENCH_DISTRICTS],
+            "types": [{"key": k, "label": l} for k, l, _ in BENCH_TYPES],
+        },
+        "rules": {
+            "pureJeonseOnly": True,
+            "areaTolerancePct": int(AREA_TOLERANCE * 100),
+            "eraBuckets": [{"key": k, "label": l, "since": c} for c, k, l in ERA_BUCKETS],
+            "minSamples": MIN_COHORT_SAMPLES,
+            "minBuildings": MIN_COHORT_BUILDINGS,
+            "minDiffManwon": MIN_DIFF_MANWON,
+            "minDiffPct": MIN_DIFF_PCT,
+        },
+        "stats": {
+            "transactions": len(rows),
+            "cohorts": len(rows_by_key),
+            "listingsChecked": checked,
+            "badged": len(entries),
+            "skipped": len(skipped),
+        },
+        "entries": entries,
+        "skipped": skipped,
+    }
+
+
+def run_benchmarks(previous: dict | None) -> dict | None:
+    """벤치마크 수집·판정 실행. 실패하면 None(기존 값을 유지한다)."""
+    trades = fetch_benchmark_trades()
+    if len(trades["rows"]) < 500:
+        log(f"[bench] 실거래 {len(trades['rows'])}건 — 수집 실패로 보고 벤치마크를 갱신하지 않습니다.")
+        return None
+    bench = build_benchmarks(trades, load_bench_listings())
+    bench["errors"] = trades["errors"][:5]
+    log(
+        f"[bench] 매물 {bench['stats']['listingsChecked']}건 판정 → 배지 {bench['stats']['badged']}건 "
+        f"(제외 {bench['stats']['skipped']}건)"
+    )
+    if previous and previous.get("entries") == bench["entries"] and previous.get("generated_at"):
+        # 판정 결과가 그대로면 생성 시각도 유지한다(불필요한 커밋 방지)
+        bench["generated_at"] = previous["generated_at"]
+    else:
+        bench["generated_at"] = datetime.now(KST).isoformat(timespec="seconds")
+    return bench
+
+
 # ---------------------------------------------------------------- 저장
 
 
@@ -717,6 +1107,20 @@ def main() -> int:
             log(f"  {month}: 조회 {stat['scanned']}건 / 전체 {stat['total_count']}건")
         return 1
 
+    # 이전 스냅샷 — 벤치마크가 내용 그대로일 때 생성 시각을 유지하는 데도 쓴다.
+    previous = None
+    try:
+        with open(OUT_PATH, encoding="utf-8") as fp:
+            previous = json.load(fp)
+    except (OSError, json.JSONDecodeError):
+        previous = None
+
+    previous_bench = previous.get("market_benchmarks") if isinstance(previous, dict) else None
+    bench = run_benchmarks(previous_bench if isinstance(previous_bench, dict) else None)
+    if bench is None and isinstance(previous_bench, dict):
+        bench = previous_bench
+        log("[bench] 수집 실패 → 직전 벤치마크 판정을 그대로 유지합니다.")
+
     payload = {
         "region": {"lawd_cd": LAWD_CD, "name": "서울특별시 관악구"},
         "source": "공공데이터포털 (국토교통부)",
@@ -734,6 +1138,10 @@ def main() -> int:
             },
         },
     }
+    if bench:
+        # 워크플로우가 커밋하는 파일은 data/gwanak-sample.json 뿐이라,
+        # 프론트엔드가 배지를 읽을 수 있게 같은 판정을 여기에도 싣는다.
+        payload["market_benchmarks"] = bench
 
     if not rent_ok and not bldg_ok:
         log("오류: 두 API 모두 실패해 파일을 갱신하지 않습니다.")
@@ -746,12 +1154,6 @@ def main() -> int:
 
     # 데이터가 그대로면 updated_at 도 그대로 둬서 불필요한 커밋을 만들지 않는다.
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    previous = None
-    try:
-        with open(OUT_PATH, encoding="utf-8") as fp:
-            previous = json.load(fp)
-    except (OSError, json.JSONDecodeError):
-        previous = None
 
     if previous and strip_stamp(previous) == strip_stamp(payload):
         payload["updated_at"] = previous.get("updated_at") or datetime.now(KST).isoformat(timespec="seconds")
@@ -764,11 +1166,21 @@ def main() -> int:
         json.dump(payload, fp, ensure_ascii=False, indent=2)
         fp.write("\n")
 
+    if bench:
+        with open(BENCH_OUT_PATH, "w", encoding="utf-8") as fp:
+            json.dump(bench, fp, ensure_ascii=False, indent=2)
+            fp.write("\n")
+        log(
+            f"저장 완료 → {BENCH_OUT_PATH} | 배지 {bench['stats']['badged']}건 "
+            f"/ 판정 {bench['stats']['listingsChecked']}건 (실거래 {bench['stats']['transactions']}건)"
+        )
+
     per_month = ", ".join(f"{m}={rent['months'][m]['collected']}" for m in rent["months"])
     log(
         f"저장 완료 → {OUT_PATH} | 실거래 {rent['total_matched']}건 "
         f"(월별: {per_month}) | 건축물대장 {'성공' if bldg_ok else '실패'} "
         f"| 역세권 {rent['stations'].get('matched', 0)}/{len(rent['items'])}건"
+        + (f" | 시세 배지 {bench['stats']['badged']}건" if bench else "")
     )
     return 0
 
