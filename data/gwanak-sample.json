@@ -2487,6 +2487,20 @@
     "rules": {
       "pureJeonseOnly": true,
       "areaTolerancePct": 15,
+      "areaBands": [
+        {
+          "pct": 7,
+          "minSamples": 4
+        },
+        {
+          "pct": 12,
+          "minSamples": 6
+        },
+        {
+          "pct": 15,
+          "minSamples": 10
+        }
+      ],
       "eraBuckets": [
         {
           "key": "new",
@@ -2513,8 +2527,8 @@
       "transactions": 3064,
       "cohorts": 144,
       "listingsChecked": 31,
-      "badged": 6,
-      "suspects": 2,
+      "badged": 7,
+      "suspects": 1,
       "skipped": 53
     },
     "entries": {
@@ -2524,14 +2538,15 @@
         "rank": "14",
         "title": "신길동 · 신도림역 도보 15분 신축 2룸 전세",
         "deposit": 22000,
-        "medianDepositManwon": 25000,
-        "diffManwon": -3000,
-        "diffPct": -12.0,
-        "sampleCount": 17,
-        "buildingCount": 9,
-        "cohortLabel": "신길동 다세대·빌라 · 2013~2017년 · 전용 26.4~30.0㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 17건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -3,000만 (표본 17건)",
+        "medianDepositManwon": 24000,
+        "diffManwon": -2000,
+        "diffPct": -8.3,
+        "sampleCount": 10,
+        "buildingCount": 7,
+        "areaBandPct": 7,
+        "cohortLabel": "신길동 다세대·빌라 · 2013~2017년 · 전용 26.4~29.4㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 10건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -2,000만 (표본 10건)",
         "buildYearRange": [
           2013,
           2017
@@ -2540,8 +2555,15 @@
           "다세대"
         ],
         "cohortDepositRange": [
-          9000,
-          29000
+          17000,
+          27000
+        ],
+        "cohortDeciles": [
+          20600,
+          22500,
+          24000,
+          25000,
+          27000
         ],
         "nearest": [
           {
@@ -2567,22 +2589,23 @@
           }
         ]
       },
-      "2662056956": {
-        "key": "2662056956",
-        "articleId": "2662056956",
-        "rank": "31",
-        "title": "신길동 · 대방역 인근 2026년 신축 2룸 전세",
-        "deposit": 24500,
-        "medianDepositManwon": 29300,
-        "diffManwon": -4800,
-        "diffPct": -16.4,
-        "sampleCount": 48,
-        "buildingCount": 17,
-        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 23.1~28.8㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 48건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -4,800만 (표본 48건)",
+      "2664977618": {
+        "key": "2664977618",
+        "articleId": "2664977618",
+        "rank": "30",
+        "title": "신길동 · 여의대방로 인근 2026년 신축 1.5룸 전세",
+        "deposit": 20000,
+        "medianDepositManwon": 24000,
+        "diffManwon": -4000,
+        "diffPct": -16.7,
+        "sampleCount": 13,
+        "buildingCount": 7,
+        "areaBandPct": 7,
+        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 23.1~25.1㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 13건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -4,000만 (표본 13건)",
         "buildYearRange": [
-          2019,
+          2020,
           2026
         ],
         "houseTypes": [
@@ -2590,7 +2613,71 @@
         ],
         "cohortDepositRange": [
           19000,
-          35100
+          33900
+        ],
+        "cohortDeciles": [
+          19400,
+          22000,
+          24000,
+          25000,
+          30320
+        ],
+        "nearest": [
+          {
+            "area": 23.1,
+            "year": 2020,
+            "deposit": 30000,
+            "month": "202607",
+            "jibun": "101-13"
+          },
+          {
+            "area": 23.9,
+            "year": 2021,
+            "deposit": 22000,
+            "month": "202609",
+            "jibun": "225-38"
+          },
+          {
+            "area": 23.9,
+            "year": 2021,
+            "deposit": 21000,
+            "month": "202608",
+            "jibun": "225-38"
+          }
+        ]
+      },
+      "2662056956": {
+        "key": "2662056956",
+        "articleId": "2662056956",
+        "rank": "31",
+        "title": "신길동 · 대방역 인근 2026년 신축 2룸 전세",
+        "deposit": 24500,
+        "medianDepositManwon": 28700,
+        "diffManwon": -4200,
+        "diffPct": -14.6,
+        "sampleCount": 25,
+        "buildingCount": 9,
+        "areaBandPct": 7,
+        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 23.9~26.6㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 25건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -4,200만 (표본 25건)",
+        "buildYearRange": [
+          2020,
+          2026
+        ],
+        "houseTypes": [
+          "다세대"
+        ],
+        "cohortDepositRange": [
+          19000,
+          33900
+        ],
+        "cohortDeciles": [
+          21400,
+          24000,
+          28700,
+          32000,
+          32500
         ],
         "nearest": [
           {
@@ -2627,6 +2714,7 @@
         "diffPct": -10.3,
         "sampleCount": 4,
         "buildingCount": 3,
+        "areaBandPct": 7,
         "cohortLabel": "공덕동 다세대·빌라 · 2018년 이후 · 전용 28.4~29.8㎡ · 순수 전세",
         "basisLabel": "최근 6개월 동일 조건 4건 중앙값 기준",
         "badgeText": "실거래 중앙값 대비 -3,000만 (표본 4건)",
@@ -2640,6 +2728,13 @@
         "cohortDepositRange": [
           26000,
           32700
+        ],
+        "cohortDeciles": [
+          26600,
+          27500,
+          29000,
+          30680,
+          31890
         ],
         "nearest": [
           {
@@ -2671,14 +2766,15 @@
         "rank": "46",
         "title": "신길동 · 대방역 도보 8분 2026년 신축 1.5룸 전세",
         "deposit": 25000,
-        "medianDepositManwon": 29450,
-        "diffManwon": -4450,
-        "diffPct": -15.1,
-        "sampleCount": 76,
-        "buildingCount": 27,
-        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 24.9~32.2㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 76건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -4,450만 (표본 76건)",
+        "medianDepositManwon": 29150,
+        "diffManwon": -4150,
+        "diffPct": -14.2,
+        "sampleCount": 52,
+        "buildingCount": 23,
+        "areaBandPct": 7,
+        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 27.3~30.5㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 52건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -4,150만 (표본 52건)",
         "buildYearRange": [
           2019,
           2026
@@ -2689,6 +2785,13 @@
         "cohortDepositRange": [
           23100,
           35100
+        ],
+        "cohortDeciles": [
+          25320,
+          26590,
+          29150,
+          32000,
+          32900
         ],
         "nearest": [
           {
@@ -2720,14 +2823,15 @@
         "rank": "49",
         "title": "사당동 · 남성역 인근 2019년 투룸 전세",
         "deposit": 26300,
-        "medianDepositManwon": 29000,
-        "diffManwon": -2700,
-        "diffPct": -9.3,
-        "sampleCount": 29,
-        "buildingCount": 18,
-        "cohortLabel": "사당동 다세대·빌라 · 2018년 이후 · 전용 24.5~30.0㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 29건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -2,700만 (표본 29건)",
+        "medianDepositManwon": 29500,
+        "diffManwon": -3200,
+        "diffPct": -10.8,
+        "sampleCount": 10,
+        "buildingCount": 9,
+        "areaBandPct": 7,
+        "cohortLabel": "사당동 다세대·빌라 · 2018년 이후 · 전용 25.8~29.0㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 10건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -3,200만 (표본 10건)",
         "buildYearRange": [
           2018,
           2026
@@ -2738,6 +2842,13 @@
         "cohortDepositRange": [
           22000,
           40900
+        ],
+        "cohortDeciles": [
+          23800,
+          24300,
+          29500,
+          31220,
+          37390
         ],
         "nearest": [
           {
@@ -2769,14 +2880,15 @@
         "rank": "58",
         "title": "사당동 · 남성역 인근 노블캐슬 3룸 전세",
         "deposit": 35280,
-        "medianDepositManwon": 38500,
-        "diffManwon": -3220,
-        "diffPct": -8.4,
-        "sampleCount": 22,
-        "buildingCount": 15,
-        "cohortLabel": "사당동 다세대·빌라 · 2018년 이후 · 전용 46.7~60.0㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 22건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -3,220만 (표본 22건)",
+        "medianDepositManwon": 40000,
+        "diffManwon": -4720,
+        "diffPct": -11.8,
+        "sampleCount": 10,
+        "buildingCount": 7,
+        "areaBandPct": 7,
+        "cohortLabel": "사당동 다세대·빌라 · 2018년 이후 · 전용 50.3~55.2㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 10건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -4,720만 (표본 10건)",
         "buildYearRange": [
           2018,
           2025
@@ -2786,7 +2898,14 @@
         ],
         "cohortDepositRange": [
           19000,
-          48000
+          43000
+        ],
+        "cohortDeciles": [
+          24400,
+          27880,
+          40000,
+          40000,
+          42190
         ],
         "nearest": [
           {
@@ -2815,27 +2934,15 @@
     },
     "suspects": [
       {
-        "rank": "30",
-        "title": "신길동 · 여의대방로 인근 2026년 신축 1.5룸 전세",
-        "sampleCount": 28,
-        "buildingCount": 10,
-        "deposit": 20000,
-        "medianDepositManwon": 27350,
-        "diffManwon": -7350,
-        "diffPct": -26.9,
-        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 20.5~26.6㎡ · 순수 전세",
-        "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
-      },
-      {
         "rank": "44",
         "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
-        "sampleCount": 40,
-        "buildingCount": 23,
+        "sampleCount": 27,
+        "buildingCount": 17,
         "deposit": 14000,
-        "medianDepositManwon": 24250,
-        "diffManwon": -10250,
-        "diffPct": -42.3,
-        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 24.6~31.0㎡ · 순수 전세",
+        "medianDepositManwon": 23400,
+        "diffManwon": -9400,
+        "diffPct": -40.2,
+        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.3~29.9㎡ · 순수 전세",
         "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
       }
     ],
@@ -2888,8 +2995,8 @@
       {
         "rank": "15",
         "title": "사당동 · 이수역 도보 13분 신축 2룸 전세",
-        "sampleCount": 30,
-        "buildingCount": 20,
+        "sampleCount": 25,
+        "buildingCount": 17,
         "reason": "할인 폭 미달(+0만 · +0.0%)"
       },
       {
@@ -2960,8 +3067,8 @@
       {
         "rank": "35",
         "title": "상도동 · 상도역 도보 13분 2017년 2룸 2욕실 전세",
-        "sampleCount": 43,
-        "buildingCount": 27,
+        "sampleCount": 27,
+        "buildingCount": 19,
         "reason": "할인 폭 미달(+3,500만 · +16.3%)"
       },
       {
@@ -3006,29 +3113,29 @@
       {
         "rank": "50",
         "title": "사당동 · 남성역 인근 2012년 넓은 투룸 전세",
-        "sampleCount": 36,
-        "buildingCount": 28,
-        "reason": "할인 폭 미달(+2,500만 · +11.6%)"
+        "sampleCount": 21,
+        "buildingCount": 16,
+        "reason": "할인 폭 미달(+3,000만 · +14.3%)"
       },
       {
         "rank": "51",
         "title": "상도동 · 장승배기역 도보 9분 2016년 투룸 전세",
-        "sampleCount": 43,
-        "buildingCount": 27,
-        "reason": "할인 폭 미달(+400만 · +1.9%)"
+        "sampleCount": 25,
+        "buildingCount": 18,
+        "reason": "할인 폭 미달(+900만 · +4.3%)"
       },
       {
         "rank": "52",
         "title": "신림동 · 서원역 도보 12분 2017년 넓은 투룸 전세",
-        "sampleCount": 28,
-        "buildingCount": 22,
-        "reason": "할인 폭 미달(-1,000만 · -5.3%)"
+        "sampleCount": 4,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(-887만 · -4.7%)"
       },
       {
         "rank": "53",
         "title": "신림동 · 서원역 도보 8분·신림역 도보 9분 2013년 투룸 전세",
-        "sampleCount": 29,
-        "buildingCount": 22,
+        "sampleCount": 23,
+        "buildingCount": 17,
         "reason": "할인 폭 미달(+1,100만 · +5.8%)"
       },
       {
@@ -3051,16 +3158,16 @@
       {
         "rank": "57",
         "title": "상도동 210-220 · 장승배기역 도보 13분 2룸 전세",
-        "sampleCount": 21,
-        "buildingCount": 16,
-        "reason": "할인 폭 미달(+5,500만 · +20.4%)"
+        "sampleCount": 7,
+        "buildingCount": 6,
+        "reason": "할인 폭 미달(+5,200만 · +19.0%)"
       },
       {
         "rank": "59",
         "title": "사당동 220-90 · 남성역 도보 8분 무융자 투룸 전세",
-        "sampleCount": 45,
-        "buildingCount": 37,
-        "reason": "할인 폭 미달(+3,000만 · +13.6%)"
+        "sampleCount": 20,
+        "buildingCount": 19,
+        "reason": "할인 폭 미달(+3,500만 · +16.3%)"
       },
       {
         "rank": "60",
@@ -3310,7 +3417,7 @@
         "reasonCode": "30"
       }
     ],
-    "generated_at": "2026-12-15T08:41:50+09:00"
+    "generated_at": "2026-12-15T08:48:08+09:00"
   },
-  "updated_at": "2026-12-15T08:41:50+09:00"
+  "updated_at": "2026-12-15T08:48:08+09:00"
 }
