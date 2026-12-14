@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중개사 문자 보내기 · ZipCut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    background: #0f172a; color: #f8fafc;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%; max-width: 420px;
+    background: #1e293b; border: 1px solid #334155; border-radius: 20px;
+    padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    color: #38bdf8; background: rgba(56,189,248,0.12);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .to { font-size: 14px; color: #94a3b8; margin-bottom: 16px; }
+  .body-box {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 14px; font-size: 14px; line-height: 1.55; color: #e2e8f0;
+    white-space: pre-wrap; margin-bottom: 18px;
+  }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700;
+    cursor: pointer; border: none; margin-bottom: 10px;
+  }
+  .btn-primary { background: #22c55e; color: #052e16; }
+  .btn-secondary { background: #334155; color: #f8fafc; font-size: 14px; padding: 11px; }
+  .note { font-size: 12px; color: #64748b; text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">📩 원터치 중개사 문의</div>
+    <h1 id="title">중개사에게 문자 보내기</h1>
+    <div class="to" id="toLabel">받는 사람: -</div>
+    <div class="body-box" id="bodyBox">내용을 불러오는 중...</div>
+    <a class="btn btn-primary" id="smsBtn" href="#">💬 아이폰 문자 앱 열기</a>
+    <button class="btn btn-secondary" id="copyBtn" type="button">📋 문자 내용 복사하기</button>
+    <div class="note" id="statusNote">잠시 후 문자 앱이 자동으로 열립니다.</div>
+  </div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const to = (params.get('to') || '').replace(/[^0-9+]/g, '');
+  const body = params.get('body') || '';
+  const name = params.get('name') || '';
+
+  if (name) document.getElementById('title').textContent = name;
+  document.getElementById('toLabel').textContent = '받는 사람: ' + (params.get('to') || '번호 미지정');
+  document.getElementById('bodyBox').textContent = body || '(내용 없음)';
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const sep = isIOS ? '&' : '?';
+  const smsHref = 'sms:' + to + (body ? (sep + 'body=' + encodeURIComponent(body)) : '');
+
+  const smsBtn = document.getElementById('smsBtn');
+  smsBtn.href = smsHref;
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(body);
+      document.getElementById('copyBtn').textContent = '✅ 복사 완료!';
+    } catch (e) {
+      document.getElementById('copyBtn').textContent = '위 내용을 길게 눌러 복사해 주세요';
+    }
+  });
+
+  if (to) {
+    setTimeout(() => { window.location.href = smsHref; }, 180);
+  }
+</script>
+</body>
+</html>
