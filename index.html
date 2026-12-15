@@ -833,6 +833,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
       margin-bottom: 12px;
     }
     .rank-no {
@@ -1134,19 +1135,22 @@
     }
     .l-spec { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
 
-    .l-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .l-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin-top: 12px; }
+    .l-chips > * { max-width: 100%; }
 
     .l-foot {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
       margin-top: 14px;
       padding-top: 13px;
       border-top: 1px solid var(--line);
     }
+    .l-foot > div:first-child { min-width: 0; }
     .l-foot-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
-    .l-foot-note { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+    .l-foot-note { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
     .l-foot-v {
       font-size: 21px;
       font-weight: 800;
@@ -1594,9 +1598,9 @@
       max-width: 520px;
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
       background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: saturate(180%) blur(14px);
       -webkit-backdrop-filter: saturate(180%) blur(14px);
@@ -1611,9 +1615,9 @@
       background: transparent;
       color: var(--ink-3);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1869,6 +1873,7 @@
     /* ── Closed deals (계약완료 · 실거래) ─────────────────────── */
     .closed-sec { margin: 24px 0 16px; }
     .closed-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .closed-head > div { min-width: 0; }
     .closed-eyebrow {
       display: inline-block;
       font-size: 11px;
@@ -1880,12 +1885,15 @@
     .closed-title { margin-top: 4px; font-size: 16px; font-weight: 800; letter-spacing: -0.04em; }
     .closed-link { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-3); text-decoration: none; }
     .closed-sub { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
-    .closed-list { display: grid; gap: 8px; }
+    .closed-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .closed-card {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
       padding: 13px 15px;
       border: 1px dashed var(--line-strong);
       border-radius: 14px;
@@ -1921,7 +1929,15 @@
       text-overflow: ellipsis;
       color: var(--ink-2);
     }
-    .cc-meta { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+    .cc-meta {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .cc-price {
       flex: 0 0 auto;
       font-size: 12.5px;
@@ -2019,12 +2035,15 @@
     }
     .alt-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
     .alt-sub { margin: 5px 0 10px; font-size: 12px; font-weight: 500; line-height: 1.55; color: var(--ink-3); }
-    .alt-list { display: grid; gap: 7px; }
+    .alt-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
     .alt-card {
       display: flex;
       align-items: center;
       gap: 10px;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
       padding: 11px 12px;
       border: 1px solid var(--line);
       border-radius: 13px;
@@ -2072,9 +2091,84 @@
     }
     .alt-price span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); }
 
+    /* ── 인근 대안 배지 (TOP 3를 인근 역 매물로 채웠을 때) ─────── */
+    .alt-badge {
+      flex: 0 0 auto;
+      max-width: 50%;
+      padding: 3px 7px;
+      border: 1px solid var(--accent-line);
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── 집 찾기 하단 · 실거래 탭 이동 버튼 ──────────────────── */
+    .deals-bridge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin: 2px 0 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+    }
+    .deals-bridge:active { background: var(--surface-2); }
+    .db-ico { flex: 0 0 auto; font-size: 14px; }
+    .db-txt {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .db-arrow { flex: 0 0 auto; color: var(--accent-text); font-weight: 900; }
+
+    /* ── 실거래 탭 ─────────────────────────────────────────────── */
+    .deals-intro {
+      margin: 2px 0 6px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .deals-intro b { color: var(--ink); }
+    .deals-empty {
+      margin: 6px 0 18px;
+      padding: 18px 14px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      background: var(--surface-3);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-align: center;
+    }
+
     /* ── 최근 30일 동네 실거래 레퍼런스 ───────────────────────── */
     .ref-sec { margin: 24px 0 16px; }
     .ref-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .ref-head > div { min-width: 0; }
+    .ref-title { overflow-wrap: anywhere; }
     .ref-eyebrow {
       display: inline-block;
       font-size: 11px;
@@ -2092,7 +2186,7 @@
       overflow: hidden;
       background: var(--surface);
     }
-    .ref-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    .ref-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-top: 1px solid var(--line); }
     .ref-row:first-child { border-top: none; }
     .ref-main { min-width: 0; flex: 1 1 auto; }
     .ref-name { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; }
@@ -4249,32 +4343,12 @@
       <div id="map-preview"></div>
     </div>
 
-    <div class="closed-sec" id="closed-sec" hidden>
-      <div class="closed-head">
-        <div>
-          <span class="closed-eyebrow">계약완료 · 12월 실거래</span>
-          <div class="closed-title">이미 나간 집들이에요</div>
-        </div>
-        <a class="closed-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 원본 보기</a>
-      </div>
-      <p class="closed-sub">좋은 매물은 나오자마자 계약돼요. <b>웹보다 먼저 카톡방에 올라오는 다음 꿀매물</b>을 놓치지 마세요. 방에서 <b>보증보험 여부</b>도 바로 확인할 수 있어요.</p>
-      <div class="closed-list" id="closed-list"></div>
-      <button class="closed-more" type="button" id="closed-more" onclick="toggleClosedDeals()" hidden>계약완료 매물 더 보기</button>
-      <a class="closed-cta" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'closed_deals' })">카톡방에서 다음 매물 받고 보증보험 여부 묻기</a>
-    </div>
-
-    <div class="ref-sec" id="public-ref-sec" hidden>
-      <div class="ref-head">
-        <div>
-          <span class="ref-eyebrow">국토부 신고 실거래</span>
-          <div class="ref-title">최근 30일 이 동네 실거래 레퍼런스 <span class="ref-count" id="ref-count"></span></div>
-        </div>
-        <a class="ref-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('public_ref_source', {})">원본 보기</a>
-      </div>
-      <p class="ref-sub">실제로 계약된 신고가예요. 내 조건과 견줘 보세요. 반지하는 뺐어요.</p>
-      <div class="ref-list" id="ref-list"></div>
-      <button class="ref-more" type="button" id="ref-more" onclick="toggleRefs()" hidden>최근 30일 실거래 더 보기</button>
-    </div>
+    <!-- 신뢰 증거 + 실거래 탭으로 바로 이동 -->
+    <button class="deals-bridge" type="button" id="deals-bridge" onclick="goDealsTab('top3_bridge')">
+      <span class="db-ico" aria-hidden="true">🏢</span>
+      <span class="db-txt" id="deals-bridge-text">계약완료 매물 · 국토부 실거래 보기</span>
+      <span class="db-arrow" aria-hidden="true">→</span>
+    </button>
 
     <div class="card">
       <div class="criteria-head">
@@ -4304,7 +4378,47 @@
       </a>
     </div>
   </section>
-  <!-- ══════════ TAB 3 · 집컷 레터 ══════════ -->
+  <!-- ══════════ TAB 3 · 실거래 (계약완료 · 국토부 실거래) ══════════ -->
+  <section id="tab-deals" class="page">
+    <span class="eyebrow accent">ACTUAL&nbsp;&nbsp;·&nbsp;&nbsp;국토부 신고 실거래</span>
+    <h1 class="page-title">실거래</h1>
+    <p class="page-sub">이미 나간 집과 최근 30일 실제 계약가를 모았어요.</p>
+
+    <div class="deals-intro">
+      <b>계약완료</b>는 이미 나간 매물, <b>실거래</b>는 국토부에 신고된 실제 계약가예요. 내 조건과 견줘 보세요.
+    </div>
+
+    <div class="deals-empty" id="deals-empty">실거래 데이터를 불러오는 중이에요 · 잠시만 기다려 주세요</div>
+
+    <div class="closed-sec" id="closed-sec" hidden>
+      <div class="closed-head">
+        <div>
+          <span class="closed-eyebrow">계약완료 · 12월 실거래</span>
+          <div class="closed-title">이미 나간 집들이에요</div>
+        </div>
+        <a class="closed-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 원본 보기</a>
+      </div>
+      <p class="closed-sub">좋은 매물은 나오자마자 계약돼요. <b>웹보다 먼저 카톡방에 올라오는 다음 꿀매물</b>을 놓치지 마세요. 방에서 <b>보증보험 여부</b>도 바로 확인할 수 있어요.</p>
+      <div class="closed-list" id="closed-list"></div>
+      <button class="closed-more" type="button" id="closed-more" onclick="toggleClosedDeals()" hidden>계약완료 매물 더 보기</button>
+      <a class="closed-cta" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('openchat_click', { place: 'closed_deals' })">카톡방에서 다음 매물 받고 보증보험 여부 묻기</a>
+    </div>
+
+    <div class="ref-sec" id="public-ref-sec" hidden>
+      <div class="ref-head">
+        <div>
+          <span class="ref-eyebrow">국토부 신고 실거래</span>
+          <div class="ref-title">최근 30일 이 동네 실거래 레퍼런스 <span class="ref-count" id="ref-count"></span></div>
+        </div>
+        <a class="ref-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer" onclick="trackZipCut('public_ref_source', {})">원본 보기</a>
+      </div>
+      <p class="ref-sub">실제로 계약된 신고가예요. 내 조건과 견줘 보세요. 반지하는 뺐어요.</p>
+      <div class="ref-list" id="ref-list"></div>
+      <button class="ref-more" type="button" id="ref-more" onclick="toggleRefs()" hidden>최근 30일 실거래 더 보기</button>
+    </div>
+  </section>
+
+  <!-- ══════════ TAB 4 · 집컷 레터 ══════════ -->
   <section id="tab-letter" class="page">
     <div class="letter-top">
       <span class="letter-brand">ZIPCUT LETTER</span>
@@ -4552,7 +4666,7 @@
         <line x1="4" y1="17" x2="20" y2="17"></line>
         <circle cx="15" cy="17" r="2.4" fill="var(--surface)"></circle>
       </svg>
-      <span>30초 진단</span>
+      <span>내 조건</span>
       <span class="dot"></span>
     </button>
     <button class="tab-btn" type="button" data-target="tab-top3" onclick="switchTab('tab-top3')">
@@ -4564,6 +4678,16 @@
       <span>집 찾기</span>
       <span class="dot"></span>
     </button>
+    <button class="tab-btn" type="button" data-target="tab-deals" onclick="goDealsTab('tabbar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 20.5h17"></path>
+        <path d="M3.5 20.5V13"></path>
+        <path d="M9.8 20.5V7.5"></path>
+        <path d="M16.2 20.5v-9"></path>
+      </svg>
+      <span>실거래</span>
+      <span class="dot"></span>
+    </button>
     <button class="tab-btn" type="button" data-target="tab-letter" onclick="switchTab('tab-letter'); trackZipCut('letter_tab_view', { source: 'tabbar' })">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16a2 2 0 0 1 2 2v13H5.5A1.5 1.5 0 0 1 4 17.5v-12z"></path>
@@ -4571,7 +4695,7 @@
         <line x1="7.5" y1="8.5" x2="14" y2="8.5"></line>
         <line x1="7.5" y1="12" x2="12" y2="12"></line>
       </svg>
-      <span>집컷 가이드</span>
+      <span>가이드</span>
       <span class="dot"></span>
     </button>
   </nav>
@@ -5101,7 +5225,7 @@
     return CLOSED_DEALS.filter(x => matchesStation(x)).map((x, idx) => Object.assign({}, x, {
       displayRank: 500 + idx,
       title: `${x.umd_nm} · ${x.station}`,
-      spec: `${x.area}㎡ · ${x.floorLabel}`
+      spec: `${x.area}㎡${pyeongFromSqm(x.area) ? `(약 ${pyeongFromSqm(x.area)})` : ""} · ${x.floorLabel}`
     }));
   }
 
@@ -5117,16 +5241,16 @@
     const list = document.getElementById("closed-list");
     const more = document.getElementById("closed-more");
     if (!sec || !list) return;
-    if (!CLOSED_DEALS.length) { sec.hidden = true; return; }
+    if (!CLOSED_DEALS.length) { sec.hidden = true; updateDealsBridge(); return; }
     const stationRows = closedStationRows();
-    if (!stationRows.length) { sec.hidden = true; return; }
+    if (!stationRows.length) { sec.hidden = true; updateDealsBridge(); return; }
     const total = stationRows.length;
     const limit = Math.min(Math.max(closedVisible, CLOSED_BASE), total);
     list.innerHTML = stationRows.slice(0, limit).map(x => `
       <button class="closed-card" type="button" onclick="closedDealToast()" aria-label="계약완료 매물 · 문의 마감">
         <span class="cc-main">
           <span class="cc-tag">계약완료</span><span class="cc-lock">문의 마감</span>
-          <span class="cc-title">${escapeHTML(x.umd_nm)} ${escapeHTML(x.jibun)} · ${escapeHTML(String(x.area))}㎡${pyeongFromSqm(x.area) ? `(${pyeongFromSqm(x.area)})` : ""} · ${escapeHTML(x.floorLabel)}</span>
+          <span class="cc-title">${escapeHTML(x.umd_nm)} ${escapeHTML(x.jibun)} · ${escapeHTML(String(x.area))}㎡${pyeongFromSqm(x.area) ? `(약 ${pyeongFromSqm(x.area)})` : ""} · ${escapeHTML(x.floorLabel)}</span>
           <span class="cc-meta">${escapeHTML(x.station)} · ${x.deal_date === "최근 계약완료" ? "최근 계약완료" : escapeHTML(String(x.deal_date || "").slice(5)) + " 계약"}</span>
         </span>
         <span class="cc-price">${escapeHTML(closedPrice(x))}</span>
@@ -5140,6 +5264,7 @@
         : "계약완료 매물 접기";
     }
     sec.hidden = false;
+    updateDealsBridge();
   }
 
   function toggleClosedDeals() {
@@ -5153,6 +5278,34 @@
   function closedDealToast() {
     trackZipCut("closed_deal_click", {});
     showToast("방금 계약된 매물이에요 · 알림방에서 놓치지 마세요");
+  }
+
+  /* ── 실거래 탭 · 집 찾기 하단 이동 버튼 ─────────────────────── */
+  function goDealsTab(place) {
+    trackZipCut("deals_tab_view", { source: place || "tabbar" });
+    switchTab("tab-deals");
+    renderClosedDeals();
+    renderPublicRefs();
+    updateDealsBridge();
+  }
+
+  /* 집 찾기 하단 한 줄 — 계약완료·실거래 건수를 보여주고 실거래 탭으로 보내요 */
+  function updateDealsBridge() {
+    const txt = document.getElementById("deals-bridge-text");
+    if (txt) {
+      const closedN = (CLOSED_DEALS || []).length;
+      const refN = (REF_ROWS || []).length;
+      txt.textContent = closedN
+        ? `계약완료 안전 매물 ${closedN}건 · 국토부 실거래 보기`
+        : (refN ? `국토부 실거래 ${refN}건 보기` : "계약완료 매물 · 국토부 실거래 보기");
+    }
+    const empty = document.getElementById("deals-empty");
+    if (empty) {
+      const closedSec = document.getElementById("closed-sec");
+      const refSec = document.getElementById("public-ref-sec");
+      const any = (closedSec && !closedSec.hidden) || (refSec && !refSec.hidden);
+      empty.hidden = !!any;
+    }
   }
 
   async function loadPublicRentFeed() {
@@ -5208,14 +5361,14 @@
     const more = document.getElementById("ref-more");
     if (!sec || !list) return;
     const rows = REF_ROWS;
-    if (!rows.length) { sec.hidden = true; return; }
+    if (!rows.length) { sec.hidden = true; updateDealsBridge(); return; }
     if (cnt) cnt.textContent = `(${rows.length}건)`;
     const limit = Math.min(Math.max(refVisible, REF_BASE), rows.length);
     list.innerHTML = rows.slice(0, limit).map(x => `
       <div class="ref-row">
         <span class="ref-main">
           <span class="ref-name">${escapeHTML(x.umd_nm)} · ${escapeHTML(x.house_type || "전월세")}</span>
-          <span class="ref-meta">전용 ${escapeHTML(String(x.exclu_use_ar_m2 || "-"))}㎡${pyeongFromSqm(x.exclu_use_ar_m2) ? `(${pyeongFromSqm(x.exclu_use_ar_m2)})` : ""} · ${escapeHTML(x.floorLabel || "층수 미상")} · ${escapeHTML(String(x.deal_date || "").slice(2))}</span>
+          <span class="ref-meta">전용 ${escapeHTML(String(x.exclu_use_ar_m2 || "-"))}㎡${pyeongFromSqm(x.exclu_use_ar_m2) ? `(약 ${pyeongFromSqm(x.exclu_use_ar_m2)})` : ""} · ${escapeHTML(x.floorLabel || "층수 미상")} · ${escapeHTML(String(x.deal_date || "").slice(2))}</span>
         </span>
         <span class="ref-price">${escapeHTML(refPriceText(x))}<span>${Number(x.monthly_rent_manwon) > 0 ? `월 ${Number(x.monthly_rent_manwon)}만` : "전세"}</span></span>
       </div>
@@ -5228,6 +5381,7 @@
         : "최근 30일 실거래 접기";
     }
     sec.hidden = false;
+    updateDealsBridge();
   }
 
   function toggleRefs() {
@@ -5915,7 +6069,8 @@
     const deposit = Number(item.deposit) || 0;
     const cost = Number(item.cost) || 0;
     const areaRaw = qs.area && qs.area !== "확인중" ? qs.area.replace(/(\d+(?:\.\d+)?)/, m => String(Math.round(Number(m)))) : "";
-    const area = areaRaw ? ` · ${areaRaw}` : "";
+    const pyRaw = pyeongOf(item);
+    const area = areaRaw ? ` · ${areaRaw}${pyRaw ? `(약 ${Math.round(pyRaw)}평)` : ""}` : "";
     return `${idx + 1}. ${shortShareTitle(item)} · ${compactMan(deposit)} / 매달 ${cost}만${area}`;
   }
 
@@ -6310,8 +6465,14 @@
     const floorM = src.match(/([1-9]\d?\/[1-9]\d?층|[1-9]\d?층|고층|중층|저층|반지하|옥탑)/);
     const walkM = src.match(/도보\s*(\d+)\s*분/);
     const parkOk = item.parking && !/불가|없음|확인 필요/.test(item.parking);
+    const pyRound = info.py && isFinite(info.py) ? Math.round(info.py * 10) / 10 : null;
+    const areaShort = info.sqm ? `${info.sqm}㎡` : (pyRound ? `약 ${pyRound}평` : "확인중");
     return {
-      area: info.sqm ? `${info.sqm}㎡` : (info.py ? `약 ${Math.round(info.py)}평` : "확인중"),
+      area: areaShort,
+      /* ㎡ 옆에 평수를 항상 같이 — 리스트·배지에서 한 줄로 쓸 때 */
+      areaFull: (info.sqm && pyRound) ? `${info.sqm}㎡(약 ${pyRound}평)` : areaShort,
+      /* 좁은 리스트 행용 — 평수를 정수로 줄여 씀 */
+      areaTight: (info.sqm && pyRound) ? `${info.sqm}㎡(약 ${Math.round(pyRound)}평)` : areaShort,
       floor: floorM ? floorM[1] : (/오피스텔/.test(src) ? "중·고층" : "지상층"),
       walk: walkM ? `도보 ${walkM[1]}분` : (stationInfo(item).name ? "역세권" : "인근"),
       parking: parkOk ? "가능" : (/확인 필요/.test(item.parking || "") ? "문의" : "불가")
@@ -6406,7 +6567,7 @@
     const py = extractPyeong(src);
     const sqmTxt = mm ? Number(mm[1]).toFixed(1).replace(/\.0$/, "") : (py ? (py * 3.3058).toFixed(1) : "");
     const asset = pickIsoAsset(title || "", py);
-    const pillTxt = py ? `${asset.typeLabel} · 약 ${Math.round(py)}평` : asset.typeLabel;
+    const pillTxt = py ? `${asset.typeLabel} · 약 ${Math.round(py * 10) / 10}평` : asset.typeLabel;
     const scale = py ? (py <= 6.5 ? 0.88 : (py <= 9.5 ? 0.98 : 1.08)) : 0.96;
     return `
       <div class="l-photo-empty" ${isDetail ? 'style="margin-bottom:14px;"' : ""}>
@@ -6572,7 +6733,12 @@
        전체 풀에서 먼저 거르고, 그 안에서 다시 1·2·3위를 매깁니다. */
     const filteredAll = scoredAll.filter(matchesLoanFilter);
     const visibleLimit = showAllListings ? Math.max(extraListings, 10) : 3;
-    const filteredList = filteredAll.slice(0, visibleLimit).map((it, idx) => Object.assign({}, it, { displayRank: idx + 1 }));
+    const baseList = filteredAll.slice(0, visibleLimit).map((it, idx) => Object.assign({}, it, { displayRank: idx + 1 }));
+    /* 조건에 맞는 매물이 3건이 안 되면 인근 역·권역의 안전 통과 매물로 3장을 채워요.
+       채운 카드는 '인근 대안 · OO역' 배지만 달고 나머지는 똑같은 큰 카드로 보여줍니다. */
+    const filled = fillTop3FromAlts(baseList, 3);
+    const filteredList = filled.list;
+    ZC_ALT_LEFTOVERS = filled.leftovers;
     CURRENT_TOP3 = filteredList;
     const poolCount = TOP3_DATA.filter(it => matchesRegion(it, getActiveRegions()) && matchesConditions(it, getActiveTags()) && matchesStation(it)).length;
     const totalPoolCount = Math.min(99, poolCount);
@@ -6606,6 +6772,7 @@
         </div>
       `;
       if (ZC_TOP3_VIEW === "map") renderMapPins(false);
+      ZC_ALT_LEFTOVERS = [];
       renderAltSuggestions([]);
       syncTop3ShareBar([]);
       return;
@@ -6622,6 +6789,7 @@
             <div class="l-head ${item.displayRank > 3 ? "is-plain" : ""}">
               <span class="rank-no">${String(item.displayRank).padStart(2, "0")}</span>
               <span class="rank-label">${escapeHTML(shortLocation(item))}</span>
+              ${item.altBadge ? `<span class="alt-badge">${escapeHTML(item.altBadge)}</span>` : ""}
               ${qaTierBadgeHTML(item)}
               <span class="score-pill">${item.totalScore}<span>점</span></span>
             </div>
@@ -6666,7 +6834,7 @@
     }).join("");
 
     syncCartButtons();
-    renderAltSuggestions(filteredList);
+    renderAltSuggestions(filteredList, ZC_ALT_LEFTOVERS);
     syncTop3ShareBar(filteredList);
 
     /* 지도 뷰가 열려 있으면 핀도 같은 조건으로 다시 그립니다 */
@@ -6676,6 +6844,32 @@
   /* ── 인근 권역 안전 대안 ─────────────────────────────────────
      고른 역·권역에 매물이 3건 미만이면, 조건을 살짝 넓힌 안전 통과
      매물을 역에서 가까운 순서로 3~5건 이어 붙입니다. */
+  let ZC_ALT_LEFTOVERS = [];
+
+  /* TOP 3를 큰 카드 3장으로 채워요. 모자란 자리는 인근 역·권역의 안전 통과
+     매물로 채우고, '인근 대안 · OO역' 배지로만 구분합니다. */
+  function fillTop3FromAlts(base, want) {
+    const list = (base || []).slice();
+    if (list.length >= want) return { list: list, leftovers: [] };
+    const shownKeys = new Set(list.map(cartKeyOf));
+    let pool = altCandidatePool(shownKeys, { keepConditions: true, keepRegion: true });
+    if (pool.length < want - list.length) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: true });
+    if (pool.length < want - list.length) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: false });
+    while (list.length < want && pool.length) {
+      const it = pool.shift();
+      const st = stationInfo(it);
+      const stationLabel = st.base ? `${st.base}역` : (shortLocation(it) || "인근 권역");
+      list.push(Object.assign({}, it, { altBadge: `인근 대안 · ${stationLabel}` }));
+      shownKeys.add(cartKeyOf(it));
+    }
+    const badges = ["내 기준 1위", "내 기준 2위", "내 기준 3위"];
+    const out = list.map((it, idx) => Object.assign({}, it, {
+      displayRank: idx + 1,
+      displayBadge: it.altBadge || badges[idx] || `추천 ${idx + 1}위`
+    }));
+    return { list: out, leftovers: pool };
+  }
+
   function altCandidatePool(shownKeys, opts) {
     const opt = opts || {};
     const lr = getEffectiveLoan();
@@ -6692,11 +6886,12 @@
         const loanAmt = Math.min(deposit * 0.8, lr.maxLoan);
         const needCash = deposit - loanAmt;
         const cost = calcCost(it);
+        const interest = Math.round((((loanAmt * 10000) * lr.rate / 12) / 10000) * 10) / 10;
         const sc = calcScore(it, needCash, cost, tags);
         let penalty = 0;
         if (needCash > state.cash) penalty += 10000;
         if (cost > state.budget) penalty += 2000;
-        return Object.assign({}, it, { loanAmt: loanAmt, needCash: needCash, cost: cost, penalty: penalty }, sc);
+        return Object.assign({}, it, { loanAmt: loanAmt, needCash: needCash, cost: cost, interest: interest, penalty: penalty, loanTags: itemLoanTags(it) }, sc);
       })
       .sort((a, b) =>
         (a.penalty - b.penalty) ||
@@ -6725,26 +6920,35 @@
     return wantLines.some(l => line.indexOf(l) !== -1) ? 0 : 1;
   }
 
-  function renderAltSuggestions(shown) {
+  function renderAltSuggestions(shown, leftovers) {
     const sec = document.getElementById("alt-sec");
     if (!sec) return;
     const shownItems = shown || [];
-    if (shownItems.length >= 3) { sec.innerHTML = ""; sec.hidden = true; return; }
     const shownKeys = new Set(shownItems.map(cartKeyOf));
-    let pool = altCandidatePool(shownKeys, { keepConditions: true, keepRegion: true });
-    if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: true });
-    if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: false });
-    const picks = pool.slice(0, 5);
+    /* 남은 대안(4번째 이후)만 아래 리스트로 보여줘요 */
+    let picks = (leftovers || []).filter(it => it && !shownKeys.has(cartKeyOf(it))).slice(0, 5);
+    if (!picks.length && shownItems.length < 3) {
+      let pool = altCandidatePool(shownKeys, { keepConditions: true, keepRegion: true });
+      if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: true });
+      if (pool.length < 3) pool = altCandidatePool(shownKeys, { keepConditions: false, keepRegion: false });
+      picks = pool.slice(0, 5);
+    }
     if (!picks.length) { sec.innerHTML = ""; sec.hidden = true; return; }
     const regionTxt = getActiveRegions().join("·");
     const label = state.stationFilter !== "all"
       ? (STATION_FILTER_META[state.stationFilter] || STATION_FILTER_META.all).label
       : regionTxt;
+    const title = shownItems.length >= 3
+      ? "인근 권역 안전 대안 더 보기"
+      : "선택한 역 근처 · 인근 권역 안전 대안";
+    const sub = shownItems.length >= 3
+      ? `${label ? `‘${escapeHTML(label)}’ ` : ""}조건 밖 인근 권역의 안전 통과 매물도 역에서 가까운 순서로 모았어요.`
+      : `${label ? `‘${escapeHTML(label)}’ 조건에 맞는 안전 매물이 ${shownItems.length}건이라, ` : ""}역에서 가까운 순서로 안전 통과 매물을 더 모았어요.`;
     sec.hidden = false;
     sec.innerHTML = `
       <div class="alt-sec">
-        <div class="alt-title">선택한 역 근처 · 인근 권역 안전 대안</div>
-        <p class="alt-sub">${label ? `‘${escapeHTML(label)}’ 조건에 맞는 안전 매물이 ${shownItems.length}건이라, ` : ""}역에서 가까운 순서로 안전 통과 매물을 더 모았어요.</p>
+        <div class="alt-title">${title}</div>
+        <p class="alt-sub">${sub}</p>
         <div class="alt-list">
           ${picks.map((it, i) => {
             const qs = extractQuickSpecs(it);
@@ -6754,9 +6958,9 @@
               <span class="alt-no">${String(i + 1).padStart(2, "0")}</span>
               <span class="alt-main">
                 <span class="alt-name">${escapeHTML(cleanText(it.title))}</span>
-                <span class="alt-meta">${escapeHTML(shortLocation(it))} · ${escapeHTML(qs.area)} · ${escapeHTML(qs.walk)} · ${Math.round(Number(it.totalScore) || 0)}점</span>
+                <span class="alt-meta">${escapeHTML(qs.areaTight || qs.area)} · ${escapeHTML(qs.walk)} · ${escapeHTML(qs.floor)}</span>
               </span>
-              <span class="alt-price">${escapeHTML(formatMan(Number(it.deposit) || 0))}<span>${it.rent === 0 ? "전세" : `월 ${it.rent}만`}</span></span>
+              <span class="alt-price">${escapeHTML(formatMan(Number(it.deposit) || 0))}<span>${it.rent === 0 ? "전세" : `월 ${it.rent}만`} · ${Math.round(Number(it.totalScore) || 0)}점</span></span>
             </button>`;
           }).join("")}
         </div>
@@ -7011,7 +7215,7 @@
       const it = r.item;
       const m = r.m;
       const areaTxt = m.area.sqm ? `${m.area.sqm}㎡` : "확인중";
-      const pyTxt = m.area.py ? ` · ${Math.round(m.area.py)}평` : "";
+      const pyTxt = m.area.py ? ` · 약 ${Math.round(m.area.py)}평` : "";
       const diffTxt = m.diff >= 0 ? `${m.diff}만 여유` : `${-m.diff}만 초과`;
       return `
         <article class="cmp-col${idx === 0 ? " is-first" : ""}" data-key="${escapeHTML(it.key)}">
@@ -7954,6 +8158,7 @@
         ${qaMetaBarHTML(Object.assign({}, item, { totalScore: score }))}
         ${scoreBarHTML(Object.assign({}, item, { totalScore: score }))}
         <div class="score-panel-chips">
+          ${item.altBadge ? `<span class="chip muted">${escapeHTML(item.altBadge)}</span>` : ""}
           ${terrainChipHTML(item)}
           ${item.maintUnconfirmed ? `<button class="chip warn" type="button" style="border:none;cursor:pointer;" onclick="openMaintModal(event)">관리비 미확인 · 추정 ${item.maint}만 ⓘ</button>` : ""}
           ${item.isPublicRef
