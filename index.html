@@ -2663,7 +2663,7 @@
       z-index: 5;
       display: flex;
       align-items: flex-end;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 0 12px 14px;
       background: transparent;
       border: 0;
@@ -4213,7 +4213,7 @@
         <div class="map-stage" id="map-stage">
           <div id="top3-map" class="top3-map"></div>
           <button class="map-touch-gate" type="button" id="map-touch-gate" onclick="unlockMapPan()" aria-label="지도 조작을 열기">
-            <span class="mtg-pill">👆 지도를 움직이려면 한 번 탭 · 지금은 페이지가 스크롤돼요</span>
+      <span class="mtg-pill">👆 지도를 움직이려면 한 번 탭</span>
           </button>
           <div class="map-filter-bar" id="map-station-filter" role="group" aria-label="지하철 노선·도보 조건으로 거르기">
             <button class="map-pill active" type="button" data-station="all" aria-pressed="true" onclick="setStationFilter('all')"><span class="mp-emo">🚇</span>전체 역</button>
