@@ -298,6 +298,8 @@
       align-items: center;
     }
     .qa-meta-bar b { color: #FACC15; }
+    /* QA인데 시트에 중개사 번호가 비어 있는 매물 — 링크 대신 흐리게 알려요 */
+    .qa-meta-bar .qa-phone-missing { color: #A1A1AA; font-weight: 600; }
     .qa-meta-bar a {
       color: #38BDF8;
       text-decoration: none;
@@ -4628,7 +4630,7 @@
      예전에는 브라우저가 구글 시트 gviz를 직접 읽었는데, 그 응답에는 중개사 직통 번호까지
      공개로 실려 있었어요. 이제 시트는 내보내기 스크립트(scripts/export_listings.py)만 읽고,
      앱은 연락처·내부 컬럼을 뺀 JSON만 봅니다. LISTINGS_DATA_V는 그 스크립트가 갱신해요(캐시 버스팅). */
-  const LISTINGS_DATA_V = "20261215164614";
+  const LISTINGS_DATA_V = "20261215204155";
   const LISTINGS_JSON_PATHS = ["./data/listings.json", "https://rugido88-ux.github.io/zipcut/data/listings.json"];
 
   /* 관리비가 공란·0인데 '포함/없음' 표기가 없으면 비슷한 평형 평균(7만 원)을 추정치로 넣어요 */
@@ -4853,7 +4855,7 @@
           active: isActive,
           closed: isClosed,
           photoUrl: val(iPhoto).trim(),
-          agentPhone: "", // 중개사 직통 번호는 공개 데이터에서 받지 않아요(집컷 단일 창구)
+          agentPhone: "", // 공개 데이터에는 번호가 없어요. QA 모드에서만 qa-contacts.json으로 채웁니다
           articleId: val(iArticle).trim(),
           terrain: val(iTerrain).trim(),
           customCoords
@@ -4880,6 +4882,8 @@
       LISTING_STATS.active = parsed.length;
       LISTING_STATS.closed = sheetClosed.length;
       if (parsed.length > 0) TOP3_DATA = parsed;
+      /* QA 모드로 이미 번호를 풀어 뒀다면 새로 읽은 목록에도 다시 채워요 */
+      if (typeof qaFillAgentPhones === "function") qaFillAgentPhones();
       if (sheetClosed.length > 0) {
         CLOSED_DEALS = sheetClosed.concat(CLOSED_DEALS.filter(d => d.deal_date !== "최근 계약완료"));
         renderClosedDeals();
@@ -6663,7 +6667,8 @@
       gongsi: item.gongsi || "",
       parking: item.parking || "",
       photoUrl: item.photoUrl || "",
-      agentPhone: item.agentPhone || "",
+      /* 중개사 번호는 QA 모드 민감정보라 비교함(localStorage)에 저장하지 않아요 */
+      agentPhone: "",
       score: Math.round(Number(item.totalScore) || 0)
     };
   }
@@ -7345,6 +7350,7 @@
   let ZC_MAP_PINS = [];
   let ZC_OVERLAYS = [];
   let ZC_MAP_SELECTED = null;
+  let ZC_DETAIL_CURRENT = null;   /* QA 번호가 늦게 풀렸을 때 다시 그릴 상세시트 대상 */
   let ZC_MAP_BOUNDS = null;
   let ZC_MAP_FIT_ALL = false;
   let ZC_MAP_WATCH = null;
@@ -7725,6 +7731,8 @@
   }
 
   function renderDetailSheet(item, displayRank) {
+    /* QA 번호가 늦게 도착하면 열려 있는 상세시트를 같은 매물로 다시 그릴 수 있게 기억해 둬요 */
+    ZC_DETAIL_CURRENT = { item: item, rank: displayRank };
     const lr = getEffectiveLoan();
     const loanAmt = Math.min(item.deposit * 0.8, lr.maxLoan);
     const needCash = item.deposit - loanAmt;
@@ -8612,6 +8620,191 @@
   let ZC_QA_TAPS = 0;
   let ZC_QA_TAP_TIMER = null;
 
+  /* ── QA 모드 전용 중개사 번호 (data/qa-contacts.json) ───────────────
+     공개 매물 JSON(data/listings.json)에는 번호가 없습니다. export_listings.py가 시트의
+     rank→agent_phone만 따로 PIN 파생 키스트림으로 XOR+Base64 난독화해 두고, QA 모드에서
+     PIN을 아는 화면만 그 파일을 풀어 카드·상세시트에 번호와 문자 버튼을 붙입니다.
+     PIN은 소스에 두지 않고 URL(?qa=)·모달 입력에서 받아 이 탭(sessionStorage)에만 둡니다. */
+  const ZC_QA_PIN_KEY = "zc_admin_qa_pin";
+  const QA_OBF_SALT = "zipcut::qa-contacts::v1::";
+  const QA_CONTACTS_PATHS = ["./data/qa-contacts.json", "https://rugido88-ux.github.io/zipcut/data/qa-contacts.json"];
+  let ZC_QA_PIN = "";
+  let QA_CONTACTS = new Map();
+  let QA_CONTACTS_META = null;
+  let QA_CONTACTS_JOB = null;
+
+  function getQaPin() {
+    if (ZC_QA_PIN) return ZC_QA_PIN;
+    try { ZC_QA_PIN = sessionStorage.getItem(ZC_QA_PIN_KEY) || ""; } catch (e) { ZC_QA_PIN = ""; }
+    return ZC_QA_PIN;
+  }
+
+  function setQaPin(pin) {
+    ZC_QA_PIN = String(pin || "").trim();
+    try {
+      if (ZC_QA_PIN) sessionStorage.setItem(ZC_QA_PIN_KEY, ZC_QA_PIN);
+      else sessionStorage.removeItem(ZC_QA_PIN_KEY);
+    } catch (e) {}
+  }
+
+  /* scripts/export_listings.py와 1:1로 같은 계산(fnv1a32 → splitmix32 4워드 → xorshift128) */
+  function qaFnv1a32(text) {
+    const bytes = new TextEncoder().encode(String(text));
+    let h = 0x811C9DC5;
+    for (let i = 0; i < bytes.length; i++) h = Math.imul(h ^ bytes[i], 0x01000193) >>> 0;
+    return h >>> 0;
+  }
+
+  function qaSeedWords(pin) {
+    let x = qaFnv1a32(QA_OBF_SALT + String(pin || ""));
+    const words = [];
+    for (let i = 0; i < 4; i++) {
+      x = (x + 0x9E3779B9) >>> 0;
+      let z = x;
+      z = Math.imul(z ^ (z >>> 16), 0x85EBCA6B) >>> 0;
+      z = Math.imul(z ^ (z >>> 13), 0xC2B2AE35) >>> 0;
+      z = (z ^ (z >>> 16)) >>> 0;
+      words.push(z);
+    }
+    if (!words.some(Boolean)) words[0] = 1;
+    return words;
+  }
+
+  function qaKeystream(pin, size) {
+    let s = qaSeedWords(pin);
+    const out = new Uint8Array(size);
+    let i = 0;
+    while (i < size) {
+      const t = (s[0] ^ (s[0] << 11)) >>> 0;
+      const d = (s[3] ^ (s[3] >>> 19) ^ t ^ (t >>> 8)) >>> 0;
+      s = [s[1], s[2], s[3], d];
+      out[i++] = (d >>> 24) & 0xFF;
+      if (i < size) out[i++] = (d >>> 16) & 0xFF;
+      if (i < size) out[i++] = (d >>> 8) & 0xFF;
+      if (i < size) out[i++] = d & 0xFF;
+    }
+    return out;
+  }
+
+  function qaDecodePayload(b64, pin) {
+    const raw = atob(String(b64 || ""));
+    if (!raw) return null;
+    const key = qaKeystream(pin, raw.length);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) ^ key[i];
+    const map = JSON.parse(new TextDecoder().decode(bytes));
+    return map && typeof map === "object" ? map : null;
+  }
+
+  function qaContactsURLs() {
+    const isWeb = /^https?:$/.test(String((window.location && window.location.protocol) || ""));
+    const q = "?v=" + encodeURIComponent(LISTINGS_DATA_V);
+    const out = [];
+    QA_CONTACTS_PATHS.forEach(p => {
+      if (p.charAt(0) === "." && !isWeb) return;
+      let href = p + q;
+      try { href = new URL(p, document.baseURI).href + q; } catch (e) {}
+      if (out.indexOf(href) === -1) out.push(href);
+    });
+    return out;
+  }
+
+  async function fetchQaContactsPayload() {
+    const urls = qaContactsURLs();
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && data.payload) return data;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  /* 불러온 번호를 메모리 매물 목록에 채워요(카드 재렌더 전 한 번) */
+  function qaFillAgentPhones() {
+    let filled = 0;
+    (TOP3_DATA || []).forEach(item => {
+      if (!item) return;
+      const phone = QA_CONTACTS.get(String(Number(item.rank)));
+      if (!phone) return;
+      item.agentPhone = phone;
+      filled++;
+    });
+    return filled;
+  }
+
+  /* 카드·상세시트가 매물 복사본을 들고 있어도 번호가 풀리게, 그리는 시점에 한 번 더 확인해요 */
+  function qaAgentPhoneFor(item) {
+    if (!isAdminQA() || !item) return "";
+    if (item.agentPhone) return item.agentPhone;
+    const phone = QA_CONTACTS.get(String(Number(item.rank)));
+    if (phone) item.agentPhone = phone;
+    return phone || "";
+  }
+
+  async function loadQaContacts(force) {
+    if (!window.TextEncoder || !window.TextDecoder || !window.atob) return 0;
+    if (!isAdminQA()) return 0;
+    const pin = getQaPin();
+    if (!pin) return 0;
+    if (QA_CONTACTS_JOB && !force) return QA_CONTACTS_JOB;
+    QA_CONTACTS_JOB = (async () => {
+      const payload = await fetchQaContactsPayload();
+      if (!payload) return 0;
+      let map = null;
+      try { map = qaDecodePayload(payload.payload, pin); } catch (e) { map = null; }
+      if (!map) return 0;
+      const next = new Map();
+      Object.keys(map).forEach(k => {
+        const phone = String(map[k] || "").trim();
+        if (phone) next.set(String(Number(k)), phone);
+      });
+      if (!next.size) return 0;
+      QA_CONTACTS = next;
+      QA_CONTACTS_META = { generated_at: payload.generated_at || "", count: next.size };
+      return qaFillAgentPhones();
+    })();
+    const filled = await QA_CONTACTS_JOB;
+    if (!filled) QA_CONTACTS_JOB = null;   /* 실패(PIN 불일치·파일 없음)면 다음에 다시 시도 */
+    return filled;
+  }
+
+  /* QA를 끌 때 메모리·탭 저장소에서 번호를 지워요 */
+  function clearQaContacts() {
+    QA_CONTACTS = new Map();
+    QA_CONTACTS_META = null;
+    QA_CONTACTS_JOB = null;
+    (TOP3_DATA || []).forEach(item => { if (item) item.agentPhone = ""; });
+    if (typeof CURRENT_TOP3 !== "undefined" && Array.isArray(CURRENT_TOP3)) {
+      CURRENT_TOP3.forEach(item => { if (item) item.agentPhone = ""; });
+    }
+    if (typeof ZC_DETAIL_CURRENT !== "undefined" && ZC_DETAIL_CURRENT && ZC_DETAIL_CURRENT.item) {
+      ZC_DETAIL_CURRENT.item.agentPhone = "";
+    }
+    /* 비교함은 localStorage에 남으므로 번호를 저장하지 않고, 남아 있던 값도 지워요 */
+    try {
+      if (typeof CART !== "undefined" && Array.isArray(CART)) {
+        CART.forEach(x => { if (x) x.agentPhone = ""; });
+        if (typeof saveCart === "function") saveCart();
+      }
+    } catch (e) {}
+  }
+
+  function refreshQaViews() {
+    if (typeof renderTop3 === "function") renderTop3();
+    if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
+      const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
+      if (sel) renderMapPreview(sel);
+    }
+    const backdrop = document.getElementById("sheet-backdrop");
+    if (backdrop && backdrop.classList.contains("open") && typeof ZC_DETAIL_CURRENT !== "undefined" &&
+        ZC_DETAIL_CURRENT && ZC_DETAIL_CURRENT.item && typeof renderDetailSheet === "function") {
+      try { renderDetailSheet(ZC_DETAIL_CURRENT.item, ZC_DETAIL_CURRENT.rank); } catch (e) {}
+    }
+  }
+
   function isAdminQA() {
     try { return localStorage.getItem(ZC_QA_KEY) === "1"; } catch (e) { return false; }
   }
@@ -8667,6 +8860,7 @@
 
   function qaMetaBarHTML(item) {
     if (!isAdminQA()) return "";
+    item = Object.assign({}, item, { agentPhone: qaAgentPhoneFor(item) });
     const t = getTierInfo(item);
     const parts = [`<b>QA ${t.label}</b>`];
     if (item.rank) parts.push(`시트 #${item.rank}`);
@@ -8682,6 +8876,11 @@
       const smsBody = encodeURIComponent(buildQaSmsText(item));
       parts.push(`<a href="sms:${tel}?&body=${smsBody}" onclick="event.stopPropagation()">💬 문자 보내기</a>`);
       parts.push(`<a href="tel:${tel}" onclick="event.stopPropagation()">📞 ${escapeHTML(String(item.agentPhone))}</a>`);
+    } else if (QA_CONTACTS.size) {
+      parts.push(`<span class="qa-phone-missing">중개사 번호 미등록</span>`);
+    } else {
+      /* QA는 켰는데 이 탭에 PIN이 없으면 번호를 풀 수 없어요 — 그 자리에서 다시 받아요 */
+      parts.push(`<a href="javascript:void(0)" onclick="event.stopPropagation();openQaPinModal()">🔑 중개사 번호 불러오기</a>`);
     }
     if (item.isPublicRef) parts.push(`실거래참고`);
     parts.push(`<a href="${ADMIN_LEAD_APP_URL}" onclick="event.stopPropagation()">📋 리드 선점함</a>`);
@@ -8703,14 +8902,12 @@
   /* QA 모드 끄기 — 이제 헤더 한 번 누르기는 '운영자 도구 열기'라서 끄기는 모달에서 해요 */
   function disableAdminQa() {
     try { localStorage.removeItem(ZC_QA_KEY); } catch (e) {}
+    setQaPin("");
+    clearQaContacts();
     closeQaPinModal();
     syncAdminQaUI();
     syncQaAdminBox();
-    if (typeof renderTop3 === "function") renderTop3();
-    if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
-      const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
-      if (sel) renderMapPreview(sel);
-    }
+    refreshQaViews();
   }
 
   function handleHeaderQaTap() {
@@ -8733,15 +8930,19 @@
     const cancelBtn = document.getElementById("qa-pin-cancel");
     const offBtn = document.getElementById("qa-pin-off");
     const on = isAdminQA();
+    /* QA는 켜져 있는데 이 탭에 PIN이 없으면(새 탭·브라우저 재시작) 모달에서 PIN을 다시 받아요 */
+    const needPin = on && !getQaPin();
     if (box) box.hidden = !on;
-    if (inp) inp.hidden = on;
-    if (okBtn) okBtn.hidden = on;
+    if (inp) inp.hidden = on && !needPin;
+    if (okBtn) { okBtn.hidden = on && !needPin; okBtn.textContent = needPin ? "번호 켜기" : "켜기"; }
     if (offBtn) offBtn.hidden = !on;
     if (cancelBtn) cancelBtn.textContent = on ? "닫기" : "취소";
     if (desc) {
-      desc.textContent = on
-        ? "QA 모드가 켜져 있어요. 카드마다 1/2/3티어·매물번호·중개사 연락처가 보이고, 아래에서 리드 선점함을 바로 열 수 있어요."
-        : "일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·중개사 연락처를 표시합니다.";
+      desc.textContent = needPin
+        ? "QA 모드는 켜져 있는데, 중개사 번호를 풀 PIN이 이 탭에 없어요. PIN을 다시 넣으면 번호와 문자 버튼이 보입니다."
+        : (on
+          ? "QA 모드가 켜져 있어요. 카드마다 1/2/3티어·매물번호·중개사 연락처가 보이고, 아래에서 리드 선점함을 바로 열 수 있어요."
+          : "일반 사용자에게는 보이지 않는 1/2/3티어 배지와 매물번호·중개사 연락처를 표시합니다.");
     }
   }
 
@@ -8765,15 +8966,16 @@
     const val = (inp ? inp.value : "").trim();
     if (window._zcVerifyPin && window._zcVerifyPin(val)) {
       try { localStorage.setItem(ZC_QA_KEY, "1"); } catch (e) {}
+      setQaPin(val);
       /* PIN이 맞으면 모달을 닫지 않고 운영자 도구를 그 자리에서 보여줘요 */
       syncAdminQaUI();
       syncQaAdminBox();
-      showToast("QA 모드 켜짐 · 리드 선점함을 바로 열 수 있어요");
-      if (typeof renderTop3 === "function") renderTop3();
-      if (typeof renderMapPreview === "function" && typeof ZC_MAP_PINS !== "undefined" && ZC_MAP_SELECTED) {
-        const sel = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
-        if (sel) renderMapPreview(sel);
-      }
+      showToast("QA 모드 켜짐 · 중개사 번호를 불러오는 중이에요");
+      loadQaContacts(true).then(filled => {
+        refreshQaViews();
+        if (filled) showToast(`QA 모드 · 중개사 번호 ${filled}건 표시`);
+        else showToast("QA 모드 켜짐 · 이 매물엔 등록된 중개사 번호가 없어요");
+      });
     } else if (inp) {
       inp.value = "";
       inp.placeholder = "PIN 오류";
@@ -8783,14 +8985,25 @@
   (function initAdminQaFromQuery() {
     try {
       const sp = new URLSearchParams(location.search);
-      if (window._zcVerifyPin && window._zcVerifyPin(sp.get("qa"))) localStorage.setItem(ZC_QA_KEY, "1");
-      if (sp.get("qa") === "off") localStorage.removeItem(ZC_QA_KEY);
+      const qaPin = sp.get("qa");
+      if (window._zcVerifyPin && window._zcVerifyPin(qaPin)) {
+        localStorage.setItem(ZC_QA_KEY, "1");
+        setQaPin(qaPin);   /* URL로 들어온 PIN을 이 탭의 번호 복호화 키로 */
+      }
+      if (qaPin === "off") {
+        localStorage.removeItem(ZC_QA_KEY);
+        setQaPin("");
+      }
     } catch (e) {}
     syncAdminQaUI();
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", syncQaAdminBox);
     } else {
       syncQaAdminBox();
+    }
+    /* QA가 켜진 화면에서만 중개사 번호 파일을 받아 풀어요(일반 방문자는 요청 자체를 안 합니다) */
+    if (isAdminQA()) {
+      loadQaContacts().then(filled => { if (filled) refreshQaViews(); });
     }
   })();
 </script>

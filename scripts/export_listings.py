@@ -9,6 +9,9 @@
     zipcut/data/listings.json   웹앱이 fetch하는 데이터 (GitHub Pages가 서빙)
     zipcut/data/listings.js     같은 내용을 window.ZC_LISTINGS_BOOT로 넣은 사본
                                 (네트워크가 막힌 피클 미니앱·오프라인 폴백용)
+    zipcut/data/qa-contacts.json  운영자 QA 모드 전용 rank→중개사 번호 (PIN 파생 키스트림
+                                XOR + Base64 난독화). 공개 JSON과 똑같이 배포되지만
+                                평문 연락처가 없어 QA 모드에서만 풀립니다.
 
 실행:
 
@@ -19,15 +22,17 @@
   gog   터미널의 Google 연결 계정(`--account`)으로 Sheets values API를 읽습니다(기본).
   gviz  공개 gviz 엔드포인트를 익명으로 읽습니다. gog가 막혔을 때(쿼터·권한) 대비용.
 
-시트 '시트1'을 고친 뒤 이 스크립트를 실행하고 아래 파일들을 커밋·푸시하면 웹앱과
-미니앱이 같은 데이터를 봅니다. (index.html의 캐시 버스팅 값 LISTINGS_DATA_V도
-같이 갱신됩니다.)
+시트 '시트1'을 고친 뒤 이 스크립트를 실행하고 아래 파일들(listings.json·listings.js·
+qa-contacts.json·index.html의 LISTINGS_DATA_V)을 커밋·푸시하면 웹앱과 미니앱이 같은
+데이터를 봅니다.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -64,7 +69,14 @@ KST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = REPO_ROOT / "data" / "listings.json"
 JS_PATH = REPO_ROOT / "data" / "listings.js"
+QA_PATH = REPO_ROOT / "data" / "qa-contacts.json"
 HTML_PATH = REPO_ROOT / "index.html"
+
+# QA용 중개사 번호 파일의 난독화 키 — 운영자 PIN과 같은 값입니다.
+# (URL ?qa=0919·운영자 모달 PIN으로 이미 노출되는 값이라, 이 파일은 암호가 아니라
+#  평문 연락처 스크레이핑을 막는 난독화입니다. 실제 보호는 'QA 모드에서만 표시'입니다.)
+QA_PIN = os.environ.get("ZIPCUT_QA_PIN", "0919")
+QA_OBF_SALT = b"zipcut::qa-contacts::v1::"
 BENCH_PATH = REPO_ROOT / "data" / "market-benchmarks.json"
 SAMPLE_PATH = REPO_ROOT / "data" / "gwanak-sample.json"
 
@@ -242,6 +254,96 @@ def build_payload(rows: list[list[str]], source: str) -> tuple[dict, list[str], 
     return payload, dropped, missing
 
 
+def rank_key(raw) -> str:
+    """시트 rank 셀 → 앱이 쓰는 문자열 키("32"). 32.0처럼 숫자로 읽히면 정수로 맞춥니다."""
+    text = clean_cell(raw)
+    try:
+        num = float(text.replace(",", ""))
+    except ValueError:
+        return text
+    return str(int(num)) if num == int(num) else text
+
+
+def normalize_phone(raw) -> str:
+    """번호 표기를 앱·문자 링크가 쓰기 좋은 형태로 맞춥니다(010-1234-5678)."""
+    text = clean_cell(raw)
+    digits = re.sub(r"\D", "", text)
+    if len(digits) == 11:
+        return f"{digits[:3]}-{digits[3:7]}-{digits[7:]}"
+    if len(digits) == 10:
+        return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
+    return text
+
+
+def fnv1a32(data: bytes) -> int:
+    h = 0x811C9DC5
+    for byte in data:
+        h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def qa_seed_words(pin: str) -> list[int]:
+    """PIN → xorshift128 상태 4워드(splitmix32 확장). index.html의 JS 구현과 같아야 합니다."""
+    x = fnv1a32(QA_OBF_SALT + pin.encode("utf-8"))
+    words: list[int] = []
+    for _ in range(4):
+        x = (x + 0x9E3779B9) & 0xFFFFFFFF
+        z = x
+        z = ((z ^ (z >> 16)) * 0x85EBCA6B) & 0xFFFFFFFF
+        z = ((z ^ (z >> 13)) * 0xC2B2AE35) & 0xFFFFFFFF
+        z = (z ^ (z >> 16)) & 0xFFFFFFFF
+        words.append(z)
+    if not any(words):
+        words[0] = 1
+    return words
+
+
+def qa_keystream(pin: str, size: int) -> bytes:
+    """xorshift128 키스트림(워드당 4바이트, 빅엔디언)."""
+    s = qa_seed_words(pin)
+    out = bytearray()
+    while len(out) < size:
+        t = (s[0] ^ ((s[0] << 11) & 0xFFFFFFFF)) & 0xFFFFFFFF
+        s = [s[1], s[2], s[3], (s[3] ^ (s[3] >> 19) ^ t ^ (t >> 8)) & 0xFFFFFFFF]
+        out += s[3].to_bytes(4, "big")
+    return bytes(out[:size])
+
+
+def qa_xor(data: bytes, pin: str) -> bytes:
+    return bytes(a ^ b for a, b in zip(data, qa_keystream(pin, len(data))))
+
+
+def build_qa_contacts(rows: list[list[str]]) -> dict[str, str]:
+    """시트의 rank·agent_phone만 골라 {rank: 번호}로 모읍니다(번호가 있는 행만)."""
+    header = [norm_header(h) for h in rows[0]] if rows else []
+    if "agent_phone" not in header or "rank" not in header:
+        return {}
+    i_rank = header.index("rank")
+    i_phone = header.index("agent_phone")
+    contacts: dict[str, str] = {}
+    for row in rows[1:]:
+        key = rank_key(row[i_rank]) if i_rank < len(row) else ""
+        phone = normalize_phone(row[i_phone]) if i_phone < len(row) else ""
+        if key and phone:
+            contacts[key] = phone
+    return contacts
+
+
+def qa_contacts_payload(contacts: dict[str, str], pin: str) -> dict:
+    """{rank: 번호} → 난독화된 qa-contacts.json 내용."""
+    plain = json.dumps(contacts, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    encoded = base64.b64encode(qa_xor(plain, pin)).decode("ascii")
+    return {
+        "schema": "zipcut.qa-contacts.v1",
+        "generated_at": datetime.now(KST).replace(microsecond=0).isoformat(),
+        "source": "집컷 매물 DB · 시트1 agent_phone (운영자 QA 모드 전용)",
+        "count": len(contacts),
+        "cipher": "fnv1a32+splitmix32+xorshift128 keystream / utf-8 xor / base64",
+        "note": "평문 연락처는 담지 않습니다. index.html이 QA 모드에서 PIN으로 풀어 카드에만 표시합니다.",
+        "payload": encoded,
+    }
+
+
 def find_phone_like(payload: dict) -> list[str]:
     hits = []
     for item in payload["listings"]:
@@ -304,11 +406,18 @@ def main() -> int:
     if hits:
         print(f"[warn] 전화번호 형태 값 {len(hits)}건을 --allow-phone-like로 통과시켰습니다.", file=sys.stderr)
 
+    contacts = build_qa_contacts(rows)
+    qa_payload = qa_contacts_payload(contacts, QA_PIN)
+    if contacts:
+        print(f"[ok] QA 연락처 {len(contacts)}건(번호 있는 행) 난독화 준비 — 평문 노출 없음")
+    else:
+        print("[warn] 시트에 agent_phone 값이 있는 행이 없어 QA 연락처는 비어 있습니다.", file=sys.stderr)
+
     stamp = stamp_for(payload)
     if args.dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=1)[:2000])
-        print(f"[dry-run] {JSON_PATH.relative_to(REPO_ROOT)} / {JS_PATH.relative_to(REPO_ROOT)} 미기록, "
-              f"LISTINGS_DATA_V → {stamp}")
+        print(f"[dry-run] {JSON_PATH.relative_to(REPO_ROOT)} / {JS_PATH.relative_to(REPO_ROOT)} / "
+              f"{QA_PATH.relative_to(REPO_ROOT)} 미기록, LISTINGS_DATA_V → {stamp}")
         return 0
 
     JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -326,6 +435,21 @@ def main() -> int:
         js_text += benchmark_script_block(load_market_benchmarks())
         JS_PATH.write_text(js_text, encoding="utf-8")
         print(f"[ok] {JS_PATH.relative_to(REPO_ROOT)} ({JS_PATH.stat().st_size:,} bytes)")
+
+    QA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    QA_PATH.write_text(json.dumps(qa_payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"[ok] {QA_PATH.relative_to(REPO_ROOT)} ({QA_PATH.stat().st_size:,} bytes · {len(contacts)}건)")
+
+    # 왕복 검증 — 같은 PIN으로 풀었을 때 시트 값이 그대로 나오는지, 평문 번호가 파일에 없는지
+    written = json.loads(QA_PATH.read_text(encoding="utf-8"))
+    plain = json.loads(qa_xor(base64.b64decode(written["payload"]), QA_PIN).decode("utf-8"))
+    if plain != contacts:
+        print("[error] qa-contacts.json 왕복 검증 실패 — 복호화 결과가 시트와 다릅니다.", file=sys.stderr)
+        return 1
+    if PHONE_RE.search(json.dumps({k: v for k, v in written.items() if k != "payload"}, ensure_ascii=False)):
+        print("[error] qa-contacts.json 메타 영역에 전화번호 형태 값이 남아 있습니다.", file=sys.stderr)
+        return 1
+    print(f"[ok] qa-contacts.json 왕복 검증 {len(plain)}건 통과")
 
     changed = update_html_stamp(stamp)
     if changed:
