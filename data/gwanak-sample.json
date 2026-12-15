@@ -2524,12 +2524,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 3064,
+      "transactions": 2986,
       "cohorts": 144,
-      "listingsChecked": 31,
+      "listingsChecked": 32,
       "badged": 7,
       "suspects": 1,
-      "skipped": 53
+      "skipped": 63
     },
     "entries": {
       "2661700122": {
@@ -2936,13 +2936,13 @@
       {
         "rank": "44",
         "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
-        "sampleCount": 27,
-        "buildingCount": 17,
+        "sampleCount": 23,
+        "buildingCount": 13,
         "deposit": 14000,
-        "medianDepositManwon": 23400,
-        "diffManwon": -9400,
-        "diffPct": -40.2,
-        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.3~29.9㎡ · 순수 전세",
+        "medianDepositManwon": 25000,
+        "diffManwon": -11000,
+        "diffPct": -44.0,
+        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.7~29.9㎡ · 순수 전세",
         "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
       }
     ],
@@ -3134,9 +3134,9 @@
       {
         "rank": "53",
         "title": "신림동 · 서원역 도보 8분·신림역 도보 9분 2013년 투룸 전세",
-        "sampleCount": 23,
-        "buildingCount": 17,
-        "reason": "할인 폭 미달(+1,100만 · +5.8%)"
+        "sampleCount": 20,
+        "buildingCount": 15,
+        "reason": "할인 폭 미달(+1,205만 · +6.4%)"
       },
       {
         "rank": "54",
@@ -3182,9 +3182,9 @@
       {
         "rank": "62",
         "title": "신림동 87-1 · 신림역 도보 7분 넓은 3룸 전세",
-        "sampleCount": 6,
-        "buildingCount": 5,
-        "reason": "할인 폭 미달(+755만 · +2.4%)"
+        "sampleCount": 4,
+        "buildingCount": 3,
+        "reason": "할인 폭 미달(+2,805만 · +9.6%)"
       },
       {
         "rank": "63",
@@ -3257,6 +3257,58 @@
         "rank": "74",
         "title": "남현동 1068-21 메종슈에뜨M · 사당역 도보 8분 넓은 분리형 전세",
         "reason": "준공연도 없음"
+      },
+      {
+        "rank": "75",
+        "title": "남현동 1058-23 · 사당역 인근 2023년 신축 2룸 전세",
+        "sampleCount": 0,
+        "buildingCount": 0,
+        "reason": "표본 부족"
+      },
+      {
+        "rank": "76",
+        "title": "봉천동 1599-3 수아주서울대 · 서울대입구역 도보 3분 오피스텔 원룸",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "77",
+        "title": "남현동 남광센트빌 1동 · 사당역 인근 2020년 다세대 넓은 2룸 전세",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "78",
+        "title": "봉천동 리치타워 1동 · 서울대입구역 인근 2018년 오피스텔 원룸 전세",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "79",
+        "title": "봉천동 CS스테이 1동 · 서울대입구역 인근 2017년 오피스텔 원룸 전세",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "80",
+        "title": "신림동 레미안아트빌 1동 · 신림역 인근 2021년 다세대 넓은 투룸 전세",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "81",
+        "title": "신림동 예영아트빌 · 신림역·서원역 인근 2014년 투룸 반전세",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "82",
+        "title": "상도동 승원주택 · 신대방삼거리역 도보 10분 2023년 신축 투룸형 전세",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "83",
+        "title": "봉천동 프라비다162 · 서울대입구역 도보 5분 2013년 오피스텔 소형 반전세",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "84",
+        "title": "상도동 202-8 신축 · 장승배기역 도보 11분 2026년 11월 첫 입주 투룸 전세",
+        "reason": "준공연도 없음"
       }
     ],
     "sources": {
@@ -3274,11 +3326,6 @@
         "reported": 366,
         "received": 366,
         "pure_jeonse": 77
-      },
-      "관악구 202610 연립다세대": {
-        "reported": 462,
-        "received": 462,
-        "pure_jeonse": 78
       },
       "관악구 202611 연립다세대": {
         "reported": 328,
@@ -3395,6 +3442,12 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202610 연립다세대",
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
       }
     ],
     "notSubscribedTypes": [
@@ -3415,9 +3468,15 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202610 연립다세대",
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
       }
     ],
     "generated_at": "2026-12-15T08:48:08+09:00"
   },
-  "updated_at": "2026-12-15T08:48:08+09:00"
+  "updated_at": "2026-12-15T16:19:18+09:00"
 }
