@@ -8090,7 +8090,6 @@
   function openMapDetail() {
     const item = ZC_MAP_PINS.find(x => x.displayRank === ZC_MAP_SELECTED);
     if (!item) return;
-    if (item.displayRank === 1 && !state.top1Unlocked) return;
     trackZipCut("map_preview_open", { rank: item.displayRank, score: Math.round(Number(item.totalScore) || 0) });
     openDetailItem(item);
   }
