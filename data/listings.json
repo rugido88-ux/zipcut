@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.v1",
- "generated_at": "2026-12-16T07:19:49+09:00",
+ "generated_at": "2026-12-16T09:17:56+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
  "read_via": "gog",
@@ -22,8 +22,8 @@
  ],
  "count": 91,
  "stats": {
-  "active": 77,
-  "closed": 11,
+  "active": 75,
+  "closed": 13,
   "inactive": 3
  },
  "listings": [
@@ -293,7 +293,7 @@
    "maint": "0",
    "gongsi": "HUG·HF 전세대출·보증보험 가능 · 대출 불가 시 계약금 전액 반환 특약 · 전세대출 한도 2억 · 공시가 126% 확인 필요",
    "parking": "주차 가능 · 즉시입주 협의",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.537442,126.961560",
    "article_id": "2665215821",
@@ -1157,7 +1157,7 @@
    "maint": "",
    "gongsi": "건축물용도 공동주택·보증보험 가능(대출한도 9,360=80%)·주차 19대(세대당 0.59)·관리비 미고지·즉시입주 협의·당산역 도보 10분",
    "parking": "가능(19대/32세대)",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.527797,126.907646",
    "article_id": "2667714247",

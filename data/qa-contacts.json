@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.qa-contacts.v1",
- "generated_at": "2026-12-16T07:19:49+09:00",
+ "generated_at": "2026-12-16T09:17:56+09:00",
  "source": "집컷 매물 DB · 시트1 agent_phone (운영자 QA 모드 전용)",
  "count": 74,
  "cipher": "fnv1a32+splitmix32+xorshift128 keystream / utf-8 xor / base64",
