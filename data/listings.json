@@ -1,9 +1,9 @@
 {
  "schema": "zipcut.listings.v1",
- "generated_at": "2026-12-16T09:19:20+09:00",
+ "generated_at": "2026-12-16T09:21:50+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
- "read_via": "gviz",
+ "read_via": "gog",
  "columns": [
   "rank",
   "badge",
@@ -22,8 +22,8 @@
  ],
  "count": 91,
  "stats": {
-  "active": 75,
-  "closed": 13,
+  "active": 76,
+  "closed": 12,
   "inactive": 3
  },
  "listings": [
@@ -469,10 +469,10 @@
    "maint": "7.5",
    "gongsi": "근저당 없음 · HUG 버팀목·보증보험 가능(중개사 표기) · 공시가 126% 확인 필요 · 자차 약 29분(9.0km)",
    "parking": "주차 가능(8대·옥내자주식7) · 엘리베이터 · 16세대",
-   "active": "계약완료",
+   "active": "TRUE",
    "photo_url": "",
    "coords": "37.5478903,126.9616677",
-   "article_id": "2667638368",
+   "article_id": "2668258592",
    "terrain": "언덕길"
   },
   {
