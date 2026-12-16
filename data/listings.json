@@ -1,9 +1,9 @@
 {
  "schema": "zipcut.listings.v1",
- "generated_at": "2026-12-16T09:17:56+09:00",
+ "generated_at": "2026-12-16T09:19:20+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
- "read_via": "gog",
+ "read_via": "gviz",
  "columns": [
   "rank",
   "badge",
@@ -1399,7 +1399,7 @@
    "parking": "단지 주차 111대 · 엘리베이터",
    "active": "TRUE",
    "photo_url": "",
-   "coords": "",
+   "coords": "37.4733784,126.9140617",
    "article_id": "2665830244",
    "terrain": ""
   },
@@ -1431,7 +1431,7 @@
    "parking": "주차 9대 · 엘리베이터",
    "active": "TRUE",
    "photo_url": "",
-   "coords": "",
+   "coords": "37.4750392,126.9690366",
    "article_id": "2664987519",
    "terrain": ""
   },
@@ -1463,7 +1463,7 @@
    "parking": "기계식 주차 40대 · 엘리베이터",
    "active": "TRUE",
    "photo_url": "",
-   "coords": "",
+   "coords": "37.4805744,126.9534795",
    "article_id": "2664960097",
    "terrain": ""
   },
@@ -1479,7 +1479,7 @@
    "parking": "기계식 주차 26대 · 엘리베이터",
    "active": "TRUE",
    "photo_url": "",
-   "coords": "",
+   "coords": "37.483212,126.981053",
    "article_id": "2667967618",
    "terrain": ""
   }
