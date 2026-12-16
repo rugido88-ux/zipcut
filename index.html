@@ -4850,6 +4850,8 @@
       agentPhone: ""
     }
   ];
+  /* 전체 매물(계약완료 포함) — ?rank= 딥링크가 번호로 바로 찾을 때 써요 */
+  let ZC_ALL_LISTINGS = [];
 
   /* 매물은 정적 JSON(data/listings.json)으로 받아요.
      예전에는 브라우저가 구글 시트 gviz를 직접 읽었는데, 그 응답에는 중개사 직통 번호까지
@@ -5101,6 +5103,7 @@
         return item;
       });
       const validItems = allItems.filter(item => item.rank > 0 && item.title);
+      ZC_ALL_LISTINGS = validItems;
       const parsed = validItems.filter(item => item.active).sort((a, b) => a.rank - b.rank);
       /* 오늘의 컷 카운터는 전체 행(비활성·계약완료 포함)을 분모로 세요 */
       LISTING_STATS.total = validItems.length;
@@ -8957,11 +8960,128 @@
     updateOfflineBanner();
     bootListings(true);
   });
-  bootListings();
+  /* ── URL 딥링크 — ?rank=<번호> · ?cash=<만원>&region=<권역키워드> ──────────
+     봇·공유 링크에서 홈(퀴즈)을 건너뛰고 매물 상세 시트나 조건 맞춤 집 찾기로 바로 들어와요. */
+  const DEEP_REGION_ALIASES = {
+    "관악": ["서울대입구", "봉천", "신림", "낙성대"],
+    "관악구": ["서울대입구", "봉천", "신림", "낙성대"],
+    "마포": ["마포·공덕"], "마포구": ["마포·공덕"], "공덕": ["마포·공덕"], "마포·공덕": ["마포·공덕"], "마포공덕": ["마포·공덕"],
+    "동작": ["동작·사당"], "동작구": ["동작·사당"], "사당": ["동작·사당"], "동작·사당": ["동작·사당"], "동작사당": ["동작·사당"],
+    "영등포": ["영등포·당산"], "영등포구": ["영등포·당산"], "당산": ["영등포·당산"], "영등포·당산": ["영등포·당산"], "영등포당산": ["영등포·당산"],
+    "서울대입구": ["서울대입구"], "봉천": ["봉천"], "신림": ["신림"], "낙성대": ["낙성대"]
+  };
+
+  function parseDeepCash(raw) {
+    const s = String(raw == null ? "" : raw).replace(/[,\s]/g, "");
+    const m = s.match(/^(\d+(?:\.\d+)?)(억|천만|천|만)?$/);
+    if (!m) return null;
+    let v = parseFloat(m[1]);
+    const unit = m[2] || "만";
+    if (unit === "억") v *= 10000;
+    else if (unit === "천만" || unit === "천") v *= 1000;
+    if (!isFinite(v) || v <= 0) return null;
+    /* 현금 슬라이더 범위(1,000~10,000만 원)에 맞춰요 */
+    return Math.max(1000, Math.min(10000, Math.round(v)));
+  }
+
+  function parseDeepLink() {
+    let sp;
+    try { sp = new URLSearchParams(window.location.search || ""); } catch (e) { return { rank: null, cash: null, region: "" }; }
+    const rankRaw = sp.get("rank");
+    const rankNum = rankRaw != null && /^\d+$/.test(String(rankRaw).trim()) ? Number(String(rankRaw).trim()) : null;
+    const cash = parseDeepCash(sp.get("cash"));
+    const region = String(sp.get("region") || "").trim();
+    return { rank: rankNum && rankNum > 0 ? rankNum : null, cash: cash, region: region };
+  }
+
+  /* 권역 키워드 → 실제 권역 칩 키. "관악"처럼 넓은 지명은 해당 구 권역 칩 전부로 펼쳐요 */
+  function resolveDeepRegionChips(keyword) {
+    const norm = String(keyword || "").replace(/\s+/g, "");
+    if (!norm) return [];
+    if (DEEP_REGION_ALIASES[norm]) return DEEP_REGION_ALIASES[norm].slice();
+    return Object.keys(REGION_KEYWORDS).filter(k => {
+      const key = k.replace(/\s+/g, "");
+      if (key.indexOf(norm) !== -1 || norm.indexOf(key) !== -1) return true;
+      return (REGION_KEYWORDS[k] || []).some(w => w.indexOf(norm) !== -1 || norm.indexOf(w) !== -1);
+    });
+  }
+
+  function applyDeepConditions(deep) {
+    if (deep.cash != null) {
+      state.cash = deep.cash;
+      try { localStorage.setItem("zc_cash", String(state.cash)); } catch (e) {}
+      if (qCash) qCash.value = state.cash;
+      const cv = document.getElementById("q-cash-val");
+      if (cv) cv.textContent = formatMan(state.cash) + " 원";
+      if (qCash) updateRangeFill(qCash);
+    }
+    if (deep.region) {
+      const keys = resolveDeepRegionChips(deep.region);
+      const chips = Array.from(document.querySelectorAll("#must-chips .chip-toggle")).filter(c => String(c.dataset.tag || "").indexOf("r:") === 0);
+      chips.forEach(c => c.classList.remove("active"));
+      if (keys.length) {
+        keys.forEach(k => {
+          const chip = chips.find(c => c.dataset.tag === "r:" + k);
+          if (chip) chip.classList.add("active");
+        });
+      } else {
+        /* 칩 목록에 없는 권역 키워드는 매물 제목·스펙에서 바로 찾도록 숨은 조건 칩으로 붙여요 */
+        const wrap = document.querySelector("#must-chips .chips-wrap:last-of-type") || document.getElementById("must-chips");
+        if (wrap) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-toggle active";
+          chip.dataset.tag = "r:" + deep.region;
+          chip.style.display = "none";
+          chip.textContent = deep.region;
+          wrap.appendChild(chip);
+        }
+      }
+    }
+    state.saved = true;
+    try { localStorage.setItem("zc_saved", "true"); } catch (e) {}
+  }
+
+  /* ?rank=<번호> — 데이터에 있는 매물이면 집 찾기 탭 위에 그 매물 상세 시트를 바로 열어요 */
+  function openDeepRank(rank) {
+    const n = Number(rank);
+    if (!isFinite(n)) return;
+    const activeItem = (Array.isArray(TOP3_DATA) ? TOP3_DATA : []).find(x => Number(x.rank) === n);
+    const anyItem = activeItem || (Array.isArray(ZC_ALL_LISTINGS) ? ZC_ALL_LISTINGS : []).find(x => Number(x.rank) === n);
+    if (!anyItem) {
+      showToast("매물 #" + n + "을(를) 찾을 수 없어요 · 목록에서 확인해 주세요");
+      return;
+    }
+    switchTab("tab-top3");
+    const target = ensureSheetItem(anyItem);
+    if (anyItem.closed) showToast("계약완료된 매물 #" + n + " · 참고용 상세예요");
+    trackZipCut("deeplink_rank_open", { rank: n, closed: !!anyItem.closed });
+    renderDetailSheet(target, target.displayRank);
+  }
+
+  /* 페이지에 실린 스냅샷(data/listings.js)으로 번호가 실제 있는 매물인지 먼저 확인해요.
+     스냅샷이 없으면 null — 본 데이터를 읽은 뒤 openDeepRank가 다시 판정해요 */
+  function bootHasRank(rank) {
+    try {
+      const list = window.ZC_LISTINGS_BOOT && Array.isArray(window.ZC_LISTINGS_BOOT.listings) ? window.ZC_LISTINGS_BOOT.listings : null;
+      if (!list) return null;
+      return list.some(x => x && Number(x.rank) === Number(rank));
+    } catch (e) { return null; }
+  }
+
+  const ZC_DEEP = parseDeepLink();
+  const ZC_DEEP_COND = ZC_DEEP.cash != null || !!ZC_DEEP.region;
+  const ZC_DEEP_RANK_OK = ZC_DEEP.rank != null && bootHasRank(ZC_DEEP.rank) !== false;
+  if (ZC_DEEP_COND) applyDeepConditions(ZC_DEEP);
+  const ZC_BOOT_DONE = bootListings();
   loadCart();
   refreshCart();
   updateCartBarVisibility();
-  if (new URLSearchParams(window.location.search).get("start") === "1") {
+  if (ZC_DEEP_RANK_OK || ZC_DEEP_COND) {
+    /* 딥링크는 랜딩(홈)·퀴즈를 건너뛰고 집 찾기 탭으로 바로 들어가요 */
+    switchTab("tab-top3");
+    if (ZC_DEEP_RANK_OK) ZC_BOOT_DONE.then(() => openDeepRank(ZC_DEEP.rank));
+  } else if (new URLSearchParams(window.location.search).get("start") === "1") {
     /* '처음부터' 링크 — 저장된 기준이 있어도 첫 화면을 보여줍니다 */
     state.saved = false;
     switchTab("tab-quiz");
