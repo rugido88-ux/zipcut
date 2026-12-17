@@ -126,6 +126,13 @@ def log(msg: str) -> None:
     print(redact(msg), flush=True)
 
 
+def annotate(level: str, text: str) -> None:
+    """GitHub Actions 에서 돌 때는 화면 상단에 경고/오류를 띄운다(일반 실행에서는 아무것도 안 함)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    print(f"::{level}::{redact(text)}", flush=True)
+
+
 class UpstreamUnreachable(RuntimeError):
     """apis.data.go.kr 에 연결 자체가 되지 않는 상태 — 데이터가 아니라 회선/IP 문제."""
 
@@ -1224,12 +1231,15 @@ def _give_up(reason: str) -> int:
     age = snapshot_age_hours()
     if age is None:
         log("      기존 스냅샷이 없어 이번 동기화는 실패로 처리합니다.")
+        annotate("error", f"공공데이터 동기화 실패: {reason} (기존 스냅샷 없음)")
         return 1
     log(f"      기존 스냅샷 나이: {age:.1f}시간 (기준 {STALE_HOURS:.0f}시간)")
     if age > STALE_HOURS:
         log("      기준을 넘었습니다 → 실패로 처리합니다(새 러너로 다시 시도해야 함).")
+        annotate("error", f"공공데이터 스냅샷이 {age:.0f}시간째 갱신되지 않았습니다: {reason}")
         return 1
     log("      아직 기준 안이라 경고로 넘깁니다(exit %d)." % EXIT_UPSTREAM_UNREACHABLE)
+    annotate("warning", f"공공데이터 동기화를 건너뜁니다(기존 데이터 유지): {reason}")
     return EXIT_UPSTREAM_UNREACHABLE
 
 
