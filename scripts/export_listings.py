@@ -161,6 +161,26 @@ def read_rows_gog() -> list[list[str]]:
     if not payload.get("ok"):
         raise RuntimeError(f"gog 오류: {payload.get('code')} {payload.get('message')}")
     values = (payload.get("data") or {}).get("values") or []
+    # gog는 결과가 크면 values를 {omitted: list}로 줄이고 전체를 파일로 저장한다.
+    # 그대로 순회하면 dict 키("omitted")가 글자 단위로 행이 되어 쓰레기 데이터가 된다.
+    if isinstance(values, dict):
+        omitted = values.get("omitted")
+        saved = (payload.get("data") or {}).get("saved_to")
+        if not omitted or not saved:
+            raise RuntimeError(f"gog 응답을 읽지 못했습니다(values={str(values)[:150]})")
+        full_path = None
+        for cand in (Path(saved), REPO_ROOT.parent / saved, Path.cwd() / saved):
+            if cand.exists():
+                full_path = cand
+                break
+        if not full_path:
+            raise RuntimeError(f"gog 대용량 응답 파일을 찾지 못했습니다: {saved}")
+        full = json.loads(full_path.read_text(encoding="utf-8"))
+        values = ((full.get("data") or {}).get("values")) or []
+        if not isinstance(values, list):
+            raise RuntimeError(f"gog 대용량 응답 형식이 예상과 다릅니다: {str(values)[:120]}")
+    if not isinstance(values, list):
+        raise RuntimeError(f"gog values 형식이 예상과 다릅니다: {str(values)[:120]}")
     return [[clean_cell(c) for c in row] for row in values]
 
 
@@ -171,7 +191,13 @@ def read_rows_gviz() -> list[list[str]]:
     )
     req = urllib.request.Request(url, headers={"User-Agent": "zipcut-export/1.0"})
     with urllib.request.urlopen(req, timeout=30) as res:
+        final_url = res.geturl()
         raw = res.read().decode("utf-8-sig", errors="replace")
+    if "accounts.google.com" in final_url or "ServiceLogin" in raw[:2000]:
+        raise RuntimeError(
+            "gviz 익명 열람이 막혔습니다(시트가 '제한됨'). "
+            "정상 상태입니다 — gog 계정으로 읽으세요(`--source gog` 기본)."
+        )
     match = re.search(r"setResponse\(([\s\S]*)\);?\s*$", raw)
     if not match:
         # CSV로 떨어졌으면 직접 표로 바꿉니다.
