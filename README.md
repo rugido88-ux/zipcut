@@ -5,6 +5,21 @@
 - 라이브: https://rugido88-ux.github.io/zipcut/
 - 구조: HTML/CSS/JS 한 파일, 외부 의존성 없음. GitHub Pages(`main` / 루트)로 배포.
 
+## 빌드 (index.html은 산출물입니다)
+
+`index.html`과 `assets/core.min.js`는 **빌드 산출물**입니다 — 주석이 모두 제거되고 CSS·JS가
+압축·난독화된 배포본이라 직접 고쳐도 다음 빌드에서 덮어써집니다. 편집은 빌드 소스
+(`zipcut-src/index.html`, `zipcut-src/assets/core.min.js`)에서 하고 빌드 스크립트로 다시 만듭니다.
+
+```bash
+node zipcut-src/build.mjs          # zipcut-src/ → 이 폴더(index.html · assets/core.min.js)
+node zipcut-src/build.mjs --no-obfuscate   # 압축만 (디버깅용 비교)
+```
+
+- 전역 함수명(`onclick`이 부르는 이름)·DOM id·속성명은 난독화에서 제외됩니다.
+- `LISTINGS_DATA_V`(캐시 버스팅)는 `data/listings.json`의 `generated_at`에서 자동으로 채워집니다.
+- 배포본에는 `<meta name="zipcut-build">`가 붙어 어느 빌드인지 확인할 수 있습니다.
+
 ## 실거래 시세 대비 배지
 
 `scripts/fetch_gwanak.py`가 같은 워크플로우(`sync-public-data.yml`)에서 국토교통부 전월세 실거래를
@@ -46,11 +61,12 @@ git commit -m "chore(data): 집컷 매물 JSON 동기화"
 git push
 ```
 
-스크립트가 `index.html`의 `LISTINGS_DATA_V`(캐시 버스팅 값)도 같이 갱신합니다.
+스크립트가 `index.html`(과 있으면 편집용 원본)의 `LISTINGS_DATA_V`(캐시 버스팅 값)도 같이 갱신합니다.
+페이지를 고쳤다면 `node zipcut-src/build.mjs`로 다시 빌드한 뒤 `index.html`·`assets/core.min.js`를 함께 커밋하세요.
 새 컬럼을 앱까지 보내려면 `scripts/export_listings.py`의 `SAFE_COLUMNS`에 이름을 추가하세요 —
 허용 목록에 없는 컬럼은 조용히 빠지고 경고만 남습니다.
 
 ## 미니앱
 
-피클 미니앱 `aed8ecfc-1b27-46db-9530-c41a522f1efc`는 이 폴더의 `index.html`을 그대로 올린 것입니다.
-페이지를 고친 뒤 `mini-app update`로 같은 파일을 배포하면 됩니다.
+피클 미니앱 `aed8ecfc-1b27-46db-9530-c41a522f1efc`는 이 폴더의 `index.html`(빌드 산출물)을 그대로 올린 것입니다.
+페이지를 빌드한 뒤 `mini-app update`로 같은 파일을 배포하면 됩니다.

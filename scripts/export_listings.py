@@ -71,6 +71,9 @@ JSON_PATH = REPO_ROOT / "data" / "listings.json"
 JS_PATH = REPO_ROOT / "data" / "listings.js"
 QA_PATH = REPO_ROOT / "data" / "qa-contacts.json"
 HTML_PATH = REPO_ROOT / "index.html"
+# 편집용 원본 — 저장소 밖(워크스페이스)에 있는 빌드 소스. 있으면 여기도 같이 스탬프를 맞춥니다.
+#   node zipcut-src/build.mjs 로 원본 → index.html(난독화·압축)을 다시 만듭니다.
+SRC_HTML_PATH = Path(os.environ.get("ZIPCUT_SRC_HTML", REPO_ROOT.parent / "zipcut-src" / "index.html"))
 
 # QA용 중개사 번호 파일의 난독화 키 — 운영자 PIN과 같은 값입니다.
 # (URL ?qa=0919·운영자 모달 PIN으로 이미 노출되는 값이라, 이 파일은 암호가 아니라
@@ -358,19 +361,36 @@ def stamp_for(payload: dict) -> str:
 
 
 def update_html_stamp(stamp: str) -> str | None:
-    """index.html의 LISTINGS_DATA_V(캐시 버스팅)를 새 값으로 바꿉니다."""
-    if not HTML_PATH.exists():
-        return None
-    html = HTML_PATH.read_text(encoding="utf-8")
-    pattern = re.compile(r'(const LISTINGS_DATA_V = ")([^"]*)(")')
-    match = pattern.search(html)
-    if not match:
-        return None
-    old = match.group(2)
-    if old == stamp:
-        return f"{old} (변경 없음)"
-    HTML_PATH.write_text(html[: match.start(2)] + stamp + html[match.end(2) :], encoding="utf-8")
-    return f"{old} → {stamp}"
+    """index.html(과 편집용 원본)의 LISTINGS_DATA_V(캐시 버스팅)를 새 값으로 바꿉니다.
+
+    배포본 index.html은 minify·난독화된 파일이라 `const LISTINGS_DATA_V = "..."` 처럼
+    공백이 남아 있지 않을 수 있어 정규식을 느슨하게 잡습니다. build.mjs도 같은 값을
+    data/listings.json의 generated_at에서 채우므로 둘은 항상 같은 값으로 맞습니다.
+    """
+    pattern = re.compile(r'(const\s+LISTINGS_DATA_V\s*=\s*["\'])([^"\']*)(["\'])')
+    done: list[str] = []
+    for path in (SRC_HTML_PATH, HTML_PATH):
+        try:
+            if not path.exists():
+                continue
+        except OSError:
+            continue
+        try:
+            html = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        match = pattern.search(html)
+        if not match:
+            continue
+        old = match.group(2)
+        if old != stamp:
+            path.write_text(html[: match.start(2)] + stamp + html[match.end(2) :], encoding="utf-8")
+        try:
+            label = str(path.relative_to(REPO_ROOT))
+        except ValueError:
+            label = str(path)
+        done.append(f"{label}: {old} → {stamp}" if old != stamp else f"{label}: {old} (변경 없음)")
+    return " · ".join(done) if done else None
 
 
 def main() -> int:
@@ -453,9 +473,11 @@ def main() -> int:
 
     changed = update_html_stamp(stamp)
     if changed:
-        print(f"[ok] index.html LISTINGS_DATA_V: {changed}")
+        print(f"[ok] LISTINGS_DATA_V → {changed}")
     else:
-        print("[warn] index.html에서 LISTINGS_DATA_V를 찾지 못해 캐시 버스팅 값을 못 바꿨습니다.", file=sys.stderr)
+        print("[warn] LISTINGS_DATA_V를 찾지 못해 캐시 버스팅 값을 못 바꿨습니다.", file=sys.stderr)
+    if SRC_HTML_PATH.exists():
+        print("[hint] 편집용 원본을 고쳤다면 `node zipcut-src/build.mjs`로 index.html/ assets/core.min.js를 다시 빌드해 함께 커밋하세요.")
 
     return 0
 
