@@ -1243,6 +1243,27 @@ def _give_up(reason: str) -> int:
     return EXIT_UPSTREAM_UNREACHABLE
 
 
+def _carried_exit(rent: dict, bldg_errors: list[dict]) -> int:
+    """직전 값을 이어 쓴 회차의 종료 코드.
+
+    인증 오류처럼 재시도로 풀리지 않는 응답은 바로 실패로 올리고(exit 1),
+    연결 문제로 버었 때는 스냅샷이 STALE_HOURS 를 넘겼을 때만 실패로 올린다.
+    """
+    codes = [str(e.get("code")) for e in ((rent.get("last_attempt") or {}).get("errors") or [])]
+    codes += [str(e.get("code")) for e in bldg_errors]
+    hard = sorted({c for c in codes if c and c != "NETWORK"})
+    if hard:
+        log(f"오류: 직전 스냅샷으로 대체한 건 맞지만, 고쳤야 할 응답이 왔습니다: {', '.join(hard)}")
+        annotate("error", f"공공데이터 API 오류({', '.join(hard)}) — 인증키·활용신청 상태를 확인하세요")
+        return 1
+    age = snapshot_age_hours()
+    if age is not None and age > STALE_HOURS:
+        log(f"오류: 스냅샷이 {age:.0f}시간째 새 데이터를 못 받았습니다 (기준 {STALE_HOURS:.0f}시간).")
+        annotate("error", f"공공데이터 스냅샷이 {age:.0f}시간째 갱신되지 않았습니다")
+        return 1
+    return 0
+
+
 def probe_upstream(attempts: int = 2) -> bool:
     """수집 전에 회선을 먼저 찔러 본다 — 키 없는 요청이 아니라 '인증 호출 1건'으로.
 
@@ -1326,7 +1347,7 @@ def main() -> int:
         )
         kept = json.loads(json.dumps(previous_rent, ensure_ascii=False))
         kept["carried_over"] = True
-        kept["errors"] = list(previous_rent.get("errors") or []) + rent["errors"]
+        kept["errors"] = rent["errors"]
         kept["last_attempt"] = {"months": rent["months"], "errors": rent["errors"]}
         rent = kept
         rent_carried = True
@@ -1354,10 +1375,13 @@ def main() -> int:
         }
 
     network_error = None
+    bldg_errors: list[dict] = []
     try:
         buildings = [fetch_building(sample) for sample in BUILDING_SAMPLES]
+        bldg_errors = [e for b in buildings for e in (b.get("errors") or [])]
     except UpstreamUnreachable as exc:
         network_error = str(exc)
+        bldg_errors = [{"code": "NETWORK", "message": str(exc)}]
         log(f"[bldg] 연결 두절 — 건축물대장은 직전 레코드로 대체합니다: {exc}")
         buildings = []
 
@@ -1457,6 +1481,8 @@ def main() -> int:
         f"| 역세권 {rent['stations'].get('matched', 0)}/{len(rent['items'])}건"
         + (f" | 시세 배지 {bench['stats']['badged']}건" if bench else "")
     )
+    if carried:
+        return _carried_exit(rent, bldg_errors)
     return 0
 
 
