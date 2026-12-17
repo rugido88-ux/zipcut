@@ -17,6 +17,11 @@
         환경변수 KAKAO_REST_API_KEY (카카오 REST API 키)
         두 키 값은 로그·파일·에러 메시지 어디에도 남기지 않는다.
 
+종료 코드 (워크플로우가 구분해서 대응한다)
+  0 = 정상 반영(수집분 또는 직전 값 유지) · 1 = 데이터 이상(사람이 봐야 함)
+  3 = 업스트림 도달 불가 — 워크플로우가 SYNC_OUTAGE_EXIT_CODE=3 을 주면 이 값으로 나가고
+      (새 러너로 재시도하는 용도), 주지 않으면 0(경고만 남기고 종료) 으로 나간다
+
 표준 라이브러리만 사용한다 (urllib + xml.etree.ElementTree + json).
 """
 
@@ -25,7 +30,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import random
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -59,8 +66,27 @@ BUILDING_SAMPLES = [
 ]
 
 OUT_PATH = os.path.join("data", "gwanak-sample.json")
-TIMEOUT = 30
+
+# 재시도·타임아웃 정책 ---------------------------------------------------
+# 2026-12 GitHub 호스티드 러너에서 apis.data.go.kr 로 가는 '인증 호출'이 통째로 30초
+# 타임아웃되는 회차가 반복됐다(러너 egress IP 대역에 따른 일시 차단 — 같은 코드가 국내
+# 회선에서는 0.3초에 통과). 한 IP 에서 오래 붙잡고 재시도하는 것보다 빨리 실패해서
+# '다른 러너(다른 IP)'로 다시 도는 편이 복구가 빠르므로, 시도당 타임아웃을 줄이고
+# 재시도 간격은 지수 백오프 + 지터로 둔다.
+TIMEOUT = int(os.environ.get("SYNC_HTTP_TIMEOUT", "20"))
 RETRY_DELAY = 2.0
+RETRY_MAX_DELAY = 20.0
+PROBE_TIMEOUT = int(os.environ.get("SYNC_PROBE_TIMEOUT", "10"))
+# 연속 연결 실패가 이만큼 쌓이면 업스트림이 죽은 것으로 보고 조기 종료한다(exit 3).
+NETWORK_FAILURE_BUDGET = int(os.environ.get("SYNC_NETWORK_FAILURE_BUDGET", "4"))
+# 기존 스냅샷이 이보다 오래되면 '조용한 실패'로 넘기지 않고 실패(exit 1)로 올린다.
+STALE_HOURS = float(os.environ.get("SYNC_STALE_HOURS", "26"))
+# 종료 코드
+#   0 = 정상 반영 · 1 = 데이터 이상(사람이 봐야 함) · 3 = 업스트림 도달 불가(데이터는 직전 것 유지)
+# 워크플로우가 exit 3 을 따로 처리하지 않는 상태에서는 '데이터는 그대로, 경고만 남기고' 끝나는 편이
+# 낫기 때문에 기본값은 0(경고 종료)이고, 새 러너로 재시도하는 워크플로우는 SYNC_OUTAGE_EXIT_CODE=3
+# 을 넣어 '재시도 필요'를 신호로 받는다.
+EXIT_UPSTREAM_UNREACHABLE = int(os.environ.get("SYNC_OUTAGE_EXIT_CODE", "0"))
 MONTH_GAP = 0.8
 
 # 정상 응답 코드 (RTMS 계열 "000", 일반 오픈API "00")
@@ -100,6 +126,19 @@ def log(msg: str) -> None:
     print(redact(msg), flush=True)
 
 
+class UpstreamUnreachable(RuntimeError):
+    """apis.data.go.kr 에 연결 자체가 되지 않는 상태 — 데이터가 아니라 회선/IP 문제."""
+
+
+_network_failures = 0  # 연속 연결 실패 횟수 (응답이 한 번이라도 오면 0으로 돌아간다)
+
+
+def backoff_delay(attempt: int) -> float:
+    """2, 4, 8 … 초에 ±25% 지터를 섞는다(재시도가 같은 순간에 몰리지 않도록)."""
+    base = min(RETRY_MAX_DELAY, RETRY_DELAY * (2 ** (attempt - 1)))
+    return base * (0.75 + random.random() * 0.5)
+
+
 def text_of(node, tag: str) -> str:
     el = node.find(tag)
     if el is None or el.text is None:
@@ -118,21 +157,34 @@ def http_get(url: str, params: dict) -> tuple[int, bytes]:
     """URL 인코딩된 쿼리로 GET. HTTPError 도 본문을 그대로 돌려준다.
 
     연결 실패·타임아웃은 status 0 으로 돌려주고 호출한 쪽(request_with_retry)이 재시도한다.
+    연속 실패가 NETWORK_FAILURE_BUDGET 에 닿으면 UpstreamUnreachable 을 올려
+    아직 살아 있는 다른 구간을 태우지 않고 스크립트를 끝낸다(워크플로우가 새 러너로 재실행).
     2026-12-13 스케줄 실행이 단발 타임아웃(URLError: timed out)으로 스크립트째 죽어서
     워크플로우가 실패한 뒤, 예외를 밖으로 던지지 않도록 바꿨다.
     """
+    global _network_failures
     query = urllib.parse.urlencode(params, safe="")  # serviceKey 는 Decoding 키 → 반드시 encode
     req = urllib.request.Request(
         f"{url}?{query}",
         headers={"User-Agent": "zipcut-data-sync/1.0", "Accept": "application/xml,text/xml,*/*"},
     )
+    started = time.time()
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-            return resp.status, resp.read()
+            body = resp.read()
+            _network_failures = 0
+            return resp.status, body
     except urllib.error.HTTPError as exc:
+        _network_failures = 0  # 응답은 왔으니 회선은 열려 있다
         return exc.code, exc.read() or b""
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        log(f"[http] 연결 실패: {exc}")
+        _network_failures += 1
+        log(
+            f"[http] 연결 실패 {time.time() - started:.1f}s: {exc} "
+            f"(연속 {_network_failures}/{NETWORK_FAILURE_BUDGET})"
+        )
+        if _network_failures >= NETWORK_FAILURE_BUDGET:
+            raise UpstreamUnreachable(f"연속 {_network_failures}회 연결 실패") from exc
         return 0, b""
 
 
@@ -193,7 +245,7 @@ def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
     status = 0
     for attempt in range(1, attempts + 1):
         status, body = http_get(url, params)
-        if status == 0 or status >= 500:
+        if status == 0 or status >= 500 or status == 429:
             root = None
             meta = {"code": "NETWORK", "message": f"네트워크 오류/타임아웃 (status={status or '-'})"}
         else:
@@ -203,12 +255,13 @@ def request_with_retry(url: str, params: dict, label: str, attempts: int = 3):
             if items_of(root) or total_count_of(root) > 0:
                 return root, meta, status
             if attempt < attempts:
-                log(f"[{label}] 빈 응답(totalCount=0) — {RETRY_DELAY:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
-                time.sleep(RETRY_DELAY)
+                wait = backoff_delay(attempt)
+                log(f"[{label}] 빈 응답(totalCount=0) — {wait:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
+                time.sleep(wait)
             continue
 
         if meta.get("code") == "NETWORK" and attempt < attempts:
-            wait = RETRY_DELAY * attempt
+            wait = backoff_delay(attempt)
             log(f"[{label}] 네트워크 오류 — {wait:.1f}초 후 재시도 ({attempt}/{attempts - 1})")
             time.sleep(wait)
             continue
@@ -1132,9 +1185,104 @@ def run_benchmarks(previous: dict | None) -> dict | None:
 
 
 def strip_stamp(payload: dict) -> dict:
+    """updated_at·last_success_at 만 다른 두 스냅샷을 '같은 내용'으로 보기 위한 비교용 사본."""
     body = dict(payload)
     body.pop("updated_at", None)
+    body.pop("last_success_at", None)
     return body
+
+
+def load_snapshot() -> dict | None:
+    """직전 스냅샷. 실패한 구간을 이 값으로 메우는 데 쓴다."""
+    try:
+        with open(OUT_PATH, encoding="utf-8") as fp:
+            data = json.load(fp)
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def snapshot_age_hours() -> float | None:
+    """마지막 '실제 수집'이 몇 시간 전인지. 마지막 성공 시각이 없으면 updated_at 으로 대신한다."""
+    previous = load_snapshot()
+    if not previous:
+        return None
+    stamp = previous.get("last_success_at") or previous.get("updated_at")
+    try:
+        when = datetime.fromisoformat(str(stamp))
+    except (TypeError, ValueError):
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=KST)
+    return (datetime.now(KST) - when).total_seconds() / 3600
+
+
+def _give_up(reason: str) -> int:
+    """업스트림에 닿지 못했을 때의 종료. 데이터가 아직 새것이면 경고(3), 오래됐으면 실패(1)."""
+    log(f"오류: {reason}")
+    log(f"      → 기존 스냅샷은 그대로 두고 이번 갱신만 건너뜁니다 (연속 연결 실패 {_network_failures}회).")
+    age = snapshot_age_hours()
+    if age is None:
+        log("      기존 스냅샷이 없어 이번 동기화는 실패로 처리합니다.")
+        return 1
+    log(f"      기존 스냅샷 나이: {age:.1f}시간 (기준 {STALE_HOURS:.0f}시간)")
+    if age > STALE_HOURS:
+        log("      기준을 넘었습니다 → 실패로 처리합니다(새 러너로 다시 시도해야 함).")
+        return 1
+    log("      아직 기준 안이라 경고로 넘깁니다(exit %d)." % EXIT_UPSTREAM_UNREACHABLE)
+    return EXIT_UPSTREAM_UNREACHABLE
+
+
+def probe_upstream(attempts: int = 2) -> bool:
+    """수집 전에 회선을 먼저 찔러 본다 — 키 없는 요청이 아니라 '인증 호출 1건'으로.
+
+    게이트웨이는 키 없는 요청에 401 을 즉시 돌려주지만(그래서 도달 판정이 안 된다),
+    실제 문제는 '인증 호출'이 해외 러너 IP 에서 30초 타임아웃으로 버려지는 것이다.
+    그래서 실제와 같은 인증 호출을 1건만 보내 보고, 한 번이라도 응답(200·401·429 등)이 오면
+    회선은 열린 것으로 본다. 막힌 러너에서 30초 타임아웃을 여러 번 태우지 않도록 여기서 끝낸다.
+    """
+    global _network_failures
+    try:
+        remote_ip = socket.gethostbyname("apis.data.go.kr")
+    except OSError as exc:
+        remote_ip = "DNS 실패"
+        log(f"[probe] DNS 조회 실패: {exc}")
+
+    params = {
+        "serviceKey": SECRET,
+        "LAWD_CD": LAWD_CD,
+        "DEAL_YMD": DEAL_MONTHS[0],
+        "numOfRows": 1,
+        "pageNo": 1,
+    }
+    for attempt in range(1, attempts + 1):
+        started = time.time()
+        try:
+            if SECRET:
+                status, body = http_get(RENT_URL, params)
+            else:
+                req = urllib.request.Request(RENT_URL, headers={"User-Agent": "zipcut-data-sync/1.0"})
+                try:
+                    with urllib.request.urlopen(req, timeout=PROBE_TIMEOUT) as resp:
+                        status, body = resp.status, b""
+                except urllib.error.HTTPError as exc:
+                    status, body = exc.code, b""
+        except UpstreamUnreachable:
+            log("[probe] 연결 실패가 예산을 넘었습니다 — 회선이 막힌 것으로 봅니다.")
+            return False
+        elapsed = time.time() - started
+        if status:
+            _network_failures = 0
+            code = ""
+            if body:
+                _, meta = parse_payload(body)
+                code = f" · {meta.get('code')}"
+            log(f"[probe] apis.data.go.kr 도달 OK — HTTP {status} ({elapsed:.2f}s · {remote_ip}{code})")
+            return True
+        log(f"[probe] apis.data.go.kr 무응답 {elapsed:.1f}s ({attempt}/{attempts} · {remote_ip})")
+        if attempt < attempts:
+            time.sleep(backoff_delay(attempt))
+    return False
 
 
 def main() -> int:
@@ -1143,8 +1291,42 @@ def main() -> int:
         return 1
     log(f"인증키 확인: 설정됨 (길이 {len(SECRET)}자)")
 
+    # 직전 스냅샷 — 이번에 못 받은 구간은 이 값으로 메운다(빈 값으로 덮어쓰지 않는다).
+    previous = load_snapshot()
+    previous_rent = previous.get("rent_trades") if previous else None
+    previous_bldg = previous.get("building_register") if previous else None
+    previous_bench = previous.get("market_benchmarks") if previous else None
+
+    # 1) 수집 전 회선 점검 — 막힌 러너에서 몇 분을 재시도로 태우지 않고 바로 새 러너로 넘긴다.
+    if not probe_upstream():
+        return _give_up("공공데이터포털 게이트웨이 무응답 (러너 egress IP 차단 가능성)")
+
     log(f"조회 대상 월: {', '.join(DEAL_MONTHS)}")
-    rent = fetch_rent()
+    try:
+        rent = fetch_rent()
+    except UpstreamUnreachable as exc:
+        return _give_up(f"실거래 수집 중 연결 두절: {exc}")
+
+    # 실거래 수집이 비면 직전 스냅샷을 그대로 쓴다(부분 실패 시 기존 데이터 유지).
+    rent_carried = False
+    if not rent["items"] and isinstance(previous_rent, dict) and previous_rent.get("items"):
+        log(
+            f"[rent] 이번 수집 0건 → 직전 스냅샷 {len(previous_rent['items'])}건을 유지합니다"
+            " (빈 목록으로 덮어쓰지 않음)."
+        )
+        kept = json.loads(json.dumps(previous_rent, ensure_ascii=False))
+        kept["carried_over"] = True
+        kept["errors"] = list(previous_rent.get("errors") or []) + rent["errors"]
+        kept["last_attempt"] = {"months": rent["months"], "errors": rent["errors"]}
+        rent = kept
+        rent_carried = True
+
+    # 직전 값도 없이 두 달 모두 "정상 응답인데 0건"이면 API가 빈 뼈대만 준 것으로 본다.
+    if not rent["items"] and all(m.get("total_count", 0) == 0 for m in rent["months"].values()):
+        log("오류: 실거래가 두 달 모두 0건 — API 응답 이상으로 판단해 파일을 갱신하지 않습니다.")
+        for month, stat in rent["months"].items():
+            log(f"  {month}: 조회 {stat['scanned']}건 / 전체 {stat['total_count']}건")
+        return 1
 
     if KAKAO_REST_KEY:
         log(f"카카오 키 확인: 설정됨 (길이 {len(KAKAO_REST_KEY)}자)")
@@ -1161,31 +1343,33 @@ def main() -> int:
             "failed": 0,
         }
 
-    buildings = [fetch_building(sample) for sample in BUILDING_SAMPLES]
-
-    bldg_ok = any(b["ok"] for b in buildings)
-    rent_ok = not rent["errors"] or bool(rent["items"])
-
-    # 두 달 모두 "정상 응답인데 0건"이면 API가 빈 뼈대만 준 것으로 보고 기존 스냅샷을 지우지 않는다.
-    if not rent["items"] and all(m.get("total_count", 0) == 0 for m in rent["months"].values()):
-        log("오류: 실거래가 두 달 모두 0건 — API 응답 이상으로 판단해 파일을 갱신하지 않습니다.")
-        for month, stat in rent["months"].items():
-            log(f"  {month}: 조회 {stat['scanned']}건 / 전체 {stat['total_count']}건")
-        return 1
-
-    # 이전 스냅샷 — 벤치마크가 내용 그대로일 때 생성 시각을 유지하는 데도 쓴다.
-    previous = None
+    network_error = None
     try:
-        with open(OUT_PATH, encoding="utf-8") as fp:
-            previous = json.load(fp)
-    except (OSError, json.JSONDecodeError):
-        previous = None
+        buildings = [fetch_building(sample) for sample in BUILDING_SAMPLES]
+    except UpstreamUnreachable as exc:
+        network_error = str(exc)
+        log(f"[bldg] 연결 두절 — 건축물대장은 직전 레코드로 대체합니다: {exc}")
+        buildings = []
 
-    previous_bench = previous.get("market_benchmarks") if isinstance(previous, dict) else None
-    bench = run_benchmarks(previous_bench if isinstance(previous_bench, dict) else None)
+    bldg_carried = False
+    if not any(b.get("ok") for b in buildings) and isinstance(previous_bldg, list) and previous_bldg:
+        buildings = [dict(b, carried_over=True) for b in previous_bldg if isinstance(b, dict)]
+        bldg_carried = bool(buildings)
+        if bldg_carried:
+            log(f"[bldg] 수집 실패 → 직전 건축물대장 레코드 {len(buildings)}건을 유지합니다.")
+    bldg_ok = any(b.get("ok") for b in buildings)
+
+    try:
+        bench = run_benchmarks(previous_bench if isinstance(previous_bench, dict) else None)
+    except UpstreamUnreachable as exc:
+        network_error = network_error or str(exc)
+        log(f"[bench] 연결 두절 → 직전 벤치마크 판정을 그대로 둡니다: {exc}")
+        bench = None
     if bench is None and isinstance(previous_bench, dict):
         bench = previous_bench
         log("[bench] 수집 실패 → 직전 벤치마크 판정을 그대로 유지합니다.")
+
+    rent_ok = bool(rent["items"])
 
     payload = {
         "region": {"lawd_cd": LAWD_CD, "name": "서울특별시 관악구"},
@@ -1195,8 +1379,11 @@ def main() -> int:
         "summary": {
             "rent_ok": rent_ok,
             "rent_matched": rent["total_matched"],
+            "rent_carried_over": rent_carried,
             "building_register_ok": bldg_ok,
+            "building_register_carried_over": bldg_carried,
             "building_records": sum(len(b["records"]) for b in buildings),
+            "network_error": network_error,
             "stations": {
                 "enabled": bool(KAKAO_REST_KEY),
                 "matched": rent["stations"].get("matched", 0),
@@ -1218,15 +1405,27 @@ def main() -> int:
                 log(f"  bldg({b['label']}): {err}")
         return 1
 
-    # 데이터가 그대로면 updated_at 도 그대로 둬서 불필요한 커밋을 만들지 않는다.
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    # 데이터 기준일(updated_at)은 '이번에 실제로 받은 때'만 올린다.
+    # 직전 값을 이어 쓰는 회차에서는 올리지 않아, 화면의 기준일이 실제 수집일과 어긋나지 않게 한다.
+    now = datetime.now(KST).isoformat(timespec="seconds")
+    prev_stamp = previous.get("updated_at") if previous else None
+    prev_success = (previous.get("last_success_at") if previous else None) or prev_stamp
+    carried = rent_carried or bldg_carried
 
     if previous and strip_stamp(previous) == strip_stamp(payload):
-        payload["updated_at"] = previous.get("updated_at") or datetime.now(KST).isoformat(timespec="seconds")
+        payload["updated_at"] = prev_stamp or now
+        payload["last_success_at"] = prev_success or now
         log("변경 없음: 기존 스냅샷과 동일 (updated_at 유지)")
     else:
-        payload["updated_at"] = datetime.now(KST).isoformat(timespec="seconds")
-        log("변경 있음: 스냅샷 갱신")
+        payload["updated_at"] = (prev_stamp or now) if carried else now
+        payload["last_success_at"] = (prev_success or now) if carried else now
+        log(
+            "변경 있음: 스냅샷 갱신"
+            + (" (직전 수집분 유지 — 부분 실패)" if carried else "")
+        )
+
+    # 데이터가 그대로면 updated_at 도 그대로 둬서 불필요한 커밋을 만들지 않는다.
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
     with open(OUT_PATH, "w", encoding="utf-8") as fp:
         json.dump(payload, fp, ensure_ascii=False, indent=2)
