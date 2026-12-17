@@ -2434,7 +2434,7 @@
     "building_register_ok": true,
     "building_register_carried_over": false,
     "building_records": 1,
-    "network_error": "연속 4회 연결 실패",
+    "network_error": null,
     "stations": {
       "enabled": true,
       "matched": 100,
@@ -2527,7 +2527,7 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 3106,
+      "transactions": 3028,
       "cohorts": 144,
       "listingsChecked": 34,
       "badged": 7,
@@ -2939,13 +2939,13 @@
       {
         "rank": "44",
         "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
-        "sampleCount": 27,
-        "buildingCount": 17,
+        "sampleCount": 23,
+        "buildingCount": 13,
         "deposit": 14000,
-        "medianDepositManwon": 23400,
-        "diffManwon": -9400,
-        "diffPct": -40.2,
-        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.3~29.9㎡ · 순수 전세",
+        "medianDepositManwon": 25000,
+        "diffManwon": -11000,
+        "diffPct": -44.0,
+        "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.7~29.9㎡ · 순수 전세",
         "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
       }
     ],
@@ -3115,9 +3115,9 @@
       {
         "rank": "53",
         "title": "신림동 · 서원역 도보 8분·신림역 도보 9분 2013년 투룸 전세",
-        "sampleCount": 23,
-        "buildingCount": 17,
-        "reason": "할인 폭 미달(+1,100만 · +5.8%)"
+        "sampleCount": 20,
+        "buildingCount": 15,
+        "reason": "할인 폭 미달(+1,205만 · +6.4%)"
       },
       {
         "rank": "54",
@@ -3158,9 +3158,9 @@
       {
         "rank": "62",
         "title": "신림동 87-1 · 신림역 도보 7분 넓은 3룸 전세",
-        "sampleCount": 6,
-        "buildingCount": 5,
-        "reason": "할인 폭 미달(+755만 · +2.4%)"
+        "sampleCount": 4,
+        "buildingCount": 3,
+        "reason": "할인 폭 미달(+2,805만 · +9.6%)"
       },
       {
         "rank": "63",
@@ -3291,9 +3291,9 @@
       {
         "rank": "88",
         "title": "신림동 · 11평 빌라 투룸 전세 (수리 완료)",
-        "sampleCount": 22,
-        "buildingCount": 19,
-        "reason": "할인 폭 미달(-1,422만 · -12.5%)"
+        "sampleCount": 16,
+        "buildingCount": 14,
+        "reason": "할인 폭 미달(-1,400만 · -12.3%)"
       },
       {
         "rank": "89",
@@ -3378,11 +3378,6 @@
         "reported": 366,
         "received": 366,
         "pure_jeonse": 77
-      },
-      "관악구 202610 연립다세대": {
-        "reported": 470,
-        "received": 470,
-        "pure_jeonse": 78
       },
       "관악구 202611 연립다세대": {
         "reported": 338,
@@ -3499,6 +3494,12 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202610 연립다세대",
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
       }
     ],
     "notSubscribedTypes": [
@@ -3519,10 +3520,16 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202610 연립다세대",
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
       }
     ],
     "generated_at": "2026-12-15T08:48:08+09:00"
   },
-  "updated_at": "2026-12-17T22:16:10+09:00",
-  "last_success_at": "2026-12-17T22:16:10+09:00"
+  "updated_at": "2026-12-18T01:15:51+09:00",
+  "last_success_at": "2026-12-18T01:15:51+09:00"
 }
