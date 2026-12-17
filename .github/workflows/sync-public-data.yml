@@ -1,5 +1,14 @@
 name: sync-public-data
 
+# 관악구 공공데이터(실거래·건축물대장·역세권·시세 배지) 수집 → data/gwanak-sample.json 커밋
+#
+# 실패 원인이 두 가지라 대응도 나눠 둔다.
+#   1) apis.data.go.kr 인증 호출이 30초 타임아웃  → GitHub 러너 egress IP 대역에 따른 일시 차단.
+#      같은 코드가 국내 회선에서는 0.3초에 통과한다. 스크립트가 exit 3 으로 알리고,
+#      아래 sync-retry 잡이 '새 러너(새 IP)'에서 한 번 더 시도한다.
+#   2) 다른 작업이 먼저 push 해서 push 거절 → push 전에 git pull --rebase 로 합친다.
+# 데이터 문제(인증 오류·두 API 모두 실패·수집분이 하루 이상 오래됨)는 exit 1 로 실패 처리한다.
+
 on:
   workflow_dispatch:
   schedule:
@@ -8,19 +17,42 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-public-data
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      rc: ${{ steps.fetch.outputs.rc }}
+      outage: ${{ steps.fetch.outputs.rc == '3' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Fetch Gwanak public data
+        id: fetch
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-        run: python3 scripts/fetch_gwanak.py
+          SYNC_OUTAGE_EXIT_CODE: '3'   # 도달 실패를 exit 3 으로 받아 새 러너에서 재시도
+        run: |
+          set +e
+          python3 scripts/fetch_gwanak.py
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          case "$rc" in
+            0) echo "::notice::공공데이터 동기화 완료" ;;
+            3) echo "::warning::apis.data.go.kr 도달 실패 — 기존 데이터를 유지하고 새 러너에서 다시 시도합니다" ;;
+            *) echo "::error::공공데이터 동기화 실패 (exit $rc) — 위 로그를 확인하세요" ;;
+          esac
+          exit 0
 
       - name: Commit and push if changed
+        if: steps.fetch.outputs.rc == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -30,4 +62,79 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): 관악구 공공데이터 동기화 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')"
-          git push
+          for attempt in 1 2 3; do
+            # 다른 작업이 먼저 올렸으면 그 위로 리베이스해서 다시 올린다.
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "push 완료 (시도 $attempt/3)"
+              exit 0
+            fi
+            echo "push 거절 — 5초 뒤 재시도 ($attempt/3)"
+            sleep 5
+          done
+          echo "::error::push 3회 실패"
+          exit 1
+
+      - name: Fail on data problem
+        if: steps.fetch.outputs.rc != '0' && steps.fetch.outputs.rc != '3'
+        run: |
+          echo "::error::공공데이터 동기화가 데이터 문제로 실패했습니다 (exit ${{ steps.fetch.outputs.rc }}). 위 로그를 확인하세요."
+          exit 1
+
+  # 같은 러너에서 재시도해 봐야 IP 가 그대로라 의미가 없다. 잡을 새로 띄워 egress IP 를 바꾼다.
+  sync-retry:
+    needs: sync
+    if: needs.sync.outputs.outage == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Fetch Gwanak public data (retry)
+        id: fetch
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          SYNC_OUTAGE_EXIT_CODE: '3'   # 도달 실패를 exit 3 으로 받아 새 러너에서 재시도
+        run: |
+          set +e
+          python3 scripts/fetch_gwanak.py
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          case "$rc" in
+            0) echo "::notice::재시도에서 동기화 완료" ;;
+            3) echo "::warning::재시도에서도 도달 실패 — 기존 데이터를 유지합니다. 스냅샷이 하루 이상 오래되면 다음 실행이 실패로 알립니다" ;;
+            *) echo "::error::재시도 동기화 실패 (exit $rc)" ;;
+          esac
+          exit 0
+
+      - name: Commit and push if changed (retry)
+        if: steps.fetch.outputs.rc == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gwanak-sample.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 - 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore(data): 관악구 공공데이터 동기화 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "push 완료 (시도 $attempt/3)"
+              exit 0
+            fi
+            echo "push 거절 — 5초 뒤 재시도 ($attempt/3)"
+            sleep 5
+          done
+          echo "::error::push 3회 실패"
+          exit 1
+
+      - name: Fail on data problem (retry)
+        if: steps.fetch.outputs.rc != '0' && steps.fetch.outputs.rc != '3'
+        run: |
+          echo "::error::재시도에서도 데이터 문제로 실패했습니다 (exit ${{ steps.fetch.outputs.rc }})."
+          exit 1
