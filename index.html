@@ -8216,12 +8216,19 @@
       </div>
       <p class="loan-note" style="margin:-2px 0 14px;">※ 개인 소득·신용·기존 대출 상황에 따라 실제 가능 여부와 한도는 달라질 수 있어요.</p>
 
+      <div style="margin:-2px 0 14px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink-2);">
+        <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">📋 직접 연락 전 꼭 확인할 3가지</div>
+        <div>1) 등기부등본 선순위 융자 · 공시가 126% 이내 여부</div>
+        <div>2) 관리비 포함 항목(수도·인터넷·청소비) 및 실제 입주일</div>
+        <div>3) 퇴근 시간대 주차 가능 여부 (자주식·배정 기준)</div>
+      </div>
+
       <div class="sheet-actions">
-        <button class="btn-primary" type="button" onclick="openInquiryForm(${displayRank})">매물 확인 · 방문 문의하기</button>
-        <a class="btn-secondary" href="${(item.articleId || item.article_id) ? `https://fin.land.naver.com/articles/${encodeURIComponent(String(item.articleId || item.article_id).trim())}` : `https://fin.land.naver.com/map?center=${coords.lng}-${coords.lat}&zoom=16&tradeTypes=B1-B2`}" target="_blank" rel="noopener noreferrer">
+        <a class="btn-primary" href="${(item.articleId || item.article_id) ? `https://fin.land.naver.com/articles/${encodeURIComponent(String(item.articleId || item.article_id).trim())}` : `https://fin.land.naver.com/map?center=${coords.lng}-${coords.lat}&zoom=16&tradeTypes=B1-B2`}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
           ${(item.articleId || item.article_id) ? "네이버부동산 매물 원문 보기" : "네이버부동산 주변 매물 확인"}
         </a>
+        <button class="btn-secondary" type="button" onclick="openInquiryForm(${displayRank})">집컷으로 방문 일정 잡기 (혼자 연락 부담될 때)</button>
         <a class="btn-secondary" href="https://map.kakao.com/link/map/${encodeURIComponent(coords.q + " 주변 매물")},${coords.lat},${coords.lng}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           카카오맵에서 위치 보기
@@ -8284,12 +8291,24 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
-      <h2 class="sheet-title">영업 전화 없이<br />이 집 안전 리포트 · 문의 받기</h2>
-      <p class="sheet-sub">불필요한 영업 전화 없이, 카톡이나 문자로만 먼저 답변을 받아보실 수 있어요. 접수 즉시 매물 요약과 문의처도 바로 띄워드립니다.</p>
+      <h2 class="sheet-title">혼자 연락하기 부담스럽다면<br />집컷으로 방문 일정 잡기</h2>
+      <p class="sheet-sub">직접 전화·문의가 망설여지실 때만 남겨 주세요. 희망 방문일과 조건을 확인해 카톡·문자로 먼저 안내해 드립니다.</p>
 
       <div class="summary-box">
         <b>선택한 집</b> ${escapeHTML(cleanText(item.title))}<br />
         <b>내 조건</b> ${lr.label} · 현금 ${formatMan(state.cash)} · 매달 ${state.budget}만 이하
+      </div>
+
+      <div class="field">
+        <label class="field-label">방문 희망 시기 <span style="font-weight:500;color:var(--ink-3);">(실제 보러 가실 수 있는 때)</span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;" id="inq-visit-group">
+          <button type="button" class="filter-chip active" data-visit="이번 주 평일 저녁" onclick="document.querySelectorAll('#inq-visit-group .filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.getElementById('inq-visit').value=this.dataset.visit;">이번 주 평일 저녁</button>
+          <button type="button" class="filter-chip" data-visit="이번 주말" onclick="document.querySelectorAll('#inq-visit-group .filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.getElementById('inq-visit').value=this.dataset.visit;">이번 주말</button>
+          <button type="button" class="filter-chip" data-visit="다음 주 평일" onclick="document.querySelectorAll('#inq-visit-group .filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.getElementById('inq-visit').value=this.dataset.visit;">다음 주 평일</button>
+          <button type="button" class="filter-chip" data-visit="다음 주 주말" onclick="document.querySelectorAll('#inq-visit-group .filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.getElementById('inq-visit').value=this.dataset.visit;">다음 주 주말</button>
+          <button type="button" class="filter-chip" data-visit="일정 협의" onclick="document.querySelectorAll('#inq-visit-group .filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.getElementById('inq-visit').value=this.dataset.visit;">일정 협의</button>
+        </div>
+        <input type="hidden" id="inq-visit" value="이번 주 평일 저녁" />
       </div>
 
       <div class="field">
@@ -8337,7 +8356,7 @@
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">영업 전화 없이 안전 리포트 · 문의 넣기</button>
+        <button class="btn-primary" type="button" onclick="submitInquiry(${displayRank})">방문 일정 · 연결 요청하기</button>
         <button class="btn-secondary" type="button" onclick="openDetail(${displayRank})">매물 상세로 돌아가기</button>
       </div>
     `;
@@ -8418,7 +8437,8 @@
     const logs = JSON.parse(localStorage.getItem("zc_inquiries") || "[]");
     logs.push({ ts: new Date().toISOString(), ticketId, title: item.title, movein, contact, userName, memo, pref });
     localStorage.setItem("zc_inquiries", JSON.stringify(logs));
-    const noteStr = `${userName ? `[닉네임:${userName}] / ` : ""}${memo ? `[특이사항:${memo}] / ` : ""}선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`;
+    const visitWhen = (document.getElementById("inq-visit")?.value || "일정 협의").trim();
+    const noteStr = `[방문희망:${visitWhen}] / ${userName ? `[닉네임:${userName}] / ` : ""}${memo ? `[특이사항:${memo}] / ` : ""}선호:${pref} / 대출:${lr.label} / 소득:${state.income} / 차:${state.car}`;
     try {
       fetch(LEAD_WEBHOOK_URL, {
         method: "POST",
