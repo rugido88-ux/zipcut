@@ -9,22 +9,26 @@
     zipcut/data/listings.json   웹앱이 fetch하는 데이터 (GitHub Pages가 서빙)
     zipcut/data/listings.js     같은 내용을 window.ZC_LISTINGS_BOOT로 넣은 사본
                                 (네트워크가 막힌 피클 미니앱·오프라인 폴백용)
-    zipcut/data/qa-contacts.json  운영자 QA 모드 전용 rank→중개사 번호 (PIN 파생 키스트림
-                                XOR + Base64 난독화). 공개 JSON과 똑같이 배포되지만
-                                평문 연락처가 없어 QA 모드에서만 풀립니다.
+
+운영자 QA 모드용 rank→중개사 번호는 **공개 저장소 밖**에만 씁니다(2단계 보안 분리):
+
+    zipcut-src/private/qa-contacts.json   `ZIPCUT_QA_PIN` 환경변수가 있을 때만 생성.
+                                          기본 경로는 저장소 밖이고, 공개 배포본에는
+                                          올리지 않습니다(`node zipcut-src/build.mjs
+                                          --with-admin --out-dir …` 로컬 빌드에서만 사용).
 
 실행:
 
     python3 zipcut/scripts/export_listings.py            # 시트 읽어서 갱신
     python3 zipcut/scripts/export_listings.py --dry-run  # 파일 안 쓰고 요약만
+    ZIPCUT_QA_PIN=**** python3 zipcut/scripts/export_listings.py   # QA 연락처까지 갱신
 
 시트를 읽는 두 가지 경로:
   gog   터미널의 Google 연결 계정(`--account`)으로 Sheets values API를 읽습니다(기본).
-  gviz  공개 gviz 엔드포인트를 익명으로 읽습니다. gog가 막혔을 때(쿼터·권한) 대비용.
+  gviz  익명 gviz 엔드포인트 — 시트가 '제한됨'이면 302로 막힙니다(비상용, 보통 쓰지 않음).
 
-시트 '시트1'을 고친 뒤 이 스크립트를 실행하고 아래 파일들(listings.json·listings.js·
-qa-contacts.json·index.html의 LISTINGS_DATA_V)을 커밋·푸시하면 웹앱과 미니앱이 같은
-데이터를 봅니다.
+시트 '시트1'을 고친 뒤 이 스크립트를 실행하고 `data/listings.json`·`data/listings.js`·
+`index.html`의 LISTINGS_DATA_V 를 커밋·푸시하면 웹앱과 미니앱이 같은 데이터를 봅니다.
 """
 
 from __future__ import annotations
@@ -69,16 +73,16 @@ KST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = REPO_ROOT / "data" / "listings.json"
 JS_PATH = REPO_ROOT / "data" / "listings.js"
-QA_PATH = REPO_ROOT / "data" / "qa-contacts.json"
+QA_PATH = Path(os.environ.get("ZIPCUT_QA_PATH", REPO_ROOT.parent / "zipcut-src" / "private" / "qa-contacts.json"))
 HTML_PATH = REPO_ROOT / "index.html"
 # 편집용 원본 — 저장소 밖(워크스페이스)에 있는 빌드 소스. 있으면 여기도 같이 스탬프를 맞춥니다.
 #   node zipcut-src/build.mjs 로 원본 → index.html(난독화·압축)을 다시 만듭니다.
 SRC_HTML_PATH = Path(os.environ.get("ZIPCUT_SRC_HTML", REPO_ROOT.parent / "zipcut-src" / "index.html"))
 
-# QA용 중개사 번호 파일의 난독화 키 — 운영자 PIN과 같은 값입니다.
-# (URL ?qa=0919·운영자 모달 PIN으로 이미 노출되는 값이라, 이 파일은 암호가 아니라
-#  평문 연락처 스크레이핑을 막는 난독화입니다. 실제 보호는 'QA 모드에서만 표시'입니다.)
-QA_PIN = os.environ.get("ZIPCUT_QA_PIN", "0919")
+# QA용 중개사 번호 파일을 푸는 운영자 PIN — 환경변수로만 받습니다(기본값 없음).
+# 공개 저장소·배포본에 PIN이 들어가지 않도록 코드에 값을 적지 않습니다.
+# 값이 없으면 QA 연락처 파일을 아예 만들지 않습니다(공개 JSON은 정상 갱신).
+QA_PIN = os.environ.get("ZIPCUT_QA_PIN", "").strip()
 QA_OBF_SALT = b"zipcut::qa-contacts::v1::"
 BENCH_PATH = REPO_ROOT / "data" / "market-benchmarks.json"
 SAMPLE_PATH = REPO_ROOT / "data" / "gwanak-sample.json"
@@ -356,6 +360,14 @@ def find_phone_like(payload: dict) -> list[str]:
     return hits
 
 
+def display_path(path: Path) -> str:
+    """저장소 안이면 상대 경로, 밖이면 절대 경로로 출력합니다."""
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
 def stamp_for(payload: dict) -> str:
     return payload["generated_at"].replace("-", "").replace(":", "").replace("+0900", "").replace("T", "")
 
@@ -427,8 +439,9 @@ def main() -> int:
         print(f"[warn] 전화번호 형태 값 {len(hits)}건을 --allow-phone-like로 통과시켰습니다.", file=sys.stderr)
 
     contacts = build_qa_contacts(rows)
-    qa_payload = qa_contacts_payload(contacts, QA_PIN)
-    if contacts:
+    if not QA_PIN:
+        print("[info] ZIPCUT_QA_PIN 미설정 — 운영자 QA 연락처 파일은 갱신하지 않습니다(공개 배포본에는 넣지 않습니다).")
+    elif contacts:
         print(f"[ok] QA 연락처 {len(contacts)}건(번호 있는 행) 난독화 준비 — 평문 노출 없음")
     else:
         print("[warn] 시트에 agent_phone 값이 있는 행이 없어 QA 연락처는 비어 있습니다.", file=sys.stderr)
@@ -436,8 +449,9 @@ def main() -> int:
     stamp = stamp_for(payload)
     if args.dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=1)[:2000])
-        print(f"[dry-run] {JSON_PATH.relative_to(REPO_ROOT)} / {JS_PATH.relative_to(REPO_ROOT)} / "
-              f"{QA_PATH.relative_to(REPO_ROOT)} 미기록, LISTINGS_DATA_V → {stamp}")
+        print(f"[dry-run] {JSON_PATH.relative_to(REPO_ROOT)} / {JS_PATH.relative_to(REPO_ROOT)} 미기록, LISTINGS_DATA_V → {stamp}")
+        if QA_PIN:
+            print(f"[dry-run] {display_path(QA_PATH)}(저장소 밖·공개 배포 금지) 미기록")
         return 0
 
     JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -456,20 +470,25 @@ def main() -> int:
         JS_PATH.write_text(js_text, encoding="utf-8")
         print(f"[ok] {JS_PATH.relative_to(REPO_ROOT)} ({JS_PATH.stat().st_size:,} bytes)")
 
-    QA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    QA_PATH.write_text(json.dumps(qa_payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"[ok] {QA_PATH.relative_to(REPO_ROOT)} ({QA_PATH.stat().st_size:,} bytes · {len(contacts)}건)")
+    if QA_PIN and contacts:
+        qa_payload = qa_contacts_payload(contacts, QA_PIN)
+        QA_PATH.parent.mkdir(parents=True, exist_ok=True)
+        QA_PATH.write_text(json.dumps(qa_payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"[ok] {display_path(QA_PATH)} ({QA_PATH.stat().st_size:,} bytes · {len(contacts)}건 · 저장소 밖)")
 
-    # 왕복 검증 — 같은 PIN으로 풀었을 때 시트 값이 그대로 나오는지, 평문 번호가 파일에 없는지
-    written = json.loads(QA_PATH.read_text(encoding="utf-8"))
-    plain = json.loads(qa_xor(base64.b64decode(written["payload"]), QA_PIN).decode("utf-8"))
-    if plain != contacts:
-        print("[error] qa-contacts.json 왕복 검증 실패 — 복호화 결과가 시트와 다릅니다.", file=sys.stderr)
-        return 1
-    if PHONE_RE.search(json.dumps({k: v for k, v in written.items() if k != "payload"}, ensure_ascii=False)):
-        print("[error] qa-contacts.json 메타 영역에 전화번호 형태 값이 남아 있습니다.", file=sys.stderr)
-        return 1
-    print(f"[ok] qa-contacts.json 왕복 검증 {len(plain)}건 통과")
+        # 왕복 검증 — 같은 PIN으로 풀었을 때 시트 값이 그대로 나오는지, 평문 번호가 파일에 없는지
+        written = json.loads(QA_PATH.read_text(encoding="utf-8"))
+        plain = json.loads(qa_xor(base64.b64decode(written["payload"]), QA_PIN).decode("utf-8"))
+        if plain != contacts:
+            print("[error] qa-contacts.json 왕복 검증 실패 — 복호화 결과가 시트와 다릅니다.", file=sys.stderr)
+            return 1
+        if PHONE_RE.search(json.dumps({k: v for k, v in written.items() if k != "payload"}, ensure_ascii=False)):
+            print("[error] qa-contacts.json 메타 영역에 전화번호 형태 값이 남아 있습니다.", file=sys.stderr)
+            return 1
+        print(f"[ok] qa-contacts.json 왕복 검증 {len(plain)}건 통과")
+        if REPO_ROOT / "data" / "qa-contacts.json" == QA_PATH:
+            print("[error] QA 파일이 공개 저장소(data/) 안으로 지정됐습니다 — ZIPCUT_QA_PATH를 저장소 밖으로 두세요.", file=sys.stderr)
+            return 1
 
     changed = update_html_stamp(stamp)
     if changed:

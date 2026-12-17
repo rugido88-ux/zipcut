@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# 운영자 QA 모드 전용 — 공개 배포 금지 (zipcut-src/private/ 에서만 보관)
+data/qa-contacts.json
