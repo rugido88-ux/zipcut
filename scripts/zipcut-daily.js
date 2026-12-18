@@ -1,0 +1,346 @@
+/**
+ * 집컷(ZipCut) 오픈채팅방 통합 봇 (공고/데일리픽/계약완료 자동 발송 + @집컷매니저 에이전트 연동)
+ * 대상 앱 : 메신저봇R (갤럭시 S23) · 엔진 Rhino JS
+ * 수정일  : 2026-12-19
+ * 개선점  :
+ *  - Rhino setInterval 대신 단일 java.util.Timer 관리(중복 실행 방지)
+ *  - 발송 가능 시간창 확장(22:00까지) → 비행기/절전 후 복구 시 당일 누락 방지
+ *  - Api.replyRoom 세션 부재 시 방 메시지 수신 시점에 미발송 공고/픽 자동 보충 발송
+ *  - !오늘픽상태 최근 로그 출력 및 !지금발송 수동 트리거 추가
+ */
+
+// =====================================================================
+// 1. 설정
+// =====================================================================
+
+const ROOM_NAME = "집컷 | 서울 보증보험 안전 전월세 찾기";
+
+const NOTICE_URL = "https://zipcut.kr/data/public-notice.json";
+const PICK_URL   = "https://zipcut.kr/data/daily-pick.json";
+const CLOSED_URL = "https://zipcut.kr/data/closed-notice.json";
+const AGENT_URL  = "http://127.0.0.1:8787/ask";
+
+const ADMIN_NAMES = ["방장", "집컷 에디터"];
+const BOT_MENTIONS = ["@집컷매니저", "@집컷비서", "@집컷"];
+
+const NOTICE_START_H = 8, NOTICE_START_M = 35;
+const PICK_START_H   = 9, PICK_START_M   = 5;
+const WINDOW_END_H   = 22, WINDOW_END_M  = 0;
+const CLOSED_START_H = 8, CLOSED_START_M = 30;
+const CLOSED_END_H   = 22, CLOSED_END_M  = 0;
+
+const CHECK_INTERVAL_MS = 5 * 60 * 1000;
+const FETCH_TIMEOUT_MS  = 8000;
+const AGENT_TIMEOUT_MS  = 12000;
+const MENTION_COOLDOWN_MS = 5000;
+
+const DB_PICK_SENT     = "last_sent_date";
+const DB_NOTICE_SENT   = "notice_last_sent_date";
+const DB_CLOSED_BATCH  = "closed_last_batch_id";
+const DB_LAST_LOG      = "last_run_log";
+const TAG = "ZipCutBot";
+
+var lastMentionAt = 0;
+
+// =====================================================================
+// 2. 시간(KST) · DB · 유틸
+// =====================================================================
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+function kstParts() {
+  var shifted = new Date(new Date().getTime() + 9 * 3600000);
+  return {
+    y: shifted.getUTCFullYear(),
+    mo: shifted.getUTCMonth() + 1,
+    d: shifted.getUTCDate(),
+    h: shifted.getUTCHours(),
+    mi: shifted.getUTCMinutes()
+  };
+}
+
+function kstDateString() { var p = kstParts(); return p.y + "-" + pad2(p.mo) + "-" + pad2(p.d); }
+function kstTimeString() { var p = kstParts(); return pad2(p.h) + ":" + pad2(p.mi); }
+function kstMinutes()    { var p = kstParts(); return p.h * 60 + p.mi; }
+
+function inWindow(startH, startM, endH, endM) {
+  var cur = kstMinutes();
+  return cur >= (startH * 60 + startM) && cur <= (endH * 60 + endM);
+}
+
+function log(msg) {
+  var line = "[집컷봇 " + kstDateString() + " " + kstTimeString() + "] " + msg;
+  try { android.util.Log.i(TAG, line); } catch (e) {}
+  return line;
+}
+
+function parseJson(text) {
+  if (typeof JSON !== "undefined" && JSON && JSON.parse) return JSON.parse(text);
+  return eval("(" + text + ")");
+}
+
+function dbGet(key) {
+  try {
+    if (typeof DataBase !== "undefined" && DataBase) {
+      if (typeof DataBase.getDataBase === "function") return DataBase.getDataBase(key);
+      if (typeof DataBase.getData === "function") return DataBase.getData(key);
+    }
+  } catch (e) {}
+  try {
+    if (typeof FileStream !== "undefined" && FileStream && typeof FileStream.read === "function") {
+      return FileStream.read("/sdcard/msgbot/Bots/zipcut-daily/" + key + ".txt");
+    }
+  } catch (e2) {}
+  return null;
+}
+
+function dbSet(key, val) {
+  try {
+    if (typeof DataBase !== "undefined" && DataBase) {
+      if (typeof DataBase.setDataBase === "function") { DataBase.setDataBase(key, String(val)); return; }
+      if (typeof DataBase.setData === "function") { DataBase.setData(key, String(val)); return; }
+    }
+  } catch (e) {}
+  try {
+    if (typeof FileStream !== "undefined" && FileStream && typeof FileStream.write === "function") {
+      FileStream.write("/sdcard/msgbot/Bots/zipcut-daily/" + key + ".txt", String(val));
+    }
+  } catch (e2) {}
+}
+
+function fetchJson(baseUrl) {
+  var url = baseUrl + (baseUrl.indexOf("?") >= 0 ? "&" : "?") + "v=" + new Date().getTime();
+  var body = org.jsoup.Jsoup.connect(url)
+    .ignoreContentType(true)
+    .timeout(FETCH_TIMEOUT_MS)
+    .get()
+    .text();
+  if (!body || body.length === 0) throw new Error("빈 응답");
+  var data = parseJson(body);
+  if (!data || !data.date) throw new Error("JSON 형식 오류");
+  return data;
+}
+
+function askLocalAgent(room, sender, query) {
+  var payload = JSON.stringify({ room: String(room), sender: String(sender), query: String(query) });
+  var resp = org.jsoup.Jsoup.connect(AGENT_URL)
+    .ignoreContentType(true)
+    .header("Content-Type", "application/json; charset=utf-8")
+    .requestBody(payload)
+    .method(org.jsoup.Connection.Method.POST)
+    .timeout(AGENT_TIMEOUT_MS)
+    .execute()
+    .body();
+  var data = parseJson(resp);
+  if (data && data.ok && data.reply) return String(data.reply);
+  throw new Error(data && data.error ? data.error : "에이전트 응답 오류");
+}
+
+function sendWithFallback(message, replier) {
+  var text = String(message);
+  var ok = false;
+  try {
+    var res = Api.replyRoom(ROOM_NAME, text);
+    if (res !== false) ok = true;
+  } catch (e) {
+    ok = false;
+  }
+  if (!ok && replier && typeof replier.reply === "function") {
+    replier.reply(text);
+    ok = true;
+  }
+  if (!ok) throw new Error("세션 없음(방 알림 미수신 또는 권한 확인 필요)");
+}
+
+// =====================================================================
+// 3. 자동 발송 본체 (공고 + 데일리 픽 + 계약완료 알림)
+// =====================================================================
+
+function checkAndSend(kind, url, dbKey, startH, startM, replier) {
+  if (!inWindow(startH, startM, WINDOW_END_H, WINDOW_END_M)) return kind + ": skip(시간대 아님)";
+  var today = kstDateString();
+  if (dbGet(dbKey) === today) return kind + ": skip(오늘 이미 발송)";
+  var data;
+  try { data = fetchJson(url); } catch (e) { return kind + ": skip(불러오기 실패 - " + e + ")"; }
+  if (String(data.date) !== today) return kind + ": skip(파일 날짜 " + data.date + ")";
+  if (!data.message) return kind + ": skip(message 비어 있음)";
+  try {
+    sendWithFallback(data.message, replier);
+  } catch (e2) {
+    return kind + ": 실패(" + e2 + ")";
+  }
+  dbSet(dbKey, today);
+  return kind + ": sent(" + today + " " + kstTimeString() + ")";
+}
+
+function checkClosedNotice(replier) {
+  if (!inWindow(CLOSED_START_H, CLOSED_START_M, CLOSED_END_H, CLOSED_END_M)) return "마감: skip(시간대 아님)";
+  var today = kstDateString();
+  var data;
+  try { data = fetchJson(CLOSED_URL); } catch (e) { return "마감: skip(불러오기 실패 - " + e + ")"; }
+  if (String(data.date) !== today) return "마감: skip(파일 날짜 " + data.date + ")";
+  var batchId = String(data.batch_id || "");
+  if (!batchId || !data.message) return "마감: skip(발송할 마감 건 없음)";
+  if (dbGet(DB_CLOSED_BATCH) === batchId) return "마감: skip(배치 이미 발송 " + batchId + ")";
+  try {
+    sendWithFallback(data.message, replier);
+  } catch (e2) {
+    return "마감: 실패(" + e2 + ")";
+  }
+  dbSet(DB_CLOSED_BATCH, batchId);
+  return "마감: sent(" + batchId + ")";
+}
+
+function safeRunAll(replier) {
+  var logs = [];
+  try { logs.push(checkAndSend("공고", NOTICE_URL, DB_NOTICE_SENT, NOTICE_START_H, NOTICE_START_M, replier)); } catch (e1) { logs.push("공고 error: " + e1); }
+  try { logs.push(checkAndSend("픽",   PICK_URL,   DB_PICK_SENT,   PICK_START_H,   PICK_START_M,   replier)); } catch (e2) { logs.push("픽 error: " + e2); }
+  try { logs.push(checkClosedNotice(replier)); } catch (e3) { logs.push("마감 error: " + e3); }
+  var summary = kstTimeString() + " | " + logs.join(" / ");
+  log(summary);
+  dbSet(DB_LAST_LOG, summary);
+  return summary;
+}
+
+// =====================================================================
+// 4. 명령어 & @집컷매니저 멘션 응답
+// =====================================================================
+
+function isAdmin(sender) {
+  if (!ADMIN_NAMES || ADMIN_NAMES.length === 0) return true;
+  var s = String(sender === null || sender === undefined ? "" : sender).replace(/^\s+|\s+$/g, "");
+  for (var i = 0; i < ADMIN_NAMES.length; i++) {
+    if (s === ADMIN_NAMES[i]) return true;
+  }
+  return false;
+}
+
+function statusText() {
+  var today = kstDateString();
+  var noticeDate = "?", pickDate = "?", closedBatch = "?";
+  try { noticeDate = String(fetchJson(NOTICE_URL).date); } catch (e) { noticeDate = "오류"; }
+  try { pickDate   = String(fetchJson(PICK_URL).date); }   catch (e) { pickDate = "오류"; }
+  try { closedBatch = String(fetchJson(CLOSED_URL).batch_id || "없음"); } catch (e) { closedBatch = "오류"; }
+  return "집컷 자동발송 상태 (" + today + " " + kstTimeString() + " KST)\n"
+    + "· 방: " + ROOM_NAME + "\n"
+    + "· 공고(08:35~22:00): 파일 " + noticeDate + " / 발송 " + (dbGet(DB_NOTICE_SENT) || "없음") + "\n"
+    + "· 데일리픽(09:05~22:00): 파일 " + pickDate + " / 발송 " + (dbGet(DB_PICK_SENT) || "없음") + "\n"
+    + "· 마감알림(08:30~22:00): 배치 " + closedBatch + " / 발송 " + (dbGet(DB_CLOSED_BATCH) || "없음") + "\n"
+    + "· 최근 실행: " + (dbGet(DB_LAST_LOG) || "기록 없음");
+}
+
+function stripMention(text) {
+  var out = text;
+  for (var i = 0; i < BOT_MENTIONS.length; i++) {
+    out = out.split(BOT_MENTIONS[i]).join("");
+  }
+  return out.replace(/^\s+|\s+$/g, "");
+}
+
+function hasMention(text) {
+  for (var i = 0; i < BOT_MENTIONS.length; i++) {
+    if (text.indexOf(BOT_MENTIONS[i]) !== -1) return true;
+  }
+  return false;
+}
+
+function response(room, msg, sender, isGroupChat, replier, imageDB, packageName) {
+  var text = String(msg === null || msg === undefined ? "" : msg);
+
+  // 방에서 메시지가 오면 세션이 열린 김에 오늘 미발송분이 있을 경우 보충 발송
+  if (String(room) === ROOM_NAME) {
+    try { safeRunAll(replier); } catch (e0) {}
+  }
+
+  // 1) @집컷매니저 멘션 → Termux 로컬 에이전트 호출
+  if (hasMention(text)) {
+    var now = new Date().getTime();
+    if (now - lastMentionAt < MENTION_COOLDOWN_MS) return;
+    lastMentionAt = now;
+
+    var q = stripMention(text);
+    try {
+      var reply = askLocalAgent(room, sender, q);
+      replier.reply(reply);
+    } catch (e) {
+      replier.reply("잠시 연결이 원활하지 않아요. 집컷 웹앱에서 바로 확인하실 수 있어요 👉 https://zipcut.kr/");
+      log("에이전트 호출 실패: " + e);
+    }
+    return;
+  }
+
+  // 2) 방장 전용 테스트/수동 명령
+  if (text.indexOf("!오늘픽") !== 0 && text.indexOf("!공고테스트") !== 0 && text.indexOf("!마감테스트") !== 0 && text.indexOf("!지금발송") !== 0) return;
+  if (!isAdmin(sender)) return;
+
+  if (text.indexOf("!지금발송") === 0) {
+    replier.reply("수동 점검 결과:\n" + safeRunAll(replier));
+    return;
+  }
+
+  if (text.indexOf("!공고테스트") === 0) {
+    try {
+      var n = fetchJson(NOTICE_URL);
+      replier.reply("[테스트·공고 " + n.date + "]\n" + n.message);
+    } catch (e1) {
+      replier.reply("공고 불러오기 실패: " + e1);
+    }
+    return;
+  }
+
+  if (text.indexOf("!오늘픽테스트") === 0) {
+    try {
+      var p = fetchJson(PICK_URL);
+      replier.reply("[테스트·픽 " + p.date + "]\n" + p.message);
+    } catch (e2) {
+      replier.reply("픽 불러오기 실패: " + e2);
+    }
+    return;
+  }
+
+  if (text.indexOf("!마감테스트") === 0) {
+    try {
+      var c = fetchJson(CLOSED_URL);
+      replier.reply("[테스트·마감 " + (c.batch_id || "없음") + "]\n" + (c.message || "(현재 마감 알림 없음)"));
+    } catch (e3) {
+      replier.reply("마감알림 불러오기 실패: " + e3);
+    }
+    return;
+  }
+
+  if (text.indexOf("!오늘픽상태") === 0) {
+    replier.reply(statusText());
+    return;
+  }
+}
+
+// =====================================================================
+// 5. 단일 타이머 스케줄러 (중복 실행 방지)
+// =====================================================================
+
+function stopScheduler() {
+  try {
+    if (typeof global !== "undefined" && global.__zipcutTimer) {
+      global.__zipcutTimer.cancel();
+      global.__zipcutTimer = null;
+    }
+  } catch (e) {}
+}
+
+function startScheduler() {
+  stopScheduler();
+  var timer = new java.util.Timer(true);
+  var task = new java.util.TimerTask({
+    run: function () { safeRunAll(null); }
+  });
+  timer.schedule(task, 0, CHECK_INTERVAL_MS);
+  try {
+    if (typeof global !== "undefined") global.__zipcutTimer = timer;
+  } catch (e) {}
+}
+
+function onStartCompile() {
+  stopScheduler();
+}
+
+startScheduler();
