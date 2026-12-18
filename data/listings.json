@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.v1",
- "generated_at": "2026-12-17T16:41:59+09:00",
+ "generated_at": "2026-12-18T09:11:58+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
  "read_via": "gog",
@@ -22,8 +22,8 @@
  ],
  "count": 101,
  "stats": {
-  "active": 80,
-  "closed": 18,
+  "active": 78,
+  "closed": 20,
   "inactive": 3
  },
  "listings": [
@@ -229,7 +229,7 @@
    "maint": "8",
    "gongsi": "HUG·HF 보증보험 가능(중개사 표기) · 대출불가 시 계약금 반환 특약 · 공시가 126% 확인 필요",
    "parking": "주차 6대(세대당 0.5대) · 엘리베이터",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.506555,126.902104",
    "article_id": "2661700122",
@@ -389,7 +389,7 @@
    "maint": "0",
    "gongsi": "HUG 버팀목·보증보험 가능(중개사 표기) · 위반건축물 없음 · 공시가 126% 확인 필요 · 관리비 미표시",
    "parking": "주차 가능 · 즉시입주 협의",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.540974,126.954204",
    "article_id": "2661708435",
