@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.v1",
- "generated_at": "2026-12-18T16:45:07+09:00",
+ "generated_at": "2026-12-19T09:04:01+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
  "read_via": "gog",
@@ -22,8 +22,8 @@
  ],
  "count": 104,
  "stats": {
-  "active": 75,
-  "closed": 26,
+  "active": 73,
+  "closed": 28,
   "inactive": 3
  },
  "listings": [
@@ -309,7 +309,7 @@
    "maint": "0",
    "gongsi": "HUG·HF·SGI 보증보험·모든 전세대출 가능(중개사 표기) · 위반건축물 없음 · 전세대출 한도 1억2,800만 · 공시가 126% 확인 필요",
    "parking": "주차 가능 · 첫입주 풀옵션",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.546137,126.937956",
    "article_id": "2662163756",
@@ -501,7 +501,7 @@
    "maint": "",
    "gongsi": "HUG·보증보험 가능(중개사 표기) · 위반건축물 없음 · 공시가 126% 확인 필요 · 자차 약 25분(8.1km)",
    "parking": "주차 가능(3대·5세대=0.6/세대) · 엘리베이터 · 즉시입주 협의 · 관리비 미확인",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.5146168,126.9231147",
    "article_id": "2662056956",
