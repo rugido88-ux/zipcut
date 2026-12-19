@@ -1,12 +1,11 @@
 /**
  * 집컷(ZipCut) 오픈채팅방 통합 봇 (공고/데일리픽/계약완료 자동 발송 + @집컷매니저 에이전트 연동)
  * 대상 앱 : 메신저봇R (갤럭시 S23) · 엔진 Rhino JS
- * 수정일  : 2026-12-19
+ * 수정일  : 2026-12-19 (v2)
  * 개선점  :
- *  - Rhino setInterval 대신 단일 java.util.Timer 관리(중복 실행 방지)
- *  - 발송 가능 시간창 확장(22:00까지) → 비행기/절전 후 복구 시 당일 누락 방지
- *  - Api.replyRoom 세션 부재 시 방 메시지 수신 시점에 미발송 공고/픽 자동 보충 발송
- *  - !오늘픽상태 최근 로그 출력 및 !지금발송 수동 트리거 추가
+ *  - Api.canReply(ROOM_NAME) 체크 추가 → 세션 없을 때 발송 착각(거짓 완료 기록) 원천 차단
+ *  - 단일 java.util.Timer 관리(중복 실행 방지) + 22:00까지 시간창 확장
+ *  - !강제발송 (오늘 발송 기록 무시하고 공고·픽·마감 미발송분/전체 재확인 발송) 추가
  */
 
 // =====================================================================
@@ -136,30 +135,38 @@ function askLocalAgent(room, sender, query) {
   throw new Error(data && data.error ? data.error : "에이전트 응답 오류");
 }
 
+function canReplyTargetRoom() {
+  try {
+    if (typeof Api !== "undefined" && Api && typeof Api.canReply === "function") {
+      return Api.canReply(ROOM_NAME) === true;
+    }
+  } catch (e) {}
+  return false;
+}
+
 function sendWithFallback(message, replier) {
   var text = String(message);
-  var ok = false;
-  try {
-    var res = Api.replyRoom(ROOM_NAME, text);
-    if (res !== false) ok = true;
-  } catch (e) {
-    ok = false;
-  }
-  if (!ok && replier && typeof replier.reply === "function") {
+  // 1) replier가 직접 들어온 경우(명령/메시지 수신 시)는 100% 확실한 replier 우선 사용
+  if (replier && typeof replier.reply === "function") {
     replier.reply(text);
-    ok = true;
+    return;
   }
-  if (!ok) throw new Error("세션 없음(방 알림 미수신 또는 권한 확인 필요)");
+  // 2) 백그라운드 타이머에서는 Api.canReply(ROOM_NAME) === true 일 때만 발송
+  if (canReplyTargetRoom()) {
+    var res = Api.replyRoom(ROOM_NAME, text);
+    if (res === true || res === undefined) return;
+  }
+  throw new Error("세션 없음(방 알림 미수신 또는 방 밖에서 대기 필요)");
 }
 
 // =====================================================================
 // 3. 자동 발송 본체 (공고 + 데일리 픽 + 계약완료 알림)
 // =====================================================================
 
-function checkAndSend(kind, url, dbKey, startH, startM, replier) {
-  if (!inWindow(startH, startM, WINDOW_END_H, WINDOW_END_M)) return kind + ": skip(시간대 아님)";
+function checkAndSend(kind, url, dbKey, startH, startM, replier, force) {
+  if (!force && !inWindow(startH, startM, WINDOW_END_H, WINDOW_END_M)) return kind + ": skip(시간대 아님)";
   var today = kstDateString();
-  if (dbGet(dbKey) === today) return kind + ": skip(오늘 이미 발송)";
+  if (!force && dbGet(dbKey) === today) return kind + ": skip(오늘 이미 발송)";
   var data;
   try { data = fetchJson(url); } catch (e) { return kind + ": skip(불러오기 실패 - " + e + ")"; }
   if (String(data.date) !== today) return kind + ": skip(파일 날짜 " + data.date + ")";
@@ -173,15 +180,15 @@ function checkAndSend(kind, url, dbKey, startH, startM, replier) {
   return kind + ": sent(" + today + " " + kstTimeString() + ")";
 }
 
-function checkClosedNotice(replier) {
-  if (!inWindow(CLOSED_START_H, CLOSED_START_M, CLOSED_END_H, CLOSED_END_M)) return "마감: skip(시간대 아님)";
+function checkClosedNotice(replier, force) {
+  if (!force && !inWindow(CLOSED_START_H, CLOSED_START_M, CLOSED_END_H, CLOSED_END_M)) return "마감: skip(시간대 아님)";
   var today = kstDateString();
   var data;
   try { data = fetchJson(CLOSED_URL); } catch (e) { return "마감: skip(불러오기 실패 - " + e + ")"; }
   if (String(data.date) !== today) return "마감: skip(파일 날짜 " + data.date + ")";
   var batchId = String(data.batch_id || "");
   if (!batchId || !data.message) return "마감: skip(발송할 마감 건 없음)";
-  if (dbGet(DB_CLOSED_BATCH) === batchId) return "마감: skip(배치 이미 발송 " + batchId + ")";
+  if (!force && dbGet(DB_CLOSED_BATCH) === batchId) return "마감: skip(배치 이미 발송 " + batchId + ")";
   try {
     sendWithFallback(data.message, replier);
   } catch (e2) {
@@ -191,11 +198,11 @@ function checkClosedNotice(replier) {
   return "마감: sent(" + batchId + ")";
 }
 
-function safeRunAll(replier) {
+function safeRunAll(replier, force) {
   var logs = [];
-  try { logs.push(checkAndSend("공고", NOTICE_URL, DB_NOTICE_SENT, NOTICE_START_H, NOTICE_START_M, replier)); } catch (e1) { logs.push("공고 error: " + e1); }
-  try { logs.push(checkAndSend("픽",   PICK_URL,   DB_PICK_SENT,   PICK_START_H,   PICK_START_M,   replier)); } catch (e2) { logs.push("픽 error: " + e2); }
-  try { logs.push(checkClosedNotice(replier)); } catch (e3) { logs.push("마감 error: " + e3); }
+  try { logs.push(checkAndSend("공고", NOTICE_URL, DB_NOTICE_SENT, NOTICE_START_H, NOTICE_START_M, replier, force)); } catch (e1) { logs.push("공고 error: " + e1); }
+  try { logs.push(checkAndSend("픽",   PICK_URL,   DB_PICK_SENT,   PICK_START_H,   PICK_START_M,   replier, force)); } catch (e2) { logs.push("픽 error: " + e2); }
+  try { logs.push(checkClosedNotice(replier, force)); } catch (e3) { logs.push("마감 error: " + e3); }
   var summary = kstTimeString() + " | " + logs.join(" / ");
   log(summary);
   dbSet(DB_LAST_LOG, summary);
@@ -222,7 +229,7 @@ function statusText() {
   try { pickDate   = String(fetchJson(PICK_URL).date); }   catch (e) { pickDate = "오류"; }
   try { closedBatch = String(fetchJson(CLOSED_URL).batch_id || "없음"); } catch (e) { closedBatch = "오류"; }
   return "집컷 자동발송 상태 (" + today + " " + kstTimeString() + " KST)\n"
-    + "· 방: " + ROOM_NAME + "\n"
+    + "· 방: " + ROOM_NAME + " (세션 " + (canReplyTargetRoom() ? "활성" : "없음") + ")\n"
     + "· 공고(08:35~22:00): 파일 " + noticeDate + " / 발송 " + (dbGet(DB_NOTICE_SENT) || "없음") + "\n"
     + "· 데일리픽(09:05~22:00): 파일 " + pickDate + " / 발송 " + (dbGet(DB_PICK_SENT) || "없음") + "\n"
     + "· 마감알림(08:30~22:00): 배치 " + closedBatch + " / 발송 " + (dbGet(DB_CLOSED_BATCH) || "없음") + "\n"
@@ -249,7 +256,7 @@ function response(room, msg, sender, isGroupChat, replier, imageDB, packageName)
 
   // 방에서 메시지가 오면 세션이 열린 김에 오늘 미발송분이 있을 경우 보충 발송
   if (String(room) === ROOM_NAME) {
-    try { safeRunAll(replier); } catch (e0) {}
+    try { safeRunAll(replier, false); } catch (e0) {}
   }
 
   // 1) @집컷매니저 멘션 → Termux 로컬 에이전트 호출
@@ -270,11 +277,22 @@ function response(room, msg, sender, isGroupChat, replier, imageDB, packageName)
   }
 
   // 2) 방장 전용 테스트/수동 명령
-  if (text.indexOf("!오늘픽") !== 0 && text.indexOf("!공고테스트") !== 0 && text.indexOf("!마감테스트") !== 0 && text.indexOf("!지금발송") !== 0) return;
+  if (
+    text.indexOf("!오늘픽") !== 0 &&
+    text.indexOf("!공고테스트") !== 0 &&
+    text.indexOf("!마감테스트") !== 0 &&
+    text.indexOf("!지금발송") !== 0 &&
+    text.indexOf("!강제발송") !== 0
+  ) return;
   if (!isAdmin(sender)) return;
 
   if (text.indexOf("!지금발송") === 0) {
-    replier.reply("수동 점검 결과:\n" + safeRunAll(replier));
+    replier.reply("수동 점검 결과:\n" + safeRunAll(replier, false));
+    return;
+  }
+
+  if (text.indexOf("!강제발송") === 0) {
+    replier.reply("강제 발송 결과:\n" + safeRunAll(replier, true));
     return;
   }
 
@@ -331,7 +349,7 @@ function startScheduler() {
   stopScheduler();
   var timer = new java.util.Timer(true);
   var task = new java.util.TimerTask({
-    run: function () { safeRunAll(null); }
+    run: function () { safeRunAll(null, false); }
   });
   timer.schedule(task, 0, CHECK_INTERVAL_MS);
   try {
