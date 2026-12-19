@@ -1,5 +1,14 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 User-agent: GPTBot
 Disallow: /
@@ -7,8 +16,16 @@ Disallow: /
 User-agent: ClaudeBot
 Disallow: /
 
+User-agent: CCBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
 User-agent: Google-Extended
 Disallow: /
 
-User-agent: CCBot
-Disallow: /
+Sitemap: https://zipcut.kr/sitemap.xml
