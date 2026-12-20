@@ -2527,12 +2527,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 3174,
+      "transactions": 3179,
       "cohorts": 144,
-      "listingsChecked": 28,
+      "listingsChecked": 27,
       "badged": 4,
       "suspects": 1,
-      "skipped": 74
+      "skipped": 73
     },
     "entries": {
       "2664977618": {
@@ -2830,13 +2830,6 @@
         "sampleCount": 25,
         "buildingCount": 17,
         "reason": "할인 폭 미달(+0만 · +0.0%)"
-      },
-      {
-        "rank": "17",
-        "title": "신공덕동 · 공덕역 초역세권 신축 1.5룸 전세",
-        "sampleCount": 1,
-        "buildingCount": 1,
-        "reason": "표본 부족"
       },
       {
         "rank": "25",
@@ -3156,11 +3149,6 @@
         "reason": "준공연도 없음"
       },
       {
-        "rank": "106",
-        "title": "봉천동 919-38 서래마을 1동 · 2017년 다세대 반전세(보증금 1억9,900/월 16·전용 23.23㎡)",
-        "reason": "전세가 아님(월세)"
-      },
-      {
         "rank": "107",
         "title": "봉천동 893-27 센트럴포인트 · 2019년 오피스텔 반전세(보증금 5,000/월 56·전용 16.96㎡)",
         "reason": "전세가 아님(월세)"
@@ -3194,6 +3182,11 @@
         "rank": "113",
         "title": "마포구 대흥동 368-1 · 2017년 다세대 2룸 전세(2억8,000·전용 29.26㎡)",
         "reason": "준공연도 없음"
+      },
+      {
+        "rank": "114",
+        "title": "영등포동2가 256 라센트라 1동 · 2021년 오피스텔 전세(보증금 2억3,000·전용 20.11㎡)",
+        "reason": "준공연도 없음"
       }
     ],
     "sources": {
@@ -3203,9 +3196,9 @@
         "pure_jeonse": 120
       },
       "관악구 202608 연립다세대": {
-        "reported": 460,
-        "received": 460,
-        "pure_jeonse": 100
+        "reported": 463,
+        "received": 463,
+        "pure_jeonse": 101
       },
       "관악구 202609 연립다세대": {
         "reported": 366,
@@ -3233,9 +3226,9 @@
         "pure_jeonse": 177
       },
       "동작구 202608 연립다세대": {
-        "reported": 434,
-        "received": 434,
-        "pure_jeonse": 158
+        "reported": 436,
+        "received": 436,
+        "pure_jeonse": 159
       },
       "동작구 202609 연립다세대": {
         "reported": 417,
@@ -3258,14 +3251,14 @@
         "pure_jeonse": 57
       },
       "마포구 202607 연립다세대": {
-        "reported": 646,
-        "received": 646,
+        "reported": 647,
+        "received": 647,
         "pure_jeonse": 243
       },
       "마포구 202608 연립다세대": {
-        "reported": 630,
-        "received": 630,
-        "pure_jeonse": 242
+        "reported": 633,
+        "received": 633,
+        "pure_jeonse": 244
       },
       "마포구 202609 연립다세대": {
         "reported": 570,
@@ -3278,9 +3271,9 @@
         "pure_jeonse": 266
       },
       "마포구 202611 연립다세대": {
-        "reported": 517,
-        "received": 517,
-        "pure_jeonse": 210
+        "reported": 518,
+        "received": 518,
+        "pure_jeonse": 211
       },
       "마포구 202612 연립다세대": {
         "reported": 266,
@@ -3288,13 +3281,13 @@
         "pure_jeonse": 108
       },
       "영등포구 202607 연립다세대": {
-        "reported": 344,
-        "received": 344,
+        "reported": 346,
+        "received": 346,
         "pure_jeonse": 94
       },
       "영등포구 202608 연립다세대": {
-        "reported": 370,
-        "received": 370,
+        "reported": 371,
+        "received": 371,
         "pure_jeonse": 123
       },
       "영등포구 202609 연립다세대": {
@@ -3356,6 +3349,6 @@
     ],
     "generated_at": "2026-12-19T10:53:05+09:00"
   },
-  "updated_at": "2026-12-20T00:22:40+09:00",
-  "last_success_at": "2026-12-20T00:22:40+09:00"
+  "updated_at": "2026-12-20T10:40:30+09:00",
+  "last_success_at": "2026-12-20T10:40:30+09:00"
 }
