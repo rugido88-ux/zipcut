@@ -1,11 +1,15 @@
 /**
  * 집컷(ZipCut) 오픈채팅방 통합 봇 (공고/데일리픽/계약완료 자동 발송 + @집컷매니저 에이전트 연동)
  * 대상 앱 : 메신저봇R (갤럭시 S23) · 엔진 Rhino JS
- * 수정일  : 2026-12-19 (v2)
+ * 수정일  : 2026-12-20 (v3)
  * 개선점  :
- *  - Api.canReply(ROOM_NAME) 체크 추가 → 세션 없을 때 발송 착각(거짓 완료 기록) 원천 차단
- *  - 단일 java.util.Timer 관리(중복 실행 방지) + 22:00까지 시간창 확장
- *  - !강제발송 (오늘 발송 기록 무시하고 공고·픽·마감 미발송분/전체 재확인 발송) 추가
+ *  - v2: Api.canReply(ROOM_NAME) 체크 추가 → 세션 없을 때 발송 착각(거짓 완료 기록) 원천 차단
+ *        단일 java.util.Timer 관리(중복 실행 방지) + 22:00까지 시간창 확장
+ *        !강제발송 (오늘 발송 기록 무시하고 공고·픽·마감 미발송분/전체 재확인 발송) 추가
+ *  - v3: 공고·픽·마감 JSON을 GitHub Pages(zipcut.kr) 대신 raw.githubusercontent.com 직통 URL로 읽음
+ *        → 커밋 직후 CDN 캐시 지연 없이 즉시 반영
+ *  - v3: safeRunAll에서 발송(sent)된 건 다음 건 전에 400ms 간격 → 메신저봇R 연속 발송 충돌 방지
+ *  - v3: response() 명령 허용 목록에 !오늘픽상태·!오늘픽테스트를 !오늘픽 prefix와 별개로 명시
  */
 
 // =====================================================================
@@ -14,9 +18,10 @@
 
 const ROOM_NAME = "집컷 | 서울 보증보험 안전 전월세 찾기";
 
-const NOTICE_URL = "https://zipcut.kr/data/public-notice.json";
-const PICK_URL   = "https://zipcut.kr/data/daily-pick.json";
-const CLOSED_URL = "https://zipcut.kr/data/closed-notice.json";
+// 데이터 URL은 GitHub Pages(zipcut.kr) CDN 캐시를 거치지 않는 raw.githubusercontent.com 직통 주소 (커밋 직후 즉시 반영)
+const NOTICE_URL = "https://raw.githubusercontent.com/rugido88-ux/zipcut/main/data/public-notice.json";
+const PICK_URL   = "https://raw.githubusercontent.com/rugido88-ux/zipcut/main/data/daily-pick.json";
+const CLOSED_URL = "https://raw.githubusercontent.com/rugido88-ux/zipcut/main/data/closed-notice.json";
 const AGENT_URL  = "http://127.0.0.1:8787/ask";
 
 const ADMIN_NAMES = ["방장", "집컷 에디터"];
@@ -32,6 +37,8 @@ const CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const FETCH_TIMEOUT_MS  = 8000;
 const AGENT_TIMEOUT_MS  = 12000;
 const MENTION_COOLDOWN_MS = 5000;
+const SEND_GAP_MS         = 400; // 연속 발송(공고→픽→마감) 사이 간격
+const BOT_VERSION         = "v3";
 
 const DB_PICK_SENT     = "last_sent_date";
 const DB_NOTICE_SENT   = "notice_last_sent_date";
@@ -198,11 +205,30 @@ function checkClosedNotice(replier, force) {
   return "마감: sent(" + batchId + ")";
 }
 
+function isSentResult(result) {
+  return String(result).indexOf(": sent(") !== -1;
+}
+
+function pauseBetweenSends() {
+  // 안드로이드 메신저봇R에서 연속 발송이 겹치지 않도록 다음 건 전에 짧은 간격을 둔다
+  try { java.lang.Thread.sleep(SEND_GAP_MS); } catch (e) {}
+}
+
 function safeRunAll(replier, force) {
   var logs = [];
-  try { logs.push(checkAndSend("공고", NOTICE_URL, DB_NOTICE_SENT, NOTICE_START_H, NOTICE_START_M, replier, force)); } catch (e1) { logs.push("공고 error: " + e1); }
-  try { logs.push(checkAndSend("픽",   PICK_URL,   DB_PICK_SENT,   PICK_START_H,   PICK_START_M,   replier, force)); } catch (e2) { logs.push("픽 error: " + e2); }
-  try { logs.push(checkClosedNotice(replier, force)); } catch (e3) { logs.push("마감 error: " + e3); }
+  var r;
+
+  try { r = checkAndSend("공고", NOTICE_URL, DB_NOTICE_SENT, NOTICE_START_H, NOTICE_START_M, replier, force); } catch (e1) { r = "공고 error: " + e1; }
+  logs.push(r);
+  if (isSentResult(r)) pauseBetweenSends();
+
+  try { r = checkAndSend("픽",   PICK_URL,   DB_PICK_SENT,   PICK_START_H,   PICK_START_M,   replier, force); } catch (e2) { r = "픽 error: " + e2; }
+  logs.push(r);
+  if (isSentResult(r)) pauseBetweenSends();
+
+  try { r = checkClosedNotice(replier, force); } catch (e3) { r = "마감 error: " + e3; }
+  logs.push(r);
+
   var summary = kstTimeString() + " | " + logs.join(" / ");
   log(summary);
   dbSet(DB_LAST_LOG, summary);
@@ -228,7 +254,7 @@ function statusText() {
   try { noticeDate = String(fetchJson(NOTICE_URL).date); } catch (e) { noticeDate = "오류"; }
   try { pickDate   = String(fetchJson(PICK_URL).date); }   catch (e) { pickDate = "오류"; }
   try { closedBatch = String(fetchJson(CLOSED_URL).batch_id || "없음"); } catch (e) { closedBatch = "오류"; }
-  return "집컷 자동발송 상태 (" + today + " " + kstTimeString() + " KST)\n"
+  return "집컷 자동발송 상태 " + BOT_VERSION + " (" + today + " " + kstTimeString() + " KST)\n"
     + "· 방: " + ROOM_NAME + " (세션 " + (canReplyTargetRoom() ? "활성" : "없음") + ")\n"
     + "· 공고(08:35~22:00): 파일 " + noticeDate + " / 발송 " + (dbGet(DB_NOTICE_SENT) || "없음") + "\n"
     + "· 데일리픽(09:05~22:00): 파일 " + pickDate + " / 발송 " + (dbGet(DB_PICK_SENT) || "없음") + "\n"
@@ -279,6 +305,8 @@ function response(room, msg, sender, isGroupChat, replier, imageDB, packageName)
   // 2) 방장 전용 테스트/수동 명령
   if (
     text.indexOf("!오늘픽") !== 0 &&
+    text.indexOf("!오늘픽상태") !== 0 &&
+    text.indexOf("!오늘픽테스트") !== 0 &&
     text.indexOf("!공고테스트") !== 0 &&
     text.indexOf("!마감테스트") !== 0 &&
     text.indexOf("!지금발송") !== 0 &&
