@@ -47,10 +47,37 @@ node zipcut-src/build.mjs --no-obfuscate   # 압축만 (디버깅용 비교)
 
 | 파일 | 역할 |
 | --- | --- |
-| `scripts/export_listings.py` | 시트 `1YZIcn…XyjRM` `'시트1'`을 읽어 아래 두 파일을 다시 씁니다. |
+| `scripts/export_listings.py` | 시트 `1YZIcn…XyjRM` `'시트1'`을 읽어 아래 파일들을 다시 씁니다. |
+| `scripts/sheet_adapters.py` | **시트 읽기 어댑터 경계**(플랫폼 의존 코드는 여기만): 피클 `gog` · 맥북 `google` Sheets API · 수동 `csv` · 비상용 `gviz`. |
 | `data/listings.json` | 앱이 `fetch`하는 데이터. `agent_phone` 등 연락처·내부 컬럼은 **허용 목록(SAFE_COLUMNS) 밖이라 포함되지 않습니다**. |
 | `data/listings.js` | 같은 내용의 `window.ZC_LISTINGS_BOOT` 스냅샷. 네트워크가 막힌 피클 미니앱·오프라인 폴백용. |
+| `data/listings/index.json` | (분리 구조) 목록 렌더링용 경량 인덱스 — 긴 설명(gongsi·parking) 제외, 구별 청크 파일 목록·요약 포함. |
+| `data/regions/{lawd_cd}.json` | (분리 구조) 구별 상세 청크(전체 필드). 파일명은 `config/regions.json` 의 `lawd_cd`(관악 11620·동작 11590·마포 11440·영등포 11560·용산 11170 …), 미분류는 `_unclassified.json`. |
+| `config/regions.json` | 지역·권역 단일 설정 사본. 편집 원본은 `zipcut-src/config/regions.json` 이고 빌드가 이 경로로 복사합니다. |
 | `data/gwanak-sample.json` | 관악구 공공 실거래 스냅샷(`.github/workflows/sync-public-data.yml`이 갱신). |
+
+### 내보내기 옵션
+
+```bash
+python3 scripts/export_listings.py                        # 기본 --layout legacy (기존과 100% 같은 구조 — 정기 브리핑과 호환)
+python3 scripts/export_listings.py --layout both          # legacy + 분리 구조(index.json·regions/*.json) 함께 생성
+python3 scripts/export_listings.py --layout split         # 분리 구조 + listings.js(오프라인 폴백)만
+python3 scripts/export_listings.py --dry-run --layout both   # 파일 안 쓰고 지역별 통계·중복 점검만
+python3 scripts/export_listings.py --strict-dedup         # dedup_key 중복 의심이 있으면 실패(exit 1)
+```
+
+- 기본이 `legacy` 인 이유: 매일 도는 아침 브리핑이 `git add data/listings.json data/listings.js index.html` 로만 커밋하기 때문입니다. `both` 를 기본으로 바꾸려면 그 작업의 `git add` 에 `data/listings/index.json data/regions` 를 함께 넣으세요.
+- 각 listing 에 표준 파생 필드 `gu`(구) · `dong`(법정동) · `source`(`sheet:시트1`) · `dedup_key`(`aid:<article_id>` 또는 `sig:<해시>`) · `region_chips`(권역 칩 키)가 추가됩니다. 기존 컬럼·순서·개수는 그대로라 현재 앱과 100% 호환됩니다.
+- `--dry-run` 은 지역별 건수(활성·계약완료·비활성·동별)와 중복 의심(`dedup_key` 겹침)을 출력합니다.
+- 프론트엔드 로더는 `data/listings/index.json`(schema `zipcut.listings.index.v1`) → 구별 청크 → 없으면 기존 `data/listings.json` → 오프라인 `data/listings.js` 순으로 읽습니다.
+
+### 개인 맥북 이식
+
+- 모든 경로는 이 스크립트 위치 기준 상대경로(또는 `ZIPCUT_REPO_DIR`·`ZIPCUT_SRC_DIR`·`ZIPCUT_REGIONS_CONFIG`·`ZIPCUT_QA_PATH` 환경변수)로 풀립니다. 피클 전용 절대경로는 없습니다.
+- 시트 읽기는 `--source auto|gog|google|csv|gviz`. 피클에서는 지금처럼 `gog`(연결 계정) → `gviz` 순으로 시도합니다. 맥북에서는
+  1. `pip install google-auth google-api-python-client` 후 `GOOGLE_APPLICATION_CREDENTIALS` 를 서비스 계정 JSON 으로 지정하고 시트를 그 계정에 편집자로 공유 → `--source google`, 또는
+  2. 시트를 CSV 로 내려받아 `--source csv --csv-path ~/Downloads/시트1.csv` (표준 라이브러리만, 가장 빠른 길)
+  자세한 절차는 `scripts/sheet_adapters.py` 머리 주석에 있습니다.
 
 시트를 고친 뒤:
 

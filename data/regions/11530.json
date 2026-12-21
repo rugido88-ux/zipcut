@@ -1,0 +1,35 @@
+{
+ "schema": "zipcut.listings.region.v1",
+ "gu": "구로구",
+ "lawd_cd": "11530",
+ "generated_at": "2026-12-22T01:12:15+09:00",
+ "count": 1,
+ "stats": {
+  "active": 1,
+  "closed": 0,
+  "inactive": 0
+ },
+ "listings": [
+  {
+   "rank": "11",
+   "badge": "1억 미만",
+   "title": "구로동 · 1억 이하 HF버팀목 원룸오피스텔",
+   "spec": "오피스텔 · 3층 · 원룸오피스텔",
+   "deposit": "9800",
+   "rent": "15",
+   "maint": "8",
+   "gongsi": "보증보험 확실 · HF 버팀목 · 일반전세대출 가능",
+   "parking": "주차 확인 필요",
+   "active": "TRUE",
+   "photo_url": "",
+   "coords": "37.498007,126.891646",
+   "article_id": "",
+   "terrain": "완전 평지",
+   "gu": "구로구",
+   "dong": "구로동",
+   "source": "sheet:시트1",
+   "dedup_key": "sig:0f1bb60fff5f",
+   "region_chips": []
+  }
+ ]
+}

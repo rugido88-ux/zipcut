@@ -6,9 +6,25 @@
 들어 있습니다. 이 스크립트는 시트를 읽어 **허용 목록(SAFE_COLUMNS)에 있는 컬럼만**
 골라 정적 JSON으로 떨어뜨립니다.
 
-    zipcut/data/listings.json   웹앱이 fetch하는 데이터 (GitHub Pages가 서빙)
-    zipcut/data/listings.js     같은 내용을 window.ZC_LISTINGS_BOOT로 넣은 사본
-                                (네트워크가 막힌 피클 미니앱·오프라인 폴백용)
+출력 (기본 --layout legacy — 지금 라이브·정기 브리핑과 100% 같은 구조)
+
+    zipcut/data/listings.json            웹앱이 fetch하는 데이터 (GitHub Pages가 서빙)
+    zipcut/data/listings.js              같은 내용을 window.ZC_LISTINGS_BOOT로 넣은 사본
+                                         (네트워크가 막힌 피클 미니앱·오프라인 폴백용)
+
+분리 구조 (--layout both | split — 지역 확장 대비, 2026-12-22 추가)
+
+    zipcut/data/listings/index.json      목록 렌더링용 경량 인덱스(긴 설명 gongsi·parking 제외)
+    zipcut/data/regions/{lawd_cd}.json   구별 상세 청크(전체 필드 + 구·동·source·dedup_key)
+    (구 코드는 config/regions.json 의 lawd_cd. 미분류는 data/regions/_unclassified.json)
+
+표준 파생 필드 (모든 listing 객체에 추가 — 기존 컬럼·순서는 그대로)
+
+    gu, dong, source, dedup_key, region_chips
+    · gu·dong: config/regions.json 의 법정동 코드표에서 제목·스펙으로 판별
+    · source: "sheet:시트1" (원본 데이터셋 식별자)
+    · dedup_key: article_id 가 있으면 "aid:<id>", 없으면 "sig:<제목|스펙|보증금|월세 해시>"
+    · region_chips: 권역 칩(data-tag r:<키>) 중 이 매물이 걸리는 키 목록
 
 운영자 QA 모드용 rank→중개사 번호는 **공개 저장소 밖**에만 씁니다(2단계 보안 분리):
 
@@ -19,35 +35,56 @@
 
 실행:
 
-    python3 zipcut/scripts/export_listings.py            # 시트 읽어서 갱신
-    python3 zipcut/scripts/export_listings.py --dry-run  # 파일 안 쓰고 요약만
+    python3 zipcut/scripts/export_listings.py            # 시트 읽어서 갱신(기본 legacy)
+    python3 zipcut/scripts/export_listings.py --dry-run  # 파일 안 쓰고 요약·지역통계·중복점검만
+    python3 zipcut/scripts/export_listings.py --layout both   # 기존 + 분리 구조 함께 생성
     ZIPCUT_QA_PIN=**** python3 zipcut/scripts/export_listings.py   # QA 연락처까지 갱신
 
-시트를 읽는 두 가지 경로:
-  gog   터미널의 Google 연결 계정(`--account`)으로 Sheets values API를 읽습니다(기본).
-  gviz  익명 gviz 엔드포인트 — 시트가 '제한됨'이면 302로 막힙니다(비상용, 보통 쓰지 않음).
+시트를 읽는 경로(어댑터)는 scripts/sheet_adapters.py 에만 있습니다.
+  gog(피클 기본) · google(표준 Google API — 맥북 이전 권장) · csv(내려받은 CSV) · gviz(비상용)
+  --source auto 는 피클에서 지금과 똑같이 gog → gviz 순으로 시도합니다.
 
-시트 '시트1'을 고친 뒤 이 스크립트를 실행하고 `data/listings.json`·`data/listings.js`·
-`index.html`의 LISTINGS_DATA_V 를 커밋·푸시하면 웹앱과 미니앱이 같은 데이터를 봅니다.
+이식성(개인 맥북 이전)
+  · 모든 경로는 이 파일 위치 기준 상대경로로 풀립니다(Path(__file__).resolve().parents[1]).
+    다른 위치를 쓰려면 환경변수로 덮어쓰세요:
+      ZIPCUT_REPO_DIR   배포 저장소(zipcut) 루트
+      ZIPCUT_SRC_DIR    편집용 원본(zipcut-src) 루트
+      ZIPCUT_SRC_HTML   zipcut-src/index.html 경로
+      ZIPCUT_REGIONS_CONFIG  config/regions.json 경로
+      ZIPCUT_QA_PATH    QA 연락처(저장소 밖) 경로
+      ZIPCUT_GOG_ACCOUNT / ZIPCUT_SHEET_CSV / GOOGLE_APPLICATION_CREDENTIALS
+  · 피클 전용 절대경로(/workspace 등)는 쓰지 않습니다.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
-import urllib.parse
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-SPREADSHEET_ID = "1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM"
-SHEET_TAB = "시트1"
-GOG_ACCOUNT = "rugido88@gmail.com"
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = Path(os.environ.get("ZIPCUT_REPO_DIR", DEFAULT_REPO_ROOT)).expanduser().resolve()
+SRC_ROOT = Path(os.environ.get("ZIPCUT_SRC_DIR", REPO_ROOT.parent / "zipcut-src")).expanduser().resolve()
+
+from sheet_adapters import (  # noqa: E402  (같은 폴더 모듈 — 어댑터 경계)
+    DEFAULT_GOG_ACCOUNT,
+    DEFAULT_SHEET_TAB,
+    DEFAULT_SPREADSHEET_ID,
+    clean_cell,
+    norm_header,
+    read_rows as read_sheet_rows,
+)
+
+SPREADSHEET_ID = DEFAULT_SPREADSHEET_ID
+SHEET_TAB = DEFAULT_SHEET_TAB
+GOG_ACCOUNT = os.environ.get("ZIPCUT_GOG_ACCOUNT", DEFAULT_GOG_ACCOUNT)
 
 # 여기 없는 컬럼은 절대 내보내지 않습니다(새 컬럼이 생기면 조용히 빠지고 경고만 남습니다).
 # agent_phone·연락처·동호수 같은 개인정보성 컬럼은 의도적으로 제외 목록이 아니라
@@ -69,23 +106,155 @@ SAFE_COLUMNS = [
     "terrain",
 ]
 
+# 표준 파생 필드(시트 컬럼이 아니라 이 스크립트가 계산). legacy JSON 에도 각 listing 안에 추가된다.
+DERIVED_FIELDS = ["gu", "dong", "source", "dedup_key", "region_chips"]
+DEFAULT_SOURCE_LABEL = f"sheet:{SHEET_TAB}"
+
 KST = timezone(timedelta(hours=9))
-REPO_ROOT = Path(__file__).resolve().parents[1]
-JSON_PATH = REPO_ROOT / "data" / "listings.json"
-JS_PATH = REPO_ROOT / "data" / "listings.js"
-QA_PATH = Path(os.environ.get("ZIPCUT_QA_PATH", REPO_ROOT.parent / "zipcut-src" / "private" / "qa-contacts.json"))
+DATA_DIR = REPO_ROOT / "data"
+JSON_PATH = DATA_DIR / "listings.json"
+JS_PATH = DATA_DIR / "listings.js"
+INDEX_PATH = DATA_DIR / "listings" / "index.json"
+REGIONS_DIR = DATA_DIR / "regions"
+QA_PATH = Path(os.environ.get("ZIPCUT_QA_PATH", SRC_ROOT / "private" / "qa-contacts.json"))
 HTML_PATH = REPO_ROOT / "index.html"
 # 편집용 원본 — 저장소 밖(워크스페이스)에 있는 빌드 소스. 있으면 여기도 같이 스탬프를 맞춥니다.
 #   node zipcut-src/build.mjs 로 원본 → index.html(난독화·압축)을 다시 만듭니다.
-SRC_HTML_PATH = Path(os.environ.get("ZIPCUT_SRC_HTML", REPO_ROOT.parent / "zipcut-src" / "index.html"))
+SRC_HTML_PATH = Path(os.environ.get("ZIPCUT_SRC_HTML", SRC_ROOT / "index.html"))
+SRC_JS_DATA_PATH = SRC_ROOT / "src" / "js" / "01-icons-data-loading.js"
+BENCH_PATH = DATA_DIR / "market-benchmarks.json"
+SAMPLE_PATH = DATA_DIR / "gwanak-sample.json"
 
 # QA용 중개사 번호 파일을 푸는 운영자 PIN — 환경변수로만 받습니다(기본값 없음).
 # 공개 저장소·배포본에 PIN이 들어가지 않도록 코드에 값을 적지 않습니다.
 # 값이 없으면 QA 연락처 파일을 아예 만들지 않습니다(공개 JSON은 정상 갱신).
 QA_PIN = os.environ.get("ZIPCUT_QA_PIN", "").strip()
 QA_OBF_SALT = b"zipcut::qa-contacts::v1::"
-BENCH_PATH = REPO_ROOT / "data" / "market-benchmarks.json"
-SAMPLE_PATH = REPO_ROOT / "data" / "gwanak-sample.json"
+
+
+# ── 지역 설정(config/regions.json) ───────────────────────────────────
+
+
+def resolve_regions_path(explicit: str | None = None) -> Path | None:
+    """config/regions.json 위치 — 명시 인자 → 환경변수 → zipcut/config → zipcut-src/config."""
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    if os.environ.get("ZIPCUT_REGIONS_CONFIG"):
+        candidates.append(Path(os.environ["ZIPCUT_REGIONS_CONFIG"]).expanduser())
+    candidates += [REPO_ROOT / "config" / "regions.json", SRC_ROOT / "config" / "regions.json"]
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    return None
+
+
+def load_regions_config(explicit: str | None = None) -> dict:
+    path = resolve_regions_path(explicit)
+    if not path:
+        raise RuntimeError(
+            "config/regions.json 을 찾지 못했습니다. zipcut/ 또는 zipcut-src/ 아래에 두거나 "
+            "ZIPCUT_REGIONS_CONFIG 로 경로를 지정하세요."
+        )
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    if cfg.get("schema") != "zipcut.regions.v1":
+        raise RuntimeError(f"regions.json schema가 zipcut.regions.v1 이 아닙니다: {cfg.get('schema')}")
+    return cfg
+
+
+class RegionIndex:
+    """법정동 코드표·권역 키워드로 매물의 gu·dong·region_chips 를 판별한다."""
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.gus = cfg.get("gus") or []
+        self.gu_by_name = {g["name"]: g for g in self.gus}
+        self.scope_rank = {"core": 0, "secondary": 1, "adjacent": 2}
+        self.dongs = []  # (name, gu, code, rank)
+        for g in self.gus:
+            rank = self.scope_rank.get(g.get("scope"), 2)
+            for d in g.get("dongs") or []:
+                self.dongs.append((d["name"], g["name"], d.get("code", ""), rank))
+        self.dong_aliases = cfg.get("dong_aliases") or {}
+        self.chips = cfg.get("chips") or []
+
+    def _find_dong(self, text: str) -> tuple[str, str, str]:
+        explicit_gu = None
+        for g in self.gus:
+            if g["name"] in text:
+                explicit_gu = g["name"]
+                break
+        cands = []
+        for name, gu, code, rank in self.dongs:
+            pos = text.find(name)
+            if pos < 0:
+                continue
+            if explicit_gu and gu != explicit_gu:
+                continue
+            cands.append((rank, pos, name, gu, code))
+        if not cands:
+            # 법정동 전체 이름이 없으면 어간(‘신림역’·‘유송신림’ → 신림동)으로 한 번 더 찾는다.
+            # 어간은 구를 넘어 겹칠 수 있어(신원동: 관악 행정동 vs 서초 법정동) 고유한 것만 쓴다.
+            stem_count: dict[str, int] = {}
+            for name, _gu, _code, _rank in self.dongs:
+                stem = re.sub(r"(동|가)$", "", name)
+                if len(stem) >= 2:
+                    stem_count[stem] = stem_count.get(stem, 0) + 1
+            for name, gu, code, rank in self.dongs:
+                stem = re.sub(r"(동|가)$", "", name)
+                if len(stem) < 2 or stem_count.get(stem, 0) != 1:
+                    continue
+                pos = text.find(stem)
+                if pos < 0:
+                    continue
+                if explicit_gu and gu != explicit_gu:
+                    continue
+                cands.append((rank + 1, pos, name, gu, code))
+        if not cands:
+            for alias, target in self.dong_aliases.items():
+                pos = text.find(alias)
+                if pos < 0:
+                    continue
+                for name, gu, code, rank in self.dongs:
+                    if name == target and (not explicit_gu or gu == explicit_gu):
+                        cands.append((rank, pos, name, gu, code))
+        if not cands:
+            return ("미분류", "", "")
+        cands.sort(key=lambda c: (c[0], c[1], -len(c[2])))
+        _, _, name, gu, code = cands[0]
+        return (gu, name, code)
+
+    def classify(self, item: dict) -> tuple[str, str, str]:
+        text = f"{item.get('title', '')} {item.get('spec', '')}"
+        return self._find_dong(text)
+
+    def chips_for(self, item: dict) -> list[str]:
+        text = f"{item.get('title', '')} {item.get('spec', '')}"
+        out = []
+        for chip in self.chips:
+            keys = chip.get("keywords") or [chip["key"]]
+            if any(k and k in text for k in keys):
+                out.append(chip["key"])
+        return out
+
+    def lawd_of(self, gu: str) -> str:
+        g = self.gu_by_name.get(gu)
+        return g["lawd_cd"] if g and g.get("lawd_cd") else "_unclassified"
+
+
+# ── 경로 도우미 ──────────────────────────────────────────────────────
+
+
+def display_path(path: Path) -> str:
+    """저장소 안이면 상대 경로, 밖이면 절대 경로로 출력합니다."""
+    try:
+        return str(path.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def rel(path: Path) -> Path:
+    return path if path.is_absolute() else REPO_ROOT / path
 
 
 def load_market_benchmarks() -> dict | None:
@@ -125,128 +294,36 @@ def benchmark_script_block(bench: dict | None) -> str:
         + ";\n"
     )
 
+
 PHONE_RE = re.compile(r"(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4})")
 
 
-def norm_header(name: str) -> str:
-    return re.sub(r"\s+", "", str(name or "")).strip().lower()
+# ── 페이로드 가공 ────────────────────────────────────────────────────
 
 
-def clean_cell(value) -> str:
-    """셀 값을 앱이 기대하는 문자열 형태로 다듬습니다(줄바꿈은 공백으로)."""
-    if value is None:
-        return ""
-    text = str(value).replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
-    return re.sub(r"[ \t\u00a0]+", " ", text).strip()
+def is_closed(item: dict) -> bool:
+    return str(item.get("active", "")).strip() == "계약완료"
 
 
-def read_rows_gog() -> list[list[str]]:
-    cmd = [
-        "gog",
-        "--readonly",
-        "--account",
-        GOG_ACCOUNT,
-        "sheets",
-        "get",
-        SPREADSHEET_ID,
-        f"{SHEET_TAB}!A1:Z2000",
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    if proc.returncode != 0:
-        raise RuntimeError(f"gog 실패(exit {proc.returncode}): {(proc.stderr or proc.stdout)[:300]}")
-    try:
-        payload = json.loads(proc.stdout)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"gog 응답을 JSON으로 읽지 못했습니다: {exc}") from exc
-    if not payload.get("ok"):
-        raise RuntimeError(f"gog 오류: {payload.get('code')} {payload.get('message')}")
-    values = (payload.get("data") or {}).get("values") or []
-    # gog는 결과가 크면 values를 {omitted: list}로 줄이고 전체를 파일로 저장한다.
-    # 그대로 순회하면 dict 키("omitted")가 글자 단위로 행이 되어 쓰레기 데이터가 된다.
-    if isinstance(values, dict):
-        omitted = values.get("omitted")
-        saved = (payload.get("data") or {}).get("saved_to")
-        if not omitted or not saved:
-            raise RuntimeError(f"gog 응답을 읽지 못했습니다(values={str(values)[:150]})")
-        full_path = None
-        for cand in (Path(saved), REPO_ROOT.parent / saved, Path.cwd() / saved):
-            if cand.exists():
-                full_path = cand
-                break
-        if not full_path:
-            raise RuntimeError(f"gog 대용량 응답 파일을 찾지 못했습니다: {saved}")
-        full = json.loads(full_path.read_text(encoding="utf-8"))
-        values = ((full.get("data") or {}).get("values")) or []
-        if not isinstance(values, list):
-            raise RuntimeError(f"gog 대용량 응답 형식이 예상과 다릅니다: {str(values)[:120]}")
-    if not isinstance(values, list):
-        raise RuntimeError(f"gog values 형식이 예상과 다릅니다: {str(values)[:120]}")
-    return [[clean_cell(c) for c in row] for row in values]
+def is_active(item: dict) -> bool:
+    raw = str(item.get("active", "")).strip()
+    return not is_closed(item) and raw.upper() != "FALSE"  # 앱과 같은 판정(빈 칸은 활성으로 봅니다)
 
 
-def read_rows_gviz() -> list[list[str]]:
-    url = (
-        f"https://docs.google.com/spreadsheets/d/{SPREADSHEET_ID}/gviz/tq"
-        f"?tqx=out:csv&sheet={urllib.parse.quote(SHEET_TAB)}"
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": "zipcut-export/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as res:
-        final_url = res.geturl()
-        raw = res.read().decode("utf-8-sig", errors="replace")
-    if "accounts.google.com" in final_url or "ServiceLogin" in raw[:2000]:
-        raise RuntimeError(
-            "gviz 익명 열람이 막혔습니다(시트가 '제한됨'). "
-            "정상 상태입니다 — gog 계정으로 읽으세요(`--source gog` 기본)."
-        )
-    match = re.search(r"setResponse\(([\s\S]*)\);?\s*$", raw)
-    if not match:
-        # CSV로 떨어졌으면 직접 표로 바꿉니다.
-        import csv
-        import io
-
-        return [[clean_cell(c) for c in row] for row in csv.reader(io.StringIO(raw))]
-    payload = json.loads(match.group(1))
-    table = payload.get("table") or {}
-    cols = table.get("cols") or []
-    labels = [clean_cell(c.get("label") or "") for c in cols]
-    rows: list[list[str]] = []
-    for row in table.get("rows") or []:
-        cells = []
-        for cell in row.get("c") or []:
-            if not cell:
-                cells.append("")
-                continue
-            shown = cell.get("f")
-            if shown in (None, ""):
-                shown = cell.get("v")
-            if isinstance(shown, bool):
-                shown = "TRUE" if shown else "FALSE"
-            cells.append(clean_cell(shown))
-        rows.append(cells)
-    if any(labels):
-        return [labels] + rows
-    return rows
+def make_dedup_key(item: dict) -> str:
+    aid = str(item.get("article_id", "") or "").strip()
+    if aid:
+        return f"aid:{aid}"
+    sig = "|".join([
+        re.sub(r"\s+", " ", str(item.get("title", ""))).strip(),
+        re.sub(r"\s+", " ", str(item.get("spec", ""))).strip(),
+        str(item.get("deposit", "")).strip(),
+        str(item.get("rent", "")).strip(),
+    ])
+    return "sig:" + hashlib.sha1(sig.encode("utf-8")).hexdigest()[:12]
 
 
-def read_rows(source: str) -> tuple[list[list[str]], str]:
-    """시트 행을 읽습니다. gog 실패 시 gviz로 자동 폴백합니다."""
-    if source in ("auto", "gog"):
-        try:
-            rows = read_rows_gog()
-            if len(rows) >= 2:
-                return rows, "gog"
-            raise RuntimeError("gog 응답에 데이터 행이 없습니다")
-        except Exception as exc:  # noqa: BLE001 - 폴백 사유를 그대로 보여줍니다
-            if source == "gog":
-                raise
-            print(f"[warn] gog 읽기 실패 → gviz 폴백: {exc}", file=sys.stderr)
-    rows = read_rows_gviz()
-    if len(rows) < 2:
-        raise RuntimeError("gviz 응답에 데이터 행이 없습니다")
-    return rows, "gviz"
-
-
-def build_payload(rows: list[list[str]], source: str) -> tuple[dict, list[str], list[str]]:
+def build_payload(rows: list[list[str]], source: str, regions: RegionIndex, source_label: str = DEFAULT_SOURCE_LABEL) -> tuple[dict, list[str], list[str]]:
     header = [norm_header(h) for h in rows[0]]
     kept = [h for h in header if h in SAFE_COLUMNS]
     dropped = [rows[0][i] for i, h in enumerate(header) if h and h not in SAFE_COLUMNS]
@@ -259,14 +336,34 @@ def build_payload(rows: list[list[str]], source: str) -> tuple[dict, list[str], 
         item = {name: clean_cell(cells[idx]) for name, idx in zip(kept, order)}
         if not item.get("rank") or not item.get("title"):
             continue
+        gu, dong, _code = regions.classify(item)
+        item["gu"] = gu
+        item["dong"] = dong
+        item["source"] = source_label
+        item["dedup_key"] = make_dedup_key(item)
+        item["region_chips"] = regions.chips_for(item)
         listings.append(item)
 
-    def is_closed(item: dict) -> bool:
-        return str(item.get("active", "")).strip() == "계약완료"
-
-    def is_active(item: dict) -> bool:
-        raw = str(item.get("active", "")).strip()
-        return not is_closed(item) and raw.upper() != "FALSE"  # 앱과 같은 판정(빈 칸은 활성으로 봅니다)
+    stats = {
+        "active": sum(1 for x in listings if is_active(x)),
+        "closed": sum(1 for x in listings if is_closed(x)),
+        "inactive": sum(1 for x in listings if not is_active(x) and not is_closed(x)),
+    }
+    duplicates = check_duplicates(listings)
+    by_gu: dict[str, dict] = {}
+    for g in regions.gus:
+        by_gu[g["name"]] = {"lawd_cd": g["lawd_cd"], "count": 0, "active": 0, "closed": 0, "inactive": 0, "dongs": {}}
+    for x in listings:
+        slot = by_gu.setdefault(x["gu"], {"lawd_cd": regions.lawd_of(x["gu"]), "count": 0, "active": 0, "closed": 0, "inactive": 0, "dongs": {}})
+        slot["count"] += 1
+        if is_active(x):
+            slot["active"] += 1
+        elif is_closed(x):
+            slot["closed"] += 1
+        else:
+            slot["inactive"] += 1
+        if x.get("dong"):
+            slot["dongs"][x["dong"]] = slot["dongs"].get(x["dong"], 0) + 1
 
     now = datetime.now(KST).replace(microsecond=0)
     payload = {
@@ -276,15 +373,104 @@ def build_payload(rows: list[list[str]], source: str) -> tuple[dict, list[str], 
         "redaction": "중개사 직통 연락처 등 내부·개인정보 컬럼은 내보내지 않습니다.",
         "read_via": source,
         "columns": kept,
+        "derived_fields": DERIVED_FIELDS,
         "count": len(listings),
-        "stats": {
-            "active": sum(1 for x in listings if is_active(x)),
-            "closed": sum(1 for x in listings if is_closed(x)),
-            "inactive": sum(1 for x in listings if not is_active(x) and not is_closed(x)),
-        },
+        "stats": stats,
+        "regions": by_gu,
+        "quality": {"duplicate_dedup_keys": duplicates},
         "listings": listings,
     }
     return payload, dropped, missing
+
+
+def check_duplicates(listings: list[dict]) -> dict[str, list[str]]:
+    """dedup_key 가 겹치는 매물(중복 의심)을 모은다. {dedup_key: [rank, ...]}"""
+    seen: dict[str, list[str]] = {}
+    for x in listings:
+        seen.setdefault(x.get("dedup_key", ""), []).append(str(x.get("rank", "")))
+    return {k: v for k, v in seen.items() if k and len(v) > 1}
+
+
+# ── 분리 구조 (index + 지역 청크) ─────────────────────────────────────
+
+INDEX_SUMMARY_FIELDS = [
+    "rank", "gu", "dong", "badge", "title", "spec", "deposit", "rent", "maint",
+    "active", "terrain", "coords", "article_id", "source", "dedup_key", "region_chips",
+]
+
+
+def build_index_payload(payload: dict, regions: RegionIndex) -> dict:
+    """목록 렌더링용 경량 인덱스 — 긴 설명(gongsi·parking)은 구별 청크에만 둔다."""
+    summary = []
+    for x in payload["listings"]:
+        row = {k: x.get(k, "") for k in INDEX_SUMMARY_FIELDS}
+        summary.append(row)
+    region_files = {}
+    for gu, slot in payload.get("regions", {}).items():
+        lawd = slot.get("lawd_cd") or "_unclassified"
+        region_files[gu] = {
+            "lawd_cd": lawd,
+            "file": f"data/regions/{lawd}.json",
+            "count": slot.get("count", 0),
+            "active": slot.get("active", 0),
+            "closed": slot.get("closed", 0),
+            "inactive": slot.get("inactive", 0),
+            "dongs": slot.get("dongs", {}),
+        }
+    return {
+        "schema": "zipcut.listings.index.v1",
+        "generated_at": payload["generated_at"],
+        "source": payload["source"],
+        "read_via": payload["read_via"],
+        "columns": payload["columns"],
+        "derived_fields": DERIVED_FIELDS,
+        "count": payload["count"],
+        "stats": payload["stats"],
+        "regions": region_files,
+        "summary": summary,
+    }
+
+
+def write_split_files(payload: dict, regions: RegionIndex) -> list[tuple[Path, int]]:
+    """data/listings/index.json + data/regions/{lawd_cd}.json 쓰기."""
+    written: list[tuple[Path, int]] = []
+    index_payload = build_index_payload(payload, regions)
+    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    INDEX_PATH.write_text(json.dumps(index_payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    written.append((INDEX_PATH, INDEX_PATH.stat().st_size))
+
+    groups: dict[str, list[dict]] = {}
+    for x in payload["listings"]:
+        lawd = regions.lawd_of(x["gu"])
+        groups.setdefault(lawd, []).append(x)
+    REGIONS_DIR.mkdir(parents=True, exist_ok=True)
+    # 이전 실행에서 생긴 청크 중 이번에 없는 구는 지운다(구성 변경 시 잔여 파일 방지).
+    expected = {f"{lawd}.json" for lawd in groups}
+    for old in REGIONS_DIR.glob("*.json"):
+        if old.name not in expected:
+            old.unlink()
+    for lawd, items in sorted(groups.items()):
+        gu = items[0]["gu"] if items else ""
+        chunk = {
+            "schema": "zipcut.listings.region.v1",
+            "gu": gu,
+            "lawd_cd": lawd,
+            "generated_at": payload["generated_at"],
+            "count": len(items),
+            "stats": {
+                "active": sum(1 for x in items if is_active(x)),
+                "closed": sum(1 for x in items if is_closed(x)),
+                "inactive": sum(1 for x in items if not is_active(x) and not is_closed(x)),
+            },
+            "listings": items,
+        }
+        path = REGIONS_DIR / f"{lawd}.json"
+        path.write_text(json.dumps(chunk, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written.append((path, path.stat().st_size))
+    return written
+
+
+# ── QA 연락처(운영자 전용, 저장소 밖) ─────────────────────────────────
 
 
 def rank_key(raw) -> str:
@@ -381,17 +567,9 @@ def find_phone_like(payload: dict) -> list[str]:
     hits = []
     for item in payload["listings"]:
         for key, value in item.items():
-            if PHONE_RE.search(value):
-                hits.append(f"rank {item.get('rank', '?')} · {key}: {PHONE_RE.search(value).group(0)}")
+            if PHONE_RE.search(str(value)):
+                hits.append(f"rank {item.get('rank', '?')} · {key}: {PHONE_RE.search(str(value)).group(0)}")
     return hits
-
-
-def display_path(path: Path) -> str:
-    """저장소 안이면 상대 경로, 밖이면 절대 경로로 출력합니다."""
-    try:
-        return str(path.relative_to(REPO_ROOT))
-    except ValueError:
-        return str(path)
 
 
 def stamp_for(payload: dict) -> str:
@@ -399,21 +577,20 @@ def stamp_for(payload: dict) -> str:
 
 
 def update_html_stamp(stamp: str) -> str | None:
-    """index.html(과 편집용 원본)의 LISTINGS_DATA_V(캐시 버스팅)를 새 값으로 바꿉니다.
+    """index.html(과 편집용 원본·소스 JS 상수)의 LISTINGS_DATA_V(캐시 버스팅)를 새 값으로 바꿉니다.
 
     배포본 index.html은 minify·난독화된 파일이라 `const LISTINGS_DATA_V = "..."` 처럼
     공백이 남아 있지 않을 수 있어 정규식을 느슨하게 잡습니다. build.mjs도 같은 값을
     data/listings.json의 generated_at에서 채우므로 둘은 항상 같은 값으로 맞습니다.
+    zipcut-src/src/js/01-icons-data-loading.js 의 상수도 같이 맞춰야 다음 assemble/build 와
+    어긋나지 않습니다(파일이 없는 맥북 등에서는 그냥 건너뜁니다).
     """
     pattern = re.compile(r'(const\s+LISTINGS_DATA_V\s*=\s*["\'])([^"\']*)(["\'])')
     done: list[str] = []
-    for path in (SRC_HTML_PATH, HTML_PATH):
+    for path in (SRC_HTML_PATH, HTML_PATH, SRC_JS_DATA_PATH):
         try:
             if not path.exists():
                 continue
-        except OSError:
-            continue
-        try:
             html = path.read_text(encoding="utf-8")
         except OSError:
             continue
@@ -423,29 +600,65 @@ def update_html_stamp(stamp: str) -> str | None:
         old = match.group(2)
         if old != stamp:
             path.write_text(html[: match.start(2)] + stamp + html[match.end(2) :], encoding="utf-8")
-        try:
-            label = str(path.relative_to(REPO_ROOT))
-        except ValueError:
-            label = str(path)
-        done.append(f"{label}: {old} → {stamp}" if old != stamp else f"{label}: {old} (변경 없음)")
+        done.append(f"{display_path(path)}: {old} → {stamp}" if old != stamp else f"{display_path(path)}: {old} (변경 없음)")
     return " · ".join(done) if done else None
 
 
+# ── 요약 출력 ────────────────────────────────────────────────────────
+
+
+def print_region_report(payload: dict) -> None:
+    print("── 지역별 통계 ──")
+    for gu, slot in payload.get("regions", {}).items():
+        if not slot.get("count"):
+            continue
+        dongs = ", ".join(f"{d} {n}" for d, n in sorted(slot.get("dongs", {}).items(), key=lambda kv: (-kv[1], kv[0])))
+        print(f"  {gu} ({slot.get('lawd_cd', '-')}): {slot['count']}건 · 활성 {slot['active']} · 계약완료 {slot['closed']} · 비활성 {slot['inactive']}"
+              + (f" · {dongs}" if dongs else ""))
+    dups = payload.get("quality", {}).get("duplicate_dedup_keys", {})
+    if dups:
+        print(f"[warn] dedup_key 중복 의심 {len(dups)}건:")
+        for key, ranks in dups.items():
+            print(f"  - {key}: rank {', '.join(ranks)}")
+    else:
+        print("중복 점검: dedup_key 중복 0건")
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="집컷 매물 시트 → data/listings.json")
-    parser.add_argument("--source", choices=["auto", "gog", "gviz"], default="auto")
+    parser = argparse.ArgumentParser(description="집컷 매물 시트 → data/listings.json (+ 분리 구조)")
+    parser.add_argument("--source", choices=["auto", "gog", "gviz", "google", "csv"], default="auto")
+    parser.add_argument("--csv-path", default=None, help="--source csv 일 때 CSV 파일 경로(ZIPCUT_SHEET_CSV 대체)")
+    parser.add_argument("--gog-account", default=GOG_ACCOUNT, help="gog 어댑터 계정(ZIPCUT_GOG_ACCOUNT)")
+    parser.add_argument("--regions", default=None, help="config/regions.json 경로(ZIPCUT_REGIONS_CONFIG)")
+    parser.add_argument("--layout", choices=["legacy", "both", "split"], default="legacy",
+                        help="legacy=기존 listings.json·listings.js(기본) · both=기존+분리 · split=분리+listings.js 만")
     parser.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 요약만 출력")
     parser.add_argument("--allow-phone-like", action="store_true", help="전화번호 형태 문자열이 있어도 내보냅니다")
     parser.add_argument("--no-js", action="store_true", help="data/listings.js는 만들지 않습니다")
+    parser.add_argument("--strict-dedup", action="store_true", help="dedup_key 중복이 있으면 실패(exit 1)")
     args = parser.parse_args()
 
     try:
-        rows, source = read_rows(args.source)
+        regions_cfg = load_regions_config(args.regions)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] 지역 설정을 읽지 못했습니다: {exc}", file=sys.stderr)
+        return 1
+    regions = RegionIndex(regions_cfg)
+
+    try:
+        rows, source = read_sheet_rows(
+            args.source,
+            spreadsheet_id=SPREADSHEET_ID,
+            sheet_tab=SHEET_TAB,
+            gog_account=args.gog_account,
+            csv_path=args.csv_path,
+            repo_root=REPO_ROOT,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"[error] 시트를 읽지 못했습니다: {exc}", file=sys.stderr)
         return 1
 
-    payload, dropped, missing = build_payload(rows, source)
+    payload, dropped, missing = build_payload(rows, source, regions)
 
     print(f"시트 행 {len(rows) - 1}개 중 매물 {payload['count']}건 "
           f"(활성 {payload['stats']['active']} · 계약완료 {payload['stats']['closed']} · 비활성 {payload['stats']['inactive']}) — 읽기: {source}")
@@ -453,6 +666,12 @@ def main() -> int:
         print(f"[info] 허용 목록에 없어 제외한 컬럼: {', '.join(dropped)}")
     if missing:
         print(f"[warn] 시트에 없어 비어 있는 컬럼: {', '.join(missing)}", file=sys.stderr)
+    print_region_report(payload)
+
+    dups = payload["quality"]["duplicate_dedup_keys"]
+    if dups and args.strict_dedup:
+        print(f"[error] dedup_key 중복 {len(dups)}건 — --strict-dedup 로 중단합니다.", file=sys.stderr)
+        return 1
 
     hits = find_phone_like(payload)
     if hits and not args.allow_phone_like:
@@ -473,16 +692,27 @@ def main() -> int:
         print("[warn] 시트에 agent_phone 값이 있는 행이 없어 QA 연락처는 비어 있습니다.", file=sys.stderr)
 
     stamp = stamp_for(payload)
+    wants_legacy = args.layout in ("legacy", "both")
+    wants_split = args.layout in ("both", "split")
+
     if args.dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=1)[:2000])
-        print(f"[dry-run] {JSON_PATH.relative_to(REPO_ROOT)} / {JS_PATH.relative_to(REPO_ROOT)} 미기록, LISTINGS_DATA_V → {stamp}")
+        targets = []
+        if wants_legacy:
+            targets += [str(JSON_PATH.relative_to(REPO_ROOT)), str(JS_PATH.relative_to(REPO_ROOT))]
+        elif not args.no_js:
+            targets.append(str(JS_PATH.relative_to(REPO_ROOT)))
+        if wants_split:
+            targets += [str(INDEX_PATH.relative_to(REPO_ROOT)), str(REGIONS_DIR.relative_to(REPO_ROOT)) + "/{lawd_cd}.json"]
+        print(f"[dry-run] {', '.join(targets)} 미기록 · layout={args.layout} · LISTINGS_DATA_V → {stamp}")
         if QA_PIN:
             print(f"[dry-run] {display_path(QA_PATH)}(저장소 밖·공개 배포 금지) 미기록")
         return 0
 
-    JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-    JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"[ok] {JSON_PATH.relative_to(REPO_ROOT)} ({JSON_PATH.stat().st_size:,} bytes)")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if wants_legacy:
+        JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"[ok] {JSON_PATH.relative_to(REPO_ROOT)} ({JSON_PATH.stat().st_size:,} bytes)")
 
     if not args.no_js:
         js_text = (
@@ -495,6 +725,10 @@ def main() -> int:
         js_text += benchmark_script_block(load_market_benchmarks())
         JS_PATH.write_text(js_text, encoding="utf-8")
         print(f"[ok] {JS_PATH.relative_to(REPO_ROOT)} ({JS_PATH.stat().st_size:,} bytes)")
+
+    if wants_split:
+        for path, size in write_split_files(payload, regions):
+            print(f"[ok] {path.relative_to(REPO_ROOT)} ({size:,} bytes)")
 
     if QA_PIN and contacts:
         qa_payload = qa_contacts_payload(contacts, QA_PIN)
@@ -512,7 +746,7 @@ def main() -> int:
             print("[error] qa-contacts.json 메타 영역에 전화번호 형태 값이 남아 있습니다.", file=sys.stderr)
             return 1
         print(f"[ok] qa-contacts.json 왕복 검증 {len(plain)}건 통과")
-        if REPO_ROOT / "data" / "qa-contacts.json" == QA_PATH:
+        if (REPO_ROOT / "data" / "qa-contacts.json").resolve() == QA_PATH.resolve():
             print("[error] QA 파일이 공개 저장소(data/) 안으로 지정됐습니다 — ZIPCUT_QA_PATH를 저장소 밖으로 두세요.", file=sys.stderr)
             return 1
 

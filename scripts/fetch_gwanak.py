@@ -42,8 +42,45 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 # ---------------------------------------------------------------- 설정
+#
+# 지역·경로는 이 파일 위치 기준으로 푼다(피클 워크스페이스 절대경로 없음).
+#   ZIPCUT_REPO_DIR       배포 저장소 루트(기본: 이 파일의 부모의 부모 = repo 루트)
+#   ZIPCUT_REGIONS_CONFIG config/regions.json 경로(기본: <repo>/config → <repo>/../zipcut-src/config)
+# GitHub Actions 에서는 repo 루트에서 `python3 scripts/fetch_gwanak.py` 로 돌아도 같은 파일을 쓴다.
+from pathlib import Path
 
-LAWD_CD = "11620"  # 서울특별시 관악구
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = Path(os.environ.get("ZIPCUT_REPO_DIR", SCRIPT_DIR.parent)).expanduser().resolve()
+DATA_DIR = REPO_ROOT / "data"
+
+
+def _load_regions_cfg() -> dict:
+    cands = [
+        os.environ.get("ZIPCUT_REGIONS_CONFIG"),
+        REPO_ROOT / "config" / "regions.json",
+        REPO_ROOT.parent / "zipcut-src" / "config" / "regions.json",
+    ]
+    for cand in cands:
+        if cand and Path(cand).is_file():
+            try:
+                return json.loads(Path(cand).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+    return {}
+
+
+_RC = _load_regions_cfg()
+
+
+def _rc_gu(name: str) -> dict:
+    for g in (_RC.get("gus") or []):
+        if g.get("name") == name:
+            return g
+    return {}
+
+
+_SAMPLE_GU = str((_RC.get("defaults") or {}).get("sample_gu") or "관악구")
+LAWD_CD = str(_rc_gu(_SAMPLE_GU).get("lawd_cd") or "11620")  # 서울특별시 관악구(기본) — config/regions.json 에서
 
 MAX_DEPOSIT = 30_000  # 만원 (3억 원)
 MAX_MONTHLY_RENT = 50  # 만원
@@ -65,7 +102,7 @@ BUILDING_SAMPLES = [
     },
 ]
 
-OUT_PATH = os.path.join("data", "gwanak-sample.json")
+OUT_PATH = str(DATA_DIR / "gwanak-sample.json")
 
 # 재시도·타임아웃 정책 ---------------------------------------------------
 # 2026-12 GitHub 호스티드 러너에서 apis.data.go.kr 로 가는 '인증 호출'이 통째로 30초
@@ -743,13 +780,17 @@ def fetch_building(sample: dict) -> dict:
 # 배지 조건 = 표본 4건 이상 · 서로 다른 건물 2동 이상 · 중앙값 대비 1,500만 원 이상
 #             그리고 7% 이상 저렴
 
+# 벤치마크 대상 법정동·구 — config/regions.json 의 benchmarks.districts / months 에서 온다(없으면 기본값).
+_BENCH_CFG = (_RC.get("benchmarks") or {})
 BENCH_DISTRICTS = [
+    (str(d["lawd_cd"]), str(d["gu"])) for d in (_BENCH_CFG.get("districts") or [])
+] or [
     ("11620", "관악구"),
     ("11590", "동작구"),
     ("11440", "마포구"),
     ("11560", "영등포구"),
 ]
-BENCH_MONTH_COUNT = 6
+BENCH_MONTH_COUNT = int(_BENCH_CFG.get("months") or 6)
 BENCH_MONTHS = [
     m.strip() for m in os.environ.get("BENCH_MONTHS", "").split(",") if m.strip()
 ] or recent_months(BENCH_MONTH_COUNT)
@@ -790,8 +831,8 @@ CLASS_LABELS = {
     "apt": "아파트",
 }
 
-LISTINGS_PATH = os.path.join("data", "listings.json")
-BENCH_OUT_PATH = os.path.join("data", "market-benchmarks.json")
+LISTINGS_PATH = str(DATA_DIR / "listings.json")
+BENCH_OUT_PATH = str(DATA_DIR / "market-benchmarks.json")
 
 
 def to_float(value, default: float = 0.0) -> float:
@@ -1406,7 +1447,7 @@ def main() -> int:
     rent_ok = bool(rent["items"])
 
     payload = {
-        "region": {"lawd_cd": LAWD_CD, "name": "서울특별시 관악구"},
+        "region": {"lawd_cd": LAWD_CD, "name": f"서울특별시 {_SAMPLE_GU}"},
         "source": "공공데이터포털 (국토교통부)",
         "rent_trades": rent,
         "building_register": buildings,
