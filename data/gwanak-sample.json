@@ -48,7 +48,7 @@
       "202611": {
         "scanned": 100,
         "pages_fetched": 1,
-        "total_count": 353,
+        "total_count": 351,
         "collected": 0,
         "raw_preview": [
           {
@@ -2527,12 +2527,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 3179,
+      "transactions": 3232,
       "cohorts": 144,
-      "listingsChecked": 27,
+      "listingsChecked": 25,
       "badged": 4,
       "suspects": 1,
-      "skipped": 80
+      "skipped": 89
     },
     "entries": {
       "2664977618": {
@@ -2598,15 +2598,15 @@
         "rank": "43",
         "title": "공덕동 · 공덕신비빌B 5층 투룸 전세",
         "deposit": 26000,
-        "medianDepositManwon": 29000,
-        "diffManwon": -3000,
-        "diffPct": -10.3,
-        "sampleCount": 4,
+        "medianDepositManwon": 28000,
+        "diffManwon": -2000,
+        "diffPct": -7.1,
+        "sampleCount": 5,
         "buildingCount": 3,
         "areaBandPct": 7,
         "cohortLabel": "공덕동 다세대·빌라 · 2018년 이후 · 전용 28.4~29.8㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 4건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -3,000만 (표본 4건)",
+        "basisLabel": "최근 6개월 동일 조건 5건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -2,000만 (표본 5건)",
         "buildYearRange": [
           2019,
           2022
@@ -2619,11 +2619,11 @@
           32700
         ],
         "cohortDeciles": [
-          26600,
-          27500,
-          29000,
-          30680,
-          31890
+          26100,
+          26250,
+          28000,
+          30000,
+          31620
         ],
         "nearest": [
           {
@@ -2634,18 +2634,18 @@
             "jibun": "112-6"
           },
           {
+            "area": 29.2,
+            "year": 2022,
+            "deposit": 26250,
+            "month": "202612",
+            "jibun": "11-204"
+          },
+          {
             "area": 28.7,
             "year": 2022,
             "deposit": 28000,
             "month": "202611",
             "jibun": "11-204"
-          },
-          {
-            "area": 28.4,
-            "year": 2019,
-            "deposit": 32700,
-            "month": "202608",
-            "jibun": "111-201"
           }
         ]
       },
@@ -2655,15 +2655,15 @@
         "rank": "46",
         "title": "신길동 · 대방역 도보 8분 2026년 신축 1.5룸 전세",
         "deposit": 25000,
-        "medianDepositManwon": 29300,
-        "diffManwon": -4300,
-        "diffPct": -14.7,
-        "sampleCount": 53,
+        "medianDepositManwon": 29550,
+        "diffManwon": -4550,
+        "diffPct": -15.4,
+        "sampleCount": 54,
         "buildingCount": 23,
         "areaBandPct": 7,
         "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 27.3~30.5㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 53건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -4,300만 (표본 53건)",
+        "basisLabel": "최근 6개월 동일 조건 54건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -4,550만 (표본 54건)",
         "buildYearRange": [
           2019,
           2026
@@ -2676,11 +2676,11 @@
           35100
         ],
         "cohortDeciles": [
-          25340,
+          25360,
           26700,
-          29300,
+          29550,
           32000,
-          32800
+          32700
         ],
         "nearest": [
           {
@@ -2768,12 +2768,12 @@
       {
         "rank": "44",
         "title": "신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세",
-        "sampleCount": 28,
-        "buildingCount": 17,
+        "sampleCount": 29,
+        "buildingCount": 18,
         "deposit": 14000,
-        "medianDepositManwon": 23360,
-        "diffManwon": -9360,
-        "diffPct": -40.1,
+        "medianDepositManwon": 23310,
+        "diffManwon": -9310,
+        "diffPct": -39.9,
         "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.3~29.9㎡ · 순수 전세",
         "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
       }
@@ -2827,7 +2827,7 @@
       {
         "rank": "15",
         "title": "사당동 · 이수역 도보 13분 신축 2룸 전세",
-        "sampleCount": 25,
+        "sampleCount": 26,
         "buildingCount": 17,
         "reason": "할인 폭 미달(+0만 · +0.0%)"
       },
@@ -2835,13 +2835,6 @@
         "rank": "25",
         "title": "사당동 · 사당역 도보 6분 분리형 원룸 전세",
         "reason": "준공연도 없음"
-      },
-      {
-        "rank": "27",
-        "title": "사당동 · 이수역 도보 2분 오픈형 원룸 전세",
-        "sampleCount": 6,
-        "buildingCount": 5,
-        "reason": "할인 폭 미달(+1,625만 · +7.1%)"
       },
       {
         "rank": "32",
@@ -2871,13 +2864,6 @@
         "rank": "41",
         "title": "신림동 신원동 · 신림역 도보 12분 2023년 준신축 2룸 반전세",
         "reason": "전세가 아님(월세)"
-      },
-      {
-        "rank": "42",
-        "title": "공덕동 · 애오개역 인근 신축 1.5룸 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
       },
       {
         "rank": "45",
@@ -3072,9 +3058,9 @@
       {
         "rank": "88",
         "title": "신림동 · 11평 빌라 투룸 전세 (수리 완료)",
-        "sampleCount": 22,
-        "buildingCount": 19,
-        "reason": "할인 폭 미달(-1,422만 · -12.5%)"
+        "sampleCount": 23,
+        "buildingCount": 20,
+        "reason": "할인 폭 미달(-1,445만 · -12.6%)"
       },
       {
         "rank": "89",
@@ -3109,23 +3095,8 @@
         "reason": "전세가 아님(월세)"
       },
       {
-        "rank": "99",
-        "title": "상도동 1-35 · 2013년 빌라 2룸 전세(보증금 1억7,300·전용 28.8㎡)",
-        "reason": "준공연도 없음"
-      },
-      {
         "rank": "100",
         "title": "상도동 279-478 · 2022년 신축 빌라 2룸 전세",
-        "reason": "준공연도 없음"
-      },
-      {
-        "rank": "101",
-        "title": "신림동 남부순환로151길 54 · 2014년 다세대 2룸 전세(보증금 1억9,000·전용 29.4㎡)",
-        "reason": "준공연도 없음"
-      },
-      {
-        "rank": "102",
-        "title": "봉천동 41-805 · 2017년 빌라 2룸 전세(보증금 2억5,000·전용 29.9㎡)",
         "reason": "준공연도 없음"
       },
       {
@@ -3179,11 +3150,6 @@
         "reason": "준공연도 없음"
       },
       {
-        "rank": "114",
-        "title": "영등포동2가 256 라센트라 1동 · 2021년 오피스텔 전세(보증금 2억3,000·전용 20.11㎡)",
-        "reason": "준공연도 없음"
-      },
-      {
         "rank": "115",
         "title": "대흥동 500-6 자슬린하우스 1동 · 2021년 다세대 전세(2억6,000·전용 25.41㎡)",
         "reason": "준공연도 없음"
@@ -3222,6 +3188,81 @@
         "rank": "122",
         "title": "용산구 용문동 38-69 · 2026년 8월 신축 분리형 1.5룸 전세(2억2,000·전용 20.22㎡)",
         "reason": "준공연도 없음"
+      },
+      {
+        "rank": "123",
+        "title": "신림동 JC스튜디오(1432-101) 1동 · 2018년 준공 1.5룸 반전세(1억2,000/35·전용 23.46㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "124",
+        "title": "신림동 써니빌(도시형) 1동 · 2020년 준공 투룸 반전세(2억/30·전용 24.88㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "125",
+        "title": "봉천동 다세대(1528-14) 1동 · 2021년 준공 투룸 반전세(2억/46·전용 29.88㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "126",
+        "title": "관전GT타워(민간임대) 1동 · 2022년 준공 오피스텔 반전세(1억2,000/30·전용 18.44㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "127",
+        "title": "대방동 351-5 파크힐스 · 2018년 준공 투룸 전세(1억9,400·전용 28.46㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "128",
+        "title": "신길동 362-13 · 2026년 8월 신축 투룸 전세(2억2,000·전용 27.74㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "129",
+        "title": "신길동 310-3 해밀리움 1동 · 2023년 준공 2룸 전세(2억8,000·전용 27.53㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "130",
+        "title": "영등포동2가 256 라센트라 1동 · 2021년 오피스텔 2룸 전세(2억7,000·전용 27.6㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "131",
+        "title": "영등포동2가 431-2 케렌시아431 · 2018년 준공 투룸 반전세(2억6,400/15·전용 29.98㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "132",
+        "title": "사당동 316-234 더블레스 · 2019년 준공 투룸 전세(2억7,000·전용 29.49㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "133",
+        "title": "상도동 227-29 미소가(대흥미소가29차 B동) · 2020년 준공 투룸 반전세(2억4,000/20·전용 29.49㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "134",
+        "title": "용산구 효창동 2-15 H파크빌 · 2019년 준공 투룸 전세(2억4,150·전용 28.57㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "135",
+        "title": "상도동 283-106 · 2023년 신축 빌라 2룸 전세(전세 2억 5,000·전용 27.91㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "136",
+        "title": "상도동 무경하우스 1동 · 2016년 다세대 테라스 투룸 반전세(2억 5,000/월 50·전용 50.25㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "137",
+        "title": "사당동 1005-23 · 2026년 신축 빌라 원룸 전세(1억 8,000·전용 16.41㎡)",
+        "reason": "준공연도 없음"
       }
     ],
     "sources": {
@@ -3241,19 +3282,19 @@
         "pure_jeonse": 77
       },
       "관악구 202610 연립다세대": {
-        "reported": 472,
-        "received": 472,
+        "reported": 473,
+        "received": 473,
         "pure_jeonse": 78
       },
       "관악구 202611 연립다세대": {
-        "reported": 353,
-        "received": 353,
-        "pure_jeonse": 83
+        "reported": 361,
+        "received": 361,
+        "pure_jeonse": 84
       },
       "관악구 202612 연립다세대": {
-        "reported": 203,
-        "received": 203,
-        "pure_jeonse": 49
+        "reported": 237,
+        "received": 237,
+        "pure_jeonse": 56
       },
       "동작구 202607 연립다세대": {
         "reported": 495,
@@ -3261,8 +3302,8 @@
         "pure_jeonse": 177
       },
       "동작구 202608 연립다세대": {
-        "reported": 436,
-        "received": 436,
+        "reported": 437,
+        "received": 437,
         "pure_jeonse": 159
       },
       "동작구 202609 연립다세대": {
@@ -3271,19 +3312,19 @@
         "pure_jeonse": 161
       },
       "동작구 202610 연립다세대": {
-        "reported": 422,
-        "received": 422,
-        "pure_jeonse": 169
+        "reported": 424,
+        "received": 424,
+        "pure_jeonse": 170
       },
       "동작구 202611 연립다세대": {
-        "reported": 366,
-        "received": 366,
-        "pure_jeonse": 138
+        "reported": 374,
+        "received": 374,
+        "pure_jeonse": 141
       },
       "동작구 202612 연립다세대": {
-        "reported": 177,
-        "received": 177,
-        "pure_jeonse": 57
+        "reported": 202,
+        "received": 202,
+        "pure_jeonse": 65
       },
       "마포구 202607 연립다세대": {
         "reported": 647,
@@ -3296,24 +3337,24 @@
         "pure_jeonse": 244
       },
       "마포구 202609 연립다세대": {
-        "reported": 570,
-        "received": 570,
-        "pure_jeonse": 243
+        "reported": 569,
+        "received": 569,
+        "pure_jeonse": 242
       },
       "마포구 202610 연립다세대": {
-        "reported": 624,
-        "received": 624,
-        "pure_jeonse": 266
+        "reported": 625,
+        "received": 625,
+        "pure_jeonse": 267
       },
       "마포구 202611 연립다세대": {
-        "reported": 518,
-        "received": 518,
-        "pure_jeonse": 211
+        "reported": 525,
+        "received": 525,
+        "pure_jeonse": 213
       },
       "마포구 202612 연립다세대": {
-        "reported": 266,
-        "received": 266,
-        "pure_jeonse": 108
+        "reported": 312,
+        "received": 312,
+        "pure_jeonse": 130
       },
       "영등포구 202607 연립다세대": {
         "reported": 346,
@@ -3336,14 +3377,14 @@
         "pure_jeonse": 103
       },
       "영등포구 202611 연립다세대": {
-        "reported": 287,
-        "received": 287,
-        "pure_jeonse": 75
+        "reported": 292,
+        "received": 292,
+        "pure_jeonse": 76
       },
       "영등포구 202612 연립다세대": {
-        "reported": 140,
-        "received": 140,
-        "pure_jeonse": 33
+        "reported": 158,
+        "received": 158,
+        "pure_jeonse": 41
       }
     },
     "apiErrors": [
@@ -3382,8 +3423,8 @@
         "reasonCode": "30"
       }
     ],
-    "generated_at": "2026-12-19T10:53:05+09:00"
+    "generated_at": "2026-12-22T04:42:25+09:00"
   },
-  "updated_at": "2026-12-21T10:49:03+09:00",
-  "last_success_at": "2026-12-21T10:49:03+09:00"
+  "updated_at": "2026-12-22T04:42:25+09:00",
+  "last_success_at": "2026-12-22T04:42:25+09:00"
 }
