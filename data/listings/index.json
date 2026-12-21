@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-22T01:24:10+09:00",
+ "generated_at": "2026-12-22T01:38:10+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,20 +26,20 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 133,
+ "count": 136,
  "stats": {
-  "active": 93,
+  "active": 94,
   "closed": 37,
-  "inactive": 3
+  "inactive": 5
  },
  "regions": {
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 53,
-   "active": 40,
+   "active": 38,
    "closed": 10,
-   "inactive": 3,
+   "inactive": 5,
    "dongs": {
     "봉천동": 29,
     "신림동": 20,
@@ -49,16 +49,16 @@
   "동작구": {
    "lawd_cd": "11590",
    "file": "data/regions/11590.json",
-   "count": 34,
-   "active": 21,
+   "count": 37,
+   "active": 24,
    "closed": 13,
    "inactive": 0,
    "dongs": {
-    "사당동": 10,
+    "사당동": 11,
     "상도1동": 1,
     "노량진동": 2,
     "흑석동": 1,
-    "상도동": 17,
+    "상도동": 19,
     "신대방동": 1,
     "본동": 1,
     "대방동": 1
@@ -2158,7 +2158,7 @@
    "deposit": "19000",
    "rent": "0",
    "maint": "8",
-   "active": "TRUE",
+   "active": "FALSE",
    "terrain": "완전 평지",
    "coords": "37.4836425,126.9160722",
    "article_id": "2668641002",
@@ -2178,7 +2178,7 @@
    "deposit": "25000",
    "rent": "0",
    "maint": "0",
-   "active": "TRUE",
+   "active": "FALSE",
    "terrain": "완전 평지",
    "coords": "37.486754,126.943282",
    "article_id": "2668311097",
@@ -2819,6 +2819,66 @@
    "dedup_key": "aid:2669489438",
    "region_chips": [
     "마포·공덕"
+   ]
+  },
+  {
+   "rank": "135",
+   "gu": "동작구",
+   "dong": "상도동",
+   "badge": "🆕 상도동 2023년 신축 2룸 전세",
+   "title": "상도동 283-106 · 2023년 신축 빌라 2룸 전세(전세 2억 5,000·전용 27.91㎡)",
+   "spec": "빌라/연립 · 전용 27.91㎡(8.4평) · 2023.06 사용승인 · 4/4층 · 방2/화1 · 남서향(안방 기준) · 단층 · 주차 가능 · 엘리베이터",
+   "deposit": "25000",
+   "rent": "0",
+   "maint": "5",
+   "active": "TRUE",
+   "terrain": "언덕길",
+   "coords": "37.494193,126.9324729",
+   "article_id": "2669512800",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669512800",
+   "region_chips": [
+    "동작·사당"
+   ]
+  },
+  {
+   "rank": "136",
+   "gu": "동작구",
+   "dong": "상도동",
+   "badge": "🆕 숭실대입구역 도보 3분 테라스 투룸 반전세",
+   "title": "상도동 무경하우스 1동 · 2016년 다세대 테라스 투룸 반전세(2억 5,000/월 50·전용 50.25㎡)",
+   "spec": "다세대 · 전용 50.25㎡(15.2평·공급 71.2) · 2016.11 사용승인 · 5/6층 · 방2/욕실2 · 남서향(거실 기준) · 단층 · 테라스 · 주차 가능 · 엘리베이터",
+   "deposit": "25000",
+   "rent": "50",
+   "maint": "12",
+   "active": "TRUE",
+   "terrain": "언덕길",
+   "coords": "37.494227,126.9499689",
+   "article_id": "2669506751",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669506751",
+   "region_chips": [
+    "동작·사당"
+   ]
+  },
+  {
+   "rank": "137",
+   "gu": "동작구",
+   "dong": "사당동",
+   "badge": "🆕 이수역 도보 4분 2026년 신축 원룸 전세",
+   "title": "사당동 1005-23 · 2026년 신축 빌라 원룸 전세(1억 8,000·전용 16.41㎡)",
+   "spec": "빌라/연립 · 전용 16.41㎡(5.0평·공급 21.75) · 2026.12 사용승인 · 2/5층 · 방1/화1 · 남동향(거실 기준) · 단층 · 주차 가능 · 엘리베이터",
+   "deposit": "18000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.483375,126.980841",
+   "article_id": "2663308247",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2663308247",
+   "region_chips": [
+    "동작·사당"
    ]
   }
  ]
