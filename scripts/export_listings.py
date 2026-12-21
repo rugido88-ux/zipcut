@@ -121,7 +121,8 @@ HTML_PATH = REPO_ROOT / "index.html"
 # 편집용 원본 — 저장소 밖(워크스페이스)에 있는 빌드 소스. 있으면 여기도 같이 스탬프를 맞춥니다.
 #   node zipcut-src/build.mjs 로 원본 → index.html(난독화·압축)을 다시 만듭니다.
 SRC_HTML_PATH = Path(os.environ.get("ZIPCUT_SRC_HTML", SRC_ROOT / "index.html"))
-SRC_JS_DATA_PATH = SRC_ROOT / "src" / "js" / "01-icons-data-loading.js"
+SRC_JS_DATA_PATH = SRC_ROOT / "src" / "js" / "data" / "01-icons-data-loading.js"  # 3층 모듈 분리(2026-12-22) 후 경로
+SRC_JS_DATA_PATH_LEGACY = SRC_ROOT / "src" / "js" / "01-icons-data-loading.js"  # 분리 전 단층 경로(맥북의 옛 체크아웃 호환)
 BENCH_PATH = DATA_DIR / "market-benchmarks.json"
 SAMPLE_PATH = DATA_DIR / "gwanak-sample.json"
 
@@ -587,7 +588,7 @@ def update_html_stamp(stamp: str) -> str | None:
     """
     pattern = re.compile(r'(const\s+LISTINGS_DATA_V\s*=\s*["\'])([^"\']*)(["\'])')
     done: list[str] = []
-    for path in (SRC_HTML_PATH, HTML_PATH, SRC_JS_DATA_PATH):
+    for path in (SRC_HTML_PATH, HTML_PATH, SRC_JS_DATA_PATH, SRC_JS_DATA_PATH_LEGACY):
         try:
             if not path.exists():
                 continue
