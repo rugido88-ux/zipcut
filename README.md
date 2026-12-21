@@ -55,6 +55,15 @@ node zipcut-src/build.mjs --no-obfuscate   # 압축만 (디버깅용 비교)
 | `data/regions/{lawd_cd}.json` | (분리 구조) 구별 상세 청크(전체 필드). 파일명은 `config/regions.json` 의 `lawd_cd`(관악 11620·동작 11590·마포 11440·영등포 11560·용산 11170 …), 미분류는 `_unclassified.json`. |
 | `config/regions.json` | 지역·권역 단일 설정 사본. 편집 원본은 `zipcut-src/config/regions.json` 이고 빌드가 이 경로로 복사합니다. |
 | `data/gwanak-sample.json` | 관악구 공공 실거래 스냅샷(`.github/workflows/sync-public-data.yml`이 갱신). |
+| `data/notices.json` | 청년·공공·국민임대 공고 피드(`schema: zipcut.notices.v1`) — 민간 매물(`listings`)과 완전히 분리된 별도 스키마. 아래 「청년·공공임대 공고 피드」 참고. |
+
+### 청년·공공임대 공고 피드 (`data/notices.json`)
+
+민간 전월세 매물(`listings`)과 섞지 않는 별도 JSON 피드입니다. 앱(`zipcut-src/src/js/ui/15-notices.js`)은 `집 찾기` 탭의 `청년·공공임대 공고` 화면에서만 이 파일을 읽습니다(권역 `lawd_cd`·유형 `category` 필터, 접수 기간으로 상태를 화면에서 다시 계산).
+
+- 필드: `id` · `title` · `category`(`청년안심주택` | `공공지원민간임대` | `국민·행복임대` | `무순위·청약`) · `gu` · `lawd_cd`(regions.json 의 구 코드와 연결, 모르면 빈 문자열) · `deposit_text` · `rent_text` · `target_summary` · `apply_start` · `apply_end`(ISO 8601, KST) · `status`(`open` | `upcoming` | `closed`) · `url` · `source`
+- 갱신: `scheduled-actions/🏠-공공지원-민간임대-공고-모니터링` 아침 점검이 `notes.md`에 실제로 확인한 공고만 구조화해 반영합니다(기록 없는 공고·추정 금액 금지).
+- 빌드(`build.mjs`)는 이 파일을 건드리지 않습니다. `data/notices.json`만 따로 커밋하면 배포본에 바로 반영됩니다.
 
 ### 내보내기 옵션
 

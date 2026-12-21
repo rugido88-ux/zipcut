@@ -10,7 +10,7 @@
     "focus_gu": "관악구",
     "sample_gu": "관악구",
     "scope_label": "관악구·서울 일대",
-    "cover_label": "관악 · 동작 · 마포 · 영등포",
+    "cover_label": "관악 · 동작 · 서초 · 마포 · 영등포",
     "fit_all_label": "관악구만 보기",
     "center": {
       "lat": 37.4811,
@@ -28,7 +28,8 @@
     "js_path": "data/listings.js",
     "index_path": "data/listings/index.json",
     "regions_dir": "data/regions",
-    "public_base_url": "https://zipcut.kr/"
+    "public_base_url": "https://zipcut.kr/",
+    "notices_path": "data/notices.json"
   },
   "gus": [
     {
@@ -869,13 +870,41 @@
       "neighbors": [
         "낙성대",
         "영등포·당산",
-        "마포·공덕"
+        "마포·공덕",
+        "사당·방배"
       ],
       "aliases": [
         "동작",
         "동작구",
         "사당",
         "동작사당"
+      ]
+    },
+    {
+      "key": "사당·방배",
+      "label": "사당·방배",
+      "gu": "서초구",
+      "lines": [
+        "2호선",
+        "4호선"
+      ],
+      "keywords": [
+        "방배",
+        "사당",
+        "서초"
+      ],
+      "neighbors": [
+        "동작·사당",
+        "낙성대"
+      ],
+      "aliases": [
+        "사당·방배",
+        "방배·사당",
+        "사당방배",
+        "방배사당",
+        "방배",
+        "서초",
+        "서초구"
       ]
     },
     {
@@ -970,6 +999,27 @@
     ],
     "영등포당산": [
       "영등포·당산"
+    ],
+    "방배": [
+      "사당·방배"
+    ],
+    "서초": [
+      "사당·방배"
+    ],
+    "서초구": [
+      "사당·방배"
+    ],
+    "사당방배": [
+      "사당·방배"
+    ],
+    "방배사당": [
+      "사당·방배"
+    ],
+    "사당·방배": [
+      "사당·방배"
+    ],
+    "방배·사당": [
+      "사당·방배"
     ]
   },
   "stations": {
