@@ -1,38 +1,8 @@
 {
   "schema": "zipcut.notices.v1",
-  "generated_at": "2026-12-22T08:42:53+09:00",
-  "count": 25,
+  "generated_at": "2026-12-23T08:42:37+09:00",
+  "count": 29,
   "notices": [
-    {
-      "id": "20261221-seongbuk-felix",
-      "title": "숭곡초교역 성북펠릭스",
-      "category": "청년안심주택",
-      "gu": "성북구",
-      "lawd_cd": "11290",
-      "deposit_text": "6,200만",
-      "rent_text": "월 44.2만",
-      "target_summary": "20.08㎡ 1세대(일반) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
-      "apply_start": "2026-12-21T00:00:00+09:00",
-      "apply_end": "2026-12-22T23:00:00+09:00",
-      "status": "open",
-      "url": "https://naver.me/FqIA6dOe",
-      "source": "서울 청년안심주택"
-    },
-    {
-      "id": "20261221-eunpyeong-luce",
-      "title": "연신내역 루체스테이션",
-      "category": "청년안심주택",
-      "gu": "은평구",
-      "lawd_cd": "11380",
-      "deposit_text": "6,309만~1억 1,000만",
-      "rent_text": "월 26만~47.1만",
-      "target_summary": "6세대(특공 2·일반 4, 17.05~35.43㎡) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
-      "apply_start": "2026-12-21T10:00:00+09:00",
-      "apply_end": "2026-12-22T23:00:00+09:00",
-      "status": "open",
-      "url": "https://naver.me/FQurRkGs",
-      "source": "서울 청년안심주택"
-    },
     {
       "id": "20261221-seongbuk-heritz",
       "title": "미아사거리역 미아 헤리츠타워",
@@ -49,6 +19,21 @@
       "source": "서울 청년안심주택"
     },
     {
+      "id": "20261223-yeongdeungpo-mullae",
+      "title": "해링턴 플레이스 문래(무순위)",
+      "category": "무순위·청약",
+      "gu": "영등포구",
+      "lawd_cd": "11560",
+      "deposit_text": "분양가 16.51억~18.27억(84㎡)",
+      "rent_text": "",
+      "target_summary": "무순위(사후) 128세대(84A 56·84B 33·84C 39) · 수도권 거주 무주택세대구성원 · 청약통장 무관·무작위 추첨 · 재당첨 10년 · 전매 3년 · 2030.03 입주",
+      "apply_start": "2026-12-28T09:00:00+09:00",
+      "apply_end": "2026-12-28T17:30:00+09:00",
+      "status": "upcoming",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do",
+      "source": "청약홈"
+    },
+    {
       "id": "20261221-dongdaemun-solentia",
       "title": "장안 솔렌시아 아파트",
       "category": "무순위·청약",
@@ -59,6 +44,21 @@
       "target_summary": "민영 39세대(일반 18·특별 21) · 청약통장 24개월 · 재당첨 10년",
       "apply_start": "2026-12-31T00:00:00+09:00",
       "apply_end": "2027-01-06T23:59:00+09:00",
+      "status": "upcoming",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do",
+      "source": "청약홈"
+    },
+    {
+      "id": "20261223-yeongdeungpo-ydp-xi",
+      "title": "영등포자이 디그니티(조합원 취소분)",
+      "category": "무순위·청약",
+      "gu": "영등포구",
+      "lawd_cd": "11560",
+      "deposit_text": "분양가 59㎡ 18억 3,400만 · 84㎡ 23억 4,600만~23억 9,400만",
+      "rent_text": "",
+      "target_summary": "조합원 취소분 4세대(59A·59C·84A·84B 각 1) · 서울 2년 거주 1순위 세대주·청약통장 24개월 · 재당첨 10년 · 전매 3년 · 2027.01 입주(준공 완료)",
+      "apply_start": "2027-01-04T09:00:00+09:00",
+      "apply_end": "2027-01-06T17:30:00+09:00",
       "status": "upcoming",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do",
       "source": "청약홈"
@@ -79,6 +79,36 @@
       "source": "SH공사"
     },
     {
+      "id": "20261222-lh-gongneung-yangwon1",
+      "title": "서울공릉·서울양원S1BL 행복주택 예비입주자 모집",
+      "category": "국민·행복임대",
+      "gu": "노원구·중랑구",
+      "lawd_cd": "",
+      "deposit_text": "서울공릉 보증 3,400만~9,200만 · 서울양원S1BL 보증 3,365만~6,794만",
+      "rent_text": "월 12.6만~36.8만",
+      "target_summary": "예비입주자 서울공릉 37명(대학생·청년 17·신혼 17·고령 3)·서울양원S1BL 191명(대학생·청년 167·고령 7·주거급여 17) · 무주택세대구성원 · 소득 100% 이하 · 자산 2.51억~3.45억 · 차량 4,542만 원 이하 · 당첨발표 2027.5.27",
+      "apply_start": "2027-01-04T10:00:00+09:00",
+      "apply_end": "2027-01-06T17:00:00+09:00",
+      "status": "upcoming",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=10&ccrCnntSysDsCd=03&mi=1026&panId=2015122300021142&uppAisTpCd=06",
+      "source": "LH공사"
+    },
+    {
+      "id": "20261222-lh-yangwon-s2",
+      "title": "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집",
+      "category": "국민·행복임대",
+      "gu": "중랑구",
+      "lawd_cd": "11260",
+      "deposit_text": "1억 2,409만~1억 4,959만",
+      "rent_text": "월 47만~56만",
+      "target_summary": "예비 11명(46A 6·46A 주거약자 3·55A 주거약자 2) · 서울 거주 무주택 신혼부부(혼인 7년 이내)·한부모 · 소득 100% 이하 · 자산 3.45억 · 차량 4,542만 원 이하 · 당첨발표 2027.5.27",
+      "apply_start": "2027-01-04T10:00:00+09:00",
+      "apply_end": "2027-01-06T17:00:00+09:00",
+      "status": "upcoming",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=42&ccrCnntSysDsCd=03&mi=1026&panId=2015122300021143&uppAisTpCd=39",
+      "source": "LH공사"
+    },
+    {
       "id": "20261221-sh-shift52",
       "title": "제52차 장기전세주택(SHift)",
       "category": "국민·행복임대",
@@ -92,6 +122,36 @@
       "status": "upcoming",
       "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315155",
       "source": "SH공사"
+    },
+    {
+      "id": "20261221-seongbuk-felix",
+      "title": "숭곡초교역 성북펠릭스",
+      "category": "청년안심주택",
+      "gu": "성북구",
+      "lawd_cd": "11290",
+      "deposit_text": "6,200만",
+      "rent_text": "월 44.2만",
+      "target_summary": "20.08㎡ 1세대(일반) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
+      "apply_start": "2026-12-21T00:00:00+09:00",
+      "apply_end": "2026-12-22T23:00:00+09:00",
+      "status": "closed",
+      "url": "https://naver.me/FqIA6dOe",
+      "source": "서울 청년안심주택"
+    },
+    {
+      "id": "20261221-eunpyeong-luce",
+      "title": "연신내역 루체스테이션",
+      "category": "청년안심주택",
+      "gu": "은평구",
+      "lawd_cd": "11380",
+      "deposit_text": "6,309만~1억 1,000만",
+      "rent_text": "월 26만~47.1만",
+      "target_summary": "6세대(특공 2·일반 4, 17.05~35.43㎡) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
+      "apply_start": "2026-12-21T10:00:00+09:00",
+      "apply_end": "2026-12-22T23:00:00+09:00",
+      "status": "closed",
+      "url": "https://naver.me/FQurRkGs",
+      "source": "서울 청년안심주택"
     },
     {
       "id": "20261221-jungnang-sangbong",
