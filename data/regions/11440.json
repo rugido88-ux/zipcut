@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "마포구",
  "lawd_cd": "11440",
- "generated_at": "2026-12-22T16:42:04+09:00",
+ "generated_at": "2026-12-22T16:43:54+09:00",
  "count": 15,
  "stats": {
   "active": 9,
@@ -299,12 +299,12 @@
    "active": "TRUE",
    "photo_url": "",
    "coords": "37.545440,126.936725",
-   "article_id": "2669060658",
+   "article_id": "2669609542",
    "terrain": "완전 평지",
    "gu": "마포구",
    "dong": "대흥동",
    "source": "sheet:시트1",
-   "dedup_key": "aid:2669060658",
+   "dedup_key": "aid:2669609542",
    "region_chips": [
     "마포·공덕"
    ]

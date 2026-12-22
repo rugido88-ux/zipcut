@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-22T16:42:04+09:00",
+ "generated_at": "2026-12-22T16:43:54+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -28,8 +28,8 @@
  ],
  "count": 146,
  "stats": {
-  "active": 104,
-  "closed": 37,
+  "active": 103,
+  "closed": 38,
   "inactive": 5
  },
  "regions": {
@@ -37,8 +37,8 @@
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 56,
-   "active": 41,
-   "closed": 10,
+   "active": 40,
+   "closed": 11,
    "inactive": 5,
    "dongs": {
     "봉천동": 31,
@@ -2314,7 +2314,7 @@
    "deposit": "16000",
    "rent": "10",
    "maint": "2",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.477217,126.921520",
    "article_id": "2669164427",
@@ -2417,9 +2417,9 @@
    "active": "TRUE",
    "terrain": "완전 평지",
    "coords": "37.545440,126.936725",
-   "article_id": "2669060658",
+   "article_id": "2669609542",
    "source": "sheet:시트1",
-   "dedup_key": "aid:2669060658",
+   "dedup_key": "aid:2669609542",
    "region_chips": [
     "마포·공덕"
    ]
