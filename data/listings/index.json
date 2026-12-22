@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-22T11:38:01+09:00",
+ "generated_at": "2026-12-22T14:11:22+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 142,
+ "count": 143,
  "stats": {
-  "active": 100,
+  "active": 101,
   "closed": 37,
   "inactive": 5
  },
@@ -36,12 +36,12 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 55,
-   "active": 40,
+   "count": 56,
+   "active": 41,
    "closed": 10,
    "inactive": 5,
    "dongs": {
-    "봉천동": 30,
+    "봉천동": 31,
     "신림동": 21,
     "남현동": 4
    }
@@ -3017,6 +3017,26 @@
    "article_id": "2669536154",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669536154",
+   "region_chips": [
+    "봉천"
+   ]
+  },
+  {
+   "rank": "144",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "badge": "🆕 서울대입구역 도보 11분 2016년 다세대 거실형 투룸 월세",
+   "title": "봉천동 28-30 센트하우스 1동 · 2016년 준공 다세대 2룸 월세(1억8,900/50·전용 21.52㎡)",
+   "spec": "다세대(공동주택) · 전용 21.52㎡(6.5평·공급 27.17) · 2016.11 사용승인 · 4/5층 · 방2/화1 · 남서향(거실 기준) · 단층 · 주차 8대(0.5/세대) · 엘리베이터 · 무융자",
+   "deposit": "18900",
+   "rent": "50",
+   "maint": "15",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.483388,126.956649",
+   "article_id": "2669678949",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669678949",
    "region_chips": [
     "봉천"
    ]
