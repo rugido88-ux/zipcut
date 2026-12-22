@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "관악구",
  "lawd_cd": "11620",
- "generated_at": "2026-12-22T01:38:10+09:00",
+ "generated_at": "2026-12-22T09:15:31+09:00",
  "count": 53,
  "stats": {
   "active": 38,
@@ -196,7 +196,8 @@
    "source": "sheet:시트1",
    "dedup_key": "sig:b6dfdcfbdb27",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -615,7 +616,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667749145",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -638,7 +640,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667229746",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -685,7 +688,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2668168281",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {

@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "동작구",
  "lawd_cd": "11590",
- "generated_at": "2026-12-22T01:38:10+09:00",
+ "generated_at": "2026-12-22T09:15:31+09:00",
  "count": 37,
  "stats": {
   "active": 24,
@@ -30,7 +30,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667667725",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -53,7 +54,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2661256090",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -76,7 +78,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667627802",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -99,7 +102,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667649904",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -329,7 +333,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2666824595",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -352,7 +357,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2666581881",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -444,7 +450,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667551738",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -467,7 +474,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2666806593",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -582,7 +590,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2667967618",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -766,7 +775,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2669493926",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   },
   {
@@ -859,7 +869,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2663308247",
    "region_chips": [
-    "동작·사당"
+    "동작·사당",
+    "사당·방배"
    ]
   }
  ]
