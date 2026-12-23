@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-23T16:41:21+09:00",
+ "generated_at": "2026-12-23T16:41:54+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -28,8 +28,8 @@
  ],
  "count": 155,
  "stats": {
-  "active": 106,
-  "closed": 44,
+  "active": 107,
+  "closed": 43,
   "inactive": 5
  },
  "regions": {
@@ -128,8 +128,8 @@
    "lawd_cd": "11650",
    "file": "data/regions/11650.json",
    "count": 5,
-   "active": 4,
-   "closed": 1,
+   "active": 5,
+   "closed": 0,
    "inactive": 0,
    "dongs": {
     "방배동": 5
@@ -3094,12 +3094,12 @@
    "deposit": "22000",
    "rent": "0",
    "maint": "5",
-   "active": "계약완료",
+   "active": "TRUE",
    "terrain": "완만한 언덕",
    "coords": "37.4828623,126.9935359",
-   "article_id": "2669716118",
+   "article_id": "2669782902",
    "source": "sheet:시트1",
-   "dedup_key": "aid:2669716118",
+   "dedup_key": "aid:2669782902",
    "region_chips": [
     "사당·방배"
    ]
