@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-23T09:27:47+09:00",
+ "generated_at": "2026-12-23T11:40:25+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 149,
+ "count": 150,
  "stats": {
-  "active": 103,
+  "active": 104,
   "closed": 41,
   "inactive": 5
  },
@@ -36,13 +36,13 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 58,
-   "active": 40,
+   "count": 59,
+   "active": 41,
    "closed": 13,
    "inactive": 5,
    "dongs": {
     "봉천동": 32,
-    "신림동": 21,
+    "신림동": 22,
     "남현동": 5
    }
   },
@@ -3161,6 +3161,26 @@
    "dedup_key": "aid:2669709758",
    "region_chips": [
     "봉천"
+   ]
+  },
+  {
+   "rank": "151",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신대방역 인근 2014년 빌라 3룸 전세(2억1,000·관리비 4만)",
+   "title": "신림동 1481-3 가온캐슬 · 2014년 준공 공동주택(빌라) 3룸 전세(2억1,000·전용 39.3㎡)",
+   "spec": "빌라/연립(공동주택) · 전용 39.3㎡(11.9평·공급 46.51) · 2014.05 사용승인 · 3/6층 · 방3/욕2 · 북동향(거실 기준) · 단층 · 분리형 · 주차 12대(14세대·0.86/세대) · 엘리베이터 1대 · 14세대 · 무융자",
+   "deposit": "21000",
+   "rent": "0",
+   "maint": "4",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.479772,126.913235",
+   "article_id": "2669778576",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669778576",
+   "region_chips": [
+    "신림"
    ]
   }
  ]
