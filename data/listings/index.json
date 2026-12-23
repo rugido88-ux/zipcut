@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-23T16:41:54+09:00",
+ "generated_at": "2026-12-23T19:07:58+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 155,
+ "count": 156,
  "stats": {
-  "active": 107,
+  "active": 108,
   "closed": 43,
   "inactive": 5
  },
@@ -36,13 +36,13 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 60,
-   "active": 41,
+   "count": 61,
+   "active": 42,
    "closed": 14,
    "inactive": 5,
    "dongs": {
     "봉천동": 33,
-    "신림동": 22,
+    "신림동": 23,
     "남현동": 5
    }
   },
@@ -3282,6 +3282,26 @@
    "dedup_key": "aid:2669799017",
    "region_chips": [
     "영등포·당산"
+   ]
+  },
+  {
+   "rank": "157",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신림역 도보 3분 2018년 오피스텔 원룸 월세(1억4,000/30)",
+   "title": "신림동 1639-13 더케이타워 1동 · 2018년 준공 오피스텔 원룸 월세(1억4,000/30·전용 16.69㎡)",
+   "spec": "오피스텔(업무시설) · 전용 16.69㎡(5.1평·계약 26.58) · 2018.12 사용승인 · 6/15층 · 방1/화1 · 남서향(거실 기준) · 단층 · 주차 22대(0.52/세대) · 42세대(해당 면적 8세대) · 계단식",
+   "deposit": "14000",
+   "rent": "30",
+   "maint": "10",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.483399,126.927965",
+   "article_id": "2669947389",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669947389",
+   "region_chips": [
+    "신림"
    ]
   }
  ]
