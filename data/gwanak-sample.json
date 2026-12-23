@@ -2529,10 +2529,10 @@
     "stats": {
       "transactions": 3262,
       "cohorts": 144,
-      "listingsChecked": 24,
-      "badged": 4,
+      "listingsChecked": 23,
+      "badged": 3,
       "suspects": 1,
-      "skipped": 99
+      "skipped": 104
     },
     "entries": {
       "2664977618": {
@@ -2646,63 +2646,6 @@
             "deposit": 28000,
             "month": "202611",
             "jibun": "11-204"
-          }
-        ]
-      },
-      "2663681638": {
-        "key": "2663681638",
-        "articleId": "2663681638",
-        "rank": "46",
-        "title": "신길동 · 대방역 도보 8분 2026년 신축 1.5룸 전세",
-        "deposit": 25000,
-        "medianDepositManwon": 29300,
-        "diffManwon": -4300,
-        "diffPct": -14.7,
-        "sampleCount": 55,
-        "buildingCount": 23,
-        "areaBandPct": 7,
-        "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 27.3~30.5㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 55건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -4,300만 (표본 55건)",
-        "buildYearRange": [
-          2019,
-          2026
-        ],
-        "houseTypes": [
-          "다세대"
-        ],
-        "cohortDepositRange": [
-          18000,
-          35100
-        ],
-        "cohortDeciles": [
-          24820,
-          26480,
-          29300,
-          32000,
-          32600
-        ],
-        "nearest": [
-          {
-            "area": 29.2,
-            "year": 2019,
-            "deposit": 26050,
-            "month": "202607",
-            "jibun": "158-28"
-          },
-          {
-            "area": 29.2,
-            "year": 2026,
-            "deposit": 25500,
-            "month": "202611",
-            "jibun": "4-75"
-          },
-          {
-            "area": 29.2,
-            "year": 2026,
-            "deposit": 25500,
-            "month": "202611",
-            "jibun": "4-75"
           }
         ]
       },
@@ -3308,9 +3251,34 @@
         "reason": "전세가 아님(월세)"
       },
       {
-        "rank": "151",
-        "title": "신림동 1481-3 가온캐슬 · 2014년 준공 공동주택(빌라) 3룸 전세(2억1,000·전용 39.3㎡)",
+        "rank": "152",
+        "title": "상도동 279-329 예그린 · 2020년 준공 다세대 2룸 전세(2억5,000·전용 29.71㎡)",
         "reason": "준공연도 없음"
+      },
+      {
+        "rank": "153",
+        "title": "대방동 14-22 트라움빌(도시형) 1동 · 2018년 준공 다세대 2룸 전세(2억8,600·전용 29.27㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "154",
+        "title": "봉천동 886-38 SBHOUSE(도시형) 1동 · 2025년 준공 다세대 1룸 전세(1억7,000·전용 22.31㎡)",
+        "reason": "준공연도 없음"
+      },
+      {
+        "rank": "155",
+        "title": "영등포동7가 94-50 미진 1동 · 2019년 준공 오피스텔 원룸 월세(9,000/25·전용 23.36㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "156",
+        "title": "당산동5가 8 데시앙루브 1동 · 2014년 준공 오피스텔 원룸 월세(1억7,100/15·전용 23.83㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "157",
+        "title": "신림동 1639-13 더케이타워 1동 · 2018년 준공 오피스텔 원룸 월세(1억4,000/30·전용 16.69㎡)",
+        "reason": "전세가 아님(월세)"
       }
     ],
     "sources": {
@@ -3438,13 +3406,19 @@
     "apiErrors": [
       {
         "source": "관악구 202612 오피스텔",
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
+      },
+      {
+        "source": "관악구 202612 아파트",
         "status": 403,
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
       },
       {
-        "source": "관악구 202612 아파트",
+        "source": "관악구 202611 오피스텔",
         "status": 403,
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
@@ -3458,10 +3432,9 @@
     "errors": [
       {
         "source": "관악구 202612 오피스텔",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
+        "status": 0,
+        "code": "NETWORK",
+        "message": "네트워크 오류/타임아웃 (status=-)"
       },
       {
         "source": "관악구 202612 아파트",
@@ -3469,10 +3442,17 @@
         "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
         "message": "등록되지 않은 서비스키",
         "reasonCode": "30"
+      },
+      {
+        "source": "관악구 202611 오피스텔",
+        "status": 403,
+        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
+        "message": "등록되지 않은 서비스키",
+        "reasonCode": "30"
       }
     ],
-    "generated_at": "2026-12-23T12:05:22+09:00"
+    "generated_at": "2026-12-24T02:04:01+09:00"
   },
-  "updated_at": "2026-12-23T12:05:22+09:00",
-  "last_success_at": "2026-12-23T12:05:22+09:00"
+  "updated_at": "2026-12-24T02:04:01+09:00",
+  "last_success_at": "2026-12-24T02:04:01+09:00"
 }
