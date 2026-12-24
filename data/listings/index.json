@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T14:10:48+09:00",
+ "generated_at": "2026-12-24T16:48:17+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,23 +26,23 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 164,
+ "count": 167,
  "stats": {
-  "active": 113,
-  "closed": 46,
+  "active": 115,
+  "closed": 47,
   "inactive": 5
  },
  "regions": {
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 63,
-   "active": 42,
+   "count": 65,
+   "active": 44,
    "closed": 16,
    "inactive": 5,
    "dongs": {
     "봉천동": 34,
-    "신림동": 24,
+    "신림동": 26,
     "남현동": 5
    }
   },
@@ -68,8 +68,8 @@
    "lawd_cd": "11440",
    "file": "data/regions/11440.json",
    "count": 15,
-   "active": 9,
-   "closed": 6,
+   "active": 8,
+   "closed": 7,
    "inactive": 0,
    "dongs": {
     "신공덕동": 1,
@@ -151,12 +151,12 @@
   "광명시": {
    "lawd_cd": "41210",
    "file": "data/regions/41210.json",
-   "count": 3,
-   "active": 3,
+   "count": 4,
+   "active": 4,
    "closed": 0,
    "inactive": 0,
    "dongs": {
-    "광명동": 3
+    "광명동": 4
    }
   },
   "미분류": {
@@ -2431,7 +2431,7 @@
    "deposit": "28000",
    "rent": "0",
    "maint": "5",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.545440,126.936725",
    "article_id": "2669609542",
@@ -3474,6 +3474,66 @@
    "dedup_key": "aid:2670035734",
    "region_chips": [
     "봉천"
+   ]
+  },
+  {
+   "rank": "166",
+   "gu": "광명시",
+   "dong": "광명동",
+   "badge": "🆕 광명 소형 아파트 3.3억 전세",
+   "title": "광명동 788-1 광명푸르지오센트베르 101동 · 2022년 준공 소형 아파트 전세(3억3,000·전용 36.94㎡)",
+   "spec": "아파트(공동주택) · 전용 36.94㎡(11.2평·공급 49.91) · 2022.10 사용승인 · 중(10~19)/29층 · 방1/화1 · 남서향(거실 기준) · 단층 · 1,335세대 · 주차 1,604대(1.2/세대)",
+   "deposit": "33000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.4705856,126.8526219",
+   "article_id": "2669973810",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669973810",
+   "region_chips": [
+    "광명"
+   ]
+  },
+  {
+   "rank": "167",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신림역 도보 8분 3룸 반전세(1.5억/40)",
+   "title": "신림동 다산빌 1동 · 2012년 준공 다세대 3룸 반전세(1억 5,000/40·전용 41.83㎡)",
+   "spec": "다세대(공동주택) · 전용 41.83㎡(12.7평·공급 46.34) · 2012.11 사용승인 · 5/5층 · 방3/화1 · 남동향(안방 기준) · 단층 · 12세대 · 주차 가능",
+   "deposit": "15000",
+   "rent": "40",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.4785719,126.9269148",
+   "article_id": "2669980241",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669980241",
+   "region_chips": [
+    "신림"
+   ]
+  },
+  {
+   "rank": "168",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신림역 2룸 반전세(1억8,700/32)",
+   "title": "신림동 다온쉐르빌(도시형) 1동 · 2016년 준공 다세대 2룸 반전세(1억8,700/32·전용 32.15㎡)",
+   "spec": "다세대(공동주택) · 전용 32.15㎡(9.7평·공급 41.56) · 2016.08 사용승인 · 2/6층 · 방2/화1 · 서향(거실 기준) · 단층 · 10세대 · 주차 불가능(만차)",
+   "deposit": "18700",
+   "rent": "32",
+   "maint": "20",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.4791297,126.9308765",
+   "article_id": "2670181234",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670181234",
+   "region_chips": [
+    "신림"
    ]
   }
  ]
