@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T12:04:03+09:00",
+ "generated_at": "2026-12-24T14:10:48+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 163,
+ "count": 164,
  "stats": {
-  "active": 112,
+  "active": 113,
   "closed": 46,
   "inactive": 5
  },
@@ -36,12 +36,12 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 62,
-   "active": 41,
+   "count": 63,
+   "active": 42,
    "closed": 16,
    "inactive": 5,
    "dongs": {
-    "봉천동": 33,
+    "봉천동": 34,
     "신림동": 24,
     "남현동": 5
    }
@@ -3455,6 +3455,26 @@
    "source": "sheet:시트1",
    "dedup_key": "sig:0a6ffe85dfe3",
    "region_chips": []
+  },
+  {
+   "rank": "165",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "badge": "🆕 서울대입구역 도보 3분 2013년 오피스텔 원룸 월세(5,000/58)",
+   "title": "봉천동 868-8 라온 1동 · 2013년 준공 오피스텔 원룸 월세(5,000/58·전용 17.34㎡)",
+   "spec": "오피스텔(업무시설) · 전용 17.34㎡(5.2평·계약 26.47) · 2013.12 사용승인 · 3/12층 · 방1/화1 · 북동향(거실 기준) · 단층 · 주차 32대(0.82/세대) · 39세대(해당 면적 18세대) · 계단식 · 승강기 1대",
+   "deposit": "5000",
+   "rent": "58",
+   "maint": "10",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.480449,126.951221",
+   "article_id": "2670035734",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670035734",
+   "region_chips": [
+    "봉천"
+   ]
   }
  ]
 }
