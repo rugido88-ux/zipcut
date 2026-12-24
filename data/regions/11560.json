@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "영등포구",
  "lawd_cd": "11560",
- "generated_at": "2026-12-23T19:07:58+09:00",
+ "generated_at": "2026-12-24T09:34:55+09:00",
  "count": 29,
  "stats": {
   "active": 21,
@@ -30,7 +30,8 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2661700122",
    "region_chips": [
-    "영등포·당산"
+    "영등포·당산",
+    "신도림·구디·대림"
    ]
   },
   {
@@ -644,12 +645,12 @@
    "active": "TRUE",
    "photo_url": "",
    "coords": "37.525968,126.908721",
-   "article_id": "2669933744",
+   "article_id": "2669923443",
    "terrain": "완전 평지",
    "gu": "영등포구",
    "dong": "영등포동7가",
    "source": "sheet:시트1",
-   "dedup_key": "aid:2669933744",
+   "dedup_key": "aid:2669923443",
    "region_chips": [
     "영등포·당산"
    ]
