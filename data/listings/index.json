@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T19:13:17+09:00",
+ "generated_at": "2026-12-25T02:34:32+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 169,
+ "count": 170,
  "stats": {
-  "active": 117,
+  "active": 118,
   "closed": 47,
   "inactive": 5
  },
@@ -151,12 +151,12 @@
   "광명시": {
    "lawd_cd": "41210",
    "file": "data/regions/41210.json",
-   "count": 4,
-   "active": 4,
+   "count": 5,
+   "active": 5,
    "closed": 0,
    "inactive": 0,
    "dongs": {
-    "광명동": 4
+    "광명동": 5
    }
   },
   "미분류": {
@@ -3574,6 +3574,26 @@
    "dedup_key": "aid:2670159341",
    "region_chips": [
     "신림"
+   ]
+  },
+  {
+   "rank": "171",
+   "gu": "광명시",
+   "dong": "광명동",
+   "badge": "📅 12/31 방문 확정 · 광명사거리역 도보 15분 2024년 신축 아파트 전세(2억9,700)",
+   "title": "광명동 790-1 트리우스광명 212동 · 2024년 준공 아파트 전세(2억9,700·전용 36.73㎡)",
+   "spec": "아파트(공동주택) · 전용 36.73㎡(11.1평·공급 56.25) · 2024.12 사용승인 · 중(10~19)/29층 · 방1/화1 · 남동향(거실 기준) · 단층 · 주차 4,146대(1.24/세대) · 3,344세대 · 복도식",
+   "deposit": "29700",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.484837,126.857174",
+   "article_id": "2668903567",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2668903567",
+   "region_chips": [
+    "광명"
    ]
   }
  ]
