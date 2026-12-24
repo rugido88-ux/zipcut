@@ -19,7 +19,8 @@ export_listings.py 는 "행 목록(list[list[str]])"만 받아서 가공·검증
 
 auto 우선순위: GOOGLE_APPLICATION_CREDENTIALS 있음 → google → ZIPCUT_SHEET_CSV 있음 → csv
               → PATH 에 gog 있음 → gog → gviz.
-  (피클에는 Google 자격증명·CSV 환경변수가 없고 gog 가 있으므로 지금과 똑같이 gog→gviz 로 동작한다.)
+gog 계정은 소스에 하드코딩하지 않습니다 — --gog-account 또는 환경변수 ZIPCUT_GOG_ACCOUNT 로
+지정하며, 둘 다 비어 있으면 안내 메시지와 함께 실패합니다.
 
 맥북 이전 체크리스트
   1) pip install google-auth google-api-python-client
@@ -46,8 +47,9 @@ from pathlib import Path
 
 DEFAULT_SPREADSHEET_ID = "1YZIcnGMwtuDSR_L7i-C83rbwqOi4lc2U1sia0bXyjRM"
 DEFAULT_SHEET_TAB = "시트1"
-# 피클의 Google 연결 계정 기본값. 맥북에서는 --gog-account 또는 ZIPCUT_GOG_ACCOUNT 로 바꾼다.
-DEFAULT_GOG_ACCOUNT = "rugido88@gmail.com"
+# gog 어댑터 계정 — 소스에 하드코딩하지 않는다. --gog-account 또는 ZIPCUT_GOG_ACCOUNT 로 지정하며
+# 둘 다 비어 있으면 read_rows_gog 가 안내 메시지와 함께 실패한다.
+DEFAULT_GOG_ACCOUNT = os.environ.get("ZIPCUT_GOG_ACCOUNT", "")
 SHEET_RANGE = "A1:Z2000"
 
 
@@ -68,6 +70,12 @@ def clean_cell(value) -> str:
 
 def read_rows_gog(spreadsheet_id: str = DEFAULT_SPREADSHEET_ID, sheet_tab: str = DEFAULT_SHEET_TAB,
                   account: str = DEFAULT_GOG_ACCOUNT, repo_root: Path | None = None) -> list[list[str]]:
+    account = (account or "").strip()
+    if not account:
+        raise RuntimeError(
+            "gog 계정이 지정되지 않았습니다 — --gog-account <이메일> 또는 환경변수 "
+            "ZIPCUT_GOG_ACCOUNT 로 Google 연결 계정을 지정하세요."
+        )
     cmd = [
         "gog",
         "--readonly",
@@ -240,9 +248,10 @@ def available_sources() -> dict[str, bool]:
 
 
 def read_rows(source: str = "auto", *, spreadsheet_id: str = DEFAULT_SPREADSHEET_ID,
-              sheet_tab: str = DEFAULT_SHEET_TAB, gog_account: str = DEFAULT_GOG_ACCOUNT,
+              sheet_tab: str = DEFAULT_SHEET_TAB, gog_account: str = "",
               csv_path: str | None = None, repo_root: Path | None = None) -> tuple[list[list[str]], str]:
     """시트 행([헤더, ...행])을 읽고 (rows, 실제로 쓴 source)를 돌려준다."""
+    gog_account = (gog_account or os.environ.get("ZIPCUT_GOG_ACCOUNT", "")).strip()
     csv_file = csv_path or os.environ.get("ZIPCUT_SHEET_CSV", "").strip()
 
     def try_source(name: str, strict: bool) -> tuple[list[list[str]] | None, str | None]:

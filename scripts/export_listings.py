@@ -41,7 +41,8 @@
     ZIPCUT_QA_PIN=**** python3 zipcut/scripts/export_listings.py   # QA 연락처까지 갱신
 
 시트를 읽는 경로(어댑터)는 scripts/sheet_adapters.py 에만 있습니다.
-  gog(피클 기본) · google(표준 Google API — 맥북 이전 권장) · csv(내려받은 CSV) · gviz(비상용)
+  gog(피클 기본 — 계정은 ZIPCUT_GOG_ACCOUNT 또는 --gog-account 로 지정) · google(표준 Google API — 맥북 이전 권장) ·
+  csv(내려받은 CSV) · gviz(비상용)
   --source auto 는 피클에서 지금과 똑같이 gog → gviz 순으로 시도합니다.
 
 이식성(개인 맥북 이전)
@@ -51,8 +52,12 @@
       ZIPCUT_SRC_DIR    편집용 원본(zipcut-src) 루트
       ZIPCUT_SRC_HTML   zipcut-src/index.html 경로
       ZIPCUT_REGIONS_CONFIG  config/regions.json 경로
+      ZIPCUT_PRIVATE_PATTERNS_FILE  비공개 개인정보 패턴 파일 경로(config/private_patterns.json)
       ZIPCUT_QA_PATH    QA 연락처(저장소 밖) 경로
-      ZIPCUT_GOG_ACCOUNT / ZIPCUT_SHEET_CSV / GOOGLE_APPLICATION_CREDENTIALS
+      ZIPCUT_GOG_ACCOUNT  gog 어댑터 계정(소스에 하드코딩하지 않음 — 비어 있으면 실패)
+      ZIPCUT_SHEET_CSV / GOOGLE_APPLICATION_CREDENTIALS
+  · 개인정보 토큰 정제 패턴 중 실제 거점·이름·연락처·핸들은 비공개 저장소
+    zipcut-src/config/private_patterns.json 에만 있습니다(공개 소스인 이 파일에는 원문을 두지 않습니다).
   · 피클 전용 절대경로(/workspace 등)는 쓰지 않습니다.
 """
 
@@ -305,29 +310,34 @@ PHONE_RE = re.compile(r"(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]\d{3
 # 개인 거점·운영 메모를 제거합니다(listings.json·listings.js·listings/index.json·
 # regions/*.json 모두 같은 payload 를 씀 → 여기 한 곳만 거치면 전부 정제됨).
 #
-#   · parking  : '호산빌딩 자차 12분' · '마포한강아이파크 자차 30분' 같은 출퇴근 메모
-#   · gongsi   : '도경 님 조건', '트랙 A/B', '호산빌딩 …', '자차 25분' 같은 운영자 메모
-#   · title 등 : 제목에 끼어든 '호산빌딩 자차 10분' 구절
+#   · parking  : '<개인 거점> 자차 12분' 같은 출퇴근 메모
+#   · gongsi   : '<이름> 님 조건', '트랙 A/B', '<개인 거점> …', '자차 25분' 같은 운영자 메모
+#   · title 등 : 제목에 끼어든 '<개인 거점> 자차 10분' 구절
 #
 # 세그먼트(' · ' 분리) 통째로 버리면 공적 정보(건축물용도·보증료 등)가 같이 날아가는
 # 경우가 있어, 토큰이 괄호·하위 조각·구절에만 있으면 그 부분만 지우고 나머지는 남깁니다.
 # 그래도 토큰이 남는 세그먼트는 통째로 버리며, build_payload 뒤 find_private_leaks 로
 # 0건인지 확인하고 1건이라도 남으면 export 를 중단합니다.
+#
+# 공개 저장소 소스인 이 파일에는 실제 개인정보 토큰(거점·이름·연락처·핸들) 원문을 두지 않습니다.
+# 그 패턴은 비공개 저장소 zipcut-src/config/private_patterns.json 에 있고, 아래 순서로 찾습니다:
+#   1) 환경변수 ZIPCUT_PRIVATE_PATTERNS_FILE (명시 경로)
+#   2) 형제 폴더 ../zipcut-src/config/private_patterns.json (= SRC_ROOT/config, 워크스페이스·맥 공통 구조)
+# 패턴 파일이 없으면 조용히 넘기지 않습니다 — import 시 경고하고 일반 구조 패턴만 적용하며,
+# main() 은 export 를 중단합니다.
 
-# 공개 산출물에 남으면 안 되는 개인·운영 정보 토큰(정규식)
-PRIVATE_PATTERNS = [
-    r"호산빌딩",
-    r"마포한강아이파크",
-    r"도경",
-    r"콜리",
-    r"rugido88",
+PRIVATE_PATTERNS_ENV = "ZIPCUT_PRIVATE_PATTERNS_FILE"
+PRIVATE_PATTERNS_SCHEMA = "zipcut.private_patterns.v1"
+# 일반 구조 패턴 — 특정인·특정 건물을 지목하지 않는 운영 메모 표식이라 공개 코드에 둡니다.
+GENERIC_PRIVATE_PATTERNS = [
     r"트랙\s*[AB]",
-    r"010[-\s.]?3312[-\s.]?4758",
-    r"010[-\s.]?8908[-\s.]?9858",
-    r"김지은|지은\s*님|지은",  # 지은 님 관련 출퇴근·거점 메모
     r"TMAP\s*실시간",         # 개인 거점 기준 실시간 이동시간 메모
 ]
+# 비공개 패턴 파일의 patterns + GENERIC_PRIVATE_PATTERNS (load_private_patterns 가 채웁니다)
+PRIVATE_PATTERNS: list[str] = list(GENERIC_PRIVATE_PATTERNS)
 PRIVATE_RE = re.compile("|".join(f"(?:{p})" for p in PRIVATE_PATTERNS), re.IGNORECASE)
+# 실제로 읽은 비공개 패턴 파일 경로(None 이면 파일을 못 찾음 → main() 이 export 중단)
+PRIVATE_PATTERNS_FILE: Path | None = None
 # 목적지를 밝히지 않은 운영자 출퇴근 메모(예: '자차 약 25분(9.0km)', '650번 버스 11분(자차 18분 2.5km)')
 COMMUTE_MEMO_RE = re.compile(r"자차\s*(?:약\s*)?\d+(?:\s*[~\u2013-]\s*\d+)?\s*분")
 # 정제할 자유 텍스트 필드(SANITIZE_COLUMNS). 숫자·ID·좌표 등은 건드리지 않습니다.
@@ -339,6 +349,93 @@ _TRAVEL_CONT_RE = re.compile(
 )
 _OPEN = "(（["
 _CLOSE = ")）]"
+
+
+class PrivatePatternsError(RuntimeError):
+    """비공개 개인정보 패턴 파일이 없거나 형식이 잘못됐을 때."""
+
+
+def resolve_private_patterns_path(explicit: str | None = None) -> Path | None:
+    """비공개 패턴 파일 위치 — 명시 인자 → ZIPCUT_PRIVATE_PATTERNS_FILE → 형제 zipcut-src/config."""
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    if os.environ.get(PRIVATE_PATTERNS_ENV):
+        candidates.append(Path(os.environ[PRIVATE_PATTERNS_ENV]).expanduser())
+    candidates.append(SRC_ROOT / "config" / "private_patterns.json")
+    candidates.append(REPO_ROOT.parent / "zipcut-src" / "config" / "private_patterns.json")
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    return None
+
+
+def _compile_private_matchers() -> None:
+    global PRIVATE_RE, _PLACE_COMMUTE_RE
+    if not PRIVATE_PATTERNS:
+        raise PrivatePatternsError("개인정보 패턴이 비어 있습니다.")
+    PRIVATE_RE = re.compile("|".join(f"(?:{p})" for p in PRIVATE_PATTERNS), re.IGNORECASE)
+    # '<개인 거점> 자차 10분' 처럼 토큰 뒤에 붙은 출퇴근 구절(제목 속 구절 제거용).
+    # 거점 이름 원문은 PRIVATE_PATTERNS(비공개 파일)에서만 나옵니다.
+    _PLACE_COMMUTE_RE = re.compile(
+        r"(?:" + PRIVATE_RE.pattern + r")\s*(?:자차|도보|대중교통|직선)?\s*(?:약\s*)?"
+        r"\d+(?:\s*[~\u2013-]\s*\d+)?\s*분(?:\s*[\d.,]+\s*km)?(?:\s*\([^)]*\))?",
+        re.IGNORECASE,
+    )
+
+
+_PLACE_COMMUTE_RE = re.compile(r"(?!)")  # load_private_patterns 가 곧바로 다시 컴파일합니다
+
+
+def load_private_patterns(explicit: str | None = None, *, required: bool = False) -> Path | None:
+    """비공개 패턴 파일을 읽어 PRIVATE_PATTERNS·PRIVATE_RE 를 다시 만듭니다.
+
+    파일이 없으면 required=True 는 PrivatePatternsError, 아니면 경고만 남기고
+    일반 구조 패턴(GENERIC_PRIVATE_PATTERNS)만 적용한 상태로 둡니다.
+    """
+    global PRIVATE_PATTERNS, PRIVATE_PATTERNS_FILE
+    path = resolve_private_patterns_path(explicit)
+    if path is None:
+        msg = (
+            "비공개 개인정보 패턴 파일(config/private_patterns.json)을 찾지 못했습니다 — "
+            f"환경변수 {PRIVATE_PATTERNS_ENV} 로 경로를 지정하거나 형제 폴더 "
+            "zipcut-src/config/private_patterns.json 을 두세요."
+        )
+        if required:
+            raise PrivatePatternsError(msg)
+        print(f"[warn] {msg} 일반 구조 패턴만 적용됩니다.", file=sys.stderr)
+        PRIVATE_PATTERNS = list(GENERIC_PRIVATE_PATTERNS)
+        PRIVATE_PATTERNS_FILE = None
+        _compile_private_matchers()
+        return None
+    try:
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise PrivatePatternsError(f"비공개 패턴 파일을 읽지 못했습니다: {path} ({exc})") from exc
+    if not isinstance(cfg, dict) or cfg.get("schema") != PRIVATE_PATTERNS_SCHEMA:
+        got = cfg.get("schema") if isinstance(cfg, dict) else type(cfg).__name__
+        raise PrivatePatternsError(f"{path} schema 가 {PRIVATE_PATTERNS_SCHEMA} 가 아닙니다: {got}")
+    raw_patterns = cfg.get("patterns")
+    if not isinstance(raw_patterns, list) or not raw_patterns:
+        raise PrivatePatternsError(f"{path} 에 patterns 배열이 없거나 비어 있습니다.")
+    extra: list[str] = []
+    for item in raw_patterns:
+        pat = item.get("pattern") if isinstance(item, dict) else item
+        if not isinstance(pat, str) or not pat.strip():
+            raise PrivatePatternsError(f"{path} patterns 항목이 비어 있습니다: {item!r}")
+        try:
+            re.compile(pat)
+        except re.error as exc:
+            raise PrivatePatternsError(f"{path} patterns 정규식 오류({pat!r}): {exc}") from exc
+        extra.append(pat)
+    PRIVATE_PATTERNS = list(GENERIC_PRIVATE_PATTERNS) + extra
+    PRIVATE_PATTERNS_FILE = path
+    _compile_private_matchers()
+    return path
+
+
+# 모듈 import 시 비공개 패턴 파일을 자동으로 읽는다(없으면 경고 후 일반 구조 패턴만 적용).
+load_private_patterns()
 
 
 def _has_private(text: str) -> bool:
@@ -410,12 +507,9 @@ def sanitize_public_text(text: str) -> str:
                 out_parts.append(p.strip())
                 i += 1
             s = "·".join(x for x in out_parts if x)
-        # 3) 한 조각 안에 끼어든 출퇴근 구절만 제거(예: 제목 '호산빌딩 자차 10분 2018년 신축급 2룸 전세')
+        # 3) 한 조각 안에 끼어든 출퇴근 구절만 제거(예: 제목 '<개인 거점> 자차 10분 2018년 신축급 2룸 전세')
         if _has_private(s):
-            s2 = re.sub(
-                r"(?:호산빌딩|마포한강아이파크)\s*(?:자차|도보|대중교통|직선)?\s*(?:약\s*)?\d+(?:\s*[~\u2013-]\s*\d+)?\s*분(?:\s*[\d.,]+\s*km)?(?:\s*\([^)]*\))?",
-                " ", s, flags=re.IGNORECASE,
-            )
+            s2 = _PLACE_COMMUTE_RE.sub(" ", s)
             s = re.sub(r"\s{2,}", " ", s2).strip(" ·")
         # 4) 그래도 남는 토큰·출퇴근 메모 조각은 통째로 버림
         if _has_private(s) or COMMUTE_MEMO_RE.search(s):
@@ -799,6 +893,22 @@ def main() -> int:
     parser.add_argument("--no-js", action="store_true", help="data/listings.js는 만들지 않습니다")
     parser.add_argument("--strict-dedup", action="store_true", help="dedup_key 중복이 있으면 실패(exit 1)")
     args = parser.parse_args()
+
+    if PRIVATE_PATTERNS_FILE is None:
+        print(
+            "[error] 비공개 개인정보 패턴 파일(config/private_patterns.json)이 없어 export를 중단합니다 — "
+            f"환경변수 {PRIVATE_PATTERNS_ENV} 로 경로를 지정하거나 형제 폴더 "
+            "zipcut-src/config/private_patterns.json 을 두세요.",
+            file=sys.stderr,
+        )
+        return 1
+    if args.source == "gog" and not (args.gog_account or "").strip():
+        print(
+            "[error] gog 계정이 비어 있습니다 — --gog-account <이메일> 또는 환경변수 ZIPCUT_GOG_ACCOUNT 를 "
+            "지정하세요(또는 --source google|csv|gviz).",
+            file=sys.stderr,
+        )
+        return 1
 
     try:
         regions_cfg = load_regions_config(args.regions)

@@ -82,7 +82,9 @@ python3 scripts/export_listings.py --strict-dedup         # dedup_key 중복 의
 
 ### 개인 맥북 이식
 
-- 모든 경로는 이 스크립트 위치 기준 상대경로(또는 `ZIPCUT_REPO_DIR`·`ZIPCUT_SRC_DIR`·`ZIPCUT_REGIONS_CONFIG`·`ZIPCUT_QA_PATH` 환경변수)로 풀립니다. 피클 전용 절대경로는 없습니다.
+- 모든 경로는 이 스크립트 위치 기준 상대경로(또는 `ZIPCUT_REPO_DIR`·`ZIPCUT_SRC_DIR`·`ZIPCUT_REGIONS_CONFIG`·`ZIPCUT_QA_PATH`·`ZIPCUT_PRIVATE_PATTERNS_FILE`·`ZIPCUT_GOG_ACCOUNT` 환경변수)로 풀립니다. 피클 전용 절대경로는 없습니다.
+- 개인정보 정제 패턴: 공개 저장소 소스에는 실제 개인정보 토큰(개인 거점·이름·연락처·핸들) 원문을 두지 않습니다. 그 패턴은 비공개 저장소 `zipcut-src/config/private_patterns.json` 에 있고, exporter 가 `ZIPCUT_PRIVATE_PATTERNS_FILE` → 형제 폴더 `../zipcut-src/config/private_patterns.json` 순으로 읽습니다. 패턴 파일이 없으면 경고를 남기고 일반 구조 패턴만 적용하며, `export_listings.py` 는 exit 1 로 중단합니다.
+- `gog` 어댑터 계정은 소스에 하드코딩하지 않습니다 — `ZIPCUT_GOG_ACCOUNT` 또는 `--gog-account` 로 지정하며, 둘 다 비어 있으면 안내와 함께 실패합니다.
 - 시트 읽기는 `--source auto|gog|google|csv|gviz`. 피클에서는 지금처럼 `gog`(연결 계정) → `gviz` 순으로 시도합니다. 맥북에서는
   1. `pip install google-auth google-api-python-client` 후 `GOOGLE_APPLICATION_CREDENTIALS` 를 서비스 계정 JSON 으로 지정하고 시트를 그 계정에 편집자로 공유 → `--source google`, 또는
   2. 시트를 CSV 로 내려받아 `--source csv --csv-path ~/Downloads/시트1.csv` (표준 라이브러리만, 가장 빠른 길)
