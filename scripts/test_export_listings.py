@@ -96,6 +96,62 @@ class ExportListingsTest(unittest.TestCase):
         self.assertIn("봉천동", [d["name"] for d in gu["관악구"]["dongs"]])
         self.assertTrue(all(len(d["code"]) == 10 for g in self.cfg["gus"] for d in g["dongs"]))
 
+    def test_sanitize_removes_private_base_segments(self):
+        # parking: 개인 거점 세그먼트만 통째로 빠지고 공적 정보는 남는다
+        self.assertEqual(
+            ex.sanitize_public_text("주차 가능 · 호산빌딩 자차 12분 · 입주 즉시"),
+            "주차 가능 · 입주 즉시",
+        )
+        self.assertEqual(
+            ex.sanitize_public_text("주차 1대 · 마포한강아이파크 자차 29분·13.3km·대중교통 58분 · 즉시입주"),
+            "주차 1대 · 즉시입주",
+        )
+        # 괄호 밖 '·' 조각이 여러 개 붙은 호산빌딩 줄도 전부 제거
+        self.assertEqual(
+            ex.sanitize_public_text("주차 가능 · 호산빌딩 자차 34분·10.3km(TMAP 실시간)·대중교통 36분 · 엘리베이터"),
+            "주차 가능 · 엘리베이터",
+        )
+
+    def test_sanitize_removes_operator_memo_but_keeps_facts(self):
+        # gongsi: 하위 '·' 조각 안의 개인 거점 메모만 제거
+        self.assertEqual(
+            ex.sanitize_public_text("건축물용도 공동주택·위반건축물 없음·호산빌딩 자차 약 25분"),
+            "건축물용도 공동주택·위반건축물 없음",
+        )
+        # 괄호 안 운영 기준만 지우고 월 실부담 계산은 남긴다
+        self.assertEqual(
+            ex.sanitize_public_text("월 실부담 이자 53만−지원 30만+월세 46+관리비 10 = 약 79만 원(트랙 A 상한 75만 초과)"),
+            "월 실부담 이자 53만−지원 30만+월세 46+관리비 10 = 약 79만 원",
+        )
+        # 트랙 세그먼트·도경 님 메모·괄호 안 출퇴근 메모는 통째로 버린다
+        for s in (
+            "126% 여유 · ⚠️ 트랙 B 적재(전용 16.96㎡ 반전세 — 도경 님 조건 23㎡ 미달) · 확인매물",
+            "126% 여유 · 트랙 B(월 실부담 … 도경 님 기준 초과) · 확인매물",
+            "126% 여유 · 자차 약 25분(6.8km·TMAP 실시간 12/16 16:45) · 확인매물",
+        ):
+            self.assertEqual(ex.sanitize_public_text(s), "126% 여유 · 확인매물")
+
+    def test_sanitize_title_keeps_property_phrase(self):
+        self.assertEqual(
+            ex.sanitize_public_text("신림동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세"),
+            "신림동 · 2018년 신축급 2룸 전세",
+        )
+
+    def test_build_payload_has_no_private_leaks(self):
+        rows = rows_fixture() + [[
+            "7", "", "봉천동 · 호산빌딩 자차 10분 2018년 신축급 2룸 전세", "다세대", "14000", "0", "25",
+            "무융자 · 호산빌딩 도보 22분 · ⚠️ 트랙 B 적재(도경 님 조건 23㎡ 미달)",
+            "주차 가능 · 마포한강아이파크 자차 30분·11.6km·대중교통 34분 · 입주 즉시",
+            "TRUE", "", "", "1007", "언덕길", "",
+        ]]
+        payload, _dropped, _missing = ex.build_payload(rows, "csv", self.regions)
+        self.assertEqual(ex.find_private_leaks(payload), [])
+        row = next(x for x in payload["listings"] if x["rank"] == "7")
+        self.assertEqual(row["title"], "봉천동 · 2018년 신축급 2룸 전세")
+        self.assertEqual(row["parking"], "주차 가능 · 입주 즉시")
+        self.assertNotIn("트랙", row["gongsi"])
+        self.assertNotIn("호산빌딩", row["gongsi"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -299,6 +299,163 @@ def benchmark_script_block(bench: dict | None) -> str:
 PHONE_RE = re.compile(r"(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4})")
 
 
+# ── 공개 텍스트 개인정보 정제(P0-1) ──────────────────────────────────
+#
+# 시트(시트1) 원본은 운영자 본인 DB라 그대로 두고, **공개 export 산출물**에서만
+# 개인 거점·운영 메모를 제거합니다(listings.json·listings.js·listings/index.json·
+# regions/*.json 모두 같은 payload 를 씀 → 여기 한 곳만 거치면 전부 정제됨).
+#
+#   · parking  : '호산빌딩 자차 12분' · '마포한강아이파크 자차 30분' 같은 출퇴근 메모
+#   · gongsi   : '도경 님 조건', '트랙 A/B', '호산빌딩 …', '자차 25분' 같은 운영자 메모
+#   · title 등 : 제목에 끼어든 '호산빌딩 자차 10분' 구절
+#
+# 세그먼트(' · ' 분리) 통째로 버리면 공적 정보(건축물용도·보증료 등)가 같이 날아가는
+# 경우가 있어, 토큰이 괄호·하위 조각·구절에만 있으면 그 부분만 지우고 나머지는 남깁니다.
+# 그래도 토큰이 남는 세그먼트는 통째로 버리며, build_payload 뒤 find_private_leaks 로
+# 0건인지 확인하고 1건이라도 남으면 export 를 중단합니다.
+
+# 공개 산출물에 남으면 안 되는 개인·운영 정보 토큰(정규식)
+PRIVATE_PATTERNS = [
+    r"호산빌딩",
+    r"마포한강아이파크",
+    r"도경",
+    r"콜리",
+    r"rugido88",
+    r"트랙\s*[AB]",
+    r"010[-\s.]?3312[-\s.]?4758",
+    r"010[-\s.]?8908[-\s.]?9858",
+    r"김지은|지은\s*님|지은",  # 지은 님 관련 출퇴근·거점 메모
+    r"TMAP\s*실시간",         # 개인 거점 기준 실시간 이동시간 메모
+]
+PRIVATE_RE = re.compile("|".join(f"(?:{p})" for p in PRIVATE_PATTERNS), re.IGNORECASE)
+# 목적지를 밝히지 않은 운영자 출퇴근 메모(예: '자차 약 25분(9.0km)', '650번 버스 11분(자차 18분 2.5km)')
+COMMUTE_MEMO_RE = re.compile(r"자차\s*(?:약\s*)?\d+(?:\s*[~\u2013-]\s*\d+)?\s*분")
+# 정제할 자유 텍스트 필드(SANITIZE_COLUMNS). 숫자·ID·좌표 등은 건드리지 않습니다.
+SANITIZE_COLUMNS = ["badge", "title", "spec", "gongsi", "parking", "photo_url", "terrain", "active"]
+# 개인 거점 이동 메모가 지워진 뒤 뒤따라 함께 지울 이동·거리 조각인지 판별
+_TRAVEL_CONT_RE = re.compile(
+    r"^\s*(?:도보|자차|대중교통|직선|약\s|\d+(?:\.\d+)?\s*(?:km|분)|\d+\s*호선|TMAP|실시간)",
+    re.IGNORECASE,
+)
+_OPEN = "(（["
+_CLOSE = ")）]"
+
+
+def _has_private(text: str) -> bool:
+    return bool(PRIVATE_RE.search(text or ""))
+
+
+def _split_outside_parens(text: str, sep: str) -> list[str]:
+    """괄호 밖에서만 sep 로 나눕니다('·'가 괄호 안 내용 안에 있는 경우 보호)."""
+    parts: list[str] = []
+    depth = 0
+    buf: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch in _OPEN:
+            depth += 1
+        elif ch in _CLOSE and depth > 0:
+            depth -= 1
+        if depth == 0 and text.startswith(sep, i):
+            parts.append("".join(buf))
+            buf = []
+            i += len(sep)
+            continue
+        buf.append(ch)
+        i += 1
+    parts.append("".join(buf))
+    return parts
+
+
+def _strip_parens_with_private(seg: str) -> str:
+    """토큰이 들어 있는 괄호 (…)만 지웁니다. 예: '… 약 79.3만 원(트랙 A 상한 75만 초과)' → '… 약 79.3만 원'"""
+    while True:
+        new = re.sub(r"\s*\([^()]*?(?:" + PRIVATE_RE.pattern + r")[^()]*?\)", "", seg, flags=re.IGNORECASE)
+        if new == seg:
+            return seg
+        seg = new
+
+
+def sanitize_public_text(text: str) -> str:
+    """공개 텍스트 필드에서 개인 거점·운영 메모 조각을 제거합니다(시트 원본은 건드리지 않음)."""
+    raw = (text or "").strip()
+    if not raw or (not _has_private(raw) and not COMMUTE_MEMO_RE.search(raw)):
+        return raw
+    kept: list[str] = []
+    for seg in _split_outside_parens(raw, " · "):
+        s = seg.strip()
+        if not s:
+            continue
+        if not _has_private(s) and not COMMUTE_MEMO_RE.search(s):
+            kept.append(s)
+            continue
+        # 1) 괄호 안에만 토큰이 있으면 괄호만 지운다
+        if _has_private(s):
+            s = _strip_parens_with_private(s)
+        # 2) '·'(공백 없음)로 이어진 하위 조각 단위 정제 — 토큰 조각 + 뒤따르는 이동·거리 조각 제거
+        if (_has_private(s) or COMMUTE_MEMO_RE.search(s)) and "·" in s:
+            parts = _split_outside_parens(s, "·")
+            out_parts: list[str] = []
+            i = 0
+            while i < len(parts):
+                p = parts[i]
+                if _has_private(p) or COMMUTE_MEMO_RE.search(p):
+                    j = i + 1
+                    while j < len(parts) and _TRAVEL_CONT_RE.match(parts[j].strip()):
+                        j += 1
+                    i = j
+                    continue
+                out_parts.append(p.strip())
+                i += 1
+            s = "·".join(x for x in out_parts if x)
+        # 3) 한 조각 안에 끼어든 출퇴근 구절만 제거(예: 제목 '호산빌딩 자차 10분 2018년 신축급 2룸 전세')
+        if _has_private(s):
+            s2 = re.sub(
+                r"(?:호산빌딩|마포한강아이파크)\s*(?:자차|도보|대중교통|직선)?\s*(?:약\s*)?\d+(?:\s*[~\u2013-]\s*\d+)?\s*분(?:\s*[\d.,]+\s*km)?(?:\s*\([^)]*\))?",
+                " ", s, flags=re.IGNORECASE,
+            )
+            s = re.sub(r"\s{2,}", " ", s2).strip(" ·")
+        # 4) 그래도 남는 토큰·출퇴근 메모 조각은 통째로 버림
+        if _has_private(s) or COMMUTE_MEMO_RE.search(s):
+            continue
+        s = s.strip(" ·")
+        if s:
+            kept.append(s)
+    out = " · ".join(kept)
+    return re.sub(r"(?:\s*·\s*){2,}", " · ", out).strip(" ·")
+
+
+def find_private_leaks(payload: dict) -> list[str]:
+    """공개 payload 에 개인·운영 토큰이 남았는지 전수 스캔(남으면 export 중단용)."""
+    hits: list[str] = []
+    for item in payload.get("listings", []):
+        for key, value in item.items():
+            text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            m = PRIVATE_RE.search(text or "")
+            if m:
+                hits.append(f"rank {item.get('rank', '?')} · {key}: {m.group(0)}")
+    return hits
+
+
+def count_private_hits(rows: list[list[str]]) -> dict[str, int]:
+    """정제 전 시트 값(허용 컬럼만)에서 토큰별 출현 횟수 — 실행 로그용."""
+    counts: dict[str, int] = {}
+    if not rows:
+        return counts
+    header = [norm_header(h) for h in rows[0]]
+    for row in rows[1:]:
+        for i, h in enumerate(header):
+            if h not in SANITIZE_COLUMNS:
+                continue
+            cell = row[i] if i < len(row) else ""
+            for m in PRIVATE_RE.finditer(str(cell or "")):
+                key = re.sub(r"\s+", " ", m.group(0))
+                counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
 # ── 페이로드 가공 ────────────────────────────────────────────────────
 
 
@@ -337,6 +494,10 @@ def build_payload(rows: list[list[str]], source: str, regions: RegionIndex, sour
         item = {name: clean_cell(cells[idx]) for name, idx in zip(kept, order)}
         if not item.get("rank") or not item.get("title"):
             continue
+        # 공개 산출물에만 개인 거점·운영 메모가 나가지 않게 정제(시트 원본은 그대로)
+        for col in SANITIZE_COLUMNS:
+            if col in item and item[col]:
+                item[col] = sanitize_public_text(item[col])
         gu, dong, _code = regions.classify(item)
         item["gu"] = gu
         item["dong"] = dong
@@ -659,7 +820,18 @@ def main() -> int:
         print(f"[error] 시트를 읽지 못했습니다: {exc}", file=sys.stderr)
         return 1
 
+    raw_private = count_private_hits(rows)
     payload, dropped, missing = build_payload(rows, source, regions)
+
+    leaks = find_private_leaks(payload)
+    if leaks:
+        print("[error] 공개 산출물에 개인·운영 토큰이 남아 있어 중단합니다(정제 규칙 확인 필요):", file=sys.stderr)
+        for hit in leaks:
+            print(f"  - {hit}", file=sys.stderr)
+        return 1
+    if raw_private:
+        before = ", ".join(f"{k} {v}" for k, v in sorted(raw_private.items(), key=lambda kv: (-kv[1], kv[0])))
+        print(f"[ok] 개인정보·운영 메모 정제: 시트 원본 {sum(raw_private.values())}건({before}) → 공개 산출물 0건")
 
     print(f"시트 행 {len(rows) - 1}개 중 매물 {payload['count']}건 "
           f"(활성 {payload['stats']['active']} · 계약완료 {payload['stats']['closed']} · 비활성 {payload['stats']['inactive']}) — 읽기: {source}")
