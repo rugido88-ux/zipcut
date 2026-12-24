@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T11:40:09+09:00",
+ "generated_at": "2026-12-24T12:02:21+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 162,
+ "count": 163,
  "stats": {
-  "active": 111,
+  "active": 112,
   "closed": 46,
   "inactive": 5
  },
@@ -104,13 +104,14 @@
   "용산구": {
    "lawd_cd": "11170",
    "file": "data/regions/11170.json",
-   "count": 4,
-   "active": 1,
+   "count": 5,
+   "active": 2,
    "closed": 3,
    "inactive": 0,
    "dongs": {
     "용문동": 3,
-    "효창동": 1
+    "효창동": 1,
+    "원효로4가": 1
    }
   },
   "구로구": {
@@ -3436,6 +3437,24 @@
    "region_chips": [
     "신림"
    ]
+  },
+  {
+   "rank": "164",
+   "gu": "용산구",
+   "dong": "원효로4가",
+   "badge": "🆕 마포역 도보 12분 2023년 신축 다세대 투룸 전세(2억5,000)",
+   "title": "용산구 원효로4가 85-14 금강프라임빌(가동) · 2023년 준공 다세대 투룸 전세(2억5,000·전용 25.2㎡)",
+   "spec": "다세대(공동주택) · 전용 25.2㎡(7.6평) · 2023.01 사용승인 · 2/6층 · 방2/화1 · 단층 · 주차 자주식 11대(0.52/세대) · 엘리베이터 1대 · 21세대",
+   "deposit": "25000",
+   "rent": "0",
+   "maint": "5",
+   "active": "TRUE",
+   "terrain": "언덕길",
+   "coords": "37.5340951,126.9522552",
+   "article_id": "",
+   "source": "sheet:시트1",
+   "dedup_key": "sig:0a6ffe85dfe3",
+   "region_chips": []
   }
  ]
 }
