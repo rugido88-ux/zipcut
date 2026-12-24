@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T09:36:00+09:00",
+ "generated_at": "2026-12-24T11:40:09+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,9 +26,9 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 161,
+ "count": 162,
  "stats": {
-  "active": 110,
+  "active": 111,
   "closed": 46,
   "inactive": 5
  },
@@ -36,13 +36,13 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 61,
-   "active": 40,
+   "count": 62,
+   "active": 41,
    "closed": 16,
    "inactive": 5,
    "dongs": {
     "봉천동": 33,
-    "신림동": 23,
+    "신림동": 24,
     "남현동": 5
    }
   },
@@ -3415,6 +3415,26 @@
    "dedup_key": "aid:2669987950",
    "region_chips": [
     "동작·사당"
+   ]
+  },
+  {
+   "rank": "163",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신대방역 도보 3분 2020년 다세대(도시형) 투룸 반전세(2억2,000/20)",
+   "title": "신림동 499-44 형제빌딩 · 2020년 준공 다세대(도시형) 투룸 반전세(2억2,000/20만·전용 35.5㎡)",
+   "spec": "다세대(도시형생활주택 단지형·공동주택) · 전용 35.5㎡(10.7평·공급 53.76) · 2020.04 사용승인 · 저(1~2층)/6층 · 방2/화1 · 북향(안방 기준) · 단층 · 주차 0.8대/세대 · 승강기 1대 · 9세대",
+   "deposit": "22000",
+   "rent": "20",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.487055,126.915063",
+   "article_id": "2669962321",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2669962321",
+   "region_chips": [
+    "신림"
    ]
   }
  ]
