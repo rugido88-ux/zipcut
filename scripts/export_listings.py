@@ -381,6 +381,8 @@ def _strip_parens_with_private(seg: str) -> str:
 def sanitize_public_text(text: str) -> str:
     """공개 텍스트 필드에서 개인 거점·운영 메모 조각을 제거합니다(시트 원본은 건드리지 않음)."""
     raw = (text or "").strip()
+    # 차종 특정 표현 → 범용 안내로 치환
+    raw = raw.replace("모델Y 불가", "대형/SUV 주의")
     if not raw or (not _has_private(raw) and not COMMUTE_MEMO_RE.search(raw)):
         return raw
     kept: list[str] = []
