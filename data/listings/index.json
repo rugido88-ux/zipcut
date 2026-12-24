@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-24T12:02:21+09:00",
+ "generated_at": "2026-12-24T12:04:03+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -3449,7 +3449,7 @@
    "rent": "0",
    "maint": "5",
    "active": "TRUE",
-   "terrain": "언덕길",
+   "terrain": "완만한 언덕",
    "coords": "37.5340951,126.9522552",
    "article_id": "",
    "source": "sheet:시트1",
