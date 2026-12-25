@@ -33,19 +33,19 @@
       --ink-2: #4E5968;
       --ink-3: #66707C;
       --accent: #F7C242;
-      --on-accent: #18181B;
+      --on-accent: #191F28;
       --accent-ink: #5E4B00;
-      --accent-soft: #FFF6DC;
+      --accent-soft: #FFF8DE;
       --accent-line: #F2D689;
       --deep: #18181B;
       --on-deep: #FFFFFF;
-      --btn-bg: #18181B;
-      --btn-fg: #FFFFFF;
+      --btn-bg: #F7C242;
+      --btn-fg: #191F28;
       --wrong: #F04452;
       --flat: #0E7C4A;
       --flat-soft: #E6F5EC;
-      --hill: #9A3412;
-      --hill-soft: #FDEBE2;
+      --hill: #5E4B00;
+      --hill-soft: #FFF8DE;
       --r-sm: 12px;
       --r-md: 16px;
       --r-lg: 20px;
@@ -194,9 +194,9 @@
     .intro-foot { margin-top: auto; padding-bottom: 14px; }
     .btn-primary {
       display: flex; align-items: center; justify-content: center;
-      width: 100%; min-height: 52px; padding: 14px 20px;
+      width: 100%; min-height: 56px; padding: 14px 20px;
       background: var(--btn-bg); color: var(--btn-fg);
-      font-size: 15px; font-weight: 800; border-radius: var(--r-md);
+      font-size: 15px; font-weight: 700; border-radius: var(--r-pill);
       transition: transform .15s var(--ease-toss), opacity .15s;
     }
     .btn-primary:active { transform: scale(0.98); opacity: .9; }
@@ -1362,8 +1362,13 @@
 
   /* ══════════ 13. 부팅 ══════════ */
   (function init() {
-    document.getElementById("intro-art").innerHTML = '<img src="assets/mascot/zipcut-fox-official.png" alt="" />';
-    document.getElementById("reveal-art").innerHTML = '<img src="assets/mascot/pose-loading.png" alt="" />';
+    var _rm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+    document.getElementById("intro-art").innerHTML = _rm
+      ? '<img src="assets/mascot/zipcut-fox-official.png" alt="" />'
+      : '<picture><source srcset="assets/mascot/fox-walk-8f.webp" type="image/webp" /><img src="assets/mascot/zipcut-fox-official.png" alt="" /></picture>';
+    document.getElementById("reveal-art").innerHTML = _rm
+      ? '<img src="assets/mascot/pose-loading.png" alt="" />'
+      : '<picture><source srcset="assets/mascot/fox-scan-8f.webp" type="image/webp" /><img src="assets/mascot/pose-loading.png" alt="" /></picture>';
     document.getElementById("intro-tags").innerHTML = TYPE_TAGS.map(function(t) {
       return '<span class="intro-tag"><span class="tag-ic tint-' + t.tint + '" aria-hidden="true">' + ICON[t.icon] + '</span>' + escHtml(TYPES[t.t].name) + '</span>';
     }).join("");
