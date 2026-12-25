@@ -146,7 +146,7 @@
     .top-icon-btn:active { transform: scale(0.92); }
 
     /* ── 화면 전환 ───────────────────────────── */
-    .screen { display: none; flex: 1; flex-direction: column; }
+    .screen { display: none; flex: 1; flex-direction: column; overflow-x: hidden; }
     .screen.active { display: flex; }
 
     /* ── 진행 바 (퀴즈) ───────────────────────── */
@@ -167,7 +167,7 @@
 
     /* ── 인트로 ──────────────────────────────── */
     .intro-art { width: 190px; margin: 6px auto 6px; }
-    .intro-art svg, .intro-art img { display: block; width: 100%; height: auto; }
+    .intro-art svg, .intro-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
     .intro-eyebrow {
       font-size: 12px; font-weight: 700; color: var(--ink-3);
       margin: 6px 0 8px;
@@ -248,7 +248,7 @@
     .tint-amber { background: #FFF6DC; }
     .tint-blue  { background: #E8F2FA; }
     .tint-green { background: #E6F5EC; }
-    .tint-rose  { background: #FFE9EC; }
+    .tint-rose  { background: #FFF7E0; }
     .opt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .opt-kicker { font-size: 11px; font-weight: 700; color: var(--accent-ink); letter-spacing: .01em; margin-bottom: 2px; }
     .opt-label { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.02em; }
@@ -276,7 +276,7 @@
       padding-bottom: 70px;
     }
     .reveal-art { width: 146px; animation: bob 1.1s ease-in-out infinite; }
-    .reveal-art svg, .reveal-art img { display: block; width: 100%; height: auto; }
+    .reveal-art svg, .reveal-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .reveal-text { font-size: 17px; font-weight: 800; color: var(--ink); margin: 14px 0 14px; letter-spacing: -.02em; }
     .reveal-dots { display: flex; gap: 6px; }
@@ -301,7 +301,7 @@
       line-height: 1.25; letter-spacing: -.03em; margin: 12px 0 0;
     }
     .result-char { width: 180px; max-width: 70%; margin: 10px auto 6px; }
-    .result-char svg, .result-char img { display: block; width: 100%; height: auto; }
+    .result-char svg, .result-char img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
     .result-points { list-style: none; margin: 0 0 16px; padding: 0; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 9px; }
     .result-points li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.02em; }
     .pt-check { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0px; }
@@ -532,7 +532,7 @@
     calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.4" width="16" height="15" rx="3.2" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6"/><path d="M4 10h16" stroke="#5E4B00" stroke-width="1.6"/><rect x="7.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F7C242"/><rect x="13.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F2D689"/><path d="M8 3.4v3M16 3.4v3" stroke="#5E4B00" stroke-width="1.8" stroke-linecap="round"/></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.8"/><path d="m11 11 8.6 8.6M16.2 16.2l2.1-2.1M18.8 18.8l2.1-2.1" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
     briefcase: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="8" width="17.2" height="11.6" rx="3.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M9 8V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2V8M3.4 13h17.2" fill="none" stroke="#1A6FA8" stroke-width="1.7"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2c-.4 0-8.3-4.6-8.3-10.3A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.3 3c0 5.7-7.9 10.3-8.3 10.3Z" fill="#FFE2E5" stroke="#D9485A" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2c-.4 0-8.3-4.6-8.3-10.3A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.3 3c0 5.7-7.9 10.3-8.3 10.3Z" fill="#FFF7E0" stroke="#5E4B00" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.4c0 4.5-3 7.8-7 9.1-4-1.3-7-4.6-7-9.1V6z" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4" fill="none" stroke="#5E4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-10.7a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.7"/><circle cx="12" cy="10.2" r="2.4" fill="#0E7C4A"/></svg>',
     calculator: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="3.4" width="13.2" height="17.2" rx="3" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6"/><rect x="8.2" y="6.2" width="7.6" height="3.6" rx="1" fill="#F7C242"/><circle cx="9.6" cy="13.2" r="1" fill="#5E4B00"/><circle cx="14.4" cy="13.2" r="1" fill="#5E4B00"/><circle cx="9.6" cy="16.8" r="1" fill="#5E4B00"/><circle cx="14.4" cy="16.8" r="1" fill="#5E4B00"/></svg>',
@@ -1227,7 +1227,7 @@
     const foxImg = isEmpty ? "pose-empty.png" : "pose-error.png";
     document.getElementById("top3-state").innerHTML =
       '<div class="top3-empty">'
-      + '<img src="assets/mascot/' + foxImg + '" alt="" aria-hidden="true" style="width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 10px;" />'
+      + '<img src="assets/mascot/' + foxImg + '" alt="" aria-hidden="true" style="width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 10px;mix-blend-mode:multiply;" />'
       + '<p>' + escHtml(msg || "매물을 불러오지 못했어요.") + '</p>'
       + '<button class="retry-btn" type="button" onclick="retryTop3()">다시 불러오기</button></div>';
     document.getElementById("carousel").hidden = true;
