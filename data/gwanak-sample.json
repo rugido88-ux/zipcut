@@ -16,39 +16,39 @@
       "202612": {
         "scanned": 200,
         "pages_fetched": 2,
-        "total_count": 271,
+        "total_count": 290,
         "collected": 100,
         "raw_preview": [
           {
-            "dealamt_deposit": "10,000",
-            "dealamt_rent": "10",
-            "umd_nm": "봉천동",
-            "jibun": "41-33",
-            "house_type": "다세대",
-            "contract_type": "신규"
-          },
-          {
             "dealamt_deposit": "1,000",
-            "dealamt_rent": "110",
+            "dealamt_rent": "185",
             "umd_nm": "신림동",
-            "jibun": "1423-22",
+            "jibun": "1432-23",
             "house_type": "다세대",
             "contract_type": "신규"
           },
           {
-            "dealamt_deposit": "17,500",
-            "dealamt_rent": "3",
-            "umd_nm": "봉천동",
-            "jibun": "912-16",
+            "dealamt_deposit": "13,000",
+            "dealamt_rent": "0",
+            "umd_nm": "신림동",
+            "jibun": "92-162",
             "house_type": "다세대",
-            "contract_type": "갱신"
+            "contract_type": "신규"
+          },
+          {
+            "dealamt_deposit": "18,000",
+            "dealamt_rent": "0",
+            "umd_nm": "봉천동",
+            "jibun": "15-14",
+            "house_type": "다세대",
+            "contract_type": "신규"
           }
         ]
       },
       "202611": {
         "scanned": 100,
         "pages_fetched": 1,
-        "total_count": 368,
+        "total_count": 371,
         "collected": 0,
         "raw_preview": [
           {
@@ -68,10 +68,10 @@
             "contract_type": ""
           },
           {
-            "dealamt_deposit": "14,000",
-            "dealamt_rent": "0",
-            "umd_nm": "신림동",
-            "jibun": "598-79",
+            "dealamt_deposit": "500",
+            "dealamt_rent": "32",
+            "umd_nm": "봉천동",
+            "jibun": "218-11",
             "house_type": "다세대",
             "contract_type": "신규"
           }
@@ -147,29 +147,6 @@
           "walk_m": 645,
           "walk_min": 10,
           "label": "서울대입구역(2호선) 도보 약 10분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-12",
-        "deposit_manwon": 7500,
-        "monthly_rent_manwon": 0,
-        "umd_nm": "봉천동",
-        "jibun": "635-27",
-        "exclu_use_ar_m2": "35.3",
-        "floor": "-1",
-        "build_year": "1988",
-        "house_type": "다세대",
-        "contract_type": "갱신",
-        "use_rr_right": "",
-        "is_basement": true,
-        "nearest_station": {
-          "name": "봉천역",
-          "line": "2호선",
-          "straight_m": 905,
-          "walk_m": 1131,
-          "walk_min": 17,
-          "label": "봉천역(2호선) 도보 약 17분"
         }
       },
       {
@@ -289,29 +266,6 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-12",
-        "deposit_manwon": 12000,
-        "monthly_rent_manwon": 0,
-        "umd_nm": "신림동",
-        "jibun": "646-294",
-        "exclu_use_ar_m2": "44.04",
-        "floor": "4",
-        "build_year": "2006",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "서울대벤처타운역",
-          "line": "신림선",
-          "straight_m": 832,
-          "walk_m": 1040,
-          "walk_min": 16,
-          "label": "서울대벤처타운역(신림선) 도보 약 16분"
-        }
-      },
-      {
-        "deal_month": "202612",
         "deal_date": "2026-12-20",
         "deposit_manwon": 12800,
         "monthly_rent_manwon": 0,
@@ -331,6 +285,29 @@
           "walk_m": 244,
           "walk_min": 4,
           "label": "서울대벤처타운역(신림선) 도보 약 4분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-21",
+        "deposit_manwon": 13000,
+        "monthly_rent_manwon": 0,
+        "umd_nm": "신림동",
+        "jibun": "92-162",
+        "exclu_use_ar_m2": "25.64",
+        "floor": "3",
+        "build_year": "1996",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서원역",
+          "line": "신림선",
+          "straight_m": 149,
+          "walk_m": 186,
+          "walk_min": 3,
+          "label": "서원역(신림선) 도보 약 3분"
         }
       },
       {
@@ -404,6 +381,29 @@
       },
       {
         "deal_month": "202612",
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 15000,
+        "monthly_rent_manwon": 0,
+        "umd_nm": "신림동",
+        "jibun": "646-463",
+        "exclu_use_ar_m2": "37.53",
+        "floor": "3",
+        "build_year": "1994",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서울대벤처타운역",
+          "line": "신림선",
+          "straight_m": 1073,
+          "walk_m": 1341,
+          "walk_min": 20,
+          "label": "서울대벤처타운역(신림선) 도보 약 20분"
+        }
+      },
+      {
+        "deal_month": "202612",
         "deal_date": "2026-12-15",
         "deposit_manwon": 15000,
         "monthly_rent_manwon": 0,
@@ -423,6 +423,52 @@
           "walk_m": 170,
           "walk_min": 3,
           "label": "신림역(신림선) 도보 약 3분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-12",
+        "deposit_manwon": 18000,
+        "monthly_rent_manwon": 0,
+        "umd_nm": "봉천동",
+        "jibun": "15-14",
+        "exclu_use_ar_m2": "36.72",
+        "floor": "2",
+        "build_year": "2014",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서울대입구역",
+          "line": "2호선",
+          "straight_m": 839,
+          "walk_m": 1049,
+          "walk_min": 16,
+          "label": "서울대입구역(2호선) 도보 약 16분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 18000,
+        "monthly_rent_manwon": 0,
+        "umd_nm": "남현동",
+        "jibun": "1061-13",
+        "exclu_use_ar_m2": "11.68",
+        "floor": "8",
+        "build_year": "2020",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "사당역",
+          "line": "2호선",
+          "straight_m": 176,
+          "walk_m": 220,
+          "walk_min": 3,
+          "label": "사당역(2호선) 도보 약 3분"
         }
       },
       {
@@ -469,52 +515,6 @@
           "walk_m": 793,
           "walk_min": 12,
           "label": "신대방역(2호선) 도보 약 12분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-10",
-        "deposit_manwon": 20000,
-        "monthly_rent_manwon": 0,
-        "umd_nm": "봉천동",
-        "jibun": "635-330",
-        "exclu_use_ar_m2": "39.23",
-        "floor": "2",
-        "build_year": "2013",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "봉천역",
-          "line": "2호선",
-          "straight_m": 625,
-          "walk_m": 781,
-          "walk_min": 12,
-          "label": "봉천역(2호선) 도보 약 12분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-11",
-        "deposit_manwon": 20000,
-        "monthly_rent_manwon": 0,
-        "umd_nm": "봉천동",
-        "jibun": "1513-5",
-        "exclu_use_ar_m2": "29.55",
-        "floor": "1",
-        "build_year": "2015",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "서울대입구역",
-          "line": "2호선",
-          "straight_m": 429,
-          "walk_m": 536,
-          "walk_min": 8,
-          "label": "서울대입구역(2호선) 도보 약 8분"
         }
       },
       {
@@ -657,29 +657,6 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-12",
-        "deposit_manwon": 25000,
-        "monthly_rent_manwon": 0,
-        "umd_nm": "신림동",
-        "jibun": "629-24",
-        "exclu_use_ar_m2": "27.21",
-        "floor": "5",
-        "build_year": "2024",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "서울대벤처타운역",
-          "line": "신림선",
-          "straight_m": 995,
-          "walk_m": 1244,
-          "walk_min": 19,
-          "label": "서울대벤처타운역(신림선) 도보 약 19분"
-        }
-      },
-      {
-        "deal_month": "202612",
         "deal_date": "2026-12-14",
         "deposit_manwon": 25200,
         "monthly_rent_manwon": 0,
@@ -749,6 +726,29 @@
       },
       {
         "deal_month": "202612",
+        "deal_date": "2026-12-24",
+        "deposit_manwon": 28560,
+        "monthly_rent_manwon": 0,
+        "umd_nm": "신림동",
+        "jibun": "1482-7",
+        "exclu_use_ar_m2": "45.88",
+        "floor": "4",
+        "build_year": "2017",
+        "house_type": "다세대",
+        "contract_type": "갱신",
+        "use_rr_right": "사용",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "신대방역",
+          "line": "2호선",
+          "straight_m": 838,
+          "walk_m": 1048,
+          "walk_min": 16,
+          "label": "신대방역(2호선) 도보 약 16분"
+        }
+      },
+      {
+        "deal_month": "202612",
         "deal_date": "2026-12-19",
         "deposit_manwon": 29140,
         "monthly_rent_manwon": 0,
@@ -812,6 +812,29 @@
           "line": "2호선",
           "straight_m": 319,
           "walk_m": 399,
+          "walk_min": 6,
+          "label": "봉천역(2호선) 도보 약 6분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-22",
+        "deposit_manwon": 18000,
+        "monthly_rent_manwon": 4,
+        "umd_nm": "봉천동",
+        "jibun": "912-14",
+        "exclu_use_ar_m2": "12.14",
+        "floor": "3",
+        "build_year": "2019",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "봉천역",
+          "line": "2호선",
+          "straight_m": 307,
+          "walk_m": 384,
           "walk_min": 6,
           "label": "봉천역(2호선) 도보 약 6분"
         }
@@ -887,29 +910,6 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-14",
-        "deposit_manwon": 7300,
-        "monthly_rent_manwon": 9,
-        "umd_nm": "봉천동",
-        "jibun": "100-69",
-        "exclu_use_ar_m2": "18.73",
-        "floor": "1",
-        "build_year": "2006",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "서울대입구역",
-          "line": "2호선",
-          "straight_m": 569,
-          "walk_m": 711,
-          "walk_min": 11,
-          "label": "서울대입구역(2호선) 도보 약 11분"
-        }
-      },
-      {
-        "deal_month": "202612",
         "deal_date": "2026-12-17",
         "deposit_manwon": 7000,
         "monthly_rent_manwon": 10,
@@ -929,6 +929,29 @@
           "walk_m": 546,
           "walk_min": 8,
           "label": "관악산역(신림선) 도보 약 8분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 10000,
+        "monthly_rent_manwon": 10,
+        "umd_nm": "신림동",
+        "jibun": "92-187",
+        "exclu_use_ar_m2": "42.42",
+        "floor": "1",
+        "build_year": "1991",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서원역",
+          "line": "신림선",
+          "straight_m": 226,
+          "walk_m": 283,
+          "walk_min": 4,
+          "label": "서원역(신림선) 도보 약 4분"
         }
       },
       {
@@ -1048,48 +1071,25 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-01",
-        "deposit_manwon": 1292,
+        "deal_date": "2026-12-19",
+        "deposit_manwon": 12800,
         "monthly_rent_manwon": 12,
-        "umd_nm": "봉천동",
-        "jibun": "912-16",
-        "exclu_use_ar_m2": "14.51",
-        "floor": "5",
-        "build_year": "2020",
+        "umd_nm": "신림동",
+        "jibun": "1439-12",
+        "exclu_use_ar_m2": "16.5",
+        "floor": "3",
+        "build_year": "2014",
         "house_type": "다세대",
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "봉천역",
-          "line": "2호선",
-          "straight_m": 319,
-          "walk_m": 399,
+          "name": "당곡역",
+          "line": "신림선",
+          "straight_m": 342,
+          "walk_m": 428,
           "walk_min": 6,
-          "label": "봉천역(2호선) 도보 약 6분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-10",
-        "deposit_manwon": 20000,
-        "monthly_rent_manwon": 12,
-        "umd_nm": "봉천동",
-        "jibun": "196-66",
-        "exclu_use_ar_m2": "28.08",
-        "floor": "2",
-        "build_year": "2016",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "낙성대역",
-          "line": "2호선",
-          "straight_m": 401,
-          "walk_m": 501,
-          "walk_min": 7,
-          "label": "낙성대역(2호선) 도보 약 7분"
+          "label": "당곡역(신림선) 도보 약 6분"
         }
       },
       {
@@ -1117,25 +1117,25 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-11",
-        "deposit_manwon": 8500,
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 16000,
         "monthly_rent_manwon": 17,
         "umd_nm": "봉천동",
-        "jibun": "41-231",
-        "exclu_use_ar_m2": "12.23",
-        "floor": "2",
-        "build_year": "2012",
+        "jibun": "1643-31",
+        "exclu_use_ar_m2": "31.39",
+        "floor": "4",
+        "build_year": "2004",
         "house_type": "다세대",
         "contract_type": "신규",
         "use_rr_right": "",
         "is_basement": false,
         "nearest_station": {
-          "name": "서울대입구역",
+          "name": "낙성대역",
           "line": "2호선",
-          "straight_m": 566,
-          "walk_m": 708,
-          "walk_min": 11,
-          "label": "서울대입구역(2호선) 도보 약 11분"
+          "straight_m": 557,
+          "walk_m": 696,
+          "walk_min": 10,
+          "label": "낙성대역(2호선) 도보 약 10분"
         }
       },
       {
@@ -1182,29 +1182,6 @@
           "walk_m": 699,
           "walk_min": 10,
           "label": "사당역(2호선) 도보 약 10분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-14",
-        "deposit_manwon": 15000,
-        "monthly_rent_manwon": 19,
-        "umd_nm": "신림동",
-        "jibun": "1452-36",
-        "exclu_use_ar_m2": "25.9",
-        "floor": "3",
-        "build_year": "2017",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "당곡역",
-          "line": "신림선",
-          "straight_m": 465,
-          "walk_m": 581,
-          "walk_min": 9,
-          "label": "당곡역(신림선) 도보 약 9분"
         }
       },
       {
@@ -1279,29 +1256,6 @@
       {
         "deal_month": "202612",
         "deal_date": "2026-12-12",
-        "deposit_manwon": 13000,
-        "monthly_rent_manwon": 20,
-        "umd_nm": "봉천동",
-        "jibun": "41-138",
-        "exclu_use_ar_m2": "33.48",
-        "floor": "1",
-        "build_year": "1991",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "서울대입구역",
-          "line": "2호선",
-          "straight_m": 699,
-          "walk_m": 874,
-          "walk_min": 13,
-          "label": "서울대입구역(2호선) 도보 약 13분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-12",
         "deposit_manwon": 17500,
         "monthly_rent_manwon": 20,
         "umd_nm": "신림동",
@@ -1366,29 +1320,6 @@
           "walk_m": 1193,
           "walk_min": 18,
           "label": "봉천역(2호선) 도보 약 18분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-04",
-        "deposit_manwon": 24300,
-        "monthly_rent_manwon": 20,
-        "umd_nm": "신림동",
-        "jibun": "1457-19",
-        "exclu_use_ar_m2": "27.15",
-        "floor": "6",
-        "build_year": "2018",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "당곡역",
-          "line": "신림선",
-          "straight_m": 480,
-          "walk_m": 600,
-          "walk_min": 9,
-          "label": "당곡역(신림선) 도보 약 9분"
         }
       },
       {
@@ -1458,29 +1389,6 @@
           "walk_m": 409,
           "walk_min": 6,
           "label": "신림역(2호선) 도보 약 6분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-11",
-        "deposit_manwon": 20000,
-        "monthly_rent_manwon": 23,
-        "umd_nm": "남현동",
-        "jibun": "1071-21",
-        "exclu_use_ar_m2": "63.87",
-        "floor": "1",
-        "build_year": "1996",
-        "house_type": "연립",
-        "contract_type": "갱신",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "사당역",
-          "line": "2호선",
-          "straight_m": 842,
-          "walk_m": 1053,
-          "walk_min": 16,
-          "label": "사당역(2호선) 도보 약 16분"
         }
       },
       {
@@ -1669,6 +1577,52 @@
       },
       {
         "deal_month": "202612",
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 8200,
+        "monthly_rent_manwon": 30,
+        "umd_nm": "신림동",
+        "jibun": "480-22",
+        "exclu_use_ar_m2": "18.36",
+        "floor": "5",
+        "build_year": "2018",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "신대방역",
+          "line": "2호선",
+          "straight_m": 517,
+          "walk_m": 646,
+          "walk_min": 10,
+          "label": "신대방역(2호선) 도보 약 10분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-24",
+        "deposit_manwon": 12000,
+        "monthly_rent_manwon": 30,
+        "umd_nm": "봉천동",
+        "jibun": "635-208",
+        "exclu_use_ar_m2": "22.43",
+        "floor": "3",
+        "build_year": "2013",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "봉천역",
+          "line": "2호선",
+          "straight_m": 744,
+          "walk_m": 930,
+          "walk_min": 14,
+          "label": "봉천역(2호선) 도보 약 14분"
+        }
+      },
+      {
+        "deal_month": "202612",
         "deal_date": "2026-12-21",
         "deposit_manwon": 16700,
         "monthly_rent_manwon": 30,
@@ -1784,6 +1738,29 @@
       },
       {
         "deal_month": "202612",
+        "deal_date": "2026-12-24",
+        "deposit_manwon": 20280,
+        "monthly_rent_manwon": 34,
+        "umd_nm": "신림동",
+        "jibun": "234-3",
+        "exclu_use_ar_m2": "35.16",
+        "floor": "2",
+        "build_year": "2021",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "관악산역",
+          "line": "신림선",
+          "straight_m": 304,
+          "walk_m": 380,
+          "walk_min": 6,
+          "label": "관악산역(신림선) 도보 약 6분"
+        }
+      },
+      {
+        "deal_month": "202612",
         "deal_date": "2026-12-20",
         "deposit_manwon": 1000,
         "monthly_rent_manwon": 35,
@@ -1807,29 +1784,6 @@
       },
       {
         "deal_month": "202612",
-        "deal_date": "2026-12-12",
-        "deposit_manwon": 3900,
-        "monthly_rent_manwon": 35,
-        "umd_nm": "신림동",
-        "jibun": "1463-35",
-        "exclu_use_ar_m2": "14.31",
-        "floor": "4",
-        "build_year": "2014",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "신림역",
-          "line": "신림선",
-          "straight_m": 317,
-          "walk_m": 396,
-          "walk_min": 6,
-          "label": "신림역(신림선) 도보 약 6분"
-        }
-      },
-      {
-        "deal_month": "202612",
         "deal_date": "2026-12-14",
         "deposit_manwon": 13000,
         "monthly_rent_manwon": 35,
@@ -1849,29 +1803,6 @@
           "walk_m": 1000,
           "walk_min": 15,
           "label": "서울대벤처타운역(신림선) 도보 약 15분"
-        }
-      },
-      {
-        "deal_month": "202612",
-        "deal_date": "2026-12-14",
-        "deposit_manwon": 20000,
-        "monthly_rent_manwon": 35,
-        "umd_nm": "신림동",
-        "jibun": "1433-227",
-        "exclu_use_ar_m2": "29.71",
-        "floor": "8",
-        "build_year": "2017",
-        "house_type": "다세대",
-        "contract_type": "신규",
-        "use_rr_right": "",
-        "is_basement": false,
-        "nearest_station": {
-          "name": "신림역",
-          "line": "신림선",
-          "straight_m": 228,
-          "walk_m": 285,
-          "walk_min": 4,
-          "label": "신림역(신림선) 도보 약 4분"
         }
       },
       {
@@ -1918,6 +1849,29 @@
           "walk_m": 154,
           "walk_min": 2,
           "label": "신림역(신림선) 도보 약 2분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-23",
+        "deposit_manwon": 29620,
+        "monthly_rent_manwon": 35,
+        "umd_nm": "신림동",
+        "jibun": "599-25",
+        "exclu_use_ar_m2": "47.4",
+        "floor": "3",
+        "build_year": "2018",
+        "house_type": "다세대",
+        "contract_type": "갱신",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서원역",
+          "line": "신림선",
+          "straight_m": 1271,
+          "walk_m": 1589,
+          "walk_min": 24,
+          "label": "서원역(신림선) 도보 약 24분"
         }
       },
       {
@@ -2129,6 +2083,29 @@
       },
       {
         "deal_month": "202612",
+        "deal_date": "2026-12-22",
+        "deposit_manwon": 9500,
+        "monthly_rent_manwon": 43,
+        "umd_nm": "봉천동",
+        "jibun": "180-548",
+        "exclu_use_ar_m2": "34.98",
+        "floor": "2",
+        "build_year": "1989",
+        "house_type": "다세대",
+        "contract_type": "갱신",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "낙성대역",
+          "line": "2호선",
+          "straight_m": 857,
+          "walk_m": 1071,
+          "walk_min": 16,
+          "label": "낙성대역(2호선) 도보 약 16분"
+        }
+      },
+      {
+        "deal_month": "202612",
         "deal_date": "2026-12-14",
         "deposit_manwon": 500,
         "monthly_rent_manwon": 45,
@@ -2263,6 +2240,29 @@
           "walk_m": 543,
           "walk_min": 8,
           "label": "구로디지털단지역(2호선) 도보 약 8분"
+        }
+      },
+      {
+        "deal_month": "202612",
+        "deal_date": "2026-12-05",
+        "deposit_manwon": 1000,
+        "monthly_rent_manwon": 50,
+        "umd_nm": "신림동",
+        "jibun": "90-90",
+        "exclu_use_ar_m2": "26.34",
+        "floor": "2",
+        "build_year": "2003",
+        "house_type": "다세대",
+        "contract_type": "신규",
+        "use_rr_right": "",
+        "is_basement": false,
+        "nearest_station": {
+          "name": "서원역",
+          "line": "신림선",
+          "straight_m": 230,
+          "walk_m": 288,
+          "walk_min": 4,
+          "label": "서원역(신림선) 도보 약 4분"
         }
       },
       {
@@ -2553,10 +2553,10 @@
     "stats": {
       "transactions": 27887,
       "cohorts": 752,
-      "listingsChecked": 68,
-      "badged": 15,
+      "listingsChecked": 66,
+      "badged": 14,
       "suspects": 3,
-      "skipped": 105
+      "skipped": 106
     },
     "entries": {
       "2664977618": {
@@ -3065,61 +3065,6 @@
             "deposit": 25500,
             "month": "202610",
             "jibun": "94-420"
-          }
-        ]
-      },
-      "2669215594": {
-        "key": "2669215594",
-        "articleId": "2669215594",
-        "rank": "121",
-        "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
-        "deposit": 20000,
-        "medianDepositManwon": 22500,
-        "diffManwon": -2500,
-        "diffPct": -11.1,
-        "sampleCount": 5,
-        "buildingCount": 2,
-        "areaBandPct": 15,
-        "cohortLabel": "양평동3가 오피스텔 · 2018년 이후 · 전용 21.5~23.8㎡ · 순수 전세",
-        "basisLabel": "최근 6개월 동일 조건 5건 중앙값 기준",
-        "badgeText": "실거래 중앙값 대비 -2,500만 (표본 5건)",
-        "buildYearRange": [
-          2020,
-          2020
-        ],
-        "houseTypes": [],
-        "cohortDepositRange": [
-          22000,
-          23300
-        ],
-        "cohortDeciles": [
-          22000,
-          22000,
-          22500,
-          22500,
-          22980
-        ],
-        "nearest": [
-          {
-            "area": 21.5,
-            "year": 2020,
-            "deposit": 23300,
-            "month": "202612",
-            "jibun": "37-2"
-          },
-          {
-            "area": 23.5,
-            "year": 2020,
-            "deposit": 22500,
-            "month": "202612",
-            "jibun": "56-3"
-          },
-          {
-            "area": 23.5,
-            "year": 2020,
-            "deposit": 22000,
-            "month": "202611",
-            "jibun": "56-3"
           }
         ]
       },
@@ -3794,6 +3739,11 @@
         "reason": "전세가 아님(월세)"
       },
       {
+        "rank": "121",
+        "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
         "rank": "123",
         "title": "신림동 JC스튜디오(1432-101) 1동 · 2018년 준공 1.5룸 반전세(1억2,000/35·전용 23.46㎡)",
         "reason": "전세가 아님(월세)"
@@ -3918,9 +3868,7 @@
       {
         "rank": "149",
         "title": "남현동 602-171 썬하이빌 1동 · 2010년 준공 다세대 1.5룸 월세(1억3,000/21·전용 24.88㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "reason": "전세가 아님(월세)"
       },
       {
         "rank": "150",
@@ -4975,8 +4923,8 @@
     "apiErrors": [],
     "notSubscribedTypes": [],
     "errors": [],
-    "generated_at": "2026-12-25T10:11:01+09:00"
+    "generated_at": "2026-12-25T12:05:31+09:00"
   },
-  "updated_at": "2026-12-25T02:01:51+09:00",
-  "last_success_at": "2026-12-25T02:01:51+09:00"
+  "updated_at": "2026-12-25T12:05:31+09:00",
+  "last_success_at": "2026-12-25T12:05:31+09:00"
 }
