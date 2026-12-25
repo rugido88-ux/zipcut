@@ -7,6 +7,8 @@
   <title>나는 어떤 자취 유형? — 집컷</title>
   <meta name="description" content="5가지 질문으로 내 자취 유형과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
   <script>
@@ -32,17 +34,25 @@
       --ink-3: #66707C;
       --accent: #F7C242;
       --on-accent: #18181B;
+      --accent-ink: #B45309;
       --accent-soft: #FFF6DC;
       --accent-line: #F2D689;
+      --deep: #18181B;
+      --on-deep: #FFFFFF;
       --btn-bg: #18181B;
       --btn-fg: #FFFFFF;
       --wrong: #F04452;
+      --flat: #0E7C4A;
+      --flat-soft: #E6F5EC;
+      --hill: #9A3412;
+      --hill-soft: #FDEBE2;
       --r-sm: 12px;
       --r-md: 16px;
       --r-lg: 20px;
       --r-pill: 9999px;
       --pad: clamp(18px, 5vw, 22px);
       --tap: 44px;
+      --ease-toss: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
       --shadow-float: 0 2px 6px rgba(15,23,42,.05), 0 18px 40px -20px rgba(15,23,42,.22);
     }
@@ -57,481 +67,365 @@
         --ink-3: #6C798A;
         --accent-soft: #2A2410;
         --accent-line: #3D3010;
+        --accent-ink: #FDE047;
+        --deep: #212938;
+        --on-deep: #F8FAFC;
         --btn-bg: #F7C242;
         --btn-fg: #18181B;
+        --flat: #4ADE9B;
+        --flat-soft: rgba(52,211,153,.16);
+        --hill: #FDBA74;
+        --hill-soft: rgba(251,146,60,.16);
       }
     }
 
     /* ── 리셋 ────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; }
+    html, body { padding: 0; margin: 0; }
     body {
-      margin: 0; padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100dvh;
+      word-break: keep-all;
     }
-    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
     a { color: inherit; text-decoration: none; }
+    .num { font-variant-numeric: tabular-nums; }
 
     /* ── 레이아웃 ─────────────────────────────── */
     .page {
       max-width: 420px;
       margin: 0 auto;
-      padding: 0 var(--pad) 48px;
+      padding: 0 var(--pad);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     /* ── 상단 바 ──────────────────────────────── */
     .top-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      padding: 14px 0 10px;
+      min-height: 58px;
+      padding: 7px 0;
       position: sticky;
       top: 0;
       background: var(--bg);
       z-index: 10;
     }
     .top-bar-back {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--tap);
-      height: var(--tap);
+      justify-self: start;
+      display: flex; align-items: center; justify-content: center;
+      width: var(--tap); height: var(--tap);
       color: var(--ink);
       border-radius: var(--r-sm);
+      margin-left: -10px;
+      transition: transform .15s var(--ease-toss);
     }
-    .top-bar-back svg { width: 20px; height: 20px; }
-    .top-bar-logo {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -.02em;
-    }
+    .top-bar-back:active { transform: scale(0.92); }
+    .top-bar-back svg { width: 22px; height: 22px; }
+    .top-bar-center { justify-self: center; display: flex; align-items: center; }
+    .top-bar-logo { font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
     .top-bar-logo span { color: var(--accent); }
-
-    /* ── 진행 바 ──────────────────────────────── */
-    .progress-wrap { margin-bottom: 4px; }
-    .progress-bar {
-      height: 4px;
-      background: var(--surface-2);
-      border-radius: 2px;
-      overflow: hidden;
+    .top-bar-right { justify-self: end; display: flex; align-items: center; gap: 4px; }
+    .progress-label { font-size: 15px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+    .top-link {
+      font-size: 13px; font-weight: 700; color: var(--ink-2);
+      min-height: var(--tap); padding: 0 4px; display: inline-flex; align-items: center;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--btn-bg);
-      border-radius: 2px;
-      transition: width .3s ease;
+    .top-icon-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: var(--tap); height: var(--tap); border-radius: var(--r-sm); color: var(--ink);
+      margin-right: -8px;
     }
-    .progress-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      margin-top: 6px;
-      text-align: right;
-    }
+    .top-icon-btn svg { width: 21px; height: 21px; }
+    .top-icon-btn:active { transform: scale(0.92); }
 
     /* ── 화면 전환 ───────────────────────────── */
     .screen { display: none; flex: 1; flex-direction: column; }
     .screen.active { display: flex; }
 
-    /* ── 인트로 ──────────────────────────────── */
-    .intro-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      margin: 44px 0 14px;
+    /* ── 진행 바 (퀴즈) ───────────────────────── */
+    .quiz-progress {
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      margin: 2px 0 0;
     }
-    .intro-emoji {
-      font-size: 52px;
-      line-height: 1;
-      margin: 0 0 20px;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: var(--r-pill);
+      transition: width .5s var(--ease-toss);
+    }
+
+    /* ── 인트로 ──────────────────────────────── */
+    .intro-art { width: 190px; margin: 6px auto 6px; }
+    .intro-art svg { display: block; width: 100%; height: auto; }
+    .intro-eyebrow {
+      font-size: 12px; font-weight: 700; color: var(--ink-3);
+      margin: 6px 0 8px;
     }
     .intro-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.2;
-      letter-spacing: -.03em;
-      margin: 0 0 14px;
+      font-size: 30px; font-weight: 800; color: var(--ink);
+      line-height: 1.2; letter-spacing: -.03em; margin: 0 0 10px;
     }
     .intro-sub {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink-2);
-      line-height: 1.6;
-      margin: 0 0 28px;
+      font-size: 15px; font-weight: 600; color: var(--ink-2);
+      line-height: 1.5; margin: 0 0 20px;
     }
-    .intro-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 36px;
-    }
+    .intro-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .intro-tag {
-      padding: 7px 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px 7px 9px;
       background: var(--surface);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--r-pill);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
+      font-size: 12px; font-weight: 700; color: var(--ink-2);
     }
+    .intro-tag .tag-ic { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .intro-tag .tag-ic svg { width: 15px; height: 15px; }
+    .intro-foot { margin-top: auto; padding-bottom: 14px; }
     .btn-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: var(--tap);
-      padding: 14px 20px;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 15px;
-      font-weight: 700;
-      border-radius: var(--r-md);
-      margin-bottom: 10px;
-      transition: opacity .15s;
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 52px; padding: 14px 20px;
+      background: var(--btn-bg); color: var(--btn-fg);
+      font-size: 15px; font-weight: 800; border-radius: var(--r-md);
+      transition: transform .15s var(--ease-toss), opacity .15s;
     }
-    .btn-primary:active { opacity: .75; }
+    .btn-primary:active { transform: scale(0.98); opacity: .9; }
     .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: var(--tap);
-      padding: 13px 20px;
-      background: var(--surface-2);
-      color: var(--ink-2);
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 50px; padding: 12px 20px;
+      background: var(--surface); color: var(--ink-2);
+      font-size: 14px; font-weight: 700; border-radius: var(--r-md);
       border: 1.5px solid var(--line);
-      transition: opacity .15s;
+      transition: transform .15s var(--ease-toss), opacity .15s;
     }
-    .btn-secondary:active { opacity: .75; }
-    .intro-privacy {
-      font-size: 12px;
-      color: var(--ink-3);
-      text-align: center;
-      margin-top: 16px;
-    }
+    .btn-secondary:active { transform: scale(0.98); }
+    .intro-privacy { font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: center; margin: 14px 0 0; }
 
     /* ── 퀴즈 ────────────────────────────────── */
-    .quiz-step-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      letter-spacing: .08em;
-      margin: 28px 0 14px;
-    }
+    .quiz-body { padding-top: 6px; padding-bottom: 28px; will-change: transform, opacity; }
+    @keyframes qIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes qInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+    .quiz-body.slide-in { animation: qIn .34s var(--ease-toss) both; }
+    .quiz-body.slide-in-back { animation: qInBack .34s var(--ease-toss) both; }
     .quiz-q {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.35;
-      letter-spacing: -.025em;
-      margin: 0 0 10px;
+      font-size: 24px; font-weight: 800; color: var(--ink);
+      line-height: 1.3; letter-spacing: -.03em;
+      margin: 16px 0 6px;
     }
     .quiz-hint {
-      font-size: 14px;
-      color: var(--ink-3);
-      margin: 0 0 24px;
+      font-size: 14px; font-weight: 600; color: var(--ink-3);
+      line-height: 1.5; margin: 0 0 20px;
     }
-    .quiz-opts {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
+    .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
     .quiz-opt {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; padding: 12px 14px;
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--r-md);
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
       text-align: left;
-      transition: border-color .1s, background .1s;
-      min-height: 56px;
+      min-height: 68px;
+      transition: transform .16s var(--ease-toss), border-color .15s, background .15s;
       box-shadow: var(--shadow-card);
     }
-    .quiz-opt:active {
-      background: var(--accent-soft);
-      border-color: var(--accent-line);
+    .quiz-opt:active { transform: scale(0.97); }
+    .quiz-opt.is-selected { background: var(--accent-soft); border-color: var(--accent); }
+    .opt-icon {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .quiz-opt-emoji { font-size: 22px; flex-shrink: 0; }
-
-    /* ── 결과 화면 ───────────────────────────── */
-    .result-wrap {
-      padding-top: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-    .result-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    /* ── 캐릭터 공유카드 ─────────────────────── */
-    .char-card {
-      border-radius: var(--r-lg);
-      padding: 28px 22px 24px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
+    .opt-icon svg { width: 26px; height: 26px; display: block; }
+    .tint-amber { background: #FFF6DC; }
+    .tint-blue  { background: #E8F2FA; }
+    .tint-green { background: #E6F5EC; }
+    .tint-rose  { background: #FFE9EC; }
+    .opt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .opt-kicker { font-size: 11px; font-weight: 700; color: var(--accent-ink); letter-spacing: .01em; margin-bottom: 2px; }
+    .opt-label { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.02em; }
+    .opt-desc { font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+    .opt-radio {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
       border: 1.5px solid var(--line);
       background: var(--surface);
-      box-shadow: var(--shadow-float);
-    }
-    .char-card-bg {
-      position: absolute;
-      inset: 0;
-      opacity: .07;
-      font-size: 160px;
-      line-height: 1;
-      text-align: right;
-      padding-right: 10px;
-      pointer-events: none;
-      user-select: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-    }
-    .char-card-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: var(--ink-3);
-      margin-bottom: 10px;
-      position: relative;
-    }
-    .char-card-emoji {
-      font-size: 54px;
-      line-height: 1;
-      margin-bottom: 14px;
-      position: relative;
-    }
-    .char-card-title {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--ink);
-      letter-spacing: -.04em;
-      line-height: 1.1;
-      margin: 0 0 10px;
-      position: relative;
-    }
-    .char-card-sub {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ink-2);
-      line-height: 1.65;
-      margin: 0 0 18px;
-      position: relative;
-    }
-    .char-card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
-      position: relative;
-    }
-    .char-card-tag {
-      padding: 5px 12px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-line);
-      border-radius: var(--r-pill);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--on-accent);
-    }
-    .char-card-share-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-    }
-    .char-card-share-text {
-      flex: 1;
-      font-size: 12px;
-      color: var(--ink-3);
-      line-height: 1.5;
-      white-space: pre-line;
-    }
-    .btn-copy {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      flex-shrink: 0;
-      padding: 9px 14px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--line);
-      border-radius: var(--r-sm);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-2);
-      min-height: 36px;
+      display: flex; align-items: center; justify-content: center;
       transition: background .15s, border-color .15s;
     }
-    .btn-copy.copied {
-      background: var(--accent-soft);
-      border-color: var(--accent-line);
-      color: var(--on-accent);
+    .opt-radio svg { width: 15px; height: 15px; opacity: 0; transform: scale(.3); }
+    .quiz-opt.is-selected .opt-radio { background: var(--accent); border-color: var(--accent); }
+    .quiz-opt.is-selected .opt-radio svg { opacity: 1; animation: checkPop .3s cubic-bezier(.34,1.56,.64,1) forwards; }
+    @keyframes checkPop {
+      0% { transform: scale(.3); }
+      60% { transform: scale(1.25); }
+      100% { transform: scale(1); }
     }
 
-    /* ── 결과 CTA ────────────────────────────── */
-    .result-cta-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* ── 리빌 (0.9초) ─────────────────────────── */
+    .reveal-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding-bottom: 70px;
     }
+    .reveal-art { width: 146px; animation: bob 1.1s ease-in-out infinite; }
+    .reveal-art svg { display: block; width: 100%; height: auto; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .reveal-text { font-size: 17px; font-weight: 800; color: var(--ink); margin: 14px 0 14px; letter-spacing: -.02em; }
+    .reveal-dots { display: flex; gap: 6px; }
+    .reveal-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: dotPulse .9s ease-in-out infinite; }
+    .reveal-dots span:nth-child(2) { animation-delay: .15s; }
+    .reveal-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes dotPulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+
+    /* ── 결과 화면 ───────────────────────────── */
+    .result-wrap { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 2px; }
+    .result-label { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 2px 0 10px; }
+    .type-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px 7px 11px;
+      background: var(--accent-soft); border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 800; color: var(--accent-ink);
+      letter-spacing: -.02em;
+    }
+    .type-badge svg { width: 16px; height: 16px; }
+    .result-headline {
+      font-size: 25px; font-weight: 800; color: var(--ink);
+      line-height: 1.25; letter-spacing: -.03em; margin: 12px 0 0;
+    }
+    .result-char { width: 216px; max-width: 78%; margin: 2px auto 2px; }
+    .result-char svg { display: block; width: 100%; height: auto; }
+    .result-points { list-style: none; margin: 0 0 16px; padding: 0; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 9px; }
+    .result-points li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.02em; }
+    .pt-check { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0px; }
+    .pt-check svg { display: block; width: 20px; height: 20px; }
+    .result-weights { width: 100%; padding: 14px 4px 2px; border-top: 1px solid var(--line); }
+    .weight-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .weight-label { width: 86px; text-align: left; font-size: 12px; font-weight: 700; color: var(--ink-2); letter-spacing: -.01em; }
+    .weight-bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: var(--r-pill); overflow: hidden; }
+    .weight-bar i { display: block; height: 100%; background: var(--ink); border-radius: var(--r-pill); }
+    .weight-pct { width: 36px; text-align: right; font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .result-match { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 10px 0 14px; min-height: 16px; }
+    .result-cta { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 22px; margin-top: auto; }
 
     /* ── TOP 3 화면 ─────────────────────────── */
-    .top3-header {
-      padding-top: 32px;
-      margin-bottom: 24px;
+    .top3-header { padding-top: 6px; }
+    .top3-eyebrow { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -.01em; margin-bottom: 6px; }
+    .top3-title { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.25; letter-spacing: -.03em; margin: 0 0 8px; }
+    .top3-sub { font-size: 12px; font-weight: 700; letter-spacing: -.01em; color: var(--ink-3); line-height: 1.45; margin: 0; min-height: 18px; }
+    .top3-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 16px calc(-1 * var(--pad)) 14px; padding: 0 var(--pad); scrollbar-width: none; }
+    .top3-tabs::-webkit-scrollbar { display: none; }
+    .region-tab {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+      padding: 9px 14px; border-radius: var(--r-pill);
+      background: var(--surface-2); color: var(--ink-2);
+      font-size: 13px; font-weight: 800; letter-spacing: -.02em;
+      min-height: 40px;
+      transition: background .2s, color .2s, transform .15s var(--ease-toss);
     }
-    .top3-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    .region-tab:active { transform: scale(0.96); }
+    .region-tab .tab-rank { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+    .region-tab.is-active { background: var(--deep); color: var(--on-deep); }
+    .region-tab.is-active .tab-rank { color: var(--accent); }
+
+    /* 가로 캐러셀 — 옆 카드 peek */
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--pad);
+      margin: 0 calc(-1 * var(--pad));
+      padding: 4px var(--pad) 10px;
+      gap: 12px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
     }
-    .top3-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.3;
-      letter-spacing: -.02em;
-      margin: 0;
-    }
-    .top3-loading {
-      text-align: center;
-      padding: 48px 20px;
-      font-size: 14px;
-      color: var(--ink-3);
-    }
-    .top3-empty {
-      text-align: center;
-      padding: 40px 20px;
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .carousel-track { display: flex; gap: 12px; }
     .listing-card {
+      flex: 0 0 322px;
+      width: 322px;
+      scroll-snap-align: start;
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--r-lg);
-      padding: 18px;
-      margin-bottom: 12px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow-card);
     }
-    .listing-rank {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px; height: 24px;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: 50%;
-      margin-bottom: 10px;
+    .listing-card.is-first { border-color: var(--accent); }
+    .lc-head { display: flex; align-items: center; gap: 10px; }
+    .lc-icon {
+      position: relative; width: 44px; height: 44px; border-radius: 14px;
+      background: var(--accent-soft); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: var(--accent-ink);
     }
-    .listing-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-      margin-bottom: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .lc-icon svg { width: 24px; height: 24px; }
+    .lc-rank {
+      position: absolute; right: -5px; bottom: -5px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #18181B;
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--surface);
     }
-    .listing-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.4;
-      margin-bottom: 10px;
+    .lc-name { flex: 1; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lc-score { flex-shrink: 0; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .lc-score strong { font-size: 21px; letter-spacing: -.03em; }
+    .lc-score span { font-size: 13px; margin-left: 1px; }
+    .lc-price-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 14px; }
+    .lc-price-col { display: flex; flex-direction: column; min-width: 0; }
+    .lc-price-col.lc-right { align-items: flex-end; text-align: right; }
+    .lc-mini { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 2px; }
+    .lc-deposit { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .lc-monthly { font-size: 22px; font-weight: 800; color: var(--accent-ink); letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .lc-monthly small { font-size: 13px; font-weight: 800; margin-left: 1px; }
+    .lc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
+    .lc-chip { padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--ink-2); letter-spacing: -.01em; white-space: nowrap; }
+    .lc-chip.flat { background: var(--flat-soft); color: var(--flat); }
+    .lc-chip.hill { background: var(--hill-soft); color: var(--hill); }
+    .lc-reason { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.45; margin: 0 0 12px; letter-spacing: -.01em; }
+    .lc-reason b { font-weight: 800; color: var(--ink); margin-right: 4px; }
+    .lc-btn {
+      display: flex; align-items: center; justify-content: center; gap: 2px;
+      width: 100%; min-height: 46px;
+      background: var(--surface-2); border-radius: var(--r-sm);
+      font-size: 13px; font-weight: 800; color: var(--ink);
+      transition: transform .15s var(--ease-toss);
     }
-    .listing-tag {
-      display: inline-block;
-      padding: 3px 8px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-line);
-      border-radius: var(--r-pill);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--on-accent);
-      margin: 0 4px 4px 0;
-    }
-    .listing-price {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -.02em;
-      margin-top: 10px;
-    }
-    .listing-price-sub {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 2px;
-      margin-bottom: 6px;
-    }
-    .listing-spec {
-      font-size: 12px;
-      color: var(--ink-3);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-    .listing-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 11px 16px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--line);
-      border-radius: var(--r-sm);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-2);
-      text-align: center;
-    }
-    .top3-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .retry-btn {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-3);
-      text-align: center;
-      padding: 10px;
-      width: 100%;
-      text-decoration: underline;
+    .lc-btn:active { transform: scale(0.98); }
+    .lc-btn svg { width: 16px; height: 16px; }
+    .carousel-page { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 10px; }
+    .dots { display: inline-flex; gap: 4px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); display: block; transition: width .25s var(--ease-toss), background .25s; }
+    .dots i.on { width: 18px; border-radius: 3px; background: var(--deep); }
+    .page-num { font-size: 12px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .top3-note { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.5; margin: 0 0 14px; }
+    .top3-footer { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-bottom: 16px; }
+    .top3-all { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .top3-all svg { width: 15px; height: 15px; }
+    .top3-empty { text-align: center; padding: 36px 16px; font-size: 14px; font-weight: 600; color: var(--ink-3); line-height: 1.6; }
+    .top3-empty p { margin: 0 0 10px; }
+    .retry-btn { font-size: 13px; font-weight: 700; color: var(--ink-2); text-align: center; padding: 12px 18px; min-height: 44px; border-radius: var(--r-sm); background: var(--surface-2); }
+    .top3-skeleton { margin: 4px 0 10px; height: 300px; border-radius: var(--r-lg); background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%); background-size: 220% 100%; animation: shimmer 1.2s linear infinite; border: 1.5px solid var(--line); }
+    @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quiz-body.slide-in, .quiz-body.slide-in-back { animation: none; }
+      .progress-fill { transition: none; }
+      .quiz-opt, .region-tab, .lc-btn, .btn-primary, .btn-secondary { transition: none; }
+      .quiz-opt.is-selected .opt-radio svg { animation: none; opacity: 1; transform: none; }
+      .reveal-art, .reveal-dots span { animation: none; }
+      .top3-skeleton { animation: none; }
+      .carousel { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -540,452 +434,940 @@
 
   <!-- 상단 바 -->
   <div class="top-bar">
-    <button class="top-bar-back" id="back-btn" onclick="handleBack()" aria-label="이전으로" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <button class="top-bar-back" id="back-btn" type="button" onclick="handleBack()" aria-label="이전으로" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
-    <div class="top-bar-logo">집<span>컷</span></div>
-    <div style="width:44px"></div>
-  </div>
-
-  <!-- 진행 바 (퀴즈 중에만 표시) -->
-  <div class="progress-wrap" id="progress-wrap" hidden>
-    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-    <div class="progress-label" id="progress-label">1 / 5</div>
+    <div class="top-bar-center" id="topbar-center"></div>
+    <div class="top-bar-right" id="topbar-right"></div>
   </div>
 
   <!-- 화면 1: 인트로 -->
   <div class="screen active" id="screen-intro">
-    <div class="intro-eyebrow">1주 실험 · 5문항 · 무료</div>
-    <div class="intro-emoji">🏠</div>
+    <div class="intro-art" id="intro-art" aria-hidden="true"></div>
+    <div class="intro-eyebrow">5문항 · 30초 · 무료</div>
     <h1 class="intro-title">나는 어떤<br>자취 유형?</h1>
-    <p class="intro-sub">5가지 질문에 답하면<br>딱 맞는 집 TOP 3를 보여드려요.</p>
-    <div class="intro-tags">
-      <span class="intro-tag">🛡️ 월세 방어 신축러</span>
-      <span class="intro-tag">📐 실속파 공간 수집가</span>
-      <span class="intro-tag">🚇 현금 세이브 역세권러</span>
-      <span class="intro-tag">💰 시드머니 가성비 헌터</span>
+    <p class="intro-sub">5가지 질문에 답하면<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
+    <div class="intro-tags" id="intro-tags"></div>
+    <div class="intro-foot">
+      <button class="btn-primary" type="button" onclick="startQuiz(); track('mbti_start')">시작하기</button>
+      <a class="btn-secondary" href="/" style="margin-top:10px;">집 먼저 볼게요</a>
+      <p class="intro-privacy">로그인 없음 · 개인정보 수집 안 함</p>
     </div>
-    <button class="btn-primary" onclick="startQuiz(); track('mbti_start')">시작하기</button>
-    <a class="btn-secondary" href="/">집 먼저 볼게요</a>
-    <p class="intro-privacy">로그인 없음 · 개인정보 수집 안 함</p>
   </div>
 
   <!-- 화면 2: 퀴즈 -->
   <div class="screen" id="screen-quiz">
-    <div class="quiz-step-label" id="quiz-step-label">Q1</div>
-    <h2 class="quiz-q" id="quiz-q"></h2>
-    <p class="quiz-hint" id="quiz-hint"></p>
-    <div class="quiz-opts" id="quiz-opts"></div>
+    <div class="quiz-progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="quiz-body" id="quiz-body">
+      <h2 class="quiz-q" id="quiz-q"></h2>
+      <p class="quiz-hint" id="quiz-hint"></p>
+      <div class="quiz-opts" id="quiz-opts"></div>
+    </div>
   </div>
 
-  <!-- 화면 3: 결과 -->
+  <!-- 화면 3: 리빌 (0.9초) -->
+  <div class="screen" id="screen-reveal">
+    <div class="reveal-wrap">
+      <div class="reveal-art" id="reveal-art" aria-hidden="true"></div>
+      <p class="reveal-text" role="status">당신의 자취 유형 찾는 중…</p>
+      <div class="reveal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- 화면 4: 결과 -->
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <div class="result-eyebrow">내 자취 유형</div>
-
-      <!-- 캐릭터 공유카드 -->
-      <div class="char-card" id="char-card">
-        <div class="char-card-bg" id="char-card-bg" aria-hidden="true"></div>
-        <div class="char-card-label">MY TYPE</div>
-        <div class="char-card-emoji" id="res-emoji"></div>
-        <h2 class="char-card-title" id="res-title"></h2>
-        <p class="char-card-sub" id="res-sub"></p>
-        <div class="char-card-tags" id="res-tags"></div>
-        <div class="char-card-share-row">
-          <div class="char-card-share-text" id="res-share-text"></div>
-          <button class="btn-copy" id="copy-btn" onclick="copyResult()" aria-label="결과 복사">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-            복사
-          </button>
-        </div>
+      <div class="result-label">내 자취 유형</div>
+      <div class="type-badge" id="res-badge">
+        <span aria-hidden="true" id="res-badge-icon"></span>
+        <span id="res-title"></span>
       </div>
-
-      <div class="result-cta-wrap">
-        <button class="btn-primary" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 집 TOP 3 보기</button>
-        <button class="btn-secondary" onclick="retryQuiz()">다시 하기</button>
-      </div>
+      <h2 class="result-headline" id="res-headline"></h2>
+      <div class="result-char" id="res-char" aria-hidden="true"></div>
+      <ul class="result-points" id="res-points"></ul>
+      <div class="result-weights" id="res-weights"></div>
+      <p class="result-match" id="res-match"></p>
+    </div>
+    <div class="result-cta">
+      <button class="btn-primary" type="button" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 TOP 3 보기</button>
+      <button class="btn-secondary" type="button" onclick="shareResult()">친구에게 공유하기</button>
     </div>
   </div>
 
-  <!-- 화면 4: TOP 3 -->
+  <!-- 화면 5: TOP 3 -->
   <div class="screen" id="screen-top3">
     <div class="top3-header">
-      <div class="top3-eyebrow" id="top3-eyebrow">맞춤 추천</div>
-      <h2 class="top3-title" id="top3-title"></h2>
+      <div class="top3-eyebrow" id="top3-eyebrow"></div>
+      <h2 class="top3-title" id="top3-title">안전 매물 TOP 3</h2>
+      <p class="top3-sub" id="top3-sub"></p>
     </div>
-    <div id="top3-list">
-      <div class="top3-loading">매물 불러오는 중…</div>
+    <div class="top3-tabs" id="top3-tabs"></div>
+    <div id="top3-state"></div>
+    <div class="carousel" id="carousel" hidden>
+      <div class="carousel-track" id="top3-list"></div>
     </div>
+    <div class="carousel-page" id="top3-pagewrap" hidden>
+      <span class="dots" id="top3-dots" aria-hidden="true"></span>
+      <span class="page-num" id="top3-page">1 / 3</span>
+    </div>
+    <p class="top3-note" id="top3-note">*관리비가 공개되지 않은 매물은 7만 원으로 추정했어요. 월 고정지출 = 전세대출 이자(보증금 80%·연 4.47%) + 월세 + 관리비</p>
     <div class="top3-footer">
-      <a class="btn-primary" href="/" onclick="track('mbti_to_main', { type: currentType })">집컷 전체 매물 보기</a>
-      <button class="retry-btn" onclick="retryQuiz()">처음부터 다시 하기</button>
+      <a class="btn-primary" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="track('mbti_openchat', { type: currentType })">같은 유형 오픈방 들어가기</a>
+      <a class="top3-all" href="/" onclick="track('mbti_to_main', { type: currentType })">전체 매물 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </div>
 
 </div><!-- .page -->
 
 <script>
-  /* ── 퀴즈 문항 ───────────────────────────────────────────────────── */
-  const QUESTIONS = [
-    {
-      q: "집 구할 때 가장 걱정되는 건 뭐예요?",
-      hint: "솔직하게 하나만 골라요.",
-      opts: [
-        { emoji: "🛡️", label: "전세 사기 · 보증금 떼일까 봐", type: "A" },
-        { emoji: "📦", label: "짐이 많은데 공간이 너무 좁으면", type: "B" },
-        { emoji: "🚇", label: "출퇴근·통학 거리가 너무 길면", type: "C" },
-        { emoji: "💸", label: "보증금 + 월세가 너무 많이 나가면", type: "D" },
-      ],
-    },
-    {
-      q: "2년 뒤 이사할 때 꼭 이루고 싶은 건?",
-      hint: "지금 집에서 2년을 보낸다고 상상해요.",
-      opts: [
-        { emoji: "✅", label: "보증금 그대로 돌려받고 더 좋은 집으로", type: "A" },
-        { emoji: "🛋️", label: "더 넓고 쾌적한 집으로", type: "B" },
-        { emoji: "✈️", label: "아낀 교통비로 여행 한 번 더", type: "C" },
-        { emoji: "📈", label: "모은 시드머니로 투자 한 발짝", type: "D" },
-      ],
-    },
-    {
-      q: "집 고를 때 가장 먼저 확인하는 건?",
-      hint: "부동산 앱 켜자마자 보는 첫 번째 항목이에요.",
-      opts: [
-        { emoji: "📋", label: "보증보험 가능 여부 · 위반건축물 없음", type: "A" },
-        { emoji: "📐", label: "전용면적 · 방 개수", type: "B" },
-        { emoji: "🗺️", label: "지하철역까지 도보 몇 분인지", type: "C" },
-        { emoji: "🧮", label: "보증금 + 월세 + 관리비 총합", type: "D" },
-      ],
-    },
-    {
-      q: "아래 중 고른다면?",
-      hint: "조건이 비슷하다고 가정하고 골라요.",
-      opts: [
-        { emoji: "🏗️", label: "조금 비싸도 신축 · 보증보험 완전한 전세", type: "A" },
-        { emoji: "🏠", label: "역에서 멀어도 넓고 방 2개 이상", type: "B" },
-        { emoji: "⚡", label: "조금 좁아도 역 바로 앞 · 관리비 없음", type: "C" },
-        { emoji: "💎", label: "조금 오래됐어도 보증금 최저 · 월세 최저", type: "D" },
-      ],
-    },
-    {
-      q: "집 계약하기 전날 밤, 뭘 가장 많이 확인해요?",
-      hint: "계약 전날 최종 점검하는 것 하나만요.",
-      opts: [
-        { emoji: "🔍", label: "등기부등본 · 선순위 · 보증보험 가능 여부", type: "A" },
-        { emoji: "📏", label: "도면·실평수 · 가구 배치 시뮬레이션", type: "B" },
-        { emoji: "🗾", label: "지도 켜고 역까지 거리 · 출퇴근 경로", type: "C" },
-        { emoji: "📊", label: "계산기 켜고 월 총 고정비 계산", type: "D" },
-      ],
-    },
-  ];
-
-  /* ── 유형 정의 ───────────────────────────────────────────────────── */
-  const TYPES = {
-    A: {
-      emoji: "🛡️",
-      title: "월세 방어 신축러",
-      sub: "보증금을 가장 소중하게 여기는 타입이에요. 조금 비싸도 신축에 보증보험까지 꽉 채운 집을 고르는 편이에요. 2년 뒤 이사할 때 돈 떼이지 않는 게 최우선이에요.",
-      tags: ["#보증보험 필수", "#신축 선호", "#전세 안전"],
-      shareText: "나는 🛡️ 월세 방어 신축러!\n보증금 지키는 게 최우선. 신축+보증보험 100% 집만 봐요.\n👉 zipcut.kr/mbti",
-      scoreKey: "A",
-    },
-    B: {
-      emoji: "📐",
-      title: "실속파 공간 수집가",
-      sub: "넓은 공간이 삶의 질을 결정한다고 생각하는 타입이에요. 역에서 조금 걸어도 방 2개짜리 넉넉한 집을 선호해요. 짐이 많거나 재택이 잦은 분들에게 딱 맞아요.",
-      tags: ["#전용 25㎡+", "#방 2개 이상", "#넓은 공간"],
-      shareText: "나는 📐 실속파 공간 수집가!\n역보다 평수. 방 2개 넓은 집이 삶의 질이에요.\n👉 zipcut.kr/mbti",
-      scoreKey: "B",
-    },
-    C: {
-      emoji: "🚇",
-      title: "현금 세이브 역세권러",
-      sub: "지하철역 도보 10분 이내가 무조건 먼저예요. 교통비·이동 시간을 아끼고, 관리비도 최소화해서 현금을 최대한 남기는 전략이에요.",
-      tags: ["#역 도보 10분↓", "#관리비 최소", "#교통 우선"],
-      shareText: "나는 🚇 현금 세이브 역세권러!\n역 가깝고 관리비 없는 집이 최우선이에요.\n👉 zipcut.kr/mbti",
-      scoreKey: "C",
-    },
-    D: {
-      emoji: "💰",
-      title: "시드머니 가성비 헌터",
-      sub: "목돈 최소화가 목표예요. 보증금과 월세를 낮춰서 남은 돈을 모으거나 투자하는 전략을 선호해요. 조금 오래됐어도 조건이 맞으면 충분해요.",
-      tags: ["#보증금 최소", "#월세+관리비 최저", "#시드머니 확보"],
-      shareText: "나는 💰 시드머니 가성비 헌터!\n보증금 최소로 묶고 나머지는 굴려요.\n👉 zipcut.kr/mbti",
-      scoreKey: "D",
-    },
+  /* ══════════ 1. 컬러 미니 아이콘 (24px 인라인 SVG · OS 이모지 0) ══════════ */
+  const ICON = {
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#F7C242" stroke="#B45309" stroke-width="1.6"/><path d="M7.2 8.4 9.6 16l2.4-5 2.4 5 2.4-7.6" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 11.8h8.8M7.6 14.2h8.8" stroke="#B45309" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    box: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="8.4" width="16.8" height="11.4" rx="2.8" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.6"/><path d="M3.6 11.6h16.8M12 8.4v11.4" stroke="#1A6FA8" stroke-width="1.6"/><rect x="9.6" y="13.4" width="4.8" height="2.8" rx=".8" fill="#FFF" stroke="#1A6FA8" stroke-width="1.2"/></svg>',
+    train: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.4" width="14" height="14" rx="4.2" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.7"/><rect x="8" y="6.4" width="8" height="4.6" rx="1.5" fill="#9CCBF0"/><circle cx="9.2" cy="13.8" r="1.2" fill="#1A6FA8"/><circle cx="14.8" cy="13.8" r="1.2" fill="#1A6FA8"/><path d="M8.4 20.6 10 17.4M15.6 20.6 14 17.4" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="6.4" width="17.2" height="12.2" rx="3.4" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.6"/><path d="M3.4 10.2h12.2a2.4 2.4 0 0 1 0 4.8H15" fill="none" stroke="#0E7C4A" stroke-width="1.6"/><circle cx="16.4" cy="12.6" r="1.1" fill="#0E7C4A"/></svg>',
+    house: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.6 12 4.6l8 7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="13" width="4" height="7.5" rx="1.2" fill="#F7C242"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.4" width="16" height="15" rx="3.2" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6"/><path d="M4 10h16" stroke="#B45309" stroke-width="1.6"/><rect x="7.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F7C242"/><rect x="13.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F2D689"/><path d="M8 3.4v3M16 3.4v3" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.8"/><path d="m11 11 8.6 8.6M16.2 16.2l2.1-2.1M18.8 18.8l2.1-2.1" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    briefcase: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="8" width="17.2" height="11.6" rx="3.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M9 8V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2V8M3.4 13h17.2" fill="none" stroke="#1A6FA8" stroke-width="1.7"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2c-.4 0-8.3-4.6-8.3-10.3A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.3 3c0 5.7-7.9 10.3-8.3 10.3Z" fill="#FFE2E5" stroke="#D9485A" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.4c0 4.5-3 7.8-7 9.1-4-1.3-7-4.6-7-9.1V6z" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-10.7a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.7"/><circle cx="12" cy="10.2" r="2.4" fill="#0E7C4A"/></svg>',
+    calculator: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="3.4" width="13.2" height="17.2" rx="3" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6"/><rect x="8.2" y="6.2" width="7.6" height="3.6" rx="1" fill="#F7C242"/><circle cx="9.6" cy="13.2" r="1" fill="#B45309"/><circle cx="14.4" cy="13.2" r="1" fill="#B45309"/><circle cx="9.6" cy="16.8" r="1" fill="#B45309"/><circle cx="14.4" cy="16.8" r="1" fill="#B45309"/></svg>',
+    sofa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.5V9.8A2.3 2.3 0 0 1 6.8 7.5h10.4a2.3 2.3 0 0 1 2.3 2.3v1.7" fill="none" stroke="#1A6FA8" stroke-width="1.7"/><rect x="3.4" y="11" width="17.2" height="6.5" rx="2.6" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.6"/><path d="M6 17.5v2M18 17.5v2" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M12 7.4V12l3.1 2" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sprout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c-3.4 0-5.5-1.8-5.5-5 3.4 0 5.5 1.8 5.5 5Z" fill="#BFE8CE" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11c3.4 0 5.5-1.8 5.5-5-3.4 0-5.5 1.8-5.5 5Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20h8" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFF6DC"/><path d="M7.4 12.4l3.1 3.1 6.1-6.5" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
   };
 
-  /* ── 상태 ────────────────────────────────────────────────────────── */
+  /* ══════════ 2. 유형별 귀여운 인라인 SVG 캐릭터 (외부 이미지 0) ══════════ */
+  const CHARS = {
+    A: `<svg viewBox="0 0 240 210" role="img" aria-label="월세 방어 신축러 캐릭터">
+      <circle cx="120" cy="108" r="88" fill="#FFF6DC"/>
+      <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
+      <rect x="84" y="90" width="72" height="76" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
+      <path d="M74 100 120 60l46 40" fill="none" stroke="#18181B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="140" y="52" width="14" height="22" rx="4" fill="#F7C242" stroke="#18181B" stroke-width="5"/>
+      <circle cx="120" cy="82" r="11" fill="#F7C242" stroke="#18181B" stroke-width="4"/>
+      <path d="M114.6 78.4 117 85l3-4.2 3 4.2 2.4-6.6" fill="none" stroke="#18181B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M115 81.8h10M115 84.4h10" stroke="#18181B" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="106" cy="110" r="4.6" fill="#191F28"/><circle cx="134" cy="110" r="4.6" fill="#191F28"/>
+      <path d="M112 118q8 7 16 0" fill="none" stroke="#191F28" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="97" cy="118" r="5" fill="#FFD08A"/><circle cx="143" cy="118" r="5" fill="#FFD08A"/>
+      <rect x="110" y="130" width="20" height="30" rx="7" fill="#F7C242" stroke="#18181B" stroke-width="4"/>
+      <circle cx="124" cy="146" r="2.2" fill="#18181B"/>
+      <path d="M52 104 74 111v18c0 14-9 24-22 28-13-4-22-14-22-28v-18z" fill="#18181B"/>
+      <path d="m44 128 8 8 13-15" fill="none" stroke="#F7C242" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="188" cy="128" r="24" fill="#F7C242" stroke="#18181B" stroke-width="5"/>
+      <circle cx="188" cy="128" r="16" fill="none" stroke="#18181B" stroke-width="3" opacity=".22"/>
+      <path d="M178 119l4.5 16 5.5-9.5 5.5 9.5 4.5-16" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M179.5 127h17M179.5 133h17" stroke="#18181B" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M44 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7C242"/>
+      <path d="M196 56l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
+    </svg>`,
+    B: `<svg viewBox="0 0 240 210" role="img" aria-label="실속파 공간 수집가 캐릭터">
+      <circle cx="120" cy="108" r="88" fill="#E8F2FA"/>
+      <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
+      <rect x="72" y="86" width="98" height="80" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
+      <path d="M62 98 121 54l59 44" fill="none" stroke="#18181B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="102" cy="112" r="4.6" fill="#191F28"/><circle cx="142" cy="112" r="4.6" fill="#191F28"/>
+      <path d="M112 121q10 8 20 0" fill="none" stroke="#191F28" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="91" cy="121" r="5" fill="#FFD08A"/><circle cx="153" cy="121" r="5" fill="#FFD08A"/>
+      <path d="M88 148h66" stroke="#1A6FA8" stroke-width="5" stroke-linecap="round"/>
+      <path d="m96 140-9 8 9 8M146 140l9 8-9 8" fill="none" stroke="#1A6FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="30" y="128" width="56" height="48" rx="9" fill="#F7C242" stroke="#18181B" stroke-width="5"/>
+      <path d="M58 128v48M30 144h56" stroke="#18181B" stroke-width="4"/>
+      <rect x="47.5" y="150" width="21" height="11" rx="3" fill="#FFF6DC" stroke="#18181B" stroke-width="3"/>
+      <path d="M196 62l2.8 7.4 7.4 2.8-7.4 2.8-2.8 7.4-2.8-7.4-7.4-2.8 7.4-2.8z" fill="#F7C242"/>
+      <path d="M204 142l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4z" fill="#1A6FA8" opacity=".35"/>
+    </svg>`,
+    C: `<svg viewBox="0 0 240 210" role="img" aria-label="현금 세이브 역세권러 캐릭터">
+      <circle cx="120" cy="108" r="88" fill="#E6F5EC"/>
+      <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
+      <g transform="rotate(-8 60 128)">
+        <rect x="26" y="86" width="64" height="70" rx="18" fill="#1A6FA8" stroke="#18181B" stroke-width="5"/>
+        <rect x="36" y="96" width="44" height="22" rx="7" fill="#E8F2FA" stroke="#18181B" stroke-width="4"/>
+        <circle cx="44" cy="135" r="5" fill="#F7C242"/><circle cx="72" cy="135" r="5" fill="#F7C242"/>
+        <path d="M42 152h32" stroke="#E8F2FA" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 156 32 170M76 156l8 14" stroke="#18181B" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <rect x="104" y="88" width="68" height="75" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
+      <path d="M94 98 138 60l44 38" fill="none" stroke="#18181B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="122" cy="110" r="4.6" fill="#191F28"/><circle cx="150" cy="110" r="4.6" fill="#191F28"/>
+      <path d="M128 120q8 7 16 0" fill="none" stroke="#191F28" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="113" cy="118" r="5" fill="#FFD08A"/><circle cx="159" cy="118" r="5" fill="#FFD08A"/>
+      <rect x="128" y="132" width="20" height="30" rx="7" fill="#F7C242" stroke="#18181B" stroke-width="4"/>
+      <circle cx="196" cy="146" r="22" fill="#F7C242" stroke="#18181B" stroke-width="5"/>
+      <path d="M186.5 137l4.2 15 5.3-9 5.3 9 4.2-15" fill="none" stroke="#18181B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M188 145h16M188 150.5h16" stroke="#18181B" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M190 56l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#F7C242"/>
+    </svg>`,
+    D: `<svg viewBox="0 0 240 210" role="img" aria-label="시드머니 가성비 헌터 캐릭터">
+      <circle cx="120" cy="108" r="88" fill="#FEF3C7"/>
+      <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
+      <path d="M120 80V58" stroke="#0E7C4A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M120 70c-15 0-24-8-24-22 15 0 24 8 24 22Z" fill="#BFE8CE" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M120 64c15 0 24-8 24-22-15 0-24 8-24 22Z" fill="#8FDCAC" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="114" cy="128" rx="62" ry="47" fill="#FFC2CC" stroke="#18181B" stroke-width="5"/>
+      <path d="M76 88l-4-22 22 10z" fill="#FF9FB0" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M148 88l8-20 16 14z" fill="#FF9FB0" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="96" cy="114" r="4.8" fill="#191F28"/>
+      <circle cx="138" cy="114" r="4.8" fill="#191F28"/>
+      <circle cx="85" cy="126" r="6" fill="#FF8FA3" opacity=".7"/>
+      <circle cx="146" cy="126" r="6" fill="#FF8FA3" opacity=".7"/>
+      <ellipse cx="117" cy="130" rx="16" ry="12" fill="#FF9FB0" stroke="#18181B" stroke-width="4"/>
+      <circle cx="111" cy="130" r="2.4" fill="#18181B"/><circle cx="123" cy="130" r="2.4" fill="#18181B"/>
+      <rect x="108" y="84" width="26" height="6" rx="3" fill="#18181B"/>
+      <circle cx="176" cy="56" r="16" fill="#F7C242" stroke="#18181B" stroke-width="4"/>
+      <path d="M169 49.5l3 10.5 4-6.5 4 6.5 3-10.5" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M170 55h12M170 59.5h12" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="78" y="164" width="18" height="18" rx="6" fill="#FFC2CC" stroke="#18181B" stroke-width="5"/>
+      <rect x="134" y="164" width="18" height="18" rx="6" fill="#FFC2CC" stroke="#18181B" stroke-width="5"/>
+      <path d="M174 122c14 0 14 16 2 16-8 0-8-10 0-10" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M46 66l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#F7C242"/>
+    </svg>`
+  };
+
+  /* 인트로·리빌용 캐릭터 (물음표 말풍선) */
+  const INTRO_CHAR = `<svg viewBox="0 0 240 210" aria-hidden="true">
+      <circle cx="120" cy="108" r="88" fill="#FFF6DC"/>
+      <ellipse cx="120" cy="183" rx="56" ry="8" fill="#18181B" opacity=".07"/>
+      <rect x="84" y="92" width="72" height="74" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
+      <path d="M74 102 120 62l46 40" fill="none" stroke="#18181B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="140" y="54" width="14" height="22" rx="4" fill="#F7C242" stroke="#18181B" stroke-width="5"/>
+      <circle cx="106" cy="114" r="4.6" fill="#191F28"/><circle cx="134" cy="114" r="4.6" fill="#191F28"/>
+      <path d="M113 125q7 6 14 0" fill="none" stroke="#191F28" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="97" cy="122" r="5" fill="#FFD08A"/><circle cx="143" cy="122" r="5" fill="#FFD08A"/>
+      <rect x="110" y="134" width="20" height="32" rx="7" fill="#F7C242" stroke="#18181B" stroke-width="4"/>
+      <circle cx="124" cy="151" r="2.2" fill="#18181B"/>
+      <circle cx="190" cy="70" r="25" fill="#18181B"/>
+      <path d="M176 88l-4 14 13-9z" fill="#18181B"/>
+      <text x="190" y="81" text-anchor="middle" font-size="30" font-weight="800" fill="#F7C242" font-family="Pretendard Variable, Pretendard, sans-serif">?</text>
+      <path d="M46 56l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7C242"/>
+      <path d="M190 144l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
+    </svg>`;
+
+  /* ══════════ 3. 5문항 (타깃 친화 · 짧고 직관적인 말) ══════════ */
+  const QUESTIONS = [
+    {
+      q: "집 구할 때, 뭐가 제일\n걱정돼요?",
+      hint: "솔직하게 하나만 골라요",
+      opts: [
+        { type: "A", kicker: "월 고정지출", label: "매달 나가는 돈이 부담돼요", desc: "월세·이자·관리비 합쳐서요", icon: "coin", tint: "amber" },
+        { type: "B", kicker: "넓은 공간", label: "방이 좁을까 봐요", desc: "짐이 많은 편이에요", icon: "box", tint: "blue" },
+        { type: "C", kicker: "역세권", label: "출퇴근이 멀까 봐요", desc: "역 가까운 집이 좋아요", icon: "train", tint: "green" },
+        { type: "D", kicker: "초기 현금", label: "처음 낼 목돈이 부담돼요", desc: "보증금·계약금이 걱정돼요", icon: "wallet", tint: "rose" }
+      ]
+    },
+    {
+      q: "2년 뒤 이사할 때,\n꼭 이루고 싶은 건?",
+      hint: "지금 집에서 2년을 보낸다고 상상해요",
+      opts: [
+        { type: "A", kicker: "월 고정지출 아끼기", label: "매달 아낀 돈으로 더 좋은 집", desc: "적게 내고 새집으로", icon: "calculator", tint: "amber" },
+        { type: "B", kicker: "넓은 방", label: "한 평이라도 더 넓은 집으로", desc: "같은 돈이면 넓게", icon: "sofa", tint: "blue" },
+        { type: "C", kicker: "역세권·신축", label: "역 바로 앞 새집으로", desc: "출퇴근이 편한 곳", icon: "train", tint: "green" },
+        { type: "D", kicker: "시드머니", label: "모은 목돈으로 다음 계획", desc: "통장 잔고를 지켜서", icon: "sprout", tint: "rose" }
+      ]
+    },
+    {
+      q: "집 보러 가면,\n제일 먼저 보는 건?",
+      hint: "부동산 앱을 켜자마자 보는 것",
+      opts: [
+        { type: "A", kicker: "신축·역세권", label: "새집인지 · 역에서 가까운지", desc: "2023년 이후 · 도보 5분", icon: "house", tint: "amber" },
+        { type: "B", kicker: "공간", label: "방 넓이 · 구조", desc: "전용면적부터 봐요", icon: "box", tint: "blue" },
+        { type: "C", kicker: "동선", label: "역까지 도보 몇 분인지", desc: "지도 먼저 켜요", icon: "pin", tint: "green" },
+        { type: "D", kicker: "가성비", label: "보증금·월세·관리비 합계", desc: "총액이 낮은 집", icon: "wallet", tint: "rose" }
+      ]
+    },
+    {
+      q: "집 고를 때,\n이건 포기 못 해요",
+      hint: "조건이 비슷하다고 생각하고 골라요",
+      opts: [
+        { type: "A", kicker: "월세 방어 · 신축", label: "매달 나가는 돈 확실히 적게", desc: "역 가까운 새집이면 더 좋아요", icon: "coin", tint: "amber" },
+        { type: "B", kicker: "월세 방어 · 공간", label: "월 고정지출은 적게, 방은 넓게", desc: "한 평이라도 더 넓게", icon: "sofa", tint: "blue" },
+        { type: "C", kicker: "현금 · 신축", label: "처음 내는 목돈 확실히 적게", desc: "역 가까운 새집이면 더 좋아요", icon: "key", tint: "green" },
+        { type: "D", kicker: "현금 · 가성비", label: "목돈은 아끼고 방은 넓게", desc: "가성비가 제일 중요해요", icon: "sprout", tint: "rose" }
+      ]
+    },
+    {
+      q: "계약 전날 밤,\n제일 신경 쓰는 건?",
+      hint: "최종 점검 하나만 골라요",
+      opts: [
+        { type: "A", kicker: "월 고정지출", label: "계산기 켜고 매달 나갈 돈", desc: "이자·월세·관리비 계산", icon: "calculator", tint: "amber" },
+        { type: "B", kicker: "공간", label: "가구 배치 · 도면", desc: "방을 어떻게 꾸밀지", icon: "sofa", tint: "blue" },
+        { type: "C", kicker: "역세권", label: "출퇴근 동선 지도", desc: "역까지 거리 다시 확인", icon: "pin", tint: "green" },
+        { type: "D", kicker: "초기 현금", label: "통장 잔고 · 비상금", desc: "내 현금이 남는지", icon: "wallet", tint: "rose" }
+      ]
+    }
+  ];
+
+  /* ══════════ 4. 유형 정의 (4유형 2×2) ══════════ */
+  const WEIGHT_LABEL = { monthly: "월 고정지출", comfort: "역·신축·평지", cash: "초기 현금", space: "넓은 방·가성비" };
+  const WEIGHTS = {
+    monthly_new:   { monthly: 35, comfort: 35, cash: 15, space: 15 },
+    monthly_space: { monthly: 35, space: 35, cash: 15, comfort: 15 },
+    cash_new:      { cash: 35, comfort: 35, monthly: 15, space: 15 },
+    cash_value:    { cash: 35, space: 35, monthly: 15, comfort: 15 }
+  };
+
+  const TYPES = {
+    A: {
+      key: "monthly_new",
+      name: "월세 방어 신축러",
+      headline: "매달 빠지는 돈엔 짠돌이,\n새집·역세권엔 큰손!",
+      points: [
+        "월 고정지출이 낮은 집을 1순위로 봐요",
+        "역 도보·신축·평지, 편안함도 놓치지 않아요",
+        "보증금 안전이 확인된 매물에서만 골라요"
+      ],
+      share: "나는 '월세 방어 신축러' 유형!\n매달 빠지는 돈엔 짠돌이, 새집·역세권엔 큰손!\n집컷 자취 MBTI → zipcut.kr/mbti"
+    },
+    B: {
+      key: "monthly_space",
+      name: "실속파 공간 수집가",
+      headline: "월 고정지출은 낮게,\n방은 한 평이라도 넓게!",
+      points: [
+        "월 고정지출이 낮은 집을 먼저 봐요",
+        "같은 돈이면 한 평이라도 넓은 방",
+        "보증금 안전이 확인된 매물에서만 골라요"
+      ],
+      share: "나는 '실속파 공간 수집가' 유형!\n월 고정지출은 낮게, 방은 한 평이라도 넓게!\n집컷 자취 MBTI → zipcut.kr/mbti"
+    },
+    C: {
+      key: "cash_new",
+      name: "현금 세이브 역세권러",
+      headline: "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요!",
+      points: [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "역 도보·신축·평지, 편안함을 챙겨요",
+        "보증금 안전이 확인된 매물에서만 골라요"
+      ],
+      share: "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요!\n집컷 자취 MBTI → zipcut.kr/mbti"
+    },
+    D: {
+      key: "cash_value",
+      name: "시드머니 가성비 헌터",
+      headline: "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요!",
+      points: [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "같은 돈이면 넓고 가성비 좋은 방",
+        "보증금 안전이 확인된 매물에서만 골라요"
+      ],
+      share: "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요!\n집컷 자취 MBTI → zipcut.kr/mbti"
+    }
+  };
+
+  const TYPE_TAGS = [
+    { t: "A", icon: "house", tint: "amber" },
+    { t: "B", icon: "box", tint: "blue" },
+    { t: "C", icon: "train", tint: "green" },
+    { t: "D", icon: "sprout", tint: "rose" }
+  ];
+
+  const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
+  const LOGO_HTML = '<span class="top-bar-logo">집<span>컷</span></span>';
+  const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ══════════ 5. 상태 ══════════ */
   let step = 0;
   let scores = { A: 0, B: 0, C: 0, D: 0 };
   let currentType = null;
+  let quizLocked = false;
+  let revealTimer = null;
+  let poolCache = null;
+  let poolPromise = null;
+  let top3Items = [];
+  let carouselIndex = 0;
 
-  /* ── 화면 전환 ───────────────────────────────────────────────────── */
+  /* ══════════ 6. 화면 전환 · 상단 바 ══════════ */
   function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    const isQuiz = id === 'screen-quiz';
-    document.getElementById('progress-wrap').hidden = !isQuiz;
-    document.getElementById('back-btn').hidden = id === 'screen-intro';
+    SCREENS.forEach(function(s) {
+      const el = document.getElementById(s);
+      if (el) el.classList.toggle("active", s === id);
+    });
+    if (id !== "screen-reveal") clearTimeout(revealTimer);
+    syncTopBar();
     window.scrollTo(0, 0);
   }
 
-  function handleBack() {
-    const active = document.querySelector('.screen.active');
-    if (!active) return;
-    const id = active.id;
-    if (id === 'screen-quiz') {
-      if (step > 0) { step--; renderQuestion(); }
-      else { showScreen('screen-intro'); }
-    } else if (id === 'screen-result') {
-      step = QUESTIONS.length - 1;
-      showScreen('screen-quiz');
-      renderQuestion();
-    } else if (id === 'screen-top3') {
-      showScreen('screen-result');
+  function syncTopBar() {
+    const active = document.querySelector(".screen.active");
+    const id = active ? active.id : "screen-intro";
+    const center = document.getElementById("topbar-center");
+    const right = document.getElementById("topbar-right");
+    const back = document.getElementById("back-btn");
+    back.hidden = (id === "screen-intro" || id === "screen-reveal");
+    if (id === "screen-quiz") {
+      center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / ' + QUESTIONS.length + '</span>';
+      right.innerHTML = "";
+    } else if (id === "screen-result") {
+      center.innerHTML = LOGO_HTML;
+      right.innerHTML = '<button class="top-link" type="button" onclick="retryQuiz()">다시 하기</button>';
+    } else if (id === "screen-top3") {
+      center.innerHTML = LOGO_HTML;
+      right.innerHTML = '<button class="top-icon-btn" type="button" onclick="shareTop3()" aria-label="공유하기">' + ICON.share + '</button>';
+    } else {
+      center.innerHTML = LOGO_HTML;
+      right.innerHTML = "";
     }
   }
 
-  /* ── 퀴즈 ────────────────────────────────────────────────────────── */
+  function handleBack() {
+    const active = document.querySelector(".screen.active");
+    if (!active) return;
+    const id = active.id;
+    if (id === "screen-quiz") {
+      if (step > 0) { step--; renderQuestion("back"); }
+      else { showScreen("screen-intro"); }
+    } else if (id === "screen-result") {
+      step = QUESTIONS.length - 1;
+      showScreen("screen-quiz");
+      renderQuestion("back");
+    } else if (id === "screen-top3") {
+      showScreen("screen-result");
+    }
+  }
+
+  /* ══════════ 7. 퀴즈 ══════════ */
   function startQuiz() {
     step = 0;
     scores = { A: 0, B: 0, C: 0, D: 0 };
-    showScreen('screen-quiz');
-    renderQuestion();
+    currentType = null;
+    quizLocked = false;
+    showScreen("screen-quiz");
+    renderQuestion("forward");
+    ensurePool().catch(function() {});
   }
 
   function retryQuiz() {
-    track('mbti_retry');
+    track("mbti_retry");
     startQuiz();
   }
 
-  function renderQuestion() {
+  function optionHTML(opt, i) {
+    return '<button class="quiz-opt" type="button" data-type="' + opt.type + '" aria-pressed="false" onclick="pickOption(' + i + ', this)">'
+      + '<span class="opt-icon tint-' + opt.tint + '">' + ICON[opt.icon] + '</span>'
+      + '<span class="opt-text">'
+      +   '<span class="opt-kicker">' + escHtml(opt.kicker) + '</span>'
+      +   '<span class="opt-label">' + escHtml(opt.label) + '</span>'
+      +   (opt.desc ? '<span class="opt-desc">' + escHtml(opt.desc) + '</span>' : '')
+      + '</span>'
+      + '<span class="opt-radio" aria-hidden="true">' + CHECK_HTML + '</span>'
+      + '</button>';
+  }
+
+  function renderQuestion(dir) {
     const q = QUESTIONS[step];
-    document.getElementById('quiz-step-label').textContent = 'Q' + (step + 1) + ' / ' + QUESTIONS.length;
-    document.getElementById('quiz-q').textContent = q.q;
-    document.getElementById('quiz-hint').textContent = q.hint;
-    const fill = (step / QUESTIONS.length) * 100;
-    document.getElementById('progress-fill').style.width = fill + '%';
-    document.getElementById('progress-label').textContent = (step + 1) + ' / ' + QUESTIONS.length;
+    document.getElementById("quiz-q").innerHTML = escHtml(q.q).replace(/\n/g, "<br>");
+    document.getElementById("quiz-hint").textContent = q.hint;
+    document.getElementById("quiz-opts").innerHTML = q.opts.map(optionHTML).join("");
+    syncTopBar();
+    const fill = document.getElementById("progress-fill");
+    if (fill) fill.style.width = ((step + 1) / QUESTIONS.length * 100) + "%";
+    const body = document.getElementById("quiz-body");
+    body.classList.remove("slide-in", "slide-in-back");
+    void body.offsetWidth;
+    body.classList.add(dir === "back" ? "slide-in-back" : "slide-in");
+  }
 
-    const wrap = document.getElementById('quiz-opts');
-    wrap.innerHTML = '';
-    q.opts.forEach(function(opt) {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-opt';
-      btn.innerHTML = '<span class="quiz-opt-emoji">' + opt.emoji + '</span><span>' + escHtml(opt.label) + '</span>';
-      btn.onclick = function() { selectOpt(opt.type, opt.label); };
-      wrap.appendChild(btn);
+  function pickOption(i, btn) {
+    if (quizLocked) return;
+    quizLocked = true;
+    const q = QUESTIONS[step];
+    const opt = q.opts[i];
+    scores[opt.type] += 2;
+    track("mbti_answer", { step: step + 1, type: opt.type });
+    document.querySelectorAll("#quiz-opts .quiz-opt").forEach(function(b) {
+      const on = b === btn;
+      b.classList.toggle("is-selected", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = prefersReduced ? 0 : 260;
+    setTimeout(function() {
+      quizLocked = false;
+      if (step < QUESTIONS.length - 1) {
+        step++;
+        renderQuestion("forward");
+      } else {
+        finishQuiz();
+      }
+    }, wait);
   }
 
-  function selectOpt(type, label) {
-    scores[type] += 2;
-    track('mbti_answer', { step: step + 1, type: type });
-    step++;
-    if (step < QUESTIONS.length) {
-      renderQuestion();
-    } else {
-      showResult();
-    }
-  }
-
-  /* ── 결과 ────────────────────────────────────────────────────────── */
-  function showResult() {
-    const order = ['A', 'B', 'C', 'D'];
-    currentType = order.reduce(function(best, t) { return scores[t] > scores[best] ? t : best; }, 'A');
-    const info = TYPES[currentType];
-
-    document.getElementById('res-emoji').textContent = info.emoji;
-    document.getElementById('char-card-bg').textContent = info.emoji;
-    document.getElementById('res-title').textContent = info.title;
-    document.getElementById('res-sub').textContent = info.sub;
-    document.getElementById('res-tags').innerHTML = info.tags.map(function(t) {
-      return '<span class="char-card-tag">' + escHtml(t) + '</span>';
-    }).join('');
-    document.getElementById('res-share-text').textContent = info.shareText;
-
-    track('mbti_result', { type: currentType, scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D });
-    showScreen('screen-result');
-  }
-
-  function copyResult() {
-    const text = TYPES[currentType].shareText;
-    navigator.clipboard.writeText(text).then(function() {
-      const btn = document.getElementById('copy-btn');
-      btn.classList.add('copied');
-      btn.textContent = '복사됐어요 ✓';
-      track('mbti_share_copy', { type: currentType });
-      setTimeout(function() {
-        btn.classList.remove('copied');
-        btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>복사';
-      }, 2500);
-    }).catch(function() {
-      alert('복사에 실패했어요. 텍스트를 직접 선택해서 복사해 주세요.');
-    });
-  }
-
-  /* ── TOP 3 로딩 ──────────────────────────────────────────────────── */
-  async function showTop3() {
-    const info = TYPES[currentType];
-    document.getElementById('top3-eyebrow').textContent = info.emoji + ' ' + info.title;
-    document.getElementById('top3-title').textContent = '내 유형 맞춤 집 TOP 3';
-    document.getElementById('top3-list').innerHTML = '<div class="top3-loading">매물 불러오는 중…</div>';
-    showScreen('screen-top3');
-
-    try {
-      const idx = await fetch('/data/listings/index.json').then(function(r) { return r.json(); });
-      const regionFiles = Object.values(idx.regions || {}).map(function(r) { return r.file; }).filter(Boolean);
-
-      const all = [];
-      await Promise.all(
-        regionFiles.map(function(f) {
-          return fetch('/data/' + f)
-            .then(function(r) { return r.ok ? r.json() : []; })
-            .then(function(data) {
-              const items = Array.isArray(data) ? data : (data.active || []);
-              all.push.apply(all, items);
-            })
-            .catch(function() {});
-        })
-      );
-
-      const active = all.filter(function(item) {
-        return item && typeof item === 'object' &&
-          item.active !== '계약완료' && item.active !== '종료';
-      });
-
-      const scored = active.map(function(item) { return { item: item, score: typeScore(item, currentType) }; });
-      scored.sort(function(a, b) { return b.score - a.score; });
-      const top3 = scored.slice(0, 3).map(function(s) { return s.item; });
-
-      renderTop3(top3);
-      track('mbti_top3_loaded', { type: currentType, count: top3.length });
-    } catch (e) {
-      document.getElementById('top3-list').innerHTML =
-        '<div class="top3-empty">매물을 불러오지 못했어요.<br>집컷 메인에서 직접 찾아보세요.</div>';
-    }
-  }
-
-  /* ── 유형별 점수 (사용 가능 필드만) ─────────────────────────────── */
-  function typeScore(item, type) {
-    let score = 0;
-    const spec     = item.spec    || '';
-    const title    = item.title   || '';
-    const badge    = item.badge   || '';
-    const gongsi   = item.gongsi  || '';
-    const deposit  = parseInt(item.deposit) || 0;
-    const rent     = parseInt(item.rent)    || 0;
-    const maint    = parseFloat(item.maint) || 0;
-
-    const yearM = spec.match(/(\d{4})[.\s]\d+\s*사용승인/);
-    const buildYear = yearM ? parseInt(yearM[1]) : 0;
-
-    const areaM = spec.match(/전용\s*([\d.]+)㎡/);
-    const area = areaM ? parseFloat(areaM[1]) : 0;
-
-    const roomM = spec.match(/방(\d+)/);
-    const rooms = roomM ? parseInt(roomM[1]) : 1;
-
-    const walkM = (badge + ' ' + title).match(/도보\s*(\d+)분/);
-    const walkMin = walkM ? parseInt(walkM[1]) : 99;
-
-    const hasIns = /HUG|HF|보증보험\s*가입\s*가능|보증보험\s*가능/.test(gongsi);
-
-    if (type === 'A') {
-      if (buildYear >= 2021) score += 4;
-      else if (buildYear >= 2018) score += 2;
-      else if (buildYear >= 2015) score += 1;
-      if (hasIns) score += 3;
-      if (rent === 0) score += 2;
-    }
-    if (type === 'B') {
-      if (area >= 30) score += 4;
-      else if (area >= 25) score += 3;
-      else if (area >= 20) score += 1;
-      if (rooms >= 2) score += 3;
-    }
-    if (type === 'C') {
-      if (walkMin <= 5)       score += 5;
-      else if (walkMin <= 10) score += 3;
-      else if (walkMin <= 15) score += 1;
-      if (/역/.test(title + badge)) score += 1;
-      if (maint === 0)        score += 2;
-      else if (maint <= 5)    score += 1;
-    }
-    if (type === 'D') {
-      if (deposit <= 15000)       score += 5;
-      else if (deposit <= 20000)  score += 3;
-      else if (deposit <= 25000)  score += 1;
-      if (maint === 0)  score += 2;
-      else if (maint <= 5) score += 1;
-      if (rent === 0)   score += 1;
-    }
-
-    return score;
-  }
-
-  /* ── TOP 3 렌더 ──────────────────────────────────────────────────── */
-  function renderTop3(items) {
-    const wrap = document.getElementById('top3-list');
-    if (!items.length) {
-      wrap.innerHTML = '<div class="top3-empty">조건에 맞는 활성 매물이 없어요.<br>집컷 메인에서 전체를 확인해 보세요.</div>';
+  /* ══════════ 8. 리빌 → 결과 ══════════ */
+  function finishQuiz() {
+    currentType = ["A", "B", "C", "D"].reduce(function(best, t) { return scores[t] > scores[best] ? t : best; }, "A");
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    showScreen("screen-reveal");
+    if (prefersReduced) {
+      renderResult();
+      showScreen("screen-result");
       return;
     }
-
-    wrap.innerHTML = items.map(function(item, i) {
-      const deposit = parseInt(item.deposit) || 0;
-      const rent    = parseInt(item.rent)    || 0;
-      const maint   = parseFloat(item.maint) || 0;
-
-      const priceText = rent > 0
-        ? '반전세 ' + fmt억(deposit) + ' / 월 ' + rent + '만'
-        : '전세 ' + fmt억(deposit);
-
-      const maintText = maint > 0 ? '관리비 ' + maint + '만' : '관리비 없음';
-
-      const tags = [];
-      const spec = item.spec || '';
-      if (/HUG|HF|보증보험/.test(item.gongsi || '')) tags.push('보증보험 가능');
-      const yr = spec.match(/(\d{4})[.\s]\d+\s*사용승인/);
-      if (yr && parseInt(yr[1]) >= 2018) tags.push(yr[1] + '년 준공');
-      const walk = (item.badge + ' ' + item.title).match(/도보\s*(\d+)분/);
-      if (walk) tags.push('역 도보 ' + walk[1] + '분');
-
-      const regionParam = item.gu ? encodeURIComponent(item.gu) : '';
-      const href = regionParam ? '/?region=' + regionParam : '/';
-
-      return '<div class="listing-card">'
-        + '<div class="listing-rank">' + (i + 1) + '</div>'
-        + '<div class="listing-badge">' + escHtml(item.badge || '') + '</div>'
-        + '<div class="listing-title">' + escHtml(item.title || '') + '</div>'
-        + tags.map(function(t) { return '<span class="listing-tag">' + t + '</span>'; }).join('')
-        + '<div class="listing-price">' + priceText + '</div>'
-        + '<div class="listing-price-sub">' + maintText + '</div>'
-        + '<div class="listing-spec">' + escHtml(spec) + '</div>'
-        + '<a class="listing-btn" href="' + href + '" onclick="track(\'mbti_listing_click\',{rank:' + (i+1) + ',type:currentType})">집컷에서 보기</a>'
-        + '</div>';
-    }).join('');
+    revealTimer = setTimeout(function() {
+      renderResult();
+      showScreen("screen-result");
+    }, 900);
   }
 
-  /* ── 유틸 ────────────────────────────────────────────────────────── */
-  function fmt억(만원) {
-    if (!만원) return '-';
-    if (만원 >= 10000) {
-      const 억 = Math.floor(만원 / 10000);
-      const 나머지 = 만원 % 10000;
-      return 나머지 > 0 ? 억 + '억 ' + 나머지.toLocaleString() + '만' : 억 + '억';
+  function renderResult() {
+    const info = TYPES[currentType];
+    document.getElementById("res-badge-icon").innerHTML = ICON.house;
+    document.getElementById("res-title").textContent = info.name;
+    document.getElementById("res-headline").innerHTML = escHtml(info.headline).replace(/\n/g, "<br>");
+    document.getElementById("res-char").innerHTML = CHARS[currentType];
+    document.getElementById("res-points").innerHTML = info.points.map(function(p) {
+      return '<li><span class="pt-check" aria-hidden="true">' + ICON.checkCircle + '</span><span>' + escHtml(p) + '</span></li>';
+    }).join("");
+    const w = WEIGHTS[info.key];
+    document.getElementById("res-weights").innerHTML = Object.keys(w).map(function(k) {
+      return '<div class="weight-row"><span class="weight-label">' + WEIGHT_LABEL[k] + '</span>'
+        + '<span class="weight-bar"><i style="width:' + w[k] + '%"></i></span>'
+        + '<span class="weight-pct">' + w[k] + '%</span></div>';
+    }).join("");
+    const matchEl = document.getElementById("res-match");
+    matchEl.textContent = "";
+    if (poolCache) setMatchText();
+    else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
+    track("mbti_result", { type: currentType, scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D });
+  }
+
+  function setMatchText() {
+    const el = document.getElementById("res-match");
+    if (!el || !poolCache || !currentType) return;
+    const key = TYPES[currentType].key;
+    const matched = poolCache.filter(function(r) { return r.scores[key] >= 70; }).length;
+    el.textContent = "안전이 확인된 매물 " + poolCache.length + "곳 중 " + matched + "곳이 이 유형과 맞았어요";
+  }
+
+  function shareResult() {
+    if (!currentType) return;
+    const text = TYPES[currentType].share;
+    track("mbti_share_copy", { type: currentType });
+    if (navigator.share) {
+      navigator.share({ title: "집컷 자취 MBTI", text: text, url: "https://zipcut.kr/mbti" }).catch(function() {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function() {
+        if (typeof showToast === "function") showToast("복사했어요");
+        flashShareButton("복사했어요");
+      }).catch(function() {});
     }
-    return 만원.toLocaleString() + '만';
+  }
+
+  function flashShareButton(msg) {
+    const btn = document.querySelector("#screen-result .btn-secondary");
+    if (!btn) return;
+    const prev = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function() { btn.textContent = prev; }, 1800);
+  }
+
+  function shareTop3() {
+    if (!currentType) return;
+    const info = TYPES[currentType];
+    const text = info.name + " 성향에 맞는 안전 매물 TOP 3 — zipcut.kr/mbti";
+    track("mbti_share_top3", { type: currentType });
+    if (navigator.share) {
+      navigator.share({ title: "집컷 자취 MBTI", text: text, url: "https://zipcut.kr/mbti" }).catch(function() {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(function() {});
+    }
+  }
+
+  /* ══════════ 9. 실데이터 로딩 (P0 수정) ══════════
+     실제 구조: data/listings/index.json → regions[].file = "data/regions/11620.json"
+     지역 파일은 { schema, gu, listings:[...] } 객체, active 값은 "TRUE" / "계약완료" / "FALSE".
+     (기존 코드는 '/data/' 이중 경로 + data.active + active!=='계약완료' 필터로 all=[] → 0건) */
+  async function fetchListings() {
+    const all = [];
+    let idx = null;
+    try {
+      const idxRes = await fetch("./data/listings/index.json", { cache: "no-store" });
+      if (idxRes.ok) idx = await idxRes.json();
+    } catch (e) { idx = null; }
+
+    const regionFiles = idx && idx.regions ? Object.keys(idx.regions).map(function(k) { return idx.regions[k] && idx.regions[k].file; }).filter(Boolean) : [];
+    if (regionFiles.length) {
+      await Promise.all(regionFiles.map(function(f) {
+        const url = /^(https?:)?\//.test(f) ? f : "./" + f;   /* f = "data/regions/11620.json" */
+        return fetch(url, { cache: "no-store" })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(data) {
+            if (!data) return;
+            const items = Array.isArray(data) ? data : (Array.isArray(data.listings) ? data.listings : []);
+            items.forEach(function(it) { all.push(it); });
+          })
+          .catch(function() {});
+      }));
+    }
+    if (!all.length) {
+      /* 분리 파일이 없거나 실패하면 통파일(data/listings.json)로 폴백 */
+      try {
+        const res = await fetch("./data/listings.json", { cache: "no-store" });
+        if (res.ok) {
+          const d = await res.json();
+          (Array.isArray(d) ? d : (d.listings || [])).forEach(function(it) { all.push(it); });
+        }
+      } catch (e) {}
+    }
+    return all;
+  }
+
+  function ensurePool() {
+    if (poolCache) return Promise.resolve(poolCache);
+    if (!poolPromise) {
+      poolPromise = fetchListings().then(function(all) {
+        poolCache = scorePool(all);
+        return poolCache;
+      }).catch(function(err) {
+        poolPromise = null;
+        throw err;
+      });
+    }
+    return poolPromise;
+  }
+
+  /* ══════════ 10. 4유형 점수 — 집컷 앱 규칙과 동일 (거짓말 0%) ══════════
+     · 안전 게이트: active TRUE → 앱 1차 안전 통과 → 126% 엄격 확인(미산정 제외)
+     · 월 고정지출 = 전세대출 이자(보증금 80%·연 4.47%·최대 5억) + 월세 + 관리비(미고지 7만 추정)
+     · 초기 현금 = 보증금 − 대출(80%·최대 5억)
+     · 하위 점수 4종(월 고정지출·초기 현금·역·신축·평지·넓은 방·가성비)을 안전 풀 안 percentile 로 계산 */
+  const LOAN_RATE = 0.0447;   /* over5 일반 전세대출 — 앱 기본값과 동일 (변경 금지) */
+  const LOAN_RATIO = 0.8, LOAN_MAX = 50000, MAINT_ESTIMATE = 7;
+  const SAFETY_CHECK_RE = /공시가[^·]{0,14}확인\s*(필요|중)|126%\s*(안전선\s*)?확인\s*필요|공시가\s*미확인|공시가\s*미산정|126%\s*미달/;
+  const SAFETY_PASS_RE = /여유|126%|보증보험|HUG|반환보증/;
+  const SAFETY_126_RE = /126%\s*한도|126%\s*여유|126%\s*통과/;
+
+  function toNum(v) {
+    const s = String(v == null ? "" : v).replace(/,/g, "").replace(/[^\d.\-]/g, "");
+    if (s === "" || s === "-" || s === ".") return 0;
+    const n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function appSafetyPass(g) {
+    if (!g) return false;
+    if (SAFETY_CHECK_RE.test(g)) return false;
+    return SAFETY_PASS_RE.test(g);
+  }
+  function safety126Confirmed(g) {
+    return appSafetyPass(g) && SAFETY_126_RE.test(g) && g.indexOf("미산정") === -1;
+  }
+  function resolveMaint(raw, texts) {
+    const base = toNum(raw);
+    if (base > 0) return { maint: base, est: false };
+    if (/관리비\s*(포함|없음|없슴|무료)/.test(texts.join(" "))) return { maint: 0, est: false };
+    return { maint: MAINT_ESTIMATE, est: true };
+  }
+  function parseArea(st) {
+    let m = st.match(/(\d+(?:\.\d+)?)\s*㎡/);
+    if (m) return parseFloat(m[1]);
+    m = st.match(/(\d+(?:\.\d+)?)\s*평/);
+    if (m) return Math.round(parseFloat(m[1]) * 3.3058 * 10) / 10;
+    return null;
+  }
+  function parseWalk(t) {
+    const re = /도보\s*(\d+)(?:\s*[~\-–]\s*\d+)?\s*분/g;
+    let m, min = null;
+    while ((m = re.exec(t))) {
+      const n = parseInt(m[1], 10);
+      if (min === null || n < min) min = n;
+    }
+    return min;
+  }
+  function parseYear(st) {
+    const re = /(19\d\d|20\d\d)\s*년/g;
+    let m, max = null;
+    while ((m = re.exec(st))) {
+      const y = parseInt(m[1], 10);
+      if (y >= 1980 && y <= 2027 && (max === null || y > max)) max = y;
+    }
+    return max;
+  }
+  function round1(v) { return Math.round(v * 10) / 10; }
+
+  function scorePool(all) {
+    const pool = [];
+    (all || []).forEach(function(x) {
+      if (!x || String(x.active || "").toUpperCase() !== "TRUE") return;
+      const g = String(x.gongsi || "");
+      if (!safety126Confirmed(g)) return;
+      const deposit = toNum(x.deposit), rent = toNum(x.rent);
+      const texts = [x.title || "", x.spec || "", g, x.parking || ""];
+      const m = resolveMaint(x.maint, texts);
+      const loan = Math.min(deposit * LOAN_RATIO, LOAN_MAX);
+      const monthly = loan * LOAN_RATE / 12 + rent + m.maint;
+      const cash = deposit - loan;
+      const st = (x.spec || "") + " " + (x.title || "");
+      const at = texts.join(" ");
+      const area = parseArea(st);
+      const converted = rent > 0 ? deposit + rent * 12 / LOAN_RATE : deposit;
+      pool.push({
+        rank: Number(x.rank) || 0,
+        deposit: deposit, rent: rent, maint: m.maint, maintEst: m.est,
+        monthly: monthly, cash: cash,
+        area: area, unit: area ? converted / area : null,
+        walk: parseWalk(at), year: parseYear(st),
+        terrain: String(x.terrain || "").trim(),
+        dong: x.dong || "", gu: x.gu || "",
+        region: (Array.isArray(x.region_chips) && x.region_chips[0]) || x.dong || "",
+        title: x.title || "", spec: x.spec || "", gongsi: g, badge: x.badge || ""
+      });
+    });
+
+    const monthlyVals = pool.map(function(r) { return r.monthly; });
+    const cashVals = pool.map(function(r) { return r.cash; });
+    const areaVals = pool.map(function(r) { return r.area; });
+    const unitVals = pool.map(function(r) { return r.unit; });
+
+    function pctLow(vals, v) {
+      if (v == null) return null;
+      const n = vals.length;
+      let less = 0, eq = 0;
+      vals.forEach(function(x) { if (x != null) { if (x < v) less++; else if (x === v) eq++; } });
+      return 100 * (n - (less + 0.5 * eq)) / n;
+    }
+    function pctHigh(vals, v) {
+      if (v == null) return null;
+      const n = vals.length;
+      let gt = 0, eq = 0;
+      vals.forEach(function(x) { if (x != null) { if (x > v) gt++; else if (x === v) eq++; } });
+      return 100 * (n - (gt + 0.5 * eq)) / n;
+    }
+    function walkScore(w) {
+      if (w == null) return 20;
+      const lim = [[5, 100], [8, 85], [10, 70], [12, 50], [15, 30]];
+      for (let i = 0; i < lim.length; i++) { if (w <= lim[i][0]) return lim[i][1]; }
+      return 15;
+    }
+    function yearScore(y) {
+      if (y == null) return 35;
+      if (y >= 2023) return 100;
+      if (y >= 2020) return 80;
+      if (y >= 2018) return 65;
+      if (y >= 2013) return 45;
+      return 25;
+    }
+    const TERRAIN_SCORE = { "완전 평지": 100, "평지": 100, "완만한 언덕": 55, "언덕길": 20 };
+
+    pool.forEach(function(r) {
+      const sMonthly = pctLow(monthlyVals, r.monthly);
+      const sCash = pctLow(cashVals, r.cash);
+      const sArea = r.area != null ? pctHigh(areaVals, r.area) : 25;
+      const sUnit = r.unit != null ? pctLow(unitVals, r.unit) : 25;
+      const comfort = round1(0.40 * walkScore(r.walk) + 0.35 * yearScore(r.year) + 0.25 * (TERRAIN_SCORE[r.terrain] != null ? TERRAIN_SCORE[r.terrain] : 45));
+      const space = round1(0.50 * sArea + 0.50 * sUnit);
+      r.subs = { monthly: round1(sMonthly), cash: round1(sCash), comfort: comfort, space: space };
+      r.scores = {};
+      Object.keys(WEIGHTS).forEach(function(k) {
+        const w = WEIGHTS[k];
+        let sum = 0;
+        Object.keys(w).forEach(function(sk) { sum += w[sk] * r.subs[sk]; });
+        r.scores[k] = round1(sum / 100);
+      });
+    });
+    return pool;
+  }
+
+  /* ══════════ 11. TOP 3 화면 ══════════ */
+  async function showTop3() {
+    const info = TYPES[currentType];
+    document.getElementById("top3-eyebrow").textContent = info.name + " 성향에 맞는";
+    document.getElementById("top3-title").textContent = "안전 매물 TOP 3";
+    document.getElementById("top3-sub").textContent = "";
+    document.getElementById("top3-tabs").innerHTML = "";
+    document.getElementById("top3-state").innerHTML = '<div class="top3-skeleton"></div>';
+    document.getElementById("top3-list").innerHTML = "";
+    document.getElementById("top3-dots").innerHTML = "";
+    document.getElementById("top3-page").textContent = "";
+    document.getElementById("carousel").hidden = true;
+    document.getElementById("top3-pagewrap").hidden = true;
+    showScreen("screen-top3");
+
+    let pool = null;
+    try { pool = await ensurePool(); } catch (e) { pool = null; }
+    if (!pool || !pool.length) { renderTop3Error(); return; }
+
+    const key = info.key;
+    const ranked = pool.slice().sort(function(a, b) {
+      return (b.scores[key] - a.scores[key]) || (a.rank - b.rank);
+    });
+    const matched = pool.filter(function(r) { return r.scores[key] >= 70; }).length;
+    const top3 = ranked.slice(0, 3);
+    top3Items = top3;
+    document.getElementById("top3-sub").textContent = "보증금 안전이 확인된 매물 " + pool.length + "곳 중 " + matched + "곳이 이 유형과 맞았어요";
+    renderTop3(top3, pool);
+    track("mbti_top3_loaded", { type: currentType, count: top3.length, matched: matched });
+  }
+
+  function renderTop3(items, pool) {
+    const state = document.getElementById("top3-state");
+    state.innerHTML = "";
+    if (!items.length) { renderTop3Error("조건에 맞는 활성 매물이 없어요."); return; }
+    document.getElementById("top3-tabs").innerHTML = items.map(function(it, i) {
+      return '<button class="region-tab' + (i === 0 ? " is-active" : "") + '" type="button" onclick="goCard(' + i + ')">'
+        + '<span class="tab-rank">' + (i + 1) + '위</span> <span class="tab-region">' + escHtml(it.region) + '</span></button>';
+    }).join("");
+    document.getElementById("top3-list").innerHTML = items.map(function(it, i) { return cardHTML(it, i, pool); }).join("");
+    document.getElementById("top3-dots").innerHTML = items.map(function(_, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join("");
+    document.getElementById("top3-page").textContent = "1 / " + items.length;
+    document.getElementById("carousel").hidden = false;
+    document.getElementById("top3-pagewrap").hidden = false;
+    document.getElementById("carousel").scrollLeft = 0;
+    carouselIndex = 0;
+  }
+
+  function renderTop3Error(msg) {
+    document.getElementById("top3-state").innerHTML =
+      '<div class="top3-empty"><p>' + escHtml(msg || "매물을 불러오지 못했어요.") + '</p>'
+      + '<button class="retry-btn" type="button" onclick="retryTop3()">다시 불러오기</button></div>';
+    document.getElementById("carousel").hidden = true;
+    document.getElementById("top3-pagewrap").hidden = true;
+  }
+
+  function retryTop3() {
+    poolCache = null;
+    poolPromise = null;
+    showTop3();
+  }
+
+  function shortType(spec) {
+    const s = String(spec || "");
+    if (/^오피스텔/.test(s)) return "오피스텔";
+    if (/^빌라|^연립/.test(s)) return "빌라";
+    if (/^다세대/.test(s)) return "다세대";
+    if (/^아파트/.test(s)) return "아파트";
+    const m = s.match(/^([가-힣]+)/);
+    return m ? m[1] : "집";
+  }
+
+  function cardHTML(it, i, pool) {
+    const key = TYPES[currentType].key;
+    const score = Math.round(it.scores[key]);
+    const depositText = fmtEok(it.deposit);
+    const monthly = Math.round(it.monthly);
+    const priceLabel = it.rent > 0 ? ("보증금 · 월세 " + it.rent + "만") : "보증금 · 전세";
+
+    const chips = [];
+    if (it.terrain) chips.push('<span class="lc-chip ' + (/평지/.test(it.terrain) ? "flat" : "hill") + '">' + escHtml(it.terrain) + '</span>');
+    if (it.walk != null) chips.push('<span class="lc-chip">도보 ' + it.walk + '분</span>');
+    if (it.year != null) chips.push('<span class="lc-chip">' + it.year + (it.year >= 2023 ? '년 신축' : '년 준공') + '</span>');
+
+    let reason = "";
+    if (key === "cash_new" || key === "cash_value") {
+      const cr = 1 + pool.filter(function(r) { return r.cash < it.cash; }).length;
+      reason = "초기 현금 " + pool.length + "곳 중 " + cr + "위(" + fmtEok(Math.round(it.cash)) + ")";
+      if (key === "cash_new" && it.walk != null) reason += " · 역 도보 " + it.walk + "분";
+      else if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
+    } else {
+      const mr = 1 + pool.filter(function(r) { return r.monthly < it.monthly; }).length;
+      reason = "월 고정지출 " + pool.length + "곳 중 " + mr + "위(" + monthly + "만)";
+      if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
+    }
+
+    const name = escHtml(it.dong) + " · " + escHtml(shortType(it.spec));
+
+    return '<article class="listing-card' + (i === 0 ? " is-first" : "") + '">'
+      + '<div class="lc-head">'
+      +   '<div class="lc-icon" aria-hidden="true">' + ICON.house + '<span class="lc-rank">' + (i + 1) + '</span></div>'
+      +   '<div class="lc-name">' + name + '</div>'
+      +   '<div class="lc-score" aria-label="유형 점수 ' + score + '점"><strong>' + score + '</strong><span>점</span></div>'
+      + '</div>'
+      + '<div class="lc-price-row">'
+      +   '<div class="lc-price-col"><span class="lc-mini">' + priceLabel + '</span><strong class="lc-deposit">' + depositText + '</strong></div>'
+      +   '<div class="lc-price-col lc-right"><span class="lc-mini">월 고정지출*</span><strong class="lc-monthly">' + monthly + '<small>만원</small></strong></div>'
+      + '</div>'
+      + '<div class="lc-chips">' + chips.join("") + '</div>'
+      + '<p class="lc-reason"><b>이유</b>' + escHtml(reason) + '</p>'
+      + '<a class="lc-btn" href="/?rank=' + it.rank + '" onclick="track(\'mbti_listing_click\', { rank: ' + it.rank + ', type: currentType })">매물 자세히 보기'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+      + '</a>'
+      + '</article>';
+  }
+
+  function goCard(i) {
+    const car = document.getElementById("carousel");
+    const cards = car.querySelectorAll(".listing-card");
+    if (!cards[i]) return;
+    const pad = parseFloat(getComputedStyle(car).paddingLeft) || 0;
+    const target = cards[i].offsetLeft - pad;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    car.scrollTo({ left: target, behavior: prefersReduced ? "auto" : "smooth" });
+    setCarouselIndex(i);
+  }
+
+  function setCarouselIndex(i) {
+    const tabs = document.querySelectorAll("#top3-tabs .region-tab");
+    const dots = document.querySelectorAll("#top3-dots i");
+    tabs.forEach(function(t, k) { t.classList.toggle("is-active", k === i); });
+    dots.forEach(function(d, k) { d.classList.toggle("on", k === i); });
+    const page = document.getElementById("top3-page");
+    if (page && top3Items.length) page.textContent = (i + 1) + " / " + top3Items.length;
+    if (i !== carouselIndex && tabs[i]) {
+      const tabsWrap = document.getElementById("top3-tabs");
+      const tab = tabs[i];
+      const left = tab.offsetLeft - 16;
+      if (left < tabsWrap.scrollLeft || tab.offsetLeft + tab.offsetWidth > tabsWrap.scrollLeft + tabsWrap.clientWidth) {
+        tabsWrap.scrollTo({ left: left, behavior: "smooth" });
+      }
+    }
+    carouselIndex = i;
+  }
+
+  let scrollTick = false;
+  function onCarouselScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function() {
+      scrollTick = false;
+      const car = document.getElementById("carousel");
+      if (!car || car.hidden) return;
+      const cards = car.querySelectorAll(".listing-card");
+      if (!cards.length) return;
+      const stepPx = cards.length > 1 ? (cards[1].offsetLeft - cards[0].offsetLeft) : 1;
+      let idx = Math.round(car.scrollLeft / (stepPx || 1));
+      idx = Math.max(0, Math.min(cards.length - 1, idx));
+      if (idx !== carouselIndex) setCarouselIndex(idx);
+    });
+  }
+
+  /* ══════════ 12. 유틸 ══════════ */
+  function fmtEok(man) {
+    if (!man) return "-";
+    const n = Math.round(Number(man));
+    if (n >= 10000) {
+      const eok = Math.floor(n / 10000);
+      const rest = n % 10000;
+      return rest > 0 ? eok + "억 " + rest.toLocaleString() + "만" : eok + "억";
+    }
+    return n.toLocaleString() + "만";
   }
 
   function escHtml(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
+
+  /* ══════════ 13. 부팅 ══════════ */
+  (function init() {
+    document.getElementById("intro-art").innerHTML = INTRO_CHAR;
+    document.getElementById("reveal-art").innerHTML = INTRO_CHAR;
+    document.getElementById("intro-tags").innerHTML = TYPE_TAGS.map(function(t) {
+      return '<span class="intro-tag"><span class="tag-ic tint-' + t.tint + '" aria-hidden="true">' + ICON[t.icon] + '</span>' + escHtml(TYPES[t.t].name) + '</span>';
+    }).join("");
+    document.getElementById("top3-note").textContent = "*관리비가 공개되지 않은 매물은 7만 원으로 추정했어요. 월 고정지출 = 전세대출 이자(보증금 80%·연 4.47%) + 월세 + 관리비";
+    const car = document.getElementById("carousel");
+    car.addEventListener("scroll", onCarouselScroll, { passive: true });
+    syncTopBar();
+  })();
 </script>
 </body>
 </html>
