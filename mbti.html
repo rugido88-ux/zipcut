@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>나는 어떤 자취 유형? — 집컷</title>
+  <meta name="description" content="5가지 질문으로 내 자취 유형과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <link rel="canonical" href="https://zipcut.kr/mbti" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8JB70C4XZM', { page_path: '/mbti' });
+    function track(en, ep) { gtag('event', en, ep || {}); }
+  </script>
+  <style>
+    /* ── hidden 가드 (display:flex와 충돌 방지) ──────────────────── */
+    [hidden] { display: none !important; }
+
+    /* ── 디자인 토큰 ───────────────────────────── */
+    :root {
+      color-scheme: light;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-2: #F2F4F6;
+      --line: #E5E8EB;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #66707C;
+      --accent: #F7C242;
+      --on-accent: #18181B;
+      --accent-soft: #FFF6DC;
+      --accent-line: #F2D689;
+      --btn-bg: #18181B;
+      --btn-fg: #FFFFFF;
+      --wrong: #F04452;
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 20px;
+      --r-pill: 9999px;
+      --pad: clamp(18px, 5vw, 22px);
+      --tap: 44px;
+      --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
+      --shadow-float: 0 2px 6px rgba(15,23,42,.05), 0 18px 40px -20px rgba(15,23,42,.22);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B0E14;
+        --surface: #161B25;
+        --surface-2: #1E2534;
+        --line: #252D3D;
+        --ink: #F2F4F7;
+        --ink-2: #9BA8B8;
+        --ink-3: #6C798A;
+        --accent-soft: #2A2410;
+        --accent-line: #3D3010;
+        --btn-bg: #F7C242;
+        --btn-fg: #18181B;
+      }
+    }
+
+    /* ── 리셋 ────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── 레이아웃 ─────────────────────────────── */
+    .page {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 0 var(--pad) 48px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── 상단 바 ──────────────────────────────── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 10px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .top-bar-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--tap);
+      height: var(--tap);
+      color: var(--ink);
+      border-radius: var(--r-sm);
+    }
+    .top-bar-back svg { width: 20px; height: 20px; }
+    .top-bar-logo {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.02em;
+    }
+    .top-bar-logo span { color: var(--accent); }
+
+    /* ── 진행 바 ──────────────────────────────── */
+    .progress-wrap { margin-bottom: 4px; }
+    .progress-bar {
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--btn-bg);
+      border-radius: 2px;
+      transition: width .3s ease;
+    }
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* ── 화면 전환 ───────────────────────────── */
+    .screen { display: none; flex: 1; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* ── 인트로 ──────────────────────────────── */
+    .intro-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin: 44px 0 14px;
+    }
+    .intro-emoji {
+      font-size: 52px;
+      line-height: 1;
+      margin: 0 0 20px;
+    }
+    .intro-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .intro-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-2);
+      line-height: 1.6;
+      margin: 0 0 28px;
+    }
+    .intro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .intro-tag {
+      padding: 7px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: var(--tap);
+      padding: 14px 20px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--r-md);
+      margin-bottom: 10px;
+      transition: opacity .15s;
+    }
+    .btn-primary:active { opacity: .75; }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: var(--tap);
+      padding: 13px 20px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--line);
+      transition: opacity .15s;
+    }
+    .btn-secondary:active { opacity: .75; }
+    .intro-privacy {
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ── 퀴즈 ────────────────────────────────── */
+    .quiz-step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: .08em;
+      margin: 28px 0 14px;
+    }
+    .quiz-q {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+    }
+    .quiz-hint {
+      font-size: 14px;
+      color: var(--ink-3);
+      margin: 0 0 24px;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color .1s, background .1s;
+      min-height: 56px;
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-opt:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+    }
+    .quiz-opt-emoji { font-size: 22px; flex-shrink: 0; }
+
+    /* ── 결과 화면 ───────────────────────────── */
+    .result-wrap {
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .result-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ── 캐릭터 공유카드 ─────────────────────── */
+    .char-card {
+      border-radius: var(--r-lg);
+      padding: 28px 22px 24px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+    }
+    .char-card-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .07;
+      font-size: 160px;
+      line-height: 1;
+      text-align: right;
+      padding-right: 10px;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    .char-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .char-card-emoji {
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .char-card-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      position: relative;
+    }
+    .char-card-sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin: 0 0 18px;
+      position: relative;
+    }
+    .char-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .char-card-tag {
+      padding: 5px 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-accent);
+    }
+    .char-card-share-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .char-card-share-text {
+      flex: 1;
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .btn-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      padding: 9px 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      min-height: 36px;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-copy.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--on-accent);
+    }
+
+    /* ── 결과 CTA ────────────────────────────── */
+    .result-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── TOP 3 화면 ─────────────────────────── */
+    .top3-header {
+      padding-top: 32px;
+      margin-bottom: 24px;
+    }
+    .top3-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .top3-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+    .top3-loading {
+      text-align: center;
+      padding: 48px 20px;
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+    .top3-empty {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+    .listing-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .listing-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .listing-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .listing-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .listing-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--on-accent);
+      margin: 0 4px 4px 0;
+    }
+    .listing-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.02em;
+      margin-top: 10px;
+    }
+    .listing-price-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .listing-spec {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .listing-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-align: center;
+    }
+    .top3-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .retry-btn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-3);
+      text-align: center;
+      padding: 10px;
+      width: 100%;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 상단 바 -->
+  <div class="top-bar">
+    <button class="top-bar-back" id="back-btn" onclick="handleBack()" aria-label="이전으로" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="top-bar-logo">집<span>컷</span></div>
+    <div style="width:44px"></div>
+  </div>
+
+  <!-- 진행 바 (퀴즈 중에만 표시) -->
+  <div class="progress-wrap" id="progress-wrap" hidden>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label" id="progress-label">1 / 5</div>
+  </div>
+
+  <!-- 화면 1: 인트로 -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-eyebrow">1주 실험 · 5문항 · 무료</div>
+    <div class="intro-emoji">🏠</div>
+    <h1 class="intro-title">나는 어떤<br>자취 유형?</h1>
+    <p class="intro-sub">5가지 질문에 답하면<br>딱 맞는 집 TOP 3를 보여드려요.</p>
+    <div class="intro-tags">
+      <span class="intro-tag">🛡️ 월세 방어 신축러</span>
+      <span class="intro-tag">📐 실속파 공간 수집가</span>
+      <span class="intro-tag">🚇 현금 세이브 역세권러</span>
+      <span class="intro-tag">💰 시드머니 가성비 헌터</span>
+    </div>
+    <button class="btn-primary" onclick="startQuiz(); track('mbti_start')">시작하기</button>
+    <a class="btn-secondary" href="/">집 먼저 볼게요</a>
+    <p class="intro-privacy">로그인 없음 · 개인정보 수집 안 함</p>
+  </div>
+
+  <!-- 화면 2: 퀴즈 -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-step-label" id="quiz-step-label">Q1</div>
+    <h2 class="quiz-q" id="quiz-q"></h2>
+    <p class="quiz-hint" id="quiz-hint"></p>
+    <div class="quiz-opts" id="quiz-opts"></div>
+  </div>
+
+  <!-- 화면 3: 결과 -->
+  <div class="screen" id="screen-result">
+    <div class="result-wrap">
+      <div class="result-eyebrow">내 자취 유형</div>
+
+      <!-- 캐릭터 공유카드 -->
+      <div class="char-card" id="char-card">
+        <div class="char-card-bg" id="char-card-bg" aria-hidden="true"></div>
+        <div class="char-card-label">MY TYPE</div>
+        <div class="char-card-emoji" id="res-emoji"></div>
+        <h2 class="char-card-title" id="res-title"></h2>
+        <p class="char-card-sub" id="res-sub"></p>
+        <div class="char-card-tags" id="res-tags"></div>
+        <div class="char-card-share-row">
+          <div class="char-card-share-text" id="res-share-text"></div>
+          <button class="btn-copy" id="copy-btn" onclick="copyResult()" aria-label="결과 복사">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            복사
+          </button>
+        </div>
+      </div>
+
+      <div class="result-cta-wrap">
+        <button class="btn-primary" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 집 TOP 3 보기</button>
+        <button class="btn-secondary" onclick="retryQuiz()">다시 하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 4: TOP 3 -->
+  <div class="screen" id="screen-top3">
+    <div class="top3-header">
+      <div class="top3-eyebrow" id="top3-eyebrow">맞춤 추천</div>
+      <h2 class="top3-title" id="top3-title"></h2>
+    </div>
+    <div id="top3-list">
+      <div class="top3-loading">매물 불러오는 중…</div>
+    </div>
+    <div class="top3-footer">
+      <a class="btn-primary" href="/" onclick="track('mbti_to_main', { type: currentType })">집컷 전체 매물 보기</a>
+      <button class="retry-btn" onclick="retryQuiz()">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+</div><!-- .page -->
+
+<script>
+  /* ── 퀴즈 문항 ───────────────────────────────────────────────────── */
+  const QUESTIONS = [
+    {
+      q: "집 구할 때 가장 걱정되는 건 뭐예요?",
+      hint: "솔직하게 하나만 골라요.",
+      opts: [
+        { emoji: "🛡️", label: "전세 사기 · 보증금 떼일까 봐", type: "A" },
+        { emoji: "📦", label: "짐이 많은데 공간이 너무 좁으면", type: "B" },
+        { emoji: "🚇", label: "출퇴근·통학 거리가 너무 길면", type: "C" },
+        { emoji: "💸", label: "보증금 + 월세가 너무 많이 나가면", type: "D" },
+      ],
+    },
+    {
+      q: "2년 뒤 이사할 때 꼭 이루고 싶은 건?",
+      hint: "지금 집에서 2년을 보낸다고 상상해요.",
+      opts: [
+        { emoji: "✅", label: "보증금 그대로 돌려받고 더 좋은 집으로", type: "A" },
+        { emoji: "🛋️", label: "더 넓고 쾌적한 집으로", type: "B" },
+        { emoji: "✈️", label: "아낀 교통비로 여행 한 번 더", type: "C" },
+        { emoji: "📈", label: "모은 시드머니로 투자 한 발짝", type: "D" },
+      ],
+    },
+    {
+      q: "집 고를 때 가장 먼저 확인하는 건?",
+      hint: "부동산 앱 켜자마자 보는 첫 번째 항목이에요.",
+      opts: [
+        { emoji: "📋", label: "보증보험 가능 여부 · 위반건축물 없음", type: "A" },
+        { emoji: "📐", label: "전용면적 · 방 개수", type: "B" },
+        { emoji: "🗺️", label: "지하철역까지 도보 몇 분인지", type: "C" },
+        { emoji: "🧮", label: "보증금 + 월세 + 관리비 총합", type: "D" },
+      ],
+    },
+    {
+      q: "아래 중 고른다면?",
+      hint: "조건이 비슷하다고 가정하고 골라요.",
+      opts: [
+        { emoji: "🏗️", label: "조금 비싸도 신축 · 보증보험 완전한 전세", type: "A" },
+        { emoji: "🏠", label: "역에서 멀어도 넓고 방 2개 이상", type: "B" },
+        { emoji: "⚡", label: "조금 좁아도 역 바로 앞 · 관리비 없음", type: "C" },
+        { emoji: "💎", label: "조금 오래됐어도 보증금 최저 · 월세 최저", type: "D" },
+      ],
+    },
+    {
+      q: "집 계약하기 전날 밤, 뭘 가장 많이 확인해요?",
+      hint: "계약 전날 최종 점검하는 것 하나만요.",
+      opts: [
+        { emoji: "🔍", label: "등기부등본 · 선순위 · 보증보험 가능 여부", type: "A" },
+        { emoji: "📏", label: "도면·실평수 · 가구 배치 시뮬레이션", type: "B" },
+        { emoji: "🗾", label: "지도 켜고 역까지 거리 · 출퇴근 경로", type: "C" },
+        { emoji: "📊", label: "계산기 켜고 월 총 고정비 계산", type: "D" },
+      ],
+    },
+  ];
+
+  /* ── 유형 정의 ───────────────────────────────────────────────────── */
+  const TYPES = {
+    A: {
+      emoji: "🛡️",
+      title: "월세 방어 신축러",
+      sub: "보증금을 가장 소중하게 여기는 타입이에요. 조금 비싸도 신축에 보증보험까지 꽉 채운 집을 고르는 편이에요. 2년 뒤 이사할 때 돈 떼이지 않는 게 최우선이에요.",
+      tags: ["#보증보험 필수", "#신축 선호", "#전세 안전"],
+      shareText: "나는 🛡️ 월세 방어 신축러!\n보증금 지키는 게 최우선. 신축+보증보험 100% 집만 봐요.\n👉 zipcut.kr/mbti",
+      scoreKey: "A",
+    },
+    B: {
+      emoji: "📐",
+      title: "실속파 공간 수집가",
+      sub: "넓은 공간이 삶의 질을 결정한다고 생각하는 타입이에요. 역에서 조금 걸어도 방 2개짜리 넉넉한 집을 선호해요. 짐이 많거나 재택이 잦은 분들에게 딱 맞아요.",
+      tags: ["#전용 25㎡+", "#방 2개 이상", "#넓은 공간"],
+      shareText: "나는 📐 실속파 공간 수집가!\n역보다 평수. 방 2개 넓은 집이 삶의 질이에요.\n👉 zipcut.kr/mbti",
+      scoreKey: "B",
+    },
+    C: {
+      emoji: "🚇",
+      title: "현금 세이브 역세권러",
+      sub: "지하철역 도보 10분 이내가 무조건 먼저예요. 교통비·이동 시간을 아끼고, 관리비도 최소화해서 현금을 최대한 남기는 전략이에요.",
+      tags: ["#역 도보 10분↓", "#관리비 최소", "#교통 우선"],
+      shareText: "나는 🚇 현금 세이브 역세권러!\n역 가깝고 관리비 없는 집이 최우선이에요.\n👉 zipcut.kr/mbti",
+      scoreKey: "C",
+    },
+    D: {
+      emoji: "💰",
+      title: "시드머니 가성비 헌터",
+      sub: "목돈 최소화가 목표예요. 보증금과 월세를 낮춰서 남은 돈을 모으거나 투자하는 전략을 선호해요. 조금 오래됐어도 조건이 맞으면 충분해요.",
+      tags: ["#보증금 최소", "#월세+관리비 최저", "#시드머니 확보"],
+      shareText: "나는 💰 시드머니 가성비 헌터!\n보증금 최소로 묶고 나머지는 굴려요.\n👉 zipcut.kr/mbti",
+      scoreKey: "D",
+    },
+  };
+
+  /* ── 상태 ────────────────────────────────────────────────────────── */
+  let step = 0;
+  let scores = { A: 0, B: 0, C: 0, D: 0 };
+  let currentType = null;
+
+  /* ── 화면 전환 ───────────────────────────────────────────────────── */
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const isQuiz = id === 'screen-quiz';
+    document.getElementById('progress-wrap').hidden = !isQuiz;
+    document.getElementById('back-btn').hidden = id === 'screen-intro';
+    window.scrollTo(0, 0);
+  }
+
+  function handleBack() {
+    const active = document.querySelector('.screen.active');
+    if (!active) return;
+    const id = active.id;
+    if (id === 'screen-quiz') {
+      if (step > 0) { step--; renderQuestion(); }
+      else { showScreen('screen-intro'); }
+    } else if (id === 'screen-result') {
+      step = QUESTIONS.length - 1;
+      showScreen('screen-quiz');
+      renderQuestion();
+    } else if (id === 'screen-top3') {
+      showScreen('screen-result');
+    }
+  }
+
+  /* ── 퀴즈 ────────────────────────────────────────────────────────── */
+  function startQuiz() {
+    step = 0;
+    scores = { A: 0, B: 0, C: 0, D: 0 };
+    showScreen('screen-quiz');
+    renderQuestion();
+  }
+
+  function retryQuiz() {
+    track('mbti_retry');
+    startQuiz();
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[step];
+    document.getElementById('quiz-step-label').textContent = 'Q' + (step + 1) + ' / ' + QUESTIONS.length;
+    document.getElementById('quiz-q').textContent = q.q;
+    document.getElementById('quiz-hint').textContent = q.hint;
+    const fill = (step / QUESTIONS.length) * 100;
+    document.getElementById('progress-fill').style.width = fill + '%';
+    document.getElementById('progress-label').textContent = (step + 1) + ' / ' + QUESTIONS.length;
+
+    const wrap = document.getElementById('quiz-opts');
+    wrap.innerHTML = '';
+    q.opts.forEach(function(opt) {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = '<span class="quiz-opt-emoji">' + opt.emoji + '</span><span>' + escHtml(opt.label) + '</span>';
+      btn.onclick = function() { selectOpt(opt.type, opt.label); };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function selectOpt(type, label) {
+    scores[type] += 2;
+    track('mbti_answer', { step: step + 1, type: type });
+    step++;
+    if (step < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  /* ── 결과 ────────────────────────────────────────────────────────── */
+  function showResult() {
+    const order = ['A', 'B', 'C', 'D'];
+    currentType = order.reduce(function(best, t) { return scores[t] > scores[best] ? t : best; }, 'A');
+    const info = TYPES[currentType];
+
+    document.getElementById('res-emoji').textContent = info.emoji;
+    document.getElementById('char-card-bg').textContent = info.emoji;
+    document.getElementById('res-title').textContent = info.title;
+    document.getElementById('res-sub').textContent = info.sub;
+    document.getElementById('res-tags').innerHTML = info.tags.map(function(t) {
+      return '<span class="char-card-tag">' + escHtml(t) + '</span>';
+    }).join('');
+    document.getElementById('res-share-text').textContent = info.shareText;
+
+    track('mbti_result', { type: currentType, scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D });
+    showScreen('screen-result');
+  }
+
+  function copyResult() {
+    const text = TYPES[currentType].shareText;
+    navigator.clipboard.writeText(text).then(function() {
+      const btn = document.getElementById('copy-btn');
+      btn.classList.add('copied');
+      btn.textContent = '복사됐어요 ✓';
+      track('mbti_share_copy', { type: currentType });
+      setTimeout(function() {
+        btn.classList.remove('copied');
+        btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>복사';
+      }, 2500);
+    }).catch(function() {
+      alert('복사에 실패했어요. 텍스트를 직접 선택해서 복사해 주세요.');
+    });
+  }
+
+  /* ── TOP 3 로딩 ──────────────────────────────────────────────────── */
+  async function showTop3() {
+    const info = TYPES[currentType];
+    document.getElementById('top3-eyebrow').textContent = info.emoji + ' ' + info.title;
+    document.getElementById('top3-title').textContent = '내 유형 맞춤 집 TOP 3';
+    document.getElementById('top3-list').innerHTML = '<div class="top3-loading">매물 불러오는 중…</div>';
+    showScreen('screen-top3');
+
+    try {
+      const idx = await fetch('/data/listings/index.json').then(function(r) { return r.json(); });
+      const regionFiles = Object.values(idx.regions || {}).map(function(r) { return r.file; }).filter(Boolean);
+
+      const all = [];
+      await Promise.all(
+        regionFiles.map(function(f) {
+          return fetch('/data/' + f)
+            .then(function(r) { return r.ok ? r.json() : []; })
+            .then(function(data) {
+              const items = Array.isArray(data) ? data : (data.active || []);
+              all.push.apply(all, items);
+            })
+            .catch(function() {});
+        })
+      );
+
+      const active = all.filter(function(item) {
+        return item && typeof item === 'object' &&
+          item.active !== '계약완료' && item.active !== '종료';
+      });
+
+      const scored = active.map(function(item) { return { item: item, score: typeScore(item, currentType) }; });
+      scored.sort(function(a, b) { return b.score - a.score; });
+      const top3 = scored.slice(0, 3).map(function(s) { return s.item; });
+
+      renderTop3(top3);
+      track('mbti_top3_loaded', { type: currentType, count: top3.length });
+    } catch (e) {
+      document.getElementById('top3-list').innerHTML =
+        '<div class="top3-empty">매물을 불러오지 못했어요.<br>집컷 메인에서 직접 찾아보세요.</div>';
+    }
+  }
+
+  /* ── 유형별 점수 (사용 가능 필드만) ─────────────────────────────── */
+  function typeScore(item, type) {
+    let score = 0;
+    const spec     = item.spec    || '';
+    const title    = item.title   || '';
+    const badge    = item.badge   || '';
+    const gongsi   = item.gongsi  || '';
+    const deposit  = parseInt(item.deposit) || 0;
+    const rent     = parseInt(item.rent)    || 0;
+    const maint    = parseFloat(item.maint) || 0;
+
+    const yearM = spec.match(/(\d{4})[.\s]\d+\s*사용승인/);
+    const buildYear = yearM ? parseInt(yearM[1]) : 0;
+
+    const areaM = spec.match(/전용\s*([\d.]+)㎡/);
+    const area = areaM ? parseFloat(areaM[1]) : 0;
+
+    const roomM = spec.match(/방(\d+)/);
+    const rooms = roomM ? parseInt(roomM[1]) : 1;
+
+    const walkM = (badge + ' ' + title).match(/도보\s*(\d+)분/);
+    const walkMin = walkM ? parseInt(walkM[1]) : 99;
+
+    const hasIns = /HUG|HF|보증보험\s*가입\s*가능|보증보험\s*가능/.test(gongsi);
+
+    if (type === 'A') {
+      if (buildYear >= 2021) score += 4;
+      else if (buildYear >= 2018) score += 2;
+      else if (buildYear >= 2015) score += 1;
+      if (hasIns) score += 3;
+      if (rent === 0) score += 2;
+    }
+    if (type === 'B') {
+      if (area >= 30) score += 4;
+      else if (area >= 25) score += 3;
+      else if (area >= 20) score += 1;
+      if (rooms >= 2) score += 3;
+    }
+    if (type === 'C') {
+      if (walkMin <= 5)       score += 5;
+      else if (walkMin <= 10) score += 3;
+      else if (walkMin <= 15) score += 1;
+      if (/역/.test(title + badge)) score += 1;
+      if (maint === 0)        score += 2;
+      else if (maint <= 5)    score += 1;
+    }
+    if (type === 'D') {
+      if (deposit <= 15000)       score += 5;
+      else if (deposit <= 20000)  score += 3;
+      else if (deposit <= 25000)  score += 1;
+      if (maint === 0)  score += 2;
+      else if (maint <= 5) score += 1;
+      if (rent === 0)   score += 1;
+    }
+
+    return score;
+  }
+
+  /* ── TOP 3 렌더 ──────────────────────────────────────────────────── */
+  function renderTop3(items) {
+    const wrap = document.getElementById('top3-list');
+    if (!items.length) {
+      wrap.innerHTML = '<div class="top3-empty">조건에 맞는 활성 매물이 없어요.<br>집컷 메인에서 전체를 확인해 보세요.</div>';
+      return;
+    }
+
+    wrap.innerHTML = items.map(function(item, i) {
+      const deposit = parseInt(item.deposit) || 0;
+      const rent    = parseInt(item.rent)    || 0;
+      const maint   = parseFloat(item.maint) || 0;
+
+      const priceText = rent > 0
+        ? '반전세 ' + fmt억(deposit) + ' / 월 ' + rent + '만'
+        : '전세 ' + fmt억(deposit);
+
+      const maintText = maint > 0 ? '관리비 ' + maint + '만' : '관리비 없음';
+
+      const tags = [];
+      const spec = item.spec || '';
+      if (/HUG|HF|보증보험/.test(item.gongsi || '')) tags.push('보증보험 가능');
+      const yr = spec.match(/(\d{4})[.\s]\d+\s*사용승인/);
+      if (yr && parseInt(yr[1]) >= 2018) tags.push(yr[1] + '년 준공');
+      const walk = (item.badge + ' ' + item.title).match(/도보\s*(\d+)분/);
+      if (walk) tags.push('역 도보 ' + walk[1] + '분');
+
+      const regionParam = item.gu ? encodeURIComponent(item.gu) : '';
+      const href = regionParam ? '/?region=' + regionParam : '/';
+
+      return '<div class="listing-card">'
+        + '<div class="listing-rank">' + (i + 1) + '</div>'
+        + '<div class="listing-badge">' + escHtml(item.badge || '') + '</div>'
+        + '<div class="listing-title">' + escHtml(item.title || '') + '</div>'
+        + tags.map(function(t) { return '<span class="listing-tag">' + t + '</span>'; }).join('')
+        + '<div class="listing-price">' + priceText + '</div>'
+        + '<div class="listing-price-sub">' + maintText + '</div>'
+        + '<div class="listing-spec">' + escHtml(spec) + '</div>'
+        + '<a class="listing-btn" href="' + href + '" onclick="track(\'mbti_listing_click\',{rank:' + (i+1) + ',type:currentType})">집컷에서 보기</a>'
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── 유틸 ────────────────────────────────────────────────────────── */
+  function fmt억(만원) {
+    if (!만원) return '-';
+    if (만원 >= 10000) {
+      const 억 = Math.floor(만원 / 10000);
+      const 나머지 = 만원 % 10000;
+      return 나머지 > 0 ? 억 + '억 ' + 나머지.toLocaleString() + '만' : 억 + '억';
+    }
+    return 만원.toLocaleString() + '만';
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+</body>
+</html>
