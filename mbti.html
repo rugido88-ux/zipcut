@@ -166,11 +166,19 @@
     }
 
     /* ── 인트로 ──────────────────────────────── */
-    .intro-art { width: 190px; margin: 6px auto 6px; }
-    .intro-art svg, .intro-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+    .intro-art { position: relative; width: 190px; margin: 6px auto 6px; overflow: visible; }
+    .intro-art svg, .intro-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; position: relative; z-index: 1; }
+    .intro-art::before { content: ""; position: absolute; inset: -30% -40%; border-radius: 50%; background: radial-gradient(ellipse at center, #FFF8DE 0%, transparent 70%); z-index: 0; pointer-events: none; }
     .intro-eyebrow {
       font-size: 12px; font-weight: 700; color: var(--ink-3);
       margin: 6px 0 8px;
+    }
+    .intro-category-tag {
+      display: inline-flex; align-items: center;
+      padding: 5px 11px; border-radius: 50px;
+      background: #FFF7E0; color: #5E4B00;
+      font-size: 12px; font-weight: 700; letter-spacing: .01em;
+      margin: 4px 0 10px;
     }
     .intro-title {
       font-size: 30px; font-weight: 800; color: var(--ink);
@@ -300,8 +308,9 @@
       font-size: 25px; font-weight: 800; color: var(--ink);
       line-height: 1.25; letter-spacing: -.03em; margin: 12px 0 0;
     }
-    .result-char { width: 180px; max-width: 70%; margin: 10px auto 6px; }
-    .result-char svg, .result-char img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+    .result-char { position: relative; width: 180px; max-width: 70%; margin: 10px auto 6px; overflow: visible; }
+    .result-char svg, .result-char img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; position: relative; z-index: 1; }
+    .result-char::before { content: ""; position: absolute; inset: -30% -40%; border-radius: 50%; background: radial-gradient(ellipse at center, #FFF8DE 0%, transparent 70%); z-index: 0; pointer-events: none; }
     .result-points { list-style: none; margin: 0 0 16px; padding: 0; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 9px; }
     .result-points li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.02em; }
     .pt-check { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0px; }
@@ -444,8 +453,8 @@
   <!-- 화면 1: 인트로 -->
   <div class="screen active" id="screen-intro">
     <div class="intro-art" id="intro-art" aria-hidden="true"></div>
-    <div class="intro-eyebrow">5문항 · 30초 · 무료</div>
-    <h1 class="intro-title">나는 어떤<br>자취 유형?</h1>
+    <div class="intro-category-tag">1분 자취 유형</div>
+    <h1 class="intro-title">나는 어떤<br>자취 유형일까?</h1>
     <p class="intro-sub">5가지 질문에 답하면<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
     <div class="intro-tags" id="intro-tags"></div>
     <div class="intro-foot">
