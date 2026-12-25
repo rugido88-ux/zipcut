@@ -2551,12 +2551,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 8353,
-      "cohorts": 298,
-      "listingsChecked": 66,
-      "badged": 10,
+      "transactions": 27887,
+      "cohorts": 752,
+      "listingsChecked": 68,
+      "badged": 15,
       "suspects": 3,
-      "skipped": 110
+      "skipped": 105
     },
     "entries": {
       "2664977618": {
@@ -2727,6 +2727,61 @@
             "deposit": 37000,
             "month": "202609",
             "jibun": "1004-40"
+          }
+        ]
+      },
+      "2665510127": {
+        "key": "2665510127",
+        "articleId": "2665510127",
+        "rank": "78",
+        "title": "봉천동 리치타워 1동 · 서울대입구역 인근 2018년 오피스텔 원룸 전세",
+        "deposit": 19000,
+        "medianDepositManwon": 20600,
+        "diffManwon": -1600,
+        "diffPct": -7.8,
+        "sampleCount": 10,
+        "buildingCount": 5,
+        "areaBandPct": 7,
+        "cohortLabel": "봉천동 오피스텔 · 2018년 이후 · 전용 18.3~20.2㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 10건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -1,600만 (표본 10건)",
+        "buildYearRange": [
+          2019,
+          2024
+        ],
+        "houseTypes": [],
+        "cohortDepositRange": [
+          19500,
+          29300
+        ],
+        "cohortDeciles": [
+          19950,
+          20050,
+          20600,
+          23050,
+          24800
+        ],
+        "nearest": [
+          {
+            "area": 19.9,
+            "year": 2022,
+            "deposit": 20700,
+            "month": "202610",
+            "jibun": "31-2"
+          },
+          {
+            "area": 19.9,
+            "year": 2022,
+            "deposit": 20000,
+            "month": "202610",
+            "jibun": "31-2"
+          },
+          {
+            "area": 19.9,
+            "year": 2022,
+            "deposit": 20500,
+            "month": "202610",
+            "jibun": "31-2"
           }
         ]
       },
@@ -2958,6 +3013,116 @@
           }
         ]
       },
+      "2669109934": {
+        "key": "2669109934",
+        "articleId": "2669109934",
+        "rank": "111",
+        "title": "영등포동7가 94-328 한가람더원 102동 · 2020년 오피스텔 1.5룸 전세(2억3,000·전용 25.51㎡)",
+        "deposit": 23000,
+        "medianDepositManwon": 25350,
+        "diffManwon": -2350,
+        "diffPct": -9.3,
+        "sampleCount": 30,
+        "buildingCount": 5,
+        "areaBandPct": 7,
+        "cohortLabel": "영등포동7가 오피스텔 · 2018년 이후 · 전용 24.8~26.7㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 30건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -2,350만 (표본 30건)",
+        "buildYearRange": [
+          2019,
+          2022
+        ],
+        "houseTypes": [],
+        "cohortDepositRange": [
+          21600,
+          28000
+        ],
+        "cohortDeciles": [
+          22450,
+          23600,
+          25350,
+          26150,
+          27000
+        ],
+        "nearest": [
+          {
+            "area": 25.5,
+            "year": 2020,
+            "deposit": 23000,
+            "month": "202611",
+            "jibun": "94-328"
+          },
+          {
+            "area": 25.5,
+            "year": 2020,
+            "deposit": 21600,
+            "month": "202610",
+            "jibun": "94-328"
+          },
+          {
+            "area": 26.0,
+            "year": 2021,
+            "deposit": 25500,
+            "month": "202610",
+            "jibun": "94-420"
+          }
+        ]
+      },
+      "2669215594": {
+        "key": "2669215594",
+        "articleId": "2669215594",
+        "rank": "121",
+        "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
+        "deposit": 20000,
+        "medianDepositManwon": 22500,
+        "diffManwon": -2500,
+        "diffPct": -11.1,
+        "sampleCount": 5,
+        "buildingCount": 2,
+        "areaBandPct": 15,
+        "cohortLabel": "양평동3가 오피스텔 · 2018년 이후 · 전용 21.5~23.8㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 5건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -2,500만 (표본 5건)",
+        "buildYearRange": [
+          2020,
+          2020
+        ],
+        "houseTypes": [],
+        "cohortDepositRange": [
+          22000,
+          23300
+        ],
+        "cohortDeciles": [
+          22000,
+          22000,
+          22500,
+          22500,
+          22980
+        ],
+        "nearest": [
+          {
+            "area": 21.5,
+            "year": 2020,
+            "deposit": 23300,
+            "month": "202612",
+            "jibun": "37-2"
+          },
+          {
+            "area": 23.5,
+            "year": 2020,
+            "deposit": 22500,
+            "month": "202612",
+            "jibun": "56-3"
+          },
+          {
+            "area": 23.5,
+            "year": 2020,
+            "deposit": 22000,
+            "month": "202611",
+            "jibun": "56-3"
+          }
+        ]
+      },
       "2669489438": {
         "key": "2669489438",
         "articleId": "2669489438",
@@ -3126,6 +3291,116 @@
             "deposit": 19000,
             "month": "202608",
             "jibun": "41-105"
+          }
+        ]
+      },
+      "2668748005": {
+        "key": "2668748005",
+        "articleId": "2668748005",
+        "rank": "158",
+        "title": "광명동 791-2 광명푸르지오포레나 101동 · 2023년 준공 아파트 전세(2억5,059·전용 32.78㎡)",
+        "deposit": 25059,
+        "medianDepositManwon": 29000,
+        "diffManwon": -3940,
+        "diffPct": -13.6,
+        "sampleCount": 11,
+        "buildingCount": 2,
+        "areaBandPct": 7,
+        "cohortLabel": "광명동 아파트 · 2018년 이후 · 전용 32.6~32.8㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 11건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -3,940만 (표본 11건)",
+        "buildYearRange": [
+          2021,
+          2023
+        ],
+        "houseTypes": [],
+        "cohortDepositRange": [
+          23551,
+          31500
+        ],
+        "cohortDeciles": [
+          27550,
+          28500,
+          29000,
+          29720,
+          30450
+        ],
+        "nearest": [
+          {
+            "area": 32.8,
+            "year": 2023,
+            "deposit": 23551,
+            "month": "202612",
+            "jibun": "791-2"
+          },
+          {
+            "area": 32.6,
+            "year": 2021,
+            "deposit": 27550,
+            "month": "202612",
+            "jibun": "787-4"
+          },
+          {
+            "area": 32.6,
+            "year": 2021,
+            "deposit": 28000,
+            "month": "202611",
+            "jibun": "787-4"
+          }
+        ]
+      },
+      "2669861732": {
+        "key": "2669861732",
+        "articleId": "2669861732",
+        "rank": "159",
+        "title": "광명동 33 GM퍼스트 1동 · 2020년 준공 오피스텔 투룸 전세(2억6,000·전용 41.51㎡)",
+        "deposit": 26000,
+        "medianDepositManwon": 31500,
+        "diffManwon": -5500,
+        "diffPct": -17.5,
+        "sampleCount": 7,
+        "buildingCount": 2,
+        "areaBandPct": 12,
+        "cohortLabel": "광명동 오피스텔 · 2018년 이후 · 전용 45.9~45.9㎡ · 순수 전세",
+        "basisLabel": "최근 6개월 동일 조건 7건 중앙값 기준",
+        "badgeText": "실거래 중앙값 대비 -5,500만 (표본 7건)",
+        "buildYearRange": [
+          2021,
+          2024
+        ],
+        "houseTypes": [],
+        "cohortDepositRange": [
+          21000,
+          35500
+        ],
+        "cohortDeciles": [
+          22890,
+          27280,
+          31500,
+          34500,
+          35200
+        ],
+        "nearest": [
+          {
+            "area": 45.9,
+            "year": 2021,
+            "deposit": 21000,
+            "month": "202610",
+            "jibun": "346-21"
+          },
+          {
+            "area": 45.9,
+            "year": 2021,
+            "deposit": 24150,
+            "month": "202610",
+            "jibun": "346-21"
+          },
+          {
+            "area": 45.9,
+            "year": 2024,
+            "deposit": 31500,
+            "month": "202609",
+            "jibun": "344"
           }
         ]
       }
@@ -3329,9 +3604,9 @@
       {
         "rank": "63",
         "title": "공덕동 31-1 YD레지던스 · 공덕역·애오개역 더블역세권 오피스텔 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 5,
+        "buildingCount": 2,
+        "reason": "할인 폭 미달(+8,000만 · +61.5%)"
       },
       {
         "rank": "64",
@@ -3346,9 +3621,9 @@
       {
         "rank": "67",
         "title": "공덕동 108-65 블레스하임2차 33E · 애오개역 인근 무융자 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 17,
+        "buildingCount": 2,
+        "reason": "할인 폭 미달(-500만 · -1.8%)"
       },
       {
         "rank": "68",
@@ -3365,9 +3640,9 @@
       {
         "rank": "70",
         "title": "당산동 121-75 소미골드라인III · 당산역 도보 10분 2룸 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 5,
+        "buildingCount": 2,
+        "reason": "할인 폭 미달(+880만 · +3.1%)"
       },
       {
         "rank": "71",
@@ -3392,13 +3667,6 @@
         "rank": "76",
         "title": "봉천동 1599-3 수아주서울대 · 서울대입구역 도보 3분 오피스텔 원룸",
         "reason": "전세가 아님(월세)"
-      },
-      {
-        "rank": "78",
-        "title": "봉천동 리치타워 1동 · 서울대입구역 인근 2018년 오피스텔 원룸 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
       },
       {
         "rank": "81",
@@ -3437,15 +3705,15 @@
       {
         "rank": "90",
         "title": "봉천동 · 낙성대역 역세권 오피스텔 원룸 전세 (4층)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 7,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(+0만 · +0.0%)"
       },
       {
         "rank": "93",
         "title": "봉천동 덕산스테이트 · 서울대입구역 도보 3분 2017년 오피스텔 원룸 전세",
-        "sampleCount": 0,
-        "buildingCount": 0,
+        "sampleCount": 2,
+        "buildingCount": 2,
         "reason": "표본 부족"
       },
       {
@@ -3488,13 +3756,6 @@
         "reason": "전세가 아님(월세)"
       },
       {
-        "rank": "111",
-        "title": "영등포동7가 94-328 한가람더원 102동 · 2020년 오피스텔 1.5룸 전세(2억3,000·전용 25.51㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
-      },
-      {
         "rank": "112",
         "title": "방배동 454-5 BELITA · 2026년 신축 1.5룸 전세(2억8,000·전용 22.16㎡)",
         "sampleCount": 18,
@@ -3523,21 +3784,14 @@
       {
         "rank": "118",
         "title": "영등포동5가 78 트리베카 A동 · 2021년 오피스텔 39㎡ 전세(3억·전용 39.01㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 4,
+        "buildingCount": 2,
+        "reason": "할인 폭 미달(-1,400만 · -4.5%)"
       },
       {
         "rank": "120",
         "title": "영등포동2가 139 여의도리미티오148(도시형) 1동 · 2022년 준공 오픈형 1.5룸 반전세(2억/49)",
         "reason": "전세가 아님(월세)"
-      },
-      {
-        "rank": "121",
-        "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
       },
       {
         "rank": "123",
@@ -3569,9 +3823,9 @@
       {
         "rank": "130",
         "title": "영등포동2가 256 라센트라 1동 · 2021년 오피스텔 2룸 전세(2억7,000·전용 27.6㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 10,
+        "buildingCount": 6,
+        "reason": "할인 폭 미달(-1,000만 · -3.6%)"
       },
       {
         "rank": "131",
@@ -3612,7 +3866,9 @@
       {
         "rank": "138",
         "title": "여의도동 17-9 더하우스소호여의도 1동 · 2017년 준공 오피스텔 전세(2억4,500·전용 23.63㎡)",
-        "reason": "수집한 실거래에 없는 법정동(또는 미확인)"
+        "sampleCount": 5,
+        "buildingCount": 1,
+        "reason": "표본이 한 건물에 몰림"
       },
       {
         "rank": "140",
@@ -3629,9 +3885,9 @@
       {
         "rank": "142",
         "title": "신림동 10-355 라파르신림 1동 · 2023년 준공 오피스텔 1.5룸 전세(2억8,500·전용 22.88㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 6,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(+9,000만 · +46.2%)"
       },
       {
         "rank": "143",
@@ -3701,25 +3957,11 @@
         "reason": "전세가 아님(월세)"
       },
       {
-        "rank": "158",
-        "title": "광명동 791-2 광명푸르지오포레나 101동 · 2023년 준공 아파트 전세(2억5,059·전용 32.78㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
-      },
-      {
-        "rank": "159",
-        "title": "광명동 33 GM퍼스트 1동 · 2020년 준공 오피스텔 투룸 전세(2억6,000·전용 41.51㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
-      },
-      {
         "rank": "160",
         "title": "천왕동 277-6 더메종277 1동 · 2020년 준공 오피스텔 1.5룸 전세(1억9,500·전용 23.47㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 6,
+        "buildingCount": 1,
+        "reason": "표본이 한 건물에 몰림"
       },
       {
         "rank": "161",
@@ -3755,9 +3997,9 @@
       {
         "rank": "166",
         "title": "광명동 788-1 광명푸르지오센트베르 101동 · 2022년 준공 소형 아파트 전세(3억3,000·전용 36.94㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 38,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(+2,100만 · +6.8%)"
       },
       {
         "rank": "167",
@@ -3782,9 +4024,9 @@
       {
         "rank": "171",
         "title": "광명동 790-1 트리우스광명 212동 · 2024년 준공 아파트 전세(2억9,700·전용 36.73㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 38,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(-1,200만 · -3.9%)"
       },
       {
         "rank": "172",
@@ -3794,7 +4036,9 @@
       {
         "rank": "173",
         "title": "일직동 513 광명역써밋플레이스 112동 · 2018년 준공 오피스텔 전세(1억8,000·전용 29.68㎡)",
-        "reason": "수집한 실거래에 없는 법정동(또는 미확인)"
+        "sampleCount": 27,
+        "buildingCount": 2,
+        "reason": "할인 폭 미달(+447만 · +2.5%)"
       },
       {
         "rank": "174",
@@ -3821,350 +4065,917 @@
       {
         "rank": "178",
         "title": "금천구 시흥동 108-48 웰리스 1동 · 2023년 준공 오피스텔 투룸 전세(2억3,900·전용 31.43㎡)",
-        "sampleCount": 0,
-        "buildingCount": 0,
-        "reason": "표본 부족"
+        "sampleCount": 8,
+        "buildingCount": 3,
+        "reason": "할인 폭 미달(+3,900만 · +19.5%)"
       }
     ],
     "sources": {
+      "강남구 202607 아파트": {
+        "reported": 1560,
+        "received": 1560,
+        "pure_jeonse": 413
+      },
       "강남구 202607 연립다세대": {
         "reported": 653,
         "received": 653,
         "pure_jeonse": 235
+      },
+      "강남구 202607 오피스텔": {
+        "reported": 371,
+        "received": 371,
+        "pure_jeonse": 66
+      },
+      "강남구 202608 아파트": {
+        "reported": 1326,
+        "received": 1326,
+        "pure_jeonse": 343
       },
       "강남구 202608 연립다세대": {
         "reported": 592,
         "received": 592,
         "pure_jeonse": 194
       },
+      "강남구 202608 오피스텔": {
+        "reported": 328,
+        "received": 328,
+        "pure_jeonse": 61
+      },
+      "강남구 202609 아파트": {
+        "reported": 1460,
+        "received": 1460,
+        "pure_jeonse": 356
+      },
       "강남구 202609 연립다세대": {
         "reported": 559,
         "received": 559,
         "pure_jeonse": 201
+      },
+      "강남구 202609 오피스텔": {
+        "reported": 274,
+        "received": 274,
+        "pure_jeonse": 45
+      },
+      "강남구 202610 아파트": {
+        "reported": 1642,
+        "received": 1642,
+        "pure_jeonse": 421
       },
       "강남구 202610 연립다세대": {
         "reported": 609,
         "received": 609,
         "pure_jeonse": 195
       },
+      "강남구 202610 오피스텔": {
+        "reported": 316,
+        "received": 316,
+        "pure_jeonse": 55
+      },
+      "강남구 202611 아파트": {
+        "reported": 1422,
+        "received": 1422,
+        "pure_jeonse": 329
+      },
       "강남구 202611 연립다세대": {
         "reported": 487,
         "received": 487,
         "pure_jeonse": 155
+      },
+      "강남구 202611 오피스텔": {
+        "reported": 240,
+        "received": 240,
+        "pure_jeonse": 36
+      },
+      "강남구 202612 아파트": {
+        "reported": 981,
+        "received": 981,
+        "pure_jeonse": 279
       },
       "강남구 202612 연립다세대": {
         "reported": 292,
         "received": 292,
         "pure_jeonse": 125
       },
+      "강남구 202612 오피스텔": {
+        "reported": 178,
+        "received": 178,
+        "pure_jeonse": 44
+      },
+      "관악구 202607 아파트": {
+        "reported": 542,
+        "received": 542,
+        "pure_jeonse": 218
+      },
       "관악구 202607 연립다세대": {
         "reported": 442,
         "received": 442,
         "pure_jeonse": 120
+      },
+      "관악구 202607 오피스텔": {
+        "reported": 364,
+        "received": 364,
+        "pure_jeonse": 32
+      },
+      "관악구 202608 아파트": {
+        "reported": 475,
+        "received": 475,
+        "pure_jeonse": 176
       },
       "관악구 202608 연립다세대": {
         "reported": 463,
         "received": 463,
         "pure_jeonse": 101
       },
+      "관악구 202608 오피스텔": {
+        "reported": 335,
+        "received": 335,
+        "pure_jeonse": 28
+      },
+      "관악구 202609 아파트": {
+        "reported": 374,
+        "received": 374,
+        "pure_jeonse": 160
+      },
       "관악구 202609 연립다세대": {
         "reported": 366,
         "received": 366,
         "pure_jeonse": 77
+      },
+      "관악구 202609 오피스텔": {
+        "reported": 247,
+        "received": 247,
+        "pure_jeonse": 17
+      },
+      "관악구 202610 아파트": {
+        "reported": 460,
+        "received": 460,
+        "pure_jeonse": 158
       },
       "관악구 202610 연립다세대": {
         "reported": 476,
         "received": 476,
         "pure_jeonse": 78
       },
+      "관악구 202610 오피스텔": {
+        "reported": 353,
+        "received": 353,
+        "pure_jeonse": 23
+      },
+      "관악구 202611 아파트": {
+        "reported": 467,
+        "received": 467,
+        "pure_jeonse": 164
+      },
       "관악구 202611 연립다세대": {
         "reported": 371,
         "received": 371,
         "pure_jeonse": 88
+      },
+      "관악구 202611 오피스텔": {
+        "reported": 331,
+        "received": 331,
+        "pure_jeonse": 21
+      },
+      "관악구 202612 아파트": {
+        "reported": 327,
+        "received": 327,
+        "pure_jeonse": 141
       },
       "관악구 202612 연립다세대": {
         "reported": 290,
         "received": 290,
         "pure_jeonse": 68
       },
+      "관악구 202612 오피스텔": {
+        "reported": 236,
+        "received": 236,
+        "pure_jeonse": 22
+      },
+      "광명시 202607 아파트": {
+        "reported": 547,
+        "received": 547,
+        "pure_jeonse": 347
+      },
       "광명시 202607 연립다세대": {
         "reported": 73,
         "received": 73,
         "pure_jeonse": 40
+      },
+      "광명시 202607 오피스텔": {
+        "reported": 190,
+        "received": 190,
+        "pure_jeonse": 39
+      },
+      "광명시 202608 아파트": {
+        "reported": 531,
+        "received": 531,
+        "pure_jeonse": 328
       },
       "광명시 202608 연립다세대": {
         "reported": 75,
         "received": 75,
         "pure_jeonse": 42
       },
+      "광명시 202608 오피스텔": {
+        "reported": 141,
+        "received": 141,
+        "pure_jeonse": 30
+      },
+      "광명시 202609 아파트": {
+        "reported": 518,
+        "received": 518,
+        "pure_jeonse": 317
+      },
       "광명시 202609 연립다세대": {
         "reported": 74,
         "received": 74,
         "pure_jeonse": 44
+      },
+      "광명시 202609 오피스텔": {
+        "reported": 129,
+        "received": 129,
+        "pure_jeonse": 23
+      },
+      "광명시 202610 아파트": {
+        "reported": 729,
+        "received": 729,
+        "pure_jeonse": 430
       },
       "광명시 202610 연립다세대": {
         "reported": 93,
         "received": 93,
         "pure_jeonse": 57
       },
+      "광명시 202610 오피스텔": {
+        "reported": 158,
+        "received": 158,
+        "pure_jeonse": 35
+      },
+      "광명시 202611 아파트": {
+        "reported": 581,
+        "received": 581,
+        "pure_jeonse": 350
+      },
       "광명시 202611 연립다세대": {
         "reported": 81,
         "received": 81,
         "pure_jeonse": 43
+      },
+      "광명시 202611 오피스텔": {
+        "reported": 154,
+        "received": 154,
+        "pure_jeonse": 36
+      },
+      "광명시 202612 아파트": {
+        "reported": 430,
+        "received": 430,
+        "pure_jeonse": 270
       },
       "광명시 202612 연립다세대": {
         "reported": 41,
         "received": 41,
         "pure_jeonse": 24
       },
+      "광명시 202612 오피스텔": {
+        "reported": 93,
+        "received": 93,
+        "pure_jeonse": 27
+      },
+      "구로구 202607 아파트": {
+        "reported": 1256,
+        "received": 1256,
+        "pure_jeonse": 306
+      },
       "구로구 202607 연립다세대": {
         "reported": 266,
         "received": 266,
         "pure_jeonse": 92
+      },
+      "구로구 202607 오피스텔": {
+        "reported": 400,
+        "received": 400,
+        "pure_jeonse": 67
+      },
+      "구로구 202608 아파트": {
+        "reported": 938,
+        "received": 938,
+        "pure_jeonse": 274
       },
       "구로구 202608 연립다세대": {
         "reported": 267,
         "received": 267,
         "pure_jeonse": 80
       },
+      "구로구 202608 오피스텔": {
+        "reported": 344,
+        "received": 344,
+        "pure_jeonse": 57
+      },
+      "구로구 202609 아파트": {
+        "reported": 1004,
+        "received": 1004,
+        "pure_jeonse": 251
+      },
       "구로구 202609 연립다세대": {
         "reported": 238,
         "received": 238,
         "pure_jeonse": 70
+      },
+      "구로구 202609 오피스텔": {
+        "reported": 323,
+        "received": 323,
+        "pure_jeonse": 67
+      },
+      "구로구 202610 아파트": {
+        "reported": 744,
+        "received": 744,
+        "pure_jeonse": 270
       },
       "구로구 202610 연립다세대": {
         "reported": 295,
         "received": 295,
         "pure_jeonse": 94
       },
+      "구로구 202610 오피스텔": {
+        "reported": 370,
+        "received": 370,
+        "pure_jeonse": 61
+      },
+      "구로구 202611 아파트": {
+        "reported": 632,
+        "received": 632,
+        "pure_jeonse": 237
+      },
       "구로구 202611 연립다세대": {
         "reported": 259,
         "received": 259,
         "pure_jeonse": 78
+      },
+      "구로구 202611 오피스텔": {
+        "reported": 311,
+        "received": 311,
+        "pure_jeonse": 65
+      },
+      "구로구 202612 아파트": {
+        "reported": 444,
+        "received": 444,
+        "pure_jeonse": 181
       },
       "구로구 202612 연립다세대": {
         "reported": 141,
         "received": 141,
         "pure_jeonse": 46
       },
+      "구로구 202612 오피스텔": {
+        "reported": 158,
+        "received": 158,
+        "pure_jeonse": 31
+      },
+      "금천구 202607 아파트": {
+        "reported": 235,
+        "received": 235,
+        "pure_jeonse": 98
+      },
       "금천구 202607 연립다세대": {
         "reported": 243,
         "received": 243,
         "pure_jeonse": 81
+      },
+      "금천구 202607 오피스텔": {
+        "reported": 687,
+        "received": 687,
+        "pure_jeonse": 144
+      },
+      "금천구 202608 아파트": {
+        "reported": 326,
+        "received": 326,
+        "pure_jeonse": 84
       },
       "금천구 202608 연립다세대": {
         "reported": 254,
         "received": 254,
         "pure_jeonse": 88
       },
+      "금천구 202608 오피스텔": {
+        "reported": 456,
+        "received": 456,
+        "pure_jeonse": 110
+      },
+      "금천구 202609 아파트": {
+        "reported": 278,
+        "received": 278,
+        "pure_jeonse": 68
+      },
       "금천구 202609 연립다세대": {
         "reported": 194,
         "received": 194,
         "pure_jeonse": 67
+      },
+      "금천구 202609 오피스텔": {
+        "reported": 425,
+        "received": 425,
+        "pure_jeonse": 100
+      },
+      "금천구 202610 아파트": {
+        "reported": 250,
+        "received": 250,
+        "pure_jeonse": 100
       },
       "금천구 202610 연립다세대": {
         "reported": 245,
         "received": 245,
         "pure_jeonse": 76
       },
+      "금천구 202610 오피스텔": {
+        "reported": 410,
+        "received": 410,
+        "pure_jeonse": 98
+      },
+      "금천구 202611 아파트": {
+        "reported": 179,
+        "received": 179,
+        "pure_jeonse": 86
+      },
       "금천구 202611 연립다세대": {
         "reported": 200,
         "received": 200,
         "pure_jeonse": 59
+      },
+      "금천구 202611 오피스텔": {
+        "reported": 390,
+        "received": 390,
+        "pure_jeonse": 98
+      },
+      "금천구 202612 아파트": {
+        "reported": 164,
+        "received": 164,
+        "pure_jeonse": 57
       },
       "금천구 202612 연립다세대": {
         "reported": 127,
         "received": 127,
         "pure_jeonse": 27
       },
+      "금천구 202612 오피스텔": {
+        "reported": 203,
+        "received": 203,
+        "pure_jeonse": 67
+      },
+      "동작구 202607 아파트": {
+        "reported": 637,
+        "received": 637,
+        "pure_jeonse": 306
+      },
       "동작구 202607 연립다세대": {
         "reported": 495,
         "received": 495,
         "pure_jeonse": 177
+      },
+      "동작구 202607 오피스텔": {
+        "reported": 71,
+        "received": 71,
+        "pure_jeonse": 18
+      },
+      "동작구 202608 아파트": {
+        "reported": 592,
+        "received": 592,
+        "pure_jeonse": 276
       },
       "동작구 202608 연립다세대": {
         "reported": 437,
         "received": 437,
         "pure_jeonse": 159
       },
+      "동작구 202608 오피스텔": {
+        "reported": 54,
+        "received": 54,
+        "pure_jeonse": 14
+      },
+      "동작구 202609 아파트": {
+        "reported": 643,
+        "received": 643,
+        "pure_jeonse": 258
+      },
       "동작구 202609 연립다세대": {
         "reported": 417,
         "received": 417,
         "pure_jeonse": 161
+      },
+      "동작구 202609 오피스텔": {
+        "reported": 54,
+        "received": 54,
+        "pure_jeonse": 13
+      },
+      "동작구 202610 아파트": {
+        "reported": 813,
+        "received": 813,
+        "pure_jeonse": 441
       },
       "동작구 202610 연립다세대": {
         "reported": 425,
         "received": 425,
         "pure_jeonse": 170
       },
+      "동작구 202610 오피스텔": {
+        "reported": 68,
+        "received": 68,
+        "pure_jeonse": 9
+      },
+      "동작구 202611 아파트": {
+        "reported": 637,
+        "received": 637,
+        "pure_jeonse": 306
+      },
       "동작구 202611 연립다세대": {
         "reported": 383,
         "received": 383,
         "pure_jeonse": 142
+      },
+      "동작구 202611 오피스텔": {
+        "reported": 54,
+        "received": 54,
+        "pure_jeonse": 14
+      },
+      "동작구 202612 아파트": {
+        "reported": 399,
+        "received": 399,
+        "pure_jeonse": 212
       },
       "동작구 202612 연립다세대": {
         "reported": 251,
         "received": 251,
         "pure_jeonse": 87
       },
+      "동작구 202612 오피스텔": {
+        "reported": 57,
+        "received": 57,
+        "pure_jeonse": 22
+      },
+      "마포구 202607 아파트": {
+        "reported": 864,
+        "received": 864,
+        "pure_jeonse": 348
+      },
       "마포구 202607 연립다세대": {
         "reported": 647,
         "received": 647,
         "pure_jeonse": 243
+      },
+      "마포구 202607 오피스텔": {
+        "reported": 480,
+        "received": 480,
+        "pure_jeonse": 59
+      },
+      "마포구 202608 아파트": {
+        "reported": 859,
+        "received": 859,
+        "pure_jeonse": 332
       },
       "마포구 202608 연립다세대": {
         "reported": 633,
         "received": 633,
         "pure_jeonse": 244
       },
+      "마포구 202608 오피스텔": {
+        "reported": 493,
+        "received": 493,
+        "pure_jeonse": 71
+      },
+      "마포구 202609 아파트": {
+        "reported": 840,
+        "received": 840,
+        "pure_jeonse": 367
+      },
       "마포구 202609 연립다세대": {
         "reported": 569,
         "received": 569,
         "pure_jeonse": 242
+      },
+      "마포구 202609 오피스텔": {
+        "reported": 346,
+        "received": 346,
+        "pure_jeonse": 41
+      },
+      "마포구 202610 아파트": {
+        "reported": 1213,
+        "received": 1213,
+        "pure_jeonse": 386
       },
       "마포구 202610 연립다세대": {
         "reported": 627,
         "received": 627,
         "pure_jeonse": 267
       },
+      "마포구 202610 오피스텔": {
+        "reported": 421,
+        "received": 421,
+        "pure_jeonse": 47
+      },
+      "마포구 202611 아파트": {
+        "reported": 822,
+        "received": 822,
+        "pure_jeonse": 280
+      },
       "마포구 202611 연립다세대": {
         "reported": 539,
         "received": 539,
         "pure_jeonse": 215
+      },
+      "마포구 202611 오피스텔": {
+        "reported": 425,
+        "received": 425,
+        "pure_jeonse": 45
+      },
+      "마포구 202612 아파트": {
+        "reported": 735,
+        "received": 735,
+        "pure_jeonse": 277
       },
       "마포구 202612 연립다세대": {
         "reported": 401,
         "received": 401,
         "pure_jeonse": 171
       },
+      "마포구 202612 오피스텔": {
+        "reported": 265,
+        "received": 265,
+        "pure_jeonse": 44
+      },
+      "서초구 202607 아파트": {
+        "reported": 1247,
+        "received": 1247,
+        "pure_jeonse": 388
+      },
       "서초구 202607 연립다세대": {
         "reported": 619,
         "received": 619,
         "pure_jeonse": 271
+      },
+      "서초구 202607 오피스텔": {
+        "reported": 233,
+        "received": 233,
+        "pure_jeonse": 48
+      },
+      "서초구 202608 아파트": {
+        "reported": 1053,
+        "received": 1053,
+        "pure_jeonse": 419
       },
       "서초구 202608 연립다세대": {
         "reported": 566,
         "received": 566,
         "pure_jeonse": 236
       },
+      "서초구 202608 오피스텔": {
+        "reported": 229,
+        "received": 229,
+        "pure_jeonse": 42
+      },
+      "서초구 202609 아파트": {
+        "reported": 922,
+        "received": 922,
+        "pure_jeonse": 255
+      },
       "서초구 202609 연립다세대": {
         "reported": 574,
         "received": 574,
         "pure_jeonse": 231
+      },
+      "서초구 202609 오피스텔": {
+        "reported": 199,
+        "received": 199,
+        "pure_jeonse": 41
+      },
+      "서초구 202610 아파트": {
+        "reported": 1204,
+        "received": 1204,
+        "pure_jeonse": 427
       },
       "서초구 202610 연립다세대": {
         "reported": 622,
         "received": 622,
         "pure_jeonse": 248
       },
+      "서초구 202610 오피스텔": {
+        "reported": 206,
+        "received": 206,
+        "pure_jeonse": 40
+      },
+      "서초구 202611 아파트": {
+        "reported": 1014,
+        "received": 1014,
+        "pure_jeonse": 251
+      },
       "서초구 202611 연립다세대": {
         "reported": 454,
         "received": 454,
         "pure_jeonse": 186
+      },
+      "서초구 202611 오피스텔": {
+        "reported": 172,
+        "received": 172,
+        "pure_jeonse": 38
+      },
+      "서초구 202612 아파트": {
+        "reported": 680,
+        "received": 680,
+        "pure_jeonse": 170
       },
       "서초구 202612 연립다세대": {
         "reported": 293,
         "received": 293,
         "pure_jeonse": 123
       },
+      "서초구 202612 오피스텔": {
+        "reported": 118,
+        "received": 118,
+        "pure_jeonse": 36
+      },
+      "영등포구 202607 아파트": {
+        "reported": 890,
+        "received": 890,
+        "pure_jeonse": 395
+      },
       "영등포구 202607 연립다세대": {
         "reported": 347,
         "received": 347,
         "pure_jeonse": 94
+      },
+      "영등포구 202607 오피스텔": {
+        "reported": 943,
+        "received": 943,
+        "pure_jeonse": 241
+      },
+      "영등포구 202608 아파트": {
+        "reported": 776,
+        "received": 776,
+        "pure_jeonse": 367
       },
       "영등포구 202608 연립다세대": {
         "reported": 372,
         "received": 372,
         "pure_jeonse": 123
       },
+      "영등포구 202608 오피스텔": {
+        "reported": 797,
+        "received": 797,
+        "pure_jeonse": 198
+      },
+      "영등포구 202609 아파트": {
+        "reported": 1051,
+        "received": 1051,
+        "pure_jeonse": 394
+      },
       "영등포구 202609 연립다세대": {
         "reported": 261,
         "received": 261,
         "pure_jeonse": 67
+      },
+      "영등포구 202609 오피스텔": {
+        "reported": 763,
+        "received": 763,
+        "pure_jeonse": 183
+      },
+      "영등포구 202610 아파트": {
+        "reported": 850,
+        "received": 850,
+        "pure_jeonse": 355
       },
       "영등포구 202610 연립다세대": {
         "reported": 321,
         "received": 321,
         "pure_jeonse": 103
       },
+      "영등포구 202610 오피스텔": {
+        "reported": 862,
+        "received": 862,
+        "pure_jeonse": 235
+      },
+      "영등포구 202611 아파트": {
+        "reported": 649,
+        "received": 649,
+        "pure_jeonse": 287
+      },
       "영등포구 202611 연립다세대": {
         "reported": 294,
         "received": 294,
         "pure_jeonse": 76
+      },
+      "영등포구 202611 오피스텔": {
+        "reported": 754,
+        "received": 754,
+        "pure_jeonse": 181
+      },
+      "영등포구 202612 아파트": {
+        "reported": 480,
+        "received": 480,
+        "pure_jeonse": 199
       },
       "영등포구 202612 연립다세대": {
         "reported": 196,
         "received": 196,
         "pure_jeonse": 54
       },
+      "영등포구 202612 오피스텔": {
+        "reported": 483,
+        "received": 483,
+        "pure_jeonse": 130
+      },
+      "용산구 202607 아파트": {
+        "reported": 505,
+        "received": 505,
+        "pure_jeonse": 174
+      },
       "용산구 202607 연립다세대": {
         "reported": 457,
         "received": 457,
         "pure_jeonse": 284
+      },
+      "용산구 202607 오피스텔": {
+        "reported": 190,
+        "received": 190,
+        "pure_jeonse": 76
+      },
+      "용산구 202608 아파트": {
+        "reported": 436,
+        "received": 436,
+        "pure_jeonse": 139
       },
       "용산구 202608 연립다세대": {
         "reported": 410,
         "received": 410,
         "pure_jeonse": 265
       },
+      "용산구 202608 오피스텔": {
+        "reported": 196,
+        "received": 196,
+        "pure_jeonse": 68
+      },
+      "용산구 202609 아파트": {
+        "reported": 424,
+        "received": 424,
+        "pure_jeonse": 151
+      },
       "용산구 202609 연립다세대": {
         "reported": 414,
         "received": 414,
         "pure_jeonse": 270
+      },
+      "용산구 202609 오피스텔": {
+        "reported": 146,
+        "received": 146,
+        "pure_jeonse": 61
+      },
+      "용산구 202610 아파트": {
+        "reported": 494,
+        "received": 494,
+        "pure_jeonse": 172
       },
       "용산구 202610 연립다세대": {
         "reported": 435,
         "received": 435,
         "pure_jeonse": 291
       },
+      "용산구 202610 오피스텔": {
+        "reported": 166,
+        "received": 166,
+        "pure_jeonse": 66
+      },
+      "용산구 202611 아파트": {
+        "reported": 749,
+        "received": 749,
+        "pure_jeonse": 143
+      },
       "용산구 202611 연립다세대": {
         "reported": 356,
         "received": 356,
         "pure_jeonse": 243
       },
+      "용산구 202611 오피스텔": {
+        "reported": 140,
+        "received": 140,
+        "pure_jeonse": 48
+      },
+      "용산구 202612 아파트": {
+        "reported": 440,
+        "received": 440,
+        "pure_jeonse": 82
+      },
       "용산구 202612 연립다세대": {
         "reported": 232,
         "received": 232,
         "pure_jeonse": 165
+      },
+      "용산구 202612 오피스텔": {
+        "reported": 85,
+        "received": 85,
+        "pure_jeonse": 31
       }
     },
-    "apiErrors": [
-      {
-        "source": "관악구 202612 오피스텔",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
-      },
-      {
-        "source": "관악구 202612 아파트",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
-      }
-    ],
-    "notSubscribedTypes": [
-      "apt",
-      "officetel"
-    ],
-    "errors": [
-      {
-        "source": "관악구 202612 오피스텔",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
-      },
-      {
-        "source": "관악구 202612 아파트",
-        "status": 403,
-        "code": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-        "message": "등록되지 않은 서비스키",
-        "reasonCode": "30"
-      }
-    ],
-    "generated_at": "2026-12-25T09:36:20+09:00"
+    "apiErrors": [],
+    "notSubscribedTypes": [],
+    "errors": [],
+    "generated_at": "2026-12-25T10:11:01+09:00"
   },
   "updated_at": "2026-12-25T02:01:51+09:00",
   "last_success_at": "2026-12-25T02:01:51+09:00"
