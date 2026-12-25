@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-25T09:28:33+09:00",
+ "generated_at": "2026-12-25T16:49:17+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,10 +26,10 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 177,
+ "count": 178,
  "stats": {
   "active": 123,
-  "closed": 49,
+  "closed": 50,
   "inactive": 5
  },
  "regions": {
@@ -37,8 +37,8 @@
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 67,
-   "active": 46,
-   "closed": 16,
+   "active": 45,
+   "closed": 17,
    "inactive": 5,
    "dongs": {
     "봉천동": 34,
@@ -104,12 +104,12 @@
   "용산구": {
    "lawd_cd": "11170",
    "file": "data/regions/11170.json",
-   "count": 5,
-   "active": 2,
+   "count": 6,
+   "active": 3,
    "closed": 3,
    "inactive": 0,
    "dongs": {
-    "용문동": 3,
+    "용문동": 4,
     "효창동": 1,
     "원효로4가": 1
    }
@@ -3519,7 +3519,7 @@
    "deposit": "15000",
    "rent": "40",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.4785719,126.9269148",
    "article_id": "2669980241",
@@ -3747,6 +3747,26 @@
    "dedup_key": "aid:2669701569",
    "region_chips": [
     "독산·가산"
+   ]
+  },
+  {
+   "rank": "179",
+   "gu": "용산구",
+   "dong": "용문동",
+   "badge": "🆕 효창공원앞역 도보 5분 2017년 다세대 1룸 전세(2억3,600)",
+   "title": "용산구 용문동 5-134 라온빌(5-134) A동 · 2017년 준공 다세대 1룸 전세(2억3,600·전용 23.96㎡)",
+   "spec": "다세대(공동주택) · 전용 23.96㎡(7.2평·공급 29.93) · 2017.10 사용승인 · 고/5층 · 방1/화1 · 남서향(거실 기준) · 단층 · 24세대 · 주차 가능 · 엘리베이터 · 테라스",
+   "deposit": "23600",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.538262,126.962427",
+   "article_id": "2670290146",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670290146",
+   "region_chips": [
+    "마포·공덕"
    ]
   }
  ]
