@@ -129,8 +129,7 @@
     .top-bar-back:active { transform: scale(0.92); }
     .top-bar-back svg { width: 22px; height: 22px; }
     .top-bar-center { justify-self: center; display: flex; align-items: center; }
-    .top-bar-logo { font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
-    .top-bar-logo span { color: var(--accent); }
+    .top-bar-logo { font-size: 15px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
     .top-bar-right { justify-self: end; display: flex; align-items: center; gap: 4px; }
     .progress-label { font-size: 15px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
     .top-link {
@@ -779,7 +778,7 @@
   ];
 
   const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
-  const LOGO_HTML = '<span class="top-bar-logo">집<span>컷</span></span>';
+  const LOGO_HTML = '<a href="/" aria-label="집컷 홈으로" style="display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--ink);"><span style="display:block;width:30px;height:30px;border-radius:8px;overflow:hidden;flex:0 0 auto;"><img src="og-image.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></span><span class="top-bar-logo">집컷</span></a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ══════════ 5. 상태 ══════════ */
