@@ -24,6 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import export_listings as ex  # noqa: E402
+import fetch_gwanak as fg  # noqa: E402
 import sheet_adapters as sa  # noqa: E402
 
 HEADER = ["rank", "badge", "title", "spec", "deposit", "rent", "maint", "gongsi", "parking",
@@ -329,6 +330,35 @@ class ExportListingsTest(unittest.TestCase):
             with self.assertRaises(RuntimeError) as cm2:
                 sa.read_rows("gog", gog_account="")
             self.assertIn("ZIPCUT_GOG_ACCOUNT", str(cm2.exception))
+
+
+class FetchGwanakRentParseTest(unittest.TestCase):
+    """parse_listing_terms: 소수점 월세("28.6" 등)를 전세로 오인식하지 않는다."""
+
+    def _terms(self, rent_val):
+        row = {"title": "테스트 · 봉천동 1룸", "spec": "다세대 · 전용 20.0㎡ · 2020년 준공",
+               "deposit": "20000", "rent": rent_val, "rank": "1", "article_id": "1"}
+        return fg.parse_listing_terms(row)
+
+    def test_integer_rent_is_nonzero(self):
+        """정수 월세(30) → rent > 0 (월세로 분류)"""
+        self.assertGreater(self._terms("30")["rent"], 0)
+
+    def test_decimal_rent_is_nonzero(self):
+        """소수점 월세("28.6") → rent > 0 (ValueError→0 버그 수정 확인)"""
+        self.assertGreater(self._terms("28.6")["rent"], 0)
+
+    def test_decimal_rent_149(self):
+        """실 버그 케이스 — #149 썬하이빌 rent="21.1" → 월세로 분류"""
+        self.assertGreater(self._terms("21.1")["rent"], 0)
+
+    def test_zero_rent_is_jeonse(self):
+        """월세 0 → rent == 0 (전세로 분류)"""
+        self.assertEqual(self._terms("0")["rent"], 0.0)
+
+    def test_empty_rent_is_jeonse(self):
+        """월세 미기재("") → rent == 0 (전세로 분류)"""
+        self.assertEqual(self._terms("")["rent"], 0.0)
 
 
 if __name__ == "__main__":

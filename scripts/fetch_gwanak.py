@@ -1064,7 +1064,7 @@ def parse_listing_terms(row: dict) -> dict:
         "rank": row.get("rank"),
         "article_id": str(row.get("article_id") or "").strip(),
         "deposit": to_int(row.get("deposit")),
-        "rent": to_int(row.get("rent")),
+        "rent": to_float(row.get("rent")),   # 소수점 월세("28.6" 등) 오인식 방지
     }
 
 
@@ -1118,7 +1118,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         terms = parse_listing_terms(row)
         label = f"#{terms['rank']} {terms['title'][:40]}"
 
-        if terms["rent"] != 0:
+        if terms["rent"] > 0:
             skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "전세가 아님(월세)"})
             continue
         cls = class_of_listing_type(terms["type_text"])
