@@ -327,6 +327,17 @@
     .result-match { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 10px 0 14px; min-height: 16px; }
     .result-cta { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 calc(22px + env(safe-area-inset-bottom)); margin-top: auto; }
 
+    /* ── 결과 아코디언 ─────────────────────────── */
+    .result-details { width: 100%; margin: 2px 0 0; }
+    .result-details summary {
+      font-size: 13px; font-weight: 700; color: var(--ink-3);
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 10px 0 6px; -webkit-tap-highlight-color: transparent;
+    }
+    .result-details summary::-webkit-details-marker { display: none; }
+    .result-details[open] summary { padding-bottom: 10px; }
+
     /* ── TOP 3 화면 ─────────────────────────── */
     .top3-header { padding-top: 6px; }
     .top3-eyebrow { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -.01em; margin-bottom: 6px; }
@@ -447,8 +458,8 @@
     .vs-or::before, .vs-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     /* ── 문항별 여우 포즈 ─────────────────────────── */
-    .quiz-art { width: 128px; margin: 6px auto 2px; }
-    .quiz-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+    .quiz-art { width: 154px; margin: 6px auto 2px; background: transparent; mix-blend-mode: multiply; }
+    .quiz-art img { display: block; width: 100%; height: auto; background: transparent; mix-blend-mode: multiply; }
 
     /* ── 상단 바 브랜드 (.top-bar-brand) ──────────── */
     .top-bar-brand {
@@ -534,13 +545,16 @@
       </div>
       <h2 class="result-headline" id="res-headline"></h2>
       <div class="result-char" id="res-char" aria-hidden="true"></div>
-      <ul class="result-points" id="res-points"></ul>
-      <div class="result-weights" id="res-weights"></div>
-      <p class="result-match" id="res-match"></p>
+      <details class="result-details">
+        <summary>자세히 보기 ▾</summary>
+        <ul class="result-points" id="res-points"></ul>
+        <div class="result-weights" id="res-weights"></div>
+        <p class="result-match" id="res-match"></p>
+      </details>
     </div>
     <div class="result-cta">
-      <button class="btn-primary" type="button" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 TOP 3 보기</button>
       <button class="btn-secondary" type="button" onclick="saveStoryCard()">스토리 카드 저장</button>
+      <button class="btn-primary" type="button" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 TOP 3 보기</button>
     </div>
   </div>
 
