@@ -835,6 +835,44 @@ LISTINGS_PATH = str(DATA_DIR / "listings.json")
 BENCH_OUT_PATH = str(DATA_DIR / "market-benchmarks.json")
 
 
+def bench_listing_districts() -> list[tuple[str, str]]:
+    """listings.json 에 매물이 올라온 구 중 아직 BENCH_DISTRICTS 에 없는 구(법정동 코드, 이름).
+
+    config/regions.json 의 benchmarks.districts 는 핵심 4개 구만 적혀 있어서, 매물이 새 권역
+    (용산·구로·서초·강남·광명·금천 등)으로 늘어나도 그 동네 실거래 비교군이 없어 배지가 붙지
+    않는다. config 의 gus(법정동 코드·동 목록)로 매물이 있는 구를 판정해 자동으로 덧붙인다.
+    """
+    try:
+        payload = json.loads(Path(LISTINGS_PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    rows = payload.get("listings") if isinstance(payload, dict) else None
+    active = [r for r in (rows or []) if isinstance(r, dict) and is_active_listing(r)]
+    if not active:
+        return []
+    gu_names = {str(r.get("gu") or "").strip() for r in active}
+    blob = "\n".join(f"{r.get('title') or ''} {r.get('dong') or ''}" for r in active)
+    have = {code for code, _ in BENCH_DISTRICTS}
+    out: list[tuple[str, str]] = []
+    for g in (_RC.get("gus") or []):
+        code, name = str(g.get("lawd_cd") or ""), str(g.get("name") or "")
+        if not code or not name or code in have:
+            continue
+        hit = name in gu_names or any(
+            str(d.get("name") or "") and re.search(re.escape(str(d["name"])) + r"(?=\s|·|$)", blob)
+            for d in (g.get("dongs") or [])
+        )
+        if hit:
+            out.append((code, name))
+            have.add(code)
+    return out
+
+
+def benchmark_districts() -> list[tuple[str, str]]:
+    """실거래를 받을 구 목록 — config 의 benchmarks.districts + 매물이 있는 나머지 구."""
+    return BENCH_DISTRICTS + bench_listing_districts()
+
+
 def to_float(value, default: float = 0.0) -> float:
     try:
         return float(str(value).replace(",", "").strip())
@@ -921,17 +959,18 @@ def parse_bench_row(item, cls: str, lawd: str, month: str) -> dict | None:
 
 
 def fetch_benchmark_trades() -> dict:
-    """4개 구 × 최근 6개월 × 3유형 전월세 실거래 — 배지 비교군 원장."""
+    """매물이 있는 구 × 최근 6개월 × 3유형 전월세 실거래 — 배지 비교군 원장."""
+    districts = benchmark_districts()
     result: dict = {
         "months": BENCH_MONTHS,
-        "districts": [{"lawd_cd": c, "name": n} for c, n in BENCH_DISTRICTS],
+        "districts": [{"lawd_cd": c, "name": n} for c, n in districts],
         "rows": [],
         "sources": {},
         "errors": [],
         "calls": 0,
     }
     unsubscribed: set[str] = set()
-    for lawd, gungu in BENCH_DISTRICTS:
+    for lawd, gungu in districts:
         for month in BENCH_MONTHS:
             for cls, label, url in BENCH_TYPES:
                 tag = f"{gungu} {month} {label}"
@@ -1010,7 +1049,12 @@ def parse_listing_terms(row: dict) -> dict:
     spec = str(row.get("spec") or "")
     type_text = spec.split("·")[0].strip()
     area_m = re.search(r"전용\s*([\d.]+)\s*㎡", spec)
-    year_m = re.search(r"((?:19|20)\d{2})\s*년", spec)
+    # '2023년 준공' 뿐 아니라 '2023.08 준공' · '2026.11 사용승인' · '2020.10.15 사용승인' 처럼
+    # 날짜까지 적는 표기도 받는다.
+    year_m = re.search(
+        r"((?:19|20)\d{2})(?:\s*년|[.\-]\s*\d{1,2}(?:[.\-]\s*\d{1,2})?(?=\s*(?:준공|사용승인|신축|입주)))",
+        spec,
+    )
     return {
         "title": title,
         "spec": spec,
@@ -1089,7 +1133,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             continue
         umd = resolve_dong(terms["title"], known_dongs)
         if not umd:
-            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "수집 4개 구 밖이거나 법정동 미확인"})
+            skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": "수집한 실거래에 없는 법정동(또는 미확인)"})
             continue
         if terms["deposit"] < MIN_JEONSE_DEPOSIT:
             skipped.append({"rank": terms["rank"], "title": terms["title"], "reason": f"보증금 {terms['deposit']}만 — 전세로 보기 어려움"})
@@ -1177,7 +1221,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         "window": {
             "months": sorted(BENCH_MONTHS),
             "monthRange": f"{month_min}~{month_max}",
-            "districts": [{"lawd_cd": c, "name": n} for c, n in BENCH_DISTRICTS],
+            "districts": [{"lawd_cd": c, "name": n} for c, n in benchmark_districts()],
             "types": [{"key": k, "label": l} for k, l, _ in BENCH_TYPES],
         },
         "rules": {
