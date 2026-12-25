@@ -34,7 +34,7 @@
       --ink-3: #66707C;
       --accent: #F7C242;
       --on-accent: #18181B;
-      --accent-ink: #B45309;
+      --accent-ink: #5E4B00;
       --accent-soft: #FFF6DC;
       --accent-line: #F2D689;
       --deep: #18181B;
@@ -167,7 +167,7 @@
 
     /* ── 인트로 ──────────────────────────────── */
     .intro-art { width: 190px; margin: 6px auto 6px; }
-    .intro-art svg { display: block; width: 100%; height: auto; }
+    .intro-art svg, .intro-art img { display: block; width: 100%; height: auto; }
     .intro-eyebrow {
       font-size: 12px; font-weight: 700; color: var(--ink-3);
       margin: 6px 0 8px;
@@ -276,7 +276,7 @@
       padding-bottom: 70px;
     }
     .reveal-art { width: 146px; animation: bob 1.1s ease-in-out infinite; }
-    .reveal-art svg { display: block; width: 100%; height: auto; }
+    .reveal-art svg, .reveal-art img { display: block; width: 100%; height: auto; }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .reveal-text { font-size: 17px; font-weight: 800; color: var(--ink); margin: 14px 0 14px; letter-spacing: -.02em; }
     .reveal-dots { display: flex; gap: 6px; }
@@ -300,8 +300,8 @@
       font-size: 25px; font-weight: 800; color: var(--ink);
       line-height: 1.25; letter-spacing: -.03em; margin: 12px 0 0;
     }
-    .result-char { width: 216px; max-width: 78%; margin: 2px auto 2px; }
-    .result-char svg { display: block; width: 100%; height: auto; }
+    .result-char { width: 180px; max-width: 70%; margin: 10px auto 6px; }
+    .result-char svg, .result-char img { display: block; width: 100%; height: auto; }
     .result-points { list-style: none; margin: 0 0 16px; padding: 0; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 9px; }
     .result-points li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.02em; }
     .pt-check { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0px; }
@@ -524,22 +524,22 @@
 <script>
   /* ══════════ 1. 컬러 미니 아이콘 (24px 인라인 SVG · OS 이모지 0) ══════════ */
   const ICON = {
-    coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#F7C242" stroke="#B45309" stroke-width="1.6"/><path d="M7.2 8.4 9.6 16l2.4-5 2.4 5 2.4-7.6" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 11.8h8.8M7.6 14.2h8.8" stroke="#B45309" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#F7C242" stroke="#5E4B00" stroke-width="1.6"/><path d="M7.2 8.4 9.6 16l2.4-5 2.4 5 2.4-7.6" fill="none" stroke="#5E4B00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 11.8h8.8M7.6 14.2h8.8" stroke="#5E4B00" stroke-width="1.7" stroke-linecap="round"/></svg>',
     box: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="8.4" width="16.8" height="11.4" rx="2.8" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.6"/><path d="M3.6 11.6h16.8M12 8.4v11.4" stroke="#1A6FA8" stroke-width="1.6"/><rect x="9.6" y="13.4" width="4.8" height="2.8" rx=".8" fill="#FFF" stroke="#1A6FA8" stroke-width="1.2"/></svg>',
     train: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.4" width="14" height="14" rx="4.2" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.7"/><rect x="8" y="6.4" width="8" height="4.6" rx="1.5" fill="#9CCBF0"/><circle cx="9.2" cy="13.8" r="1.2" fill="#1A6FA8"/><circle cx="14.8" cy="13.8" r="1.2" fill="#1A6FA8"/><path d="M8.4 20.6 10 17.4M15.6 20.6 14 17.4" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
     wallet: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="6.4" width="17.2" height="12.2" rx="3.4" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.6"/><path d="M3.4 10.2h12.2a2.4 2.4 0 0 1 0 4.8H15" fill="none" stroke="#0E7C4A" stroke-width="1.6"/><circle cx="16.4" cy="12.6" r="1.1" fill="#0E7C4A"/></svg>',
-    house: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.6 12 4.6l8 7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="13" width="4" height="7.5" rx="1.2" fill="#F7C242"/></svg>',
-    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.4" width="16" height="15" rx="3.2" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6"/><path d="M4 10h16" stroke="#B45309" stroke-width="1.6"/><rect x="7.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F7C242"/><rect x="13.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F2D689"/><path d="M8 3.4v3M16 3.4v3" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    house: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.6 12 4.6l8 7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="13" width="4" height="7.5" rx="1.2" fill="#F7C242"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.4" width="16" height="15" rx="3.2" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6"/><path d="M4 10h16" stroke="#5E4B00" stroke-width="1.6"/><rect x="7.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F7C242"/><rect x="13.4" y="12.4" width="3.2" height="3.2" rx=".9" fill="#F2D689"/><path d="M8 3.4v3M16 3.4v3" stroke="#5E4B00" stroke-width="1.8" stroke-linecap="round"/></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.8"/><path d="m11 11 8.6 8.6M16.2 16.2l2.1-2.1M18.8 18.8l2.1-2.1" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
     briefcase: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="8" width="17.2" height="11.6" rx="3.2" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M9 8V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2V8M3.4 13h17.2" fill="none" stroke="#1A6FA8" stroke-width="1.7"/></svg>',
     heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2c-.4 0-8.3-4.6-8.3-10.3A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.3 3c0 5.7-7.9 10.3-8.3 10.3Z" fill="#FFE2E5" stroke="#D9485A" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.4c0 4.5-3 7.8-7 9.1-4-1.3-7-4.6-7-9.1V6z" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.4c0 4.5-3 7.8-7 9.1-4-1.3-7-4.6-7-9.1V6z" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4" fill="none" stroke="#5E4B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-10.7a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.7"/><circle cx="12" cy="10.2" r="2.4" fill="#0E7C4A"/></svg>',
-    calculator: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="3.4" width="13.2" height="17.2" rx="3" fill="#FFF0C2" stroke="#B45309" stroke-width="1.6"/><rect x="8.2" y="6.2" width="7.6" height="3.6" rx="1" fill="#F7C242"/><circle cx="9.6" cy="13.2" r="1" fill="#B45309"/><circle cx="14.4" cy="13.2" r="1" fill="#B45309"/><circle cx="9.6" cy="16.8" r="1" fill="#B45309"/><circle cx="14.4" cy="16.8" r="1" fill="#B45309"/></svg>',
+    calculator: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="3.4" width="13.2" height="17.2" rx="3" fill="#FFF0C2" stroke="#5E4B00" stroke-width="1.6"/><rect x="8.2" y="6.2" width="7.6" height="3.6" rx="1" fill="#F7C242"/><circle cx="9.6" cy="13.2" r="1" fill="#5E4B00"/><circle cx="14.4" cy="13.2" r="1" fill="#5E4B00"/><circle cx="9.6" cy="16.8" r="1" fill="#5E4B00"/><circle cx="14.4" cy="16.8" r="1" fill="#5E4B00"/></svg>',
     sofa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.5V9.8A2.3 2.3 0 0 1 6.8 7.5h10.4a2.3 2.3 0 0 1 2.3 2.3v1.7" fill="none" stroke="#1A6FA8" stroke-width="1.7"/><rect x="3.4" y="11" width="17.2" height="6.5" rx="2.6" fill="#DCEBF8" stroke="#1A6FA8" stroke-width="1.6"/><path d="M6 17.5v2M18 17.5v2" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round"/></svg>',
     clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M12 7.4V12l3.1 2" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     sprout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c-3.4 0-5.5-1.8-5.5-5 3.4 0 5.5 1.8 5.5 5Z" fill="#BFE8CE" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11c3.4 0 5.5-1.8 5.5-5-3.4 0-5.5 1.8-5.5 5Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20h8" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFF6DC"/><path d="M7.4 12.4l3.1 3.1 6.1-6.5" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFF6DC"/><path d="M7.4 12.4l3.1 3.1 6.1-6.5" fill="none" stroke="#5E4B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
@@ -921,7 +921,7 @@
     document.getElementById("res-badge-icon").innerHTML = ICON.house;
     document.getElementById("res-title").textContent = info.name;
     document.getElementById("res-headline").innerHTML = escHtml(info.headline).replace(/\n/g, "<br>");
-    document.getElementById("res-char").innerHTML = CHARS[currentType];
+    document.getElementById("res-char").innerHTML = '<img src="assets/mascot/pose-result.png" alt="" />';
     document.getElementById("res-points").innerHTML = info.points.map(function(p) {
       return '<li><span class="pt-check" aria-hidden="true">' + ICON.checkCircle + '</span><span>' + escHtml(p) + '</span></li>';
     }).join("");
@@ -1223,8 +1223,12 @@
   }
 
   function renderTop3Error(msg) {
+    const isEmpty = msg && msg.includes("없어요");
+    const foxImg = isEmpty ? "pose-empty.png" : "pose-error.png";
     document.getElementById("top3-state").innerHTML =
-      '<div class="top3-empty"><p>' + escHtml(msg || "매물을 불러오지 못했어요.") + '</p>'
+      '<div class="top3-empty">'
+      + '<img src="assets/mascot/' + foxImg + '" alt="" aria-hidden="true" style="width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 10px;" />'
+      + '<p>' + escHtml(msg || "매물을 불러오지 못했어요.") + '</p>'
       + '<button class="retry-btn" type="button" onclick="retryTop3()">다시 불러오기</button></div>';
     document.getElementById("carousel").hidden = true;
     document.getElementById("top3-pagewrap").hidden = true;
@@ -1358,8 +1362,8 @@
 
   /* ══════════ 13. 부팅 ══════════ */
   (function init() {
-    document.getElementById("intro-art").innerHTML = INTRO_CHAR;
-    document.getElementById("reveal-art").innerHTML = INTRO_CHAR;
+    document.getElementById("intro-art").innerHTML = '<img src="assets/mascot/zipcut-fox-official.png" alt="" />';
+    document.getElementById("reveal-art").innerHTML = '<img src="assets/mascot/pose-loading.png" alt="" />';
     document.getElementById("intro-tags").innerHTML = TYPE_TAGS.map(function(t) {
       return '<span class="intro-tag"><span class="tag-ic tint-' + t.tint + '" aria-hidden="true">' + ICON[t.icon] + '</span>' + escHtml(TYPES[t.t].name) + '</span>';
     }).join("");
