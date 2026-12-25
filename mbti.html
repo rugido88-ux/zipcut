@@ -327,6 +327,40 @@
     .result-match { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 10px 0 14px; min-height: 16px; }
     .result-cta { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 calc(22px + env(safe-area-inset-bottom)); margin-top: auto; }
 
+    /* ── 결과 스토리 카드 이미지 ─────────────────── */
+    .result-story-img-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 10px;
+    }
+    .result-story-img-wrap img {
+      display: block;
+      /* 9:16 카드를 버튼과 함께 한 화면에 담기 — max-height으로 종속 */
+      max-height: 52dvh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
+      object-fit: contain;
+    }
+    .result-share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .btn-share-mini {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 12px;
+      background: var(--surface); color: var(--ink-2);
+      font-size: 13px; font-weight: 700; border-radius: var(--r-md);
+      border: 1.5px solid var(--line);
+      transition: transform .15s var(--ease-toss), opacity .15s;
+    }
+    .btn-share-mini:active { transform: scale(0.97); }
+
     /* ── 결과 아코디언 ─────────────────────────── */
     .result-details { width: 100%; margin: 2px 0 0; }
     .result-details summary {
@@ -458,7 +492,8 @@
     .vs-or::before, .vs-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     /* ── 문항별 여우 포즈 ─────────────────────────── */
-    .quiz-art { width: 154px; margin: 6px auto 2px; background: transparent; mix-blend-mode: multiply; }
+    /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img에만 적용 */
+    .quiz-art { width: 154px; margin: 6px auto 2px; background: transparent; }
     .quiz-art img { display: block; width: 100%; height: auto; background: transparent; mix-blend-mode: multiply; }
 
     /* ── 상단 바 브랜드 (.top-bar-brand) ──────────── */
@@ -538,13 +573,14 @@
   <!-- 화면 4: 결과 -->
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <div class="result-label">내 자취 유형</div>
-      <div class="type-badge" id="res-badge">
-        <span aria-hidden="true" id="res-badge-icon"></span>
-        <span id="res-title"></span>
+      <!-- 메인: 유형 스토리 카드 PNG -->
+      <div class="result-story-img-wrap" id="res-story-wrap" aria-hidden="true"></div>
+      <!-- 보조 버튼 2열: 저장 / 공유 -->
+      <div class="result-share-row">
+        <button class="btn-share-mini" type="button" onclick="saveStoryCard()">스토리 카드 저장</button>
+        <button class="btn-share-mini" type="button" onclick="shareResult()">친구에게 공유</button>
       </div>
-      <h2 class="result-headline" id="res-headline"></h2>
-      <div class="result-char" id="res-char" aria-hidden="true"></div>
+      <!-- 아코디언: 3줄 포인트 + 막대 그래프 -->
       <details class="result-details">
         <summary>자세히 보기 ▾</summary>
         <ul class="result-points" id="res-points"></ul>
@@ -553,7 +589,6 @@
       </details>
     </div>
     <div class="result-cta">
-      <button class="btn-secondary" type="button" onclick="saveStoryCard()">스토리 카드 저장</button>
       <button class="btn-primary" type="button" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 TOP 3 보기</button>
     </div>
   </div>
@@ -998,10 +1033,11 @@
 
   function renderResult() {
     const info = TYPES[currentType];
-    document.getElementById("res-badge-icon").innerHTML = ICON.house;
-    document.getElementById("res-title").textContent = info.name;
-    document.getElementById("res-headline").innerHTML = escHtml(info.headline).replace(/\n/g, "<br>");
-    document.getElementById("res-char").innerHTML = '<img src="assets/mascot/pose-result.png" alt="" />';
+    // 스토리 카드 PNG 메인 노출
+    var storyWrap = document.getElementById("res-story-wrap");
+    if (storyWrap) {
+      storyWrap.innerHTML = '<img src="/assets/mascot/mbti/story/story-' + info.key + '.png" alt="' + escHtml(info.name) + ' 스토리 카드" />';
+    }
     document.getElementById("res-points").innerHTML = info.points.map(function(p) {
       return '<li><span class="pt-check" aria-hidden="true">' + ICON.checkCircle + '</span><span>' + escHtml(p) + '</span></li>';
     }).join("");
@@ -1050,6 +1086,17 @@
       }
     } catch (e) {
       window.open(imgPath, "_blank");
+    }
+  }
+
+  function shareResult() {
+    if (!currentType) return;
+    const info = TYPES[currentType];
+    track("mbti_share_result", { type: currentType });
+    if (navigator.share) {
+      navigator.share({ title: "집컷 자취 MBTI", text: info.share, url: "https://zipcut.kr/mbti" }).catch(function() {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(info.share + "\nhttps://zipcut.kr/mbti").catch(function() {});
     }
   }
 
