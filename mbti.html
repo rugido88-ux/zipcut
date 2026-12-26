@@ -223,11 +223,11 @@
     .intro-privacy { font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: center; margin: 14px 0 0; }
 
     /* ── 퀴즈 ────────────────────────────────── */
-    .quiz-body { padding-top: 6px; padding-bottom: 28px; will-change: transform, opacity; }
+    .quiz-body { padding-top: 6px; padding-bottom: 28px; }
     @keyframes qIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes qInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
-    .quiz-body.slide-in { animation: qIn .34s var(--ease-toss) both; }
-    .quiz-body.slide-in-back { animation: qInBack .34s var(--ease-toss) both; }
+    .quiz-body.slide-in { animation: qIn .34s var(--ease-toss); }
+    .quiz-body.slide-in-back { animation: qInBack .34s var(--ease-toss); }
     .quiz-q {
       font-size: 22px; font-weight: 800; color: var(--ink);
       line-height: 1.3; letter-spacing: -.03em;
@@ -493,8 +493,8 @@
 
     /* ── 문항별 여우 포즈 ─────────────────────────── */
     /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img에만 적용 */
-    .quiz-art { width: 154px; margin: 6px auto 2px; background: transparent; }
-    .quiz-art img { display: block; width: 100%; height: auto; background: transparent; mix-blend-mode: multiply; }
+    .quiz-art { width: 154px; margin: 6px auto 2px; }
+    .quiz-art img { display: block; width: 100%; height: auto; }
 
     /* ── 상단 바 브랜드 (.top-bar-brand) ──────────── */
     .top-bar-brand {
@@ -982,7 +982,9 @@
     const body = document.getElementById("quiz-body");
     body.classList.remove("slide-in", "slide-in-back");
     void body.offsetWidth;
-    body.classList.add(dir === "back" ? "slide-in-back" : "slide-in");
+    const cls = dir === "back" ? "slide-in-back" : "slide-in";
+    body.classList.add(cls);
+    body.addEventListener("animationend", () => body.classList.remove("slide-in", "slide-in-back"), { once: true });
   }
 
   function pickOption(i, btn) {
