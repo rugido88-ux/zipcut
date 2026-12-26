@@ -361,6 +361,66 @@
     }
     .btn-share-mini:active { transform: scale(0.97); }
 
+    /* ── 공유 채널 미니시트 ─────────────────────── */
+    .share-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+    .share-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .share-sheet {
+      position: fixed; left: 50%; bottom: 0;
+      transform: translate(-50%, 100%);
+      width: 100%; max-width: 420px;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 8px var(--pad) calc(16px + env(safe-area-inset-bottom));
+      z-index: 101;
+      transition: transform .28s var(--ease-toss);
+    }
+    .share-backdrop.is-open .share-sheet { transform: translate(-50%, 0); }
+    .share-sheet-handle {
+      width: 36px; height: 4px;
+      background: var(--line); border-radius: var(--r-pill);
+      margin: 0 auto 14px;
+    }
+    .share-sheet-title {
+      font-size: 15px; font-weight: 800; color: var(--ink);
+      text-align: center; margin: 0 0 14px;
+    }
+    .share-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .share-ch-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 14px 4px 12px;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      font-size: 12px; font-weight: 700; color: var(--ink-2);
+      transition: transform .15s var(--ease-toss), background .15s;
+    }
+    .share-ch-btn:active { transform: scale(0.95); background: var(--accent-soft); }
+    .share-ch-btn svg { width: 28px; height: 28px; }
+
+    /* ── 토스트 ─────────────────────────────────── */
+    .share-toast {
+      position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      background: var(--deep); color: var(--on-deep);
+      padding: 11px 20px; border-radius: var(--r-pill);
+      font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s, transform .22s var(--ease-toss);
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .share-toast.is-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
     /* ── 결과 아코디언 ─────────────────────────── */
     .result-details { width: 100%; margin: 2px 0 0; }
     .result-details summary {
@@ -544,7 +604,7 @@
     <p class="intro-sub">둘 중 끌리는 쪽만 고르면,<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
     <p class="intro-teaser">6가지 밸런스 게임 · 정답은 없어요</p>
     <div class="intro-foot">
-      <button class="btn-primary" type="button" onclick="startQuiz(); track('mbti_start')">시작하기</button>
+      <button class="btn-primary" type="button" onclick="startQuiz(); track('type_start')">시작하기</button>
       <a class="btn-secondary" href="/" style="margin-top:10px;">집 먼저 볼게요</a>
       <p class="intro-privacy">로그인 없음 · 개인정보 수집 안 함</p>
     </div>
@@ -578,7 +638,7 @@
       <!-- 보조 버튼 2열: 저장 / 공유 -->
       <div class="result-share-row">
         <button class="btn-share-mini" type="button" onclick="saveStoryCard()">스토리 카드 저장</button>
-        <button class="btn-share-mini" type="button" onclick="shareResult()">친구에게 공유</button>
+        <button class="btn-share-mini" type="button" onclick="openShareSheet()">친구에게 공유</button>
       </div>
       <!-- 아코디언: 3줄 포인트 + 막대 그래프 -->
       <details class="result-details">
@@ -589,7 +649,7 @@
       </details>
     </div>
     <div class="result-cta">
-      <button class="btn-primary" type="button" onclick="showTop3(); track('mbti_see_top3', { type: currentType })">내 유형 맞춤 TOP 3 보기</button>
+      <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">내 유형 맞춤 TOP 3 보기</button>
     </div>
   </div>
 
@@ -611,12 +671,36 @@
     </div>
     <p class="top3-note" id="top3-note">*관리비가 공개되지 않은 매물은 7만 원으로 추정했어요. 월 고정지출 = 전세대출 이자(보증금 80%·연 4.47%) + 월세 + 관리비</p>
     <div class="top3-footer">
-      <a class="btn-primary" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="track('mbti_openchat', { type: currentType })">같은 유형 오픈방 들어가기</a>
-      <a class="top3-all" href="/" onclick="track('mbti_to_main', { type: currentType })">전체 매물 보기
+      <a class="btn-primary" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="track('type_openchat', { type: currentType || '' })">같은 유형 오픈방 들어가기</a>
+      <a class="top3-all" href="/" onclick="track('type_to_main', { type: currentType || '' })">전체 매물 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
     </div>
   </div>
+
+  <!-- 공유 채널 미니시트 -->
+  <div class="share-backdrop" id="share-backdrop" onclick="closeShareSheet()">
+    <div class="share-sheet" onclick="event.stopPropagation()">
+      <div class="share-sheet-handle"></div>
+      <p class="share-sheet-title">친구에게 공유하기</p>
+      <div class="share-sheet-grid">
+        <button class="share-ch-btn" type="button" onclick="ShareService.share({channel:'insta_story'})">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#E1306C"/><circle cx="14" cy="14" r="5.4" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="20.5" cy="7.5" r="1.4" fill="#FFF"/></svg>
+          인스타 스토리
+        </button>
+        <button class="share-ch-btn" type="button" onclick="ShareService.share({channel:'kakao'})">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#FEE500"/><path d="M14 7.6c-4.4 0-8 2.8-8 6.3 0 2.2 1.5 4.2 3.8 5.3l-1 3.5c-.1.2.2.4.4.3l4-2.7h.8c4.4 0 8-2.8 8-6.3s-3.6-6.4-8-6.4Z" fill="#3C1E1E"/></svg>
+          카톡으로 보내기
+        </button>
+        <button class="share-ch-btn" type="button" onclick="ShareService.share({channel:'link'})">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1"/><path d="M12.2 15.8a3.5 3.5 0 0 1 0-5l2.3-2.3a3.5 3.5 0 1 1 5 5l-1.1 1.1" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/><path d="M15.8 12.2a3.5 3.5 0 0 1 0 5l-2.3 2.3a3.5 3.5 0 1 1-5-5l1.1-1.1" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg>
+          링크 복사
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- 토스트 -->
+  <div class="share-toast" id="share-toast"></div>
 
 </div><!-- .page -->
 
@@ -819,64 +903,58 @@
     }
   ];
 
-  /* ══════════ 4. 유형 정의 (4유형 2×2) ══════════ */
-  const WEIGHT_LABEL = { monthly: "매달 내는 돈", comfort: "역·새집·평지", cash: "처음 내는 돈", space: "넓은 방" };
-  const WEIGHTS = {
-    monthly_new:   { monthly: 35, comfort: 35, cash: 15, space: 15 },
-    monthly_space: { monthly: 35, space: 35, cash: 15, comfort: 15 },
-    cash_new:      { cash: 35, comfort: 35, monthly: 15, space: 15 },
-    cash_value:    { cash: 35, space: 35, monthly: 15, comfort: 15 }
-  };
+  /* ══════════ 4. 유형 데이터 — data/house-types.json SSOT ══════════ */
+  let _typeData = null;        // JSON 원본
+  let BRAND_NAME = "집컷 코드"; // 기본값, JSON 로딩 후 갱신
+  let WEIGHT_LABEL = {};
+  let WEIGHTS = {};
+  let TYPES = {};              // letter → { key, name, headline, points, share }
 
-  const TYPES = {
-    A: {
-      key: "monthly_new",
-      name: "월세 방어 신축러",
-      headline: "매달 나가는 돈은 아끼고,\n새집·역세권엔 아끼지 않아요",
-      points: [
-        "매달 나가는 돈이 적은 집부터 봐요",
-        "역에서 가깝고 새집·평지인 집이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
-      ],
-      share: "나는 '월세 방어 신축러' 유형!\n매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요\n집컷 자취 MBTI → zipcut.kr/mbti"
-    },
-    B: {
-      key: "monthly_space",
-      name: "실속파 공간 수집가",
-      headline: "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",
-      points: [
-        "매달 나가는 돈이 적은 집부터 봐요",
-        "같은 돈이면 한 평이라도 넓은 방이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
-      ],
-      share: "나는 '실속파 공간 수집가' 유형!\n매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게\n집컷 자취 MBTI → zipcut.kr/mbti"
-    },
-    C: {
-      key: "cash_new",
-      name: "현금 세이브 역세권러",
-      headline: "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",
-      points: [
-        "처음 내는 목돈이 적은 집부터 봐요",
-        "역에서 가깝고 새집·평지인 집이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
-      ],
-      share: "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요\n집컷 자취 MBTI → zipcut.kr/mbti"
-    },
-    D: {
-      key: "cash_value",
-      name: "시드머니 가성비 헌터",
-      headline: "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요",
-      points: [
-        "처음 내는 목돈이 적은 집부터 봐요",
-        "같은 돈이면 넓고 가성비 좋은 방이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
-      ],
-      share: "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요\n집컷 자취 MBTI → zipcut.kr/mbti"
-    }
-  };
+  async function loadTypeData() {
+    if (_typeData) return _typeData;
+    const res = await fetch("./data/house-types.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("house-types.json fetch failed");
+    _typeData = await res.json();
+    BRAND_NAME = _typeData.brandName || BRAND_NAME;
+    WEIGHT_LABEL = _typeData.weightLabels || {};
+    const types = _typeData.types || {};
+    WEIGHTS = {};
+    TYPES = {};
+    Object.keys(types).forEach(function(typeKey) {
+      var t = types[typeKey];
+      WEIGHTS[typeKey] = t.weights;
+      var typeUrl = (_typeData.baseUrl || "https://zipcut.kr") + "/type/" + typeKey + ".html";
+      TYPES[typeKey] = {
+        name: t.name,
+        headline: t.headline,
+        points: t.points,
+        share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, typeUrl),
+        storyImage: t.storyImage,
+        ogImage: t.ogImage
+      };
+    });
+    return _typeData;
+  }
+  // 즉시 로딩 시작 (인트로 화면 중 완료)
+  var _typeDataPromise = loadTypeData().catch(function() {
+    // 폴백: 하드코딩 (JSON 로딩 실패 시에도 동작)
+    WEIGHT_LABEL = { monthly: "매달 내는 돈", comfort: "역·새집·평지", cash: "처음 내는 돈", space: "넓은 방" };
+    WEIGHTS = {
+      monthly_new:   { monthly: 35, comfort: 35, cash: 15, space: 15 },
+      monthly_space: { monthly: 35, space: 35, cash: 15, comfort: 15 },
+      cash_new:      { cash: 35, comfort: 35, monthly: 15, space: 15 },
+      cash_value:    { cash: 35, space: 35, monthly: 15, comfort: 15 }
+    };
+    TYPES = {
+      monthly_new:   { name: "월세 방어 신축러",    headline: "매달 나가는 돈은 아끼고,\n새집·역세권엔 아끼지 않아요",  points: ["매달 나가는 돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],    share: "나는 '월세 방어 신축러' 유형!\n매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요\n집컷 코드 → https://zipcut.kr/type/monthly_new.html",   storyImage: "/assets/mascot/mbti/story/story-monthly_new.png" },
+      monthly_space: { name: "실속파 공간 수집가",  headline: "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",         points: ["매달 나가는 돈이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"], share: "나는 '실속파 공간 수집가' 유형!\n매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게\n집컷 코드 → https://zipcut.kr/type/monthly_space.html", storyImage: "/assets/mascot/mbti/story/story-monthly_space.png" },
+      cash_new:      { name: "현금 세이브 역세권러", headline: "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",     points: ["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],    share: "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요\n집컷 코드 → https://zipcut.kr/type/cash_new.html",    storyImage: "/assets/mascot/mbti/story/story-cash_new.png" },
+      cash_value:    { name: "시드머니 가성비 헌터", headline: "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요",      points: ["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],  share: "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요\n집컷 코드 → https://zipcut.kr/type/cash_value.html",   storyImage: "/assets/mascot/mbti/story/story-cash_value.png" }
+    };
+  });
 
   const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
-  const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'mbti_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/og-image.png?v=3" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
+  const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/og-image.png?v=3" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ══════════ 5. 상태 ══════════ */
@@ -940,7 +1018,8 @@
   }
 
   /* ══════════ 7. 퀴즈 ══════════ */
-  function startQuiz() {
+  async function startQuiz() {
+    await _typeDataPromise;
     step = 0;
     votes = { comfort: 0, space: 0, monthly: 0, cash: 0 };
     currentType = null;
@@ -951,7 +1030,7 @@
   }
 
   function retryQuiz() {
-    track("mbti_retry");
+    track("type_retry");
     startQuiz();
   }
 
@@ -993,7 +1072,7 @@
     const q = QUESTIONS[step];
     const opt = q.opts[i];
     votes[opt.vote] += 1;
-    track("mbti_answer", { step: step + 1, vote: opt.vote });
+    track("type_answer", { step: step + 1, vote: opt.vote });
     document.querySelectorAll("#quiz-opts .quiz-opt").forEach(function(b) {
       const on = b === btn;
       b.classList.toggle("is-selected", on);
@@ -1017,9 +1096,9 @@
     const life  = votes.comfort >= votes.space ? "comfort" : "space";
     const money = votes.monthly >= votes.cash  ? "monthly" : "cash";
     currentType = life === "comfort"
-      ? (money === "monthly" ? "A" : "C")
-      : (money === "monthly" ? "B" : "D");
-    track("mbti_result", { type: currentType, votes: votes });
+      ? (money === "monthly" ? "monthly_new"   : "cash_new")
+      : (money === "monthly" ? "monthly_space" : "cash_value");
+    track("type_complete", { type: currentType });
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     showScreen("screen-reveal");
     if (prefersReduced) {
@@ -1038,12 +1117,13 @@
     // 스토리 카드 PNG 메인 노출
     var storyWrap = document.getElementById("res-story-wrap");
     if (storyWrap) {
-      storyWrap.innerHTML = '<img src="/assets/mascot/mbti/story/story-' + info.key + '.png" alt="' + escHtml(info.name) + ' 스토리 카드" />';
+      var storyPath = info.storyImage || ("/assets/mascot/mbti/story/story-" + currentType + ".png");
+      storyWrap.innerHTML = '<img src="' + storyPath + '" alt="' + escHtml(info.name) + ' 스토리 카드" />';
     }
     document.getElementById("res-points").innerHTML = info.points.map(function(p) {
       return '<li><span class="pt-check" aria-hidden="true">' + ICON.checkCircle + '</span><span>' + escHtml(p) + '</span></li>';
     }).join("");
-    const w = WEIGHTS[info.key];
+    const w = WEIGHTS[currentType];
     document.getElementById("res-weights").innerHTML = Object.keys(w).map(function(k) {
       return '<div class="weight-row"><span class="weight-label">' + WEIGHT_LABEL[k] + '</span>'
         + '<span class="weight-bar"><i style="width:' + w[k] + '%"></i></span>'
@@ -1059,58 +1139,165 @@
   function setMatchText() {
     const el = document.getElementById("res-match");
     if (!el || !poolCache || !currentType) return;
-    const key = TYPES[currentType].key;
-    const matched = poolCache.filter(function(r) { return r.scores[key] >= 70; }).length;
+    const matched = poolCache.filter(function(r) { return r.scores[currentType] >= 70; }).length;
     el.textContent = "안전이 확인된 매물 " + poolCache.length + "곳 중 " + matched + "곳이 이 유형과 맞았어요";
   }
 
-  async function saveStoryCard() {
+  /* ══════════ 공유 URL 헬퍼 ══════════ */
+  function getAnonId() {
+    var id = localStorage.getItem("zc_anon");
+    if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem("zc_anon", id); }
+    return id;
+  }
+
+  function buildShareUrl(typeKey, channel) {
+    var base = "https://zipcut.kr/type/" + typeKey + ".html";
+    var params = new URLSearchParams();
+    params.set("ch", channel);
+    params.set("src", "type");
+    params.set("ref", getAnonId());
+    // 현재 URL의 utm_* 보존
+    var cur = new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k) {
+      if (cur.has(k)) params.set(k, cur.get(k));
+    });
+    return base + "?" + params.toString();
+  }
+
+  /* ══════════ 토스트 ══════════ */
+  var _toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("share-toast");
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function() { el.classList.remove("is-show"); }, 2400);
+  }
+
+  /* ══════════ 미니시트 ══════════ */
+  function openShareSheet() {
     if (!currentType) return;
-    var key = TYPES[currentType].key;
-    var imgPath = "/assets/mascot/mbti/story/story-" + key + ".png";
-    track("mbti_story_save", { type: currentType });
-    try {
-      var res = await fetch(imgPath);
-      if (!res.ok) throw new Error("fetch failed");
-      var blob = await res.blob();
-      var file = new File([blob], "zipcut-mbti-" + key + ".png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "집컷 자취 MBTI 스토리 카드" }).catch(function() {});
+    document.getElementById("share-backdrop").classList.add("is-open");
+  }
+  function closeShareSheet() {
+    document.getElementById("share-backdrop").classList.remove("is-open");
+  }
+
+  /* ══════════ ShareService ══════════
+     UI는 ShareService.share({ channel }) 단일 인터페이스만 호출.
+     채널: insta_story, kakao, link, native
+     확장 포인트: Capacitor 전환 시 각 채널 어댑터를 교체 */
+  var ShareService = {
+    share: function(opts) {
+      if (!currentType) return;
+      var info = TYPES[currentType];
+      var ch = opts.channel || "native";
+      var shareUrl = buildShareUrl(currentType, ch);
+
+      closeShareSheet();
+      track("type_share_click", { channel: ch, type: currentType });
+
+      if (ch === "insta_story") {
+        ShareService._instaStory(info, currentType);
+      } else if (ch === "kakao") {
+        ShareService._kakao(info, currentType, shareUrl);
+      } else if (ch === "link") {
+        ShareService._link(shareUrl);
       } else {
+        ShareService._native(info, shareUrl);
+      }
+    },
+
+    _instaStory: async function(info, typeKey) {
+      var imgPath = info.storyImage || ("/assets/mascot/mbti/story/story-" + typeKey + ".png");
+      try {
+        var res = await fetch(imgPath);
+        if (!res.ok) throw new Error("fetch");
+        var blob = await res.blob();
+        var file = new File([blob], "zipcut-type-" + typeKey + ".png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          return;
+        }
+      } catch (e) { /* 미지원/실패 → 다운로드 폴백 */ }
+      ShareService._downloadImage(imgPath, typeKey);
+      showToast("저장 완료! 인스타 스토리에서 사진 선택");
+    },
+
+    _kakao: function(info, typeKey, shareUrl) {
+      if (window.Kakao && window.ZIPCUT_KAKAO_JS_KEY) {
+        if (!Kakao.isInitialized()) Kakao.init(window.ZIPCUT_KAKAO_JS_KEY);
+        var ogImg = info.ogImage || info.storyImage || ("/assets/mascot/mbti/story/story-" + typeKey + ".png");
+        if (!/^https?:/.test(ogImg)) ogImg = "https://zipcut.kr" + ogImg;
+        Kakao.Share.sendDefault({
+          objectType: "feed",
+          content: {
+            title: info.name + " — " + BRAND_NAME,
+            description: info.headline.replace(/\n/g, " "),
+            imageUrl: ogImg,
+            link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
+          },
+          buttons: [{
+            title: "나도 테스트하기",
+            link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
+          }]
+        });
+        return;
+      }
+      // Kakao SDK 미설정 → 일반 공유 / 클립보드 폴백
+      ShareService._native(info, shareUrl);
+    },
+
+    _link: function(shareUrl) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(function() {
+          showToast("링크가 복사되었어요");
+        }).catch(function() {
+          showToast("링크 복사에 실패했어요");
+        });
+      }
+    },
+
+    _native: function(info, shareUrl) {
+      if (navigator.share) {
+        navigator.share({ title: BRAND_NAME, text: info.share, url: shareUrl }).catch(function() {});
+      } else {
+        ShareService._link(shareUrl);
+      }
+    },
+
+    _downloadImage: function(imgPath, typeKey) {
+      fetch(imgPath).then(function(r) { return r.blob(); }).then(function(blob) {
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
-        a.href = url;
-        a.download = "zipcut-mbti-" + key + ".png";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = "zipcut-type-" + typeKey + ".png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
-      }
-    } catch (e) {
-      window.open(imgPath, "_blank");
+      }).catch(function() { window.open(imgPath, "_blank"); });
     }
+  };
+
+  /* ══════════ 기존 함수 래퍼 (인라인 onclick 호환) ══════════ */
+  async function saveStoryCard() {
+    if (!currentType) return;
+    track("type_share_click", { channel: "insta_story", type: currentType });
+    ShareService._instaStory(TYPES[currentType], currentType);
   }
 
   function shareResult() {
-    if (!currentType) return;
-    const info = TYPES[currentType];
-    track("mbti_share_result", { type: currentType });
-    if (navigator.share) {
-      navigator.share({ title: "집컷 자취 MBTI", text: info.share, url: "https://zipcut.kr/mbti" }).catch(function() {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(info.share + "\nhttps://zipcut.kr/mbti").catch(function() {});
-    }
+    openShareSheet();
   }
 
   function shareTop3() {
     if (!currentType) return;
-    const info = TYPES[currentType];
-    const text = info.name + " 성향에 맞는 안전 매물 TOP 3 — zipcut.kr/mbti";
-    track("mbti_share_top3", { type: currentType });
+    var info = TYPES[currentType];
+    var shareUrl = buildShareUrl(currentType, "native");
+    var text = info.name + " 성향에 맞는 안전 매물 TOP 3 — " + BRAND_NAME;
+    track("type_share_click", { channel: "native", type: currentType });
     if (navigator.share) {
-      navigator.share({ title: "집컷 자취 MBTI", text: text, url: "https://zipcut.kr/mbti" }).catch(function() {});
+      navigator.share({ title: BRAND_NAME, text: text, url: shareUrl }).catch(function() {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(function() {});
+      navigator.clipboard.writeText(text + "\n" + shareUrl).catch(function() {});
     }
   }
 
@@ -1327,16 +1514,15 @@
     try { pool = await ensurePool(); } catch (e) { pool = null; }
     if (!pool || !pool.length) { renderTop3Error(); return; }
 
-    const key = info.key;
     const ranked = pool.slice().sort(function(a, b) {
-      return (b.scores[key] - a.scores[key]) || (a.rank - b.rank);
+      return (b.scores[currentType] - a.scores[currentType]) || (a.rank - b.rank);
     });
-    const matched = pool.filter(function(r) { return r.scores[key] >= 70; }).length;
+    const matched = pool.filter(function(r) { return r.scores[currentType] >= 70; }).length;
     const top3 = ranked.slice(0, 3);
     top3Items = top3;
     document.getElementById("top3-sub").textContent = "보증금 안전이 확인된 매물 " + pool.length + "곳 중 " + matched + "곳이 이 유형과 맞았어요";
     renderTop3(top3, pool);
-    track("mbti_top3_loaded", { type: currentType, count: top3.length, matched: matched });
+    track("type_top3_loaded", { type: currentType, count: top3.length, matched: matched });
   }
 
   function renderTop3(items, pool) {
@@ -1385,8 +1571,7 @@
   }
 
   function cardHTML(it, i, pool) {
-    const key = TYPES[currentType].key;
-    const score = Math.round(it.scores[key]);
+    const score = Math.round(it.scores[currentType]);
     const depositText = fmtEok(it.deposit);
     const monthly = Math.round(it.monthly);
     const priceLabel = it.rent > 0 ? ("보증금 · 월세 " + it.rent + "만") : "보증금 · 전세";
@@ -1397,10 +1582,10 @@
     if (it.year != null) chips.push('<span class="lc-chip">' + it.year + (it.year >= 2023 ? '년 신축' : '년 준공') + '</span>');
 
     let reason = "";
-    if (key === "cash_new" || key === "cash_value") {
+    if (currentType === "cash_new" || currentType === "cash_value") {
       const cr = 1 + pool.filter(function(r) { return r.cash < it.cash; }).length;
       reason = "처음 내는 목돈 " + pool.length + "곳 중 " + cr + "위(" + fmtEok(Math.round(it.cash)) + ")";
-      if (key === "cash_new" && it.walk != null) reason += " · 역 도보 " + it.walk + "분";
+      if (currentType === "cash_new" && it.walk != null) reason += " · 역 도보 " + it.walk + "분";
       else if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
     } else {
       const mr = 1 + pool.filter(function(r) { return r.monthly < it.monthly; }).length;
@@ -1422,7 +1607,7 @@
       + '</div>'
       + '<div class="lc-chips">' + chips.join("") + '</div>'
       + '<p class="lc-reason"><b>이유</b>' + escHtml(reason) + '</p>'
-      + '<a class="lc-btn" href="/?rank=' + it.rank + '" onclick="track(\'mbti_listing_click\', { rank: ' + it.rank + ', type: currentType })">매물 자세히 보기'
+      + '<a class="lc-btn" href="/?rank=' + it.rank + '" onclick="track(\'type_top3_click\', { type: currentType || \'\', ref: ' + it.rank + ' })">매물 자세히 보기'
       +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
       + '</a>'
       + '</article>';
@@ -1508,6 +1693,28 @@
     car.addEventListener("scroll", onCarouselScroll, { passive: true });
     QUESTIONS.forEach(function(q) { var im = new Image(); im.src = q.art; });
     syncTopBar();
+
+    // type_share_landing: 공유 링크로 진입 시 계측 (ch, ref, t, utm_* 중 하나라도 있으면)
+    var sp = new URLSearchParams(location.search);
+    if (sp.has("ch") || sp.has("ref") || sp.has("t") || sp.has("utm_source")) {
+      var landingData = {};
+      ["ch","ref","t","utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k) {
+        if (sp.has(k)) landingData[k] = sp.get(k);
+      });
+      track("type_share_landing", landingData);
+    }
+
+    // 쿼리 파라미터 t={typeKey}가 있으면 해당 유형 결과로 바로 이동
+    var tParam = sp.get("t");
+    if (tParam) {
+      _typeDataPromise.then(function() {
+        if (TYPES[tParam]) {
+          currentType = tParam;
+          renderResult();
+          showScreen("screen-result");
+        }
+      });
+    }
   })();
 </script>
 </body>

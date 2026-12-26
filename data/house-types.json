@@ -1,0 +1,81 @@
+{
+  "brandName": "집컷 코드",
+  "baseUrl": "https://zipcut.kr",
+  "quizPath": "/mbti",
+  "types": {
+    "monthly_new": {
+      "letter": "A",
+      "name": "월세 방어 신축러",
+      "headline": "매달 나가는 돈은 아끼고,\n새집·역세권엔 아끼지 않아요",
+      "points": [
+        "매달 나가는 돈이 적은 집부터 봐요",
+        "역에서 가깝고 새집·평지인 집이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '월세 방어 신축러' 유형!\n매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 월세 방어 신축러! — 집컷 코드",
+      "ogDesc": "매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "/assets/mascot/mbti/story/story-monthly_new.png",
+      "ogImage": "",
+      "weights": { "monthly": 35, "comfort": 35, "cash": 15, "space": 15 }
+    },
+    "monthly_space": {
+      "letter": "B",
+      "name": "실속파 공간 수집가",
+      "headline": "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",
+      "points": [
+        "매달 나가는 돈이 적은 집부터 봐요",
+        "같은 돈이면 한 평이라도 넓은 방이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '실속파 공간 수집가' 유형!\n매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 실속파 공간 수집가! — 집컷 코드",
+      "ogDesc": "매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "/assets/mascot/mbti/story/story-monthly_space.png",
+      "ogImage": "",
+      "weights": { "monthly": 35, "space": 35, "cash": 15, "comfort": 15 }
+    },
+    "cash_new": {
+      "letter": "C",
+      "name": "현금 세이브 역세권러",
+      "headline": "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",
+      "points": [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "역에서 가깝고 새집·평지인 집이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 현금 세이브 역세권러! — 집컷 코드",
+      "ogDesc": "첫 목돈은 가볍게, 역세권·새집은 포기 안 해요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "/assets/mascot/mbti/story/story-cash_new.png",
+      "ogImage": "",
+      "weights": { "cash": 35, "comfort": 35, "monthly": 15, "space": 15 }
+    },
+    "cash_value": {
+      "letter": "D",
+      "name": "시드머니 가성비 헌터",
+      "headline": "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요",
+      "points": [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "같은 돈이면 넓고 가성비 좋은 방이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 시드머니 가성비 헌터! — 집컷 코드",
+      "ogDesc": "첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "/assets/mascot/mbti/story/story-cash_value.png",
+      "ogImage": "",
+      "weights": { "cash": 35, "space": 35, "monthly": 15, "comfort": 15 }
+    }
+  },
+  "weightLabels": {
+    "monthly": "매달 내는 돈",
+    "comfort": "역·새집·평지",
+    "cash": "처음 내는 돈",
+    "space": "넓은 방"
+  },
+  "axes": [
+    { "id": "life", "options": ["comfort", "space"] },
+    { "id": "money", "options": ["monthly", "cash"] }
+  ]
+}
