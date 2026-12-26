@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "용산구",
  "lawd_cd": "11170",
- "generated_at": "2026-12-25T16:49:17+09:00",
+ "generated_at": "2026-12-27T08:08:53+09:00",
  "count": 6,
  "stats": {
   "active": 3,
@@ -30,7 +30,7 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2665215821",
    "region_chips": [
-    "마포·공덕"
+    "숙대·청파·효창"
    ]
   },
   {
@@ -53,7 +53,7 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2669193786",
    "region_chips": [
-    "마포·공덕"
+    "숙대·청파·효창"
    ]
   },
   {
@@ -76,7 +76,7 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2669245343",
    "region_chips": [
-    "마포·공덕"
+    "숙대·청파·효창"
    ]
   },
   {
@@ -99,7 +99,7 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2669489438",
    "region_chips": [
-    "마포·공덕"
+    "숙대·청파·효창"
    ]
   },
   {
@@ -121,7 +121,9 @@
    "dong": "원효로4가",
    "source": "sheet:시트1",
    "dedup_key": "sig:0a6ffe85dfe3",
-   "region_chips": []
+   "region_chips": [
+    "숙대·청파·효창"
+   ]
   },
   {
    "rank": "179",
@@ -143,7 +145,7 @@
    "source": "sheet:시트1",
    "dedup_key": "aid:2670290146",
    "region_chips": [
-    "마포·공덕"
+    "숙대·청파·효창"
    ]
   }
  ]
