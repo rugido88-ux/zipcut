@@ -2551,7 +2551,7 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 27887,
+      "transactions": 27890,
       "cohorts": 752,
       "listingsChecked": 67,
       "badged": 14,
@@ -4407,8 +4407,8 @@
         "pure_jeonse": 88
       },
       "금천구 202608 오피스텔": {
-        "reported": 456,
-        "received": 456,
+        "reported": 457,
+        "received": 457,
         "pure_jeonse": 110
       },
       "금천구 202609 아파트": {
@@ -4422,9 +4422,9 @@
         "pure_jeonse": 67
       },
       "금천구 202609 오피스텔": {
-        "reported": 425,
-        "received": 425,
-        "pure_jeonse": 100
+        "reported": 428,
+        "received": 428,
+        "pure_jeonse": 102
       },
       "금천구 202610 아파트": {
         "reported": 250,
@@ -4647,8 +4647,8 @@
         "pure_jeonse": 171
       },
       "마포구 202612 오피스텔": {
-        "reported": 265,
-        "received": 265,
+        "reported": 267,
+        "received": 267,
         "pure_jeonse": 44
       },
       "서초구 202607 아파트": {
@@ -4712,8 +4712,8 @@
         "pure_jeonse": 40
       },
       "서초구 202611 아파트": {
-        "reported": 1014,
-        "received": 1014,
+        "reported": 1015,
+        "received": 1015,
         "pure_jeonse": 251
       },
       "서초구 202611 연립다세대": {
@@ -4817,9 +4817,9 @@
         "pure_jeonse": 181
       },
       "영등포구 202612 아파트": {
-        "reported": 480,
-        "received": 480,
-        "pure_jeonse": 199
+        "reported": 481,
+        "received": 481,
+        "pure_jeonse": 200
       },
       "영등포구 202612 연립다세대": {
         "reported": 196,
@@ -4907,8 +4907,8 @@
         "pure_jeonse": 48
       },
       "용산구 202612 아파트": {
-        "reported": 440,
-        "received": 440,
+        "reported": 443,
+        "received": 443,
         "pure_jeonse": 82
       },
       "용산구 202612 연립다세대": {
@@ -4927,6 +4927,6 @@
     "errors": [],
     "generated_at": "2026-12-25T12:05:31+09:00"
   },
-  "updated_at": "2026-12-26T02:13:44+09:00",
-  "last_success_at": "2026-12-26T02:13:44+09:00"
+  "updated_at": "2026-12-26T11:56:29+09:00",
+  "last_success_at": "2026-12-26T11:56:29+09:00"
 }
