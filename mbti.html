@@ -440,6 +440,80 @@
     }
     .share-toast.is-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
+    /* ── 알림 신청 미니시트 ─────────────────────── */
+    .alert-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+    .alert-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .alert-sheet {
+      position: fixed; left: 50%; bottom: 0;
+      transform: translate(-50%, 100%);
+      width: 100%; max-width: 420px;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 8px var(--pad) calc(20px + env(safe-area-inset-bottom));
+      z-index: 101;
+      transition: transform .28s var(--ease-toss);
+    }
+    .alert-backdrop.is-open .alert-sheet { transform: translate(-50%, 0); }
+    .alert-sheet-handle {
+      width: 36px; height: 4px;
+      background: var(--line); border-radius: var(--r-pill);
+      margin: 0 auto 16px;
+    }
+    .alert-sheet-title {
+      font-size: 17px; font-weight: 800; color: var(--ink);
+      text-align: center; margin: 0 0 6px; letter-spacing: -.03em;
+    }
+    .alert-sheet-sub {
+      font-size: 13px; font-weight: 600; color: var(--ink-3);
+      text-align: center; margin: 0 0 18px; line-height: 1.5;
+    }
+    .alert-input-row { display: flex; gap: 8px; }
+    .alert-input {
+      flex: 1; min-height: 48px;
+      padding: 0 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink);
+      outline: none; -webkit-appearance: none;
+      transition: border-color .15s;
+    }
+    .alert-input:focus { border-color: var(--accent); }
+    .alert-input::placeholder { color: var(--ink-3); }
+    .alert-submit-btn {
+      flex-shrink: 0; min-height: 48px; padding: 0 20px;
+      background: var(--accent); color: var(--on-accent);
+      font-size: 15px; font-weight: 800; border-radius: var(--r-md);
+      transition: transform .15s var(--ease-toss), opacity .15s;
+      white-space: nowrap;
+    }
+    .alert-submit-btn:active { transform: scale(0.96); opacity: .85; }
+    .alert-submit-btn:disabled { opacity: .45; pointer-events: none; }
+    .alert-done {
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px; background: var(--accent-soft);
+      border-radius: var(--r-md); margin-top: 10px;
+      font-size: 14px; font-weight: 800; color: var(--accent-ink);
+    }
+    .alert-done.is-show { display: flex; }
+    .btn-alert-link {
+      width: 100%; min-height: 48px; padding: 12px 16px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 14px; font-weight: 700; color: var(--ink-2);
+      letter-spacing: -.02em;
+      transition: transform .15s var(--ease-toss), background .15s;
+    }
+    .btn-alert-link:active { transform: scale(0.97); background: var(--accent-soft); }
+
     /* ── 결과 아코디언 ─────────────────────────── */
     .result-details { width: 100%; margin: 2px 0 0; }
     .result-details summary {
@@ -673,6 +747,7 @@
     </div>
     <div class="result-cta">
       <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 보러 가기 →</button>
+      <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })">내 조건 새 매물 뜨면 알림 받기 (베타)</button>
     </div>
   </div>
 
@@ -724,6 +799,22 @@
   </div>
   <!-- 토스트 -->
   <div class="share-toast" id="share-toast"></div>
+
+  <!-- 알림 신청 미니시트 -->
+  <div class="alert-backdrop" id="alert-backdrop" onclick="closeAlertSheet()">
+    <div class="alert-sheet" onclick="event.stopPropagation()">
+      <div class="alert-sheet-handle"></div>
+      <p class="alert-sheet-title">곧 오픈 예정이에요!</p>
+      <p class="alert-sheet-sub">오픈하면 제일 먼저 알려드릴게요.<br>연락처 하나만 남겨주세요.</p>
+      <div class="alert-input-row">
+        <input class="alert-input" id="alert-contact-input" type="text" placeholder="이메일 또는 카톡 ID" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button class="alert-submit-btn" id="alert-submit-btn" type="button" onclick="submitAlertWaitlist()">신청</button>
+      </div>
+      <div class="alert-done" id="alert-done">
+        <span>신청 완료!</span><span style="font-weight:600;color:var(--ink-2)">새 매물 뜨면 먼저 알려드릴게요.</span>
+      </div>
+    </div>
+  </div>
 
 </div><!-- .page -->
 
@@ -1235,6 +1326,34 @@
   }
   function closeShareSheet() {
     document.getElementById("share-backdrop").classList.remove("is-open");
+  }
+
+  /* ══════════ 알림 신청 미니시트 ══════════ */
+  function openAlertSheet() {
+    var done = document.getElementById("alert-done");
+    if (done) done.classList.remove("is-show");
+    var input = document.getElementById("alert-contact-input");
+    if (input) input.value = "";
+    var btn = document.getElementById("alert-submit-btn");
+    if (btn) { btn.disabled = false; btn.textContent = "신청"; }
+    document.getElementById("alert-backdrop").classList.add("is-open");
+    if (input) setTimeout(function(){ input.focus(); }, 300);
+  }
+  function closeAlertSheet() {
+    document.getElementById("alert-backdrop").classList.remove("is-open");
+  }
+  function submitAlertWaitlist() {
+    var input = document.getElementById("alert-contact-input");
+    var contact = input ? input.value.trim() : "";
+    if (!contact) { if (input) input.focus(); return; }
+    var btn = document.getElementById("alert-submit-btn");
+    if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+    track("alert_waitlist_submit", { type_code: currentType || "", contact_hint: contact.indexOf("@") >= 0 ? "email" : "other" });
+    var done = document.getElementById("alert-done");
+    if (done) done.classList.add("is-show");
+    var inputRow = document.querySelector(".alert-input-row");
+    if (inputRow) inputRow.style.display = "none";
+    setTimeout(closeAlertSheet, 2200);
   }
 
   /* ══════════ ShareService ══════════
