@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
-  <meta property="og:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta property="og:url" content="https://zipcut.kr/mbti" />
   <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
   <meta property="og:image:width" content="1254" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 집타입 찾기" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
-  <meta name="twitter:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta name="twitter:image" content="https://zipcut.kr/og-image.png?v=3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -1054,7 +1054,7 @@
         headline: headline,
         reaction: t.reaction || "",
         points: t.points,
-        share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, typeUrl).replace(/\{name\}/g, t.name).replace(/\{headline\}/g, headline.replace(/\n/g, " ")),
+        share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, "").replace(/\{name\}/g, t.name).replace(/\{headline\}/g, headline.replace(/\n/g, " ")).replace(/\n*집타입 → https?:\/\/[^\s]*/g, ""),
         storyImage: t.storyImage || storyPathOf(typeKey),
         foxImage: t.foxImage || foxPathOf(typeKey),
         ogImage: t.ogImage
@@ -1072,7 +1072,7 @@
   var _typeDataPromise = loadTypeData().catch(function() {
     // 폴백: 하드코딩 8유형 (JSON 로딩 실패 시에도 동작)
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
-    var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s, storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
+    var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 집타입 "+s+"이래 🦊 너는 뭐 나올 것 같아?", storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
     TYPES = {
       TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
       TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
@@ -1088,12 +1088,14 @@
   });
 
   const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
-  const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/og-image.png?v=3" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
+  const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/assets/logo-64.png" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ══════════ 5. 상태 ══════════ */
   let step = 0;
   let votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+  let answers = [];           // answers[stepIndex] = vote key (뒤로가기 재답변 시 덮어쓰기용)
+  let quizTaken = false;      // ?t=KEY 공유 진입 시 false → 뒤로가기 인트로 복귀
   let currentType = null;
   let quizLocked = false;
   let revealTimer = null;
@@ -1143,6 +1145,7 @@
       if (step > 0) { step--; renderQuestion("back"); }
       else { showScreen("screen-intro"); }
     } else if (id === "screen-result") {
+      if (!quizTaken) { showScreen("screen-intro"); return; }
       step = QUESTIONS.length - 1;
       showScreen("screen-quiz");
       renderQuestion("back");
@@ -1156,6 +1159,8 @@
     await _typeDataPromise;
     step = 0;
     votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+    answers = [];
+    quizTaken = true;
     currentType = null;
     quizLocked = false;
     showScreen("screen-quiz");
@@ -1205,7 +1210,7 @@
     quizLocked = true;
     const q = QUESTIONS[step];
     const opt = q.opts[i];
-    votes[opt.vote] += 1;
+    answers[step] = opt.vote;
     track("type_answer", { step: step + 1, vote: opt.vote });
     document.querySelectorAll("#quiz-opts .quiz-opt").forEach(function(b) {
       const on = b === btn;
@@ -1227,8 +1232,10 @@
 
   /* ══════════ 8. 리빌 → 결과 ══════════ */
   function finishQuiz() {
-    // 3축 판정: 동률(1:1)이면 첫 문항(Q1·Q3·Q5) 우선
-    // 첫 문항 vote는 votes에서 항상 먼저 카운트되므로 >= 로 첫 문항 우선
+    // answers 배열로 votes를 처음부터 재계산 (뒤로가기 재답변 시 누적 방지)
+    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+    answers.forEach(function(v) { if (v && votes.hasOwnProperty(v)) votes[v] += 1; });
+    // 3축 판정: 동률(1:1)이면 첫 문항(Q1·Q3·Q5) 우선 → >= 로 첫 문항 우선
     var m = votes.move_T  >= votes.move_S  ? "T" : "S";
     var c = votes.money_C >= votes.money_H ? "C" : "H";
     var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
@@ -1484,7 +1491,7 @@
     if (!currentType) return;
     var info = TYPES[currentType];
     var shareUrl = buildShareUrl(currentType, "native");
-    var text = info.name + " 성향에 맞는 안전 매물 TOP 3 — " + BRAND_NAME;
+    var text = info.name + " 집타입에 맞는 안전 매물 TOP 3 — " + BRAND_NAME;
     track("type_share_click", { channel: "native", type: currentType });
     if (navigator.share) {
       navigator.share({ title: BRAND_NAME, text: text, url: shareUrl }).catch(function() {});
@@ -1699,7 +1706,7 @@
   /* ══════════ 11. TOP 3 화면 ══════════ */
   async function showTop3() {
     const info = TYPES[currentType];
-    document.getElementById("top3-eyebrow").textContent = info.name + " 성향에 맞는";
+    document.getElementById("top3-eyebrow").textContent = info.name + " 집타입에 맞는";
     document.getElementById("top3-title").textContent = "안전 매물 TOP 3";
     document.getElementById("top3-sub").textContent = "";
     document.getElementById("top3-tabs").innerHTML = "";
