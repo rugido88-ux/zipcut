@@ -322,7 +322,7 @@
     .fox-reaction { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; margin: 2px 0 8px; }
     .fox-bubble {
       position: relative;
-      background: #FFF3CD; color: var(--ink); border-radius: 14px;
+      background: #FFF3CD; color: #191F28; border-radius: 14px;
       padding: 10px 16px; font-size: 14px; font-weight: 800; line-height: 1.4;
       letter-spacing: -.02em; text-align: center; max-width: 280px;
     }
@@ -330,7 +330,7 @@
       content: ""; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
       border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #FFF3CD;
     }
-    .fox-reaction-img { width: 100px; height: auto; margin-top: 4px; }
+    .fox-reaction-img { display: block; width: auto; height: 132px; margin-top: 10px; }
     .priority-list { width: 100%; padding: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
     .priority-row {
       display: flex; align-items: center; gap: 10px;
@@ -339,12 +339,14 @@
     .priority-rank {
       flex-shrink: 0; width: 24px; height: 24px;
       display: flex; align-items: center; justify-content: center;
-      background: var(--ink); color: #fff; border-radius: 50%;
+      background: var(--ink); color: var(--bg); border-radius: 50%;
       font-size: 12px; font-weight: 800;
     }
     .priority-text { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
     .result-match { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 10px 0 14px; min-height: 16px; }
     .result-cta { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 calc(22px + env(safe-area-inset-bottom)); margin-top: auto; }
+    /* 알림 버튼을 숨긴 동안에도 주 버튼 위치 유지(하단 ≤772px) */
+    .result-cta:has(.btn-alert-link[hidden]) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 
     /* ── 결과 스토리 카드 이미지 ─────────────────── */
     .result-story-img-wrap {
@@ -747,7 +749,8 @@
     </div>
     <div class="result-cta">
       <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 보러 가기 →</button>
-      <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })">내 조건 새 매물 뜨면 알림 받기 (베타)</button>
+      <!-- 연락처를 실제로 저장하는 기능이 생길 때까지 숨김: hidden만 지우면 다시 보인다 -->
+      <button class="btn-alert-link" type="button" hidden onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })">내 조건 새 매물 뜨면 알림 받기 (베타)</button>
     </div>
   </div>
 
@@ -844,7 +847,7 @@
 
   /* ══════════ 2. 유형별 귀여운 인라인 SVG 캐릭터 (외부 이미지 0) ══════════ */
   const CHARS = {
-    A: `<svg viewBox="0 0 240 210" role="img" aria-label="월세 방어 신축러 캐릭터">
+    A: `<svg viewBox="0 0 240 210" role="img" aria-label="출근 5분 새집 덕후 캐릭터">
       <circle cx="120" cy="108" r="88" fill="#FFF6DC"/>
       <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
       <rect x="84" y="90" width="72" height="76" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
@@ -867,7 +870,7 @@
       <path d="M44 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7C242"/>
       <path d="M196 56l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
     </svg>`,
-    B: `<svg viewBox="0 0 240 210" role="img" aria-label="실속파 공간 수집가 캐릭터">
+    B: `<svg viewBox="0 0 240 210" role="img" aria-label="큰 방 진심 알뜰러 캐릭터">
       <circle cx="120" cy="108" r="88" fill="#E8F2FA"/>
       <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
       <rect x="72" y="86" width="98" height="80" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-width="5"/>
@@ -883,7 +886,7 @@
       <path d="M196 62l2.8 7.4 7.4 2.8-7.4 2.8-2.8 7.4-2.8-7.4-7.4-2.8 7.4-2.8z" fill="#F7C242"/>
       <path d="M204 142l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4z" fill="#1A6FA8" opacity=".35"/>
     </svg>`,
-    C: `<svg viewBox="0 0 240 210" role="img" aria-label="현금 세이브 역세권러 캐릭터">
+    C: `<svg viewBox="0 0 240 210" role="img" aria-label="가볍게 역 앞 새집러 캐릭터">
       <circle cx="120" cy="108" r="88" fill="#E6F5EC"/>
       <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
       <g transform="rotate(-8 60 128)">
@@ -904,7 +907,7 @@
       <path d="M188 145h16M188 150.5h16" stroke="#18181B" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M190 56l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#F7C242"/>
     </svg>`,
-    D: `<svg viewBox="0 0 240 210" role="img" aria-label="시드머니 가성비 헌터 캐릭터">
+    D: `<svg viewBox="0 0 240 210" role="img" aria-label="통장 지키는 큰방러 캐릭터">
       <circle cx="120" cy="108" r="88" fill="#FEF3C7"/>
       <ellipse cx="120" cy="183" rx="62" ry="9" fill="#18181B" opacity=".07"/>
       <path d="M120 80V58" stroke="#0E7C4A" stroke-width="5" stroke-linecap="round"/>
@@ -982,7 +985,7 @@
       q: "돈을 아낄 때,\n어느 쪽이 더 뿌듯해요?",
       hint: "저금통 앞에서 잠깐 고민해 봐요",
       opts: [
-        { vote: "money_C", kicker: "매달 아끼기", label: "매달 나가는 돈이 3만 원 덜 나갈 때", desc: "월세·관리비가 조금씩 줄어요" },
+        { vote: "money_C", kicker: "매달 아끼기", label: "월 고정지출이 3만 원 줄어들 때", desc: "월세·관리비가 조금씩 줄어요" },
         { vote: "money_H", kicker: "한 번에 아끼기", label: "보증금이 300만 원 덜 나갈 때", desc: "처음 내는 목돈이 확 줄어요" }
       ]
     },
@@ -992,7 +995,7 @@
       q: "집 보러 가는 길에\n이런 갈림길이 나왔어요",
       hint: "같은 집값이면 어느 길로 갈까요?",
       opts: [
-        { vote: "money_C", kicker: "매달 가볍게", label: "매달 나가는 돈이 적은 쪽", desc: "월세·관리비 걱정 없는 평지 집" },
+        { vote: "money_C", kicker: "매달 가볍게", label: "월 고정지출이 적은 쪽", desc: "월세·관리비 걱정 없는 평지 집" },
         { vote: "money_H", kicker: "목돈 가볍게", label: "보증금이 적은 쪽", desc: "처음 목돈이 가벼운 게 좋아요" }
       ]
     },
@@ -1025,8 +1028,10 @@
   let WEIGHTS = {};
   let TYPES = {};              // letter → { key, name, headline, points, share }
 
+  function storyPathOf(k) { return "/assets/mascot/mbti/story/story-" + k + ".png"; }
+  function foxPathOf(k) { return "/assets/mascot/mbti/fox/fox-" + k + ".webp"; }
+
   var TYPE_ALIASES = {};  // 기존 4유형 키 → 새 8유형 코드
-  var STORY_FALLBACK = {}; // 이미지 없는 유형 → 임시 fallback
 
   async function loadTypeData() {
     if (_typeData) return _typeData;
@@ -1036,7 +1041,6 @@
     BRAND_NAME = _typeData.brandName || BRAND_NAME;
     WEIGHT_LABEL = _typeData.weightLabels || {};
     TYPE_ALIASES = _typeData.aliases || {};
-    STORY_FALLBACK = _typeData.storyImageFallback || {};
     const types = _typeData.types || {};
     WEIGHTS = {};
     TYPES = {};
@@ -1045,14 +1049,14 @@
       WEIGHTS[typeKey] = t.weights;
       var typeUrl = (_typeData.baseUrl || "https://zipcut.kr") + "/type/" + typeKey + ".html";
       var headline = t.headline || "";
-      var storyImg = t.storyImage || STORY_FALLBACK[typeKey] || "";
       TYPES[typeKey] = {
         name: t.name,
         headline: headline,
         reaction: t.reaction || "",
         points: t.points,
         share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, typeUrl).replace(/\{name\}/g, t.name).replace(/\{headline\}/g, headline.replace(/\n/g, " ")),
-        storyImage: storyImg,
+        storyImage: t.storyImage || storyPathOf(typeKey),
+        foxImage: t.foxImage || foxPathOf(typeKey),
         ogImage: t.ogImage
       };
     });
@@ -1068,16 +1072,16 @@
   var _typeDataPromise = loadTypeData().catch(function() {
     // 폴백: 하드코딩 8유형 (JSON 로딩 실패 시에도 동작)
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
-    var fb = function(n,h,r,p,s) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s, storyImage:"/assets/mascot/mbti/story/story-"+s+".png" }; };
+    var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s+".html", storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
     TYPES = {
-      TCN: fb("출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 매달 나가는 돈도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"monthly_new"),
-      TCV: fb("역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"],"monthly_new"),
-      THN: fb("가볍게 역 앞 새집러","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_new"),
-      THV: fb("첫 자취 생존왕","보증금은 아끼고, 역 가까운 알뜰한 집","보증금 아끼면서 역세권? 그게 나야!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"],"cash_new"),
-      SCN: fb("넓고 예쁜 집순이","매달 나가는 돈은 아껴도, 넓고 새로운 방은 양보 못 해","넓고 새로운 방이면 기분부터 달라!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 새 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"monthly_space"),
-      SCV: fb("큰 방 진심 알뜰러","매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게","한 평이라도 넓은 게 진짜 가성비지!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","조금 오래돼도 넓으면 OK"],"monthly_space"),
-      SHN: fb("넓고 깨끗한 첫자취","보증금은 아끼고, 넓고 깨끗한 새집에서","목돈은 아끼고 넓은 새집에서 살래!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 새로운 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_value"),
-      SHV: fb("통장 지키는 큰방러","첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요","시드머니는 소중하니까, 가성비 끝까지!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_value")
+      TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
+      THN: fb("THN","가볍게 역 앞 새집러","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      THV: fb("THV","첫 자취 생존왕","보증금은 아끼고, 역 가까운 알뜰한 집","보증금 아끼면서 역세권? 그게 나야!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
+      SCN: fb("SCN","넓고 예쁜 집순이","월 고정지출은 아껴도, 넓고 새로운 방은 양보 못 해","넓고 새로운 방이면 기분부터 달라!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 새 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      SCV: fb("SCV","큰 방 진심 알뜰러","월 고정지출은 아껴도, 방은 한 평이라도 넓게","한 평이라도 넓은 게 진짜 가성비지!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","조금 오래돼도 넓으면 OK"]),
+      SHN: fb("SHN","넓고 깨끗한 첫자취","보증금은 아끼고, 넓고 깨끗한 새집에서","목돈은 아끼고 넓은 새집에서 살래!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 새로운 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      SHV: fb("SHV","통장 지키는 큰방러","첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요","시드머니는 소중하니까, 가성비 끝까지!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"])
     };
     WEIGHTS = {};
     Object.keys(TYPES).forEach(function(k) { WEIGHTS[k] = { move_T:17, move_S:17, money_C:17, money_H:16, cond_N:17, cond_V:16 }; });
@@ -1248,9 +1252,8 @@
     // C안: 여우 리액션 말풍선 + 여우 이미지
     var foxEl = document.getElementById("fox-reaction");
     if (foxEl) {
-      var storyPath = info.storyImage || ("/assets/mascot/mbti/story/story-" + currentType + ".png");
       foxEl.innerHTML = '<div class="fox-bubble">' + escHtml(info.reaction || info.headline) + '</div>'
-        + '<img class="fox-reaction-img" src="' + storyPath + '" alt="' + escHtml(info.name) + '" />';
+        + '<img class="fox-reaction-img" src="' + info.foxImage + '" alt="" />';
     }
     // 유형명 뱃지 + 헤드라인
     var badgeEl = document.getElementById("res-badge");
@@ -1382,7 +1385,7 @@
     },
 
     _instaStory: async function(info, typeKey) {
-      var imgPath = info.storyImage || ("/assets/mascot/mbti/story/story-" + typeKey + ".png");
+      var imgPath = info.storyImage;
       try {
         var res = await fetch(imgPath);
         if (!res.ok) throw new Error("fetch");
@@ -1400,7 +1403,7 @@
     _kakao: function(info, typeKey, shareUrl) {
       if (window.Kakao && window.ZIPCUT_KAKAO_JS_KEY) {
         if (!Kakao.isInitialized()) Kakao.init(window.ZIPCUT_KAKAO_JS_KEY);
-        var ogImg = info.ogImage || info.storyImage || ("/assets/mascot/mbti/story/story-" + typeKey + ".png");
+        var ogImg = info.ogImage || info.storyImage;
         if (!/^https?:/.test(ogImg)) ogImg = "https://zipcut.kr" + ogImg;
         Kakao.Share.sendDefault({
           objectType: "feed",
@@ -1774,7 +1777,7 @@
       else if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
     } else {
       const mr = 1 + pool.filter(function(r) { return r.monthly < it.monthly; }).length;
-      reason = "매달 나가는 돈 " + pool.length + "곳 중 " + mr + "위(" + monthly + "만)";
+      reason = "월 고정지출 " + pool.length + "곳 중 " + mr + "위(" + monthly + "만)";
       if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
     }
 
@@ -1788,7 +1791,7 @@
       + '</div>'
       + '<div class="lc-price-row">'
       +   '<div class="lc-price-col"><span class="lc-mini">' + priceLabel + '</span><strong class="lc-deposit">' + depositText + '</strong></div>'
-      +   '<div class="lc-price-col lc-right"><span class="lc-mini">매달 나가는 돈*</span><strong class="lc-monthly">' + monthly + '<small>만원</small></strong></div>'
+      +   '<div class="lc-price-col lc-right"><span class="lc-mini">월 고정지출*</span><strong class="lc-monthly">' + monthly + '<small>만원</small></strong></div>'
       + '</div>'
       + '<div class="lc-chips">' + chips.join("") + '</div>'
       + '<p class="lc-reason"><b>이유</b>' + escHtml(reason) + '</p>'
