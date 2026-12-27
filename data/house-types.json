@@ -2,41 +2,44 @@
   "brandName": "집컷 코드",
   "baseUrl": "https://zipcut.kr",
   "quizPath": "/mbti",
+  "version": 2,
+  "axes": [
+    { "id": "move", "labels": ["T", "S"], "question": "통학·역세권 vs 넓은 공간" },
+    { "id": "money", "labels": ["C", "H"], "question": "매달 월세 vs 목돈 보증금" },
+    { "id": "cond", "labels": ["N", "V"], "question": "신축·컨디션 vs 가성비·실속" }
+  ],
   "types": {
-    "monthly_new": {
-      "letter": "A",
-      "name": "월세 방어 신축러",
-      "headline": "매달 나가는 돈은 아끼고,\n새집·역세권엔 아끼지 않아요",
+    "TCN": {
+      "name": "역세권 신축 월세러",
+      "headline": "역 가깝고 깨끗한 새집,\n매달 나가는 돈도 가볍게",
       "points": [
         "매달 나가는 돈이 적은 집부터 봐요",
         "역에서 가깝고 새집·평지인 집이 좋아요",
         "보증금 안전이 확인된 집만 보여드려요"
       ],
-      "shareText": "나는 '월세 방어 신축러' 유형!\n매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 월세 방어 신축러! — 집컷 코드",
-      "ogDesc": "매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 역세권 신축 월세러! — 집컷 코드",
+      "ogDesc": "역 가깝고 깨끗한 새집, 매달 나가는 돈도 가볍게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-monthly_new.png",
       "ogImage": "",
-      "weights": { "monthly": 35, "comfort": 35, "cash": 15, "space": 15 }
+      "weights": { "move_T": 25, "money_C": 25, "cond_N": 25, "move_S": 5, "money_H": 10, "cond_V": 10 }
     },
-    "monthly_space": {
-      "letter": "B",
-      "name": "실속파 공간 수집가",
-      "headline": "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",
+    "TCV": {
+      "name": "역세권 가성비 월세러",
+      "headline": "역 가까운 건 포기 못 해,\n대신 집값은 알뜰하게",
       "points": [
         "매달 나가는 돈이 적은 집부터 봐요",
-        "같은 돈이면 한 평이라도 넓은 방이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "역에서 가까운 집이 좋아요",
+        "조금 오래돼도 가성비 좋으면 OK"
       ],
-      "shareText": "나는 '실속파 공간 수집가' 유형!\n매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 실속파 공간 수집가! — 집컷 코드",
-      "ogDesc": "매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
-      "storyImage": "/assets/mascot/mbti/story/story-monthly_space.png",
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 역세권 가성비 월세러! — 집컷 코드",
+      "ogDesc": "역 가까운 건 포기 못 해, 대신 집값은 알뜰하게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "",
       "ogImage": "",
-      "weights": { "monthly": 35, "space": 35, "cash": 15, "comfort": 15 }
+      "weights": { "move_T": 25, "money_C": 25, "cond_V": 25, "move_S": 5, "money_H": 10, "cond_N": 10 }
     },
-    "cash_new": {
-      "letter": "C",
+    "THN": {
       "name": "현금 세이브 역세권러",
       "headline": "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",
       "points": [
@@ -44,15 +47,74 @@
         "역에서 가깝고 새집·평지인 집이 좋아요",
         "보증금 안전이 확인된 집만 보여드려요"
       ],
-      "shareText": "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요\n{brandName} → {typeUrl}",
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
       "ogTitle": "나는 현금 세이브 역세권러! — 집컷 코드",
       "ogDesc": "첫 목돈은 가볍게, 역세권·새집은 포기 안 해요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-cash_new.png",
       "ogImage": "",
-      "weights": { "cash": 35, "comfort": 35, "monthly": 15, "space": 15 }
+      "weights": { "move_T": 25, "money_H": 25, "cond_N": 25, "move_S": 5, "money_C": 10, "cond_V": 10 }
     },
-    "cash_value": {
-      "letter": "D",
+    "THV": {
+      "name": "목돈 절약 역세권러",
+      "headline": "보증금은 아끼고,\n역 가까운 알뜰한 집",
+      "points": [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "역에서 가까운 집이 좋아요",
+        "조금 오래돼도 가성비 좋으면 OK"
+      ],
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 목돈 절약 역세권러! — 집컷 코드",
+      "ogDesc": "보증금은 아끼고, 역 가까운 알뜰한 집. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "",
+      "ogImage": "",
+      "weights": { "move_T": 25, "money_H": 25, "cond_V": 25, "move_S": 5, "money_C": 10, "cond_N": 10 }
+    },
+    "SCN": {
+      "name": "넓은방 신축 월세러",
+      "headline": "매달 나가는 돈은 아껴도,\n넓고 새로운 방은 양보 못 해",
+      "points": [
+        "매달 나가는 돈이 적은 집부터 봐요",
+        "같은 돈이면 한 평이라도 넓은 새 방이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 넓은방 신축 월세러! — 집컷 코드",
+      "ogDesc": "매달 나가는 돈은 아껴도, 넓고 새로운 방은 양보 못 해. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "/assets/mascot/mbti/story/story-monthly_space.png",
+      "ogImage": "",
+      "weights": { "move_S": 25, "money_C": 25, "cond_N": 25, "move_T": 5, "money_H": 10, "cond_V": 10 }
+    },
+    "SCV": {
+      "name": "실속파 공간 수집가",
+      "headline": "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",
+      "points": [
+        "매달 나가는 돈이 적은 집부터 봐요",
+        "같은 돈이면 한 평이라도 넓은 방이 좋아요",
+        "조금 오래돼도 넓으면 OK"
+      ],
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 실속파 공간 수집가! — 집컷 코드",
+      "ogDesc": "매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "",
+      "ogImage": "",
+      "weights": { "move_S": 25, "money_C": 25, "cond_V": 25, "move_T": 5, "money_H": 10, "cond_N": 10 }
+    },
+    "SHN": {
+      "name": "목돈 절약 넓은방러",
+      "headline": "보증금은 아끼고,\n넓고 깨끗한 새집에서",
+      "points": [
+        "처음 내는 목돈이 적은 집부터 봐요",
+        "같은 돈이면 넓고 새로운 집이 좋아요",
+        "보증금 안전이 확인된 집만 보여드려요"
+      ],
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
+      "ogTitle": "나는 목돈 절약 넓은방러! — 집컷 코드",
+      "ogDesc": "보증금은 아끼고, 넓고 깨끗한 새집에서. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
+      "storyImage": "",
+      "ogImage": "",
+      "weights": { "move_S": 25, "money_H": 25, "cond_N": 25, "move_T": 5, "money_C": 10, "cond_V": 10 }
+    },
+    "SHV": {
       "name": "시드머니 가성비 헌터",
       "headline": "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요",
       "points": [
@@ -60,22 +122,32 @@
         "같은 돈이면 넓고 가성비 좋은 방이 좋아요",
         "보증금 안전이 확인된 집만 보여드려요"
       ],
-      "shareText": "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요\n{brandName} → {typeUrl}",
+      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
       "ogTitle": "나는 시드머니 가성비 헌터! — 집컷 코드",
       "ogDesc": "첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-cash_value.png",
       "ogImage": "",
-      "weights": { "cash": 35, "space": 35, "monthly": 15, "comfort": 15 }
+      "weights": { "move_S": 25, "money_H": 25, "cond_V": 25, "move_T": 5, "money_C": 10, "cond_N": 10 }
     }
   },
-  "weightLabels": {
-    "monthly": "매달 내는 돈",
-    "comfort": "역·새집·평지",
-    "cash": "처음 내는 돈",
-    "space": "넓은 방"
+  "aliases": {
+    "monthly_new": "TCN",
+    "monthly_space": "SCN",
+    "cash_new": "THN",
+    "cash_value": "SHV"
   },
-  "axes": [
-    { "id": "life", "options": ["comfort", "space"] },
-    { "id": "money", "options": ["monthly", "cash"] }
-  ]
+  "storyImageFallback": {
+    "TCV": "/assets/mascot/mbti/story/story-monthly_new.png",
+    "THV": "/assets/mascot/mbti/story/story-cash_new.png",
+    "SCV": "/assets/mascot/mbti/story/story-monthly_space.png",
+    "SHN": "/assets/mascot/mbti/story/story-cash_value.png"
+  },
+  "weightLabels": {
+    "move_T": "역세권·평지",
+    "move_S": "넓은 공간",
+    "money_C": "매달 내는 돈",
+    "money_H": "처음 내는 돈",
+    "cond_N": "신축·컨디션",
+    "cond_V": "가성비·실속"
+  }
 }

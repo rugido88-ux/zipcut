@@ -835,70 +835,71 @@
       <path d="M190 144l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
     </svg>`;
 
-  /* ══════════ 3. 6문항 — 2지선다 밸런스 게임 (2026-12-26 리뉴얼) ══════════
-     vote: "comfort" | "space" | "monthly" | "cash"
-     · 생활 축 3문항: comfort(역·새집·평지) ↔ space(넓은 방)
-     · 돈 축 3문항:   monthly(매달 나가는 돈) ↔ cash(처음 내는 돈)
-     · 결과 키는 기존 그대로: A monthly_new · B monthly_space · C cash_new · D cash_value */
+  /* ══════════ 3. 6문항 — 3축(move·money·cond) × 2문항 (8유형 2³) ══════════
+     축: move(T=역세권/S=넓은공간) · money(C=월세/H=보증금) · cond(N=신축/V=가성비)
+     Q1·Q2=move (Q2는 A/B 방향 교차)
+     Q3·Q4=money
+     Q5·Q6=cond (Q6는 A/B 방향 교차)
+     축별 1:1 동률이면 첫 문항(Q1·Q3·Q5) 우선 */
   const QUESTIONS = [
     {
-      id: "q1-commute",
+      id: "q1-commute", axis: "move",
       art: "assets/mascot/mbti/mbti-q1-commute.png",
       q: "아침 8시 50분,\n눈 뜨자마자 드는 생각은?",
       hint: "출퇴근 길, 솔직하게 골라요",
       opts: [
-        { vote: "comfort", kicker: "역 3분", label: "3분만 더 자고, 역까지 3분", desc: "방은 조금 좁아도 괜찮아요" },
-        { vote: "space",   kicker: "역 13분", label: "10분 더 일찍 나와도 넓은 방", desc: "아침에 일찍 나가는 건 괜찮아요" }
+        { vote: "move_T", kicker: "역 3분", label: "3분만 더 자고, 역까지 3분", desc: "방은 조금 좁아도 괜찮아요" },
+        { vote: "move_S", kicker: "역 13분", label: "10분 더 일찍 나와도 넓은 방", desc: "아침에 일찍 나가는 건 괜찮아요" }
       ]
     },
     {
-      id: "q2-space",
+      id: "q2-space", axis: "move",
       art: "assets/mascot/mbti/mbti-q2-space.png",
       q: "둘 중 하나만 고를 수 있다면?",
       hint: "눈을 감고 살아본다고 상상해 봐요",
       opts: [
-        { vote: "comfort", kicker: "새 방", label: "좁아도 반짝반짝 새 방", desc: "새집이 좋아요, 깨끗한 게 최고" },
-        { vote: "space",   kicker: "넓은 방", label: "조금 오래돼도 팔 벌릴 수 있는 방", desc: "한 평이라도 더 넓게" }
+        { vote: "move_S", kicker: "넓은 방", label: "조금 오래돼도 팔 벌릴 수 있는 방", desc: "한 평이라도 더 넓게" },
+        { vote: "move_T", kicker: "역세권", label: "좁아도 역 가깝고 편리한 동네", desc: "출퇴근이 가벼운 게 최고" }
       ]
     },
     {
-      id: "q3-budget",
+      id: "q3-budget", axis: "money",
       art: "assets/mascot/mbti/mbti-q3-budget.png",
       q: "돈을 아낄 때,\n어느 쪽이 더 뿌듯해요?",
       hint: "저금통 앞에서 잠깐 고민해 봐요",
       opts: [
-        { vote: "monthly", kicker: "매달 아끼기", label: "매달 나가는 돈이 3만 원 덜 나갈 때", desc: "월세·관리비가 조금씩 줄어요" },
-        { vote: "cash",    kicker: "한 번에 아끼기", label: "보증금이 300만 원 덜 나갈 때", desc: "처음 내는 목돈이 확 줄어요" }
+        { vote: "money_C", kicker: "매달 아끼기", label: "매달 나가는 돈이 3만 원 덜 나갈 때", desc: "월세·관리비가 조금씩 줄어요" },
+        { vote: "money_H", kicker: "한 번에 아끼기", label: "보증금이 300만 원 덜 나갈 때", desc: "처음 내는 목돈이 확 줄어요" }
       ]
     },
     {
-      id: "q4-stairs",
+      id: "q4-stairs", axis: "money",
       art: "assets/mascot/mbti/mbti-q4-stairs.png",
       q: "집 보러 가는 길에\n이런 갈림길이 나왔어요",
       hint: "같은 집값이면 어느 길로 갈까요?",
       opts: [
-        { vote: "comfort", kicker: "평지", label: "평평한 길, 언덕은 싫어요", desc: "가볍게 걸어서 집에 가고 싶어요" },
-        { vote: "space",   kicker: "언덕도 OK", label: "조금 오르막이어도 넓거나 싸면 OK", desc: "그만큼 방이 더 좋아진다면" }
+        { vote: "money_C", kicker: "매달 가볍게", label: "매달 나가는 돈이 적은 쪽", desc: "월세·관리비 걱정 없는 평지 집" },
+        { vote: "money_H", kicker: "목돈 가볍게", label: "보증금이 적은 쪽", desc: "처음 목돈이 가벼운 게 좋아요" }
       ]
     },
     {
-      id: "q5-vibe",
+      id: "q5-vibe", axis: "cond",
       art: "assets/mascot/mbti/mbti-q5-vibe.png",
       q: "2년 동안 이 집에서 지낼 마음,\n어느 쪽이 더 가벼워요?",
       hint: "입주 첫날을 상상해 봐요",
       opts: [
-        { vote: "monthly", kicker: "매달 통장", label: "매달 나가는 돈이 적어서 마음이 편해요", desc: "월세·관리비·이자 걱정이 없어요" },
-        { vote: "cash",    kicker: "첫날 통장", label: "처음 내는 보증금이 가벼워서 든든해요", desc: "남은 돈으로 방 꾸미고 저축해요" }
+        { vote: "cond_N", kicker: "새집 컨디션", label: "조금 비싸도 반짝반짝 새 방이 좋아요", desc: "깨끗한 게 최고, 새집이면 마음이 편해요" },
+        { vote: "cond_V", kicker: "가성비 실속", label: "조금 오래돼도 넓고 싼 집이 좋아요", desc: "남은 돈으로 방 꾸미고 저축해요" }
       ]
     },
     {
-      id: "q6-ready",
+      id: "q6-ready", axis: "cond",
       art: "assets/mascot/mbti/mbti-q6-ready.png",
       q: "드디어 계약하는 날,\n마지막 두 집 중 어디에 열쇠를 꽂을까요?",
       hint: "마음이 가는 집 하나만 골라요",
       opts: [
-        { vote: "monthly", kicker: "매달 5만 원", label: "보증금은 조금 높지만 매달 5만 원 덜 내요", desc: "매달 나가는 돈이 가벼워요" },
-        { vote: "cash",    kicker: "보증금 500만 원", label: "매달은 조금 더 내지만 보증금이 500만 원 적어요", desc: "처음 내는 목돈이 가벼워요" }
+        { vote: "cond_V", kicker: "가성비 방", label: "5년 됐지만 넓고 한 달에 3만 원 싼 집", desc: "실속이 좋아요, 충분히 살 만해요" },
+        { vote: "cond_N", kicker: "신축 방", label: "좁지만 올해 지은 반짝반짝 새집", desc: "새집이면 기분이 달라요" }
       ]
     }
   ];
@@ -910,6 +911,9 @@
   let WEIGHTS = {};
   let TYPES = {};              // letter → { key, name, headline, points, share }
 
+  var TYPE_ALIASES = {};  // 기존 4유형 키 → 새 8유형 코드
+  var STORY_FALLBACK = {}; // 이미지 없는 유형 → 임시 fallback
+
   async function loadTypeData() {
     if (_typeData) return _typeData;
     const res = await fetch("./data/house-types.json", { cache: "no-store" });
@@ -917,6 +921,8 @@
     _typeData = await res.json();
     BRAND_NAME = _typeData.brandName || BRAND_NAME;
     WEIGHT_LABEL = _typeData.weightLabels || {};
+    TYPE_ALIASES = _typeData.aliases || {};
+    STORY_FALLBACK = _typeData.storyImageFallback || {};
     const types = _typeData.types || {};
     WEIGHTS = {};
     TYPES = {};
@@ -924,33 +930,42 @@
       var t = types[typeKey];
       WEIGHTS[typeKey] = t.weights;
       var typeUrl = (_typeData.baseUrl || "https://zipcut.kr") + "/type/" + typeKey + ".html";
+      var headline = t.headline || "";
+      var storyImg = t.storyImage || STORY_FALLBACK[typeKey] || "";
       TYPES[typeKey] = {
         name: t.name,
-        headline: t.headline,
+        headline: headline,
         points: t.points,
-        share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, typeUrl),
-        storyImage: t.storyImage,
+        share: (t.shareText || "").replace(/\{brandName\}/g, BRAND_NAME).replace(/\{typeUrl\}/g, typeUrl).replace(/\{name\}/g, t.name).replace(/\{headline\}/g, headline.replace(/\n/g, " ")),
+        storyImage: storyImg,
         ogImage: t.ogImage
       };
+    });
+    // aliases: 기존 4유형 키로도 TYPES/WEIGHTS 접근 가능하게
+    Object.keys(TYPE_ALIASES).forEach(function(oldKey) {
+      var newKey = TYPE_ALIASES[oldKey];
+      if (TYPES[newKey] && !TYPES[oldKey]) TYPES[oldKey] = TYPES[newKey];
+      if (WEIGHTS[newKey] && !WEIGHTS[oldKey]) WEIGHTS[oldKey] = WEIGHTS[newKey];
     });
     return _typeData;
   }
   // 즉시 로딩 시작 (인트로 화면 중 완료)
   var _typeDataPromise = loadTypeData().catch(function() {
-    // 폴백: 하드코딩 (JSON 로딩 실패 시에도 동작)
-    WEIGHT_LABEL = { monthly: "매달 내는 돈", comfort: "역·새집·평지", cash: "처음 내는 돈", space: "넓은 방" };
-    WEIGHTS = {
-      monthly_new:   { monthly: 35, comfort: 35, cash: 15, space: 15 },
-      monthly_space: { monthly: 35, space: 35, cash: 15, comfort: 15 },
-      cash_new:      { cash: 35, comfort: 35, monthly: 15, space: 15 },
-      cash_value:    { cash: 35, space: 35, monthly: 15, comfort: 15 }
-    };
+    // 폴백: 하드코딩 8유형 (JSON 로딩 실패 시에도 동작)
+    WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "매달 내는 돈", money_H: "처음 내는 돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
+    var fb = function(n,h,p,s) { return { name:n, headline:h, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집컷 코드 → https://zipcut.kr/type/"+s, storyImage:"/assets/mascot/mbti/story/story-"+s+".png" }; };
     TYPES = {
-      monthly_new:   { name: "월세 방어 신축러",    headline: "매달 나가는 돈은 아끼고,\n새집·역세권엔 아끼지 않아요",  points: ["매달 나가는 돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],    share: "나는 '월세 방어 신축러' 유형!\n매달 나가는 돈은 아끼고, 새집·역세권엔 아끼지 않아요\n집컷 코드 → https://zipcut.kr/type/monthly_new.html",   storyImage: "/assets/mascot/mbti/story/story-monthly_new.png" },
-      monthly_space: { name: "실속파 공간 수집가",  headline: "매달 나가는 돈은 아껴도,\n방은 한 평이라도 넓게",         points: ["매달 나가는 돈이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"], share: "나는 '실속파 공간 수집가' 유형!\n매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게\n집컷 코드 → https://zipcut.kr/type/monthly_space.html", storyImage: "/assets/mascot/mbti/story/story-monthly_space.png" },
-      cash_new:      { name: "현금 세이브 역세권러", headline: "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",     points: ["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],    share: "나는 '현금 세이브 역세권러' 유형!\n첫 목돈은 가볍게, 역세권·새집은 포기 안 해요\n집컷 코드 → https://zipcut.kr/type/cash_new.html",    storyImage: "/assets/mascot/mbti/story/story-cash_new.png" },
-      cash_value:    { name: "시드머니 가성비 헌터", headline: "첫 목돈은 아끼고,\n넓이·가격은 끝까지 챙겨요",      points: ["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],  share: "나는 '시드머니 가성비 헌터' 유형!\n첫 목돈은 아끼고 넓이·가격은 끝까지 챙겨요\n집컷 코드 → https://zipcut.kr/type/cash_value.html",   storyImage: "/assets/mascot/mbti/story/story-cash_value.png" }
+      TCN: fb("역세권 신축 월세러","역 가깝고 깨끗한 새집, 매달 나가는 돈도 가볍게",["매달 나가는 돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"monthly_new"),
+      TCV: fb("역세권 가성비 월세러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게",["매달 나가는 돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"],"monthly_new"),
+      THN: fb("현금 세이브 역세권러","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_new"),
+      THV: fb("목돈 절약 역세권러","보증금은 아끼고, 역 가까운 알뜰한 집",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"],"cash_new"),
+      SCN: fb("넓은방 신축 월세러","매달 나가는 돈은 아껴도, 넓고 새로운 방은 양보 못 해",["매달 나가는 돈이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 새 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"monthly_space"),
+      SCV: fb("실속파 공간 수집가","매달 나가는 돈은 아껴도, 방은 한 평이라도 넓게",["매달 나가는 돈이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","조금 오래돼도 넓으면 OK"],"monthly_space"),
+      SHN: fb("목돈 절약 넓은방러","보증금은 아끼고, 넓고 깨끗한 새집에서",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 새로운 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_value"),
+      SHV: fb("시드머니 가성비 헌터","첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"cash_value")
     };
+    WEIGHTS = {};
+    Object.keys(TYPES).forEach(function(k) { WEIGHTS[k] = { move_T:17, move_S:17, money_C:17, money_H:16, cond_N:17, cond_V:16 }; });
   });
 
   const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
@@ -959,7 +974,7 @@
 
   /* ══════════ 5. 상태 ══════════ */
   let step = 0;
-  let votes = { comfort: 0, space: 0, monthly: 0, cash: 0 };
+  let votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
   let currentType = null;
   let quizLocked = false;
   let revealTimer = null;
@@ -1021,7 +1036,7 @@
   async function startQuiz() {
     await _typeDataPromise;
     step = 0;
-    votes = { comfort: 0, space: 0, monthly: 0, cash: 0 };
+    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
     currentType = null;
     quizLocked = false;
     showScreen("screen-quiz");
@@ -1093,11 +1108,12 @@
 
   /* ══════════ 8. 리빌 → 결과 ══════════ */
   function finishQuiz() {
-    const life  = votes.comfort >= votes.space ? "comfort" : "space";
-    const money = votes.monthly >= votes.cash  ? "monthly" : "cash";
-    currentType = life === "comfort"
-      ? (money === "monthly" ? "monthly_new"   : "cash_new")
-      : (money === "monthly" ? "monthly_space" : "cash_value");
+    // 3축 판정: 동률(1:1)이면 첫 문항(Q1·Q3·Q5) 우선
+    // 첫 문항 vote는 votes에서 항상 먼저 카운트되므로 >= 로 첫 문항 우선
+    var m = votes.move_T  >= votes.move_S  ? "T" : "S";
+    var c = votes.money_C >= votes.money_H ? "C" : "H";
+    var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
+    currentType = m + c + n;
     track("type_complete", { type: currentType });
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     showScreen("screen-reveal");
@@ -1481,14 +1497,23 @@
       const sCash = pctLow(cashVals, r.cash);
       const sArea = r.area != null ? pctHigh(areaVals, r.area) : 25;
       const sUnit = r.unit != null ? pctLow(unitVals, r.unit) : 25;
-      const comfort = round1(0.40 * walkScore(r.walk) + 0.35 * yearScore(r.year) + 0.25 * (TERRAIN_SCORE[r.terrain] != null ? TERRAIN_SCORE[r.terrain] : 45));
-      const space = round1(0.50 * sArea + 0.50 * sUnit);
-      r.subs = { monthly: round1(sMonthly), cash: round1(sCash), comfort: comfort, space: space };
+      const sWalk = walkScore(r.walk);
+      const sYear = yearScore(r.year);
+      const sTerrain = TERRAIN_SCORE[r.terrain] != null ? TERRAIN_SCORE[r.terrain] : 45;
+      // 6축 sub-scores (새 weight 키에 대응)
+      r.subs = {
+        move_T:  round1(0.45 * sWalk + 0.25 * sYear + 0.30 * sTerrain),     // 역세권·평지
+        move_S:  round1(0.55 * sArea + 0.45 * sUnit),                        // 넓은 공간
+        money_C: round1(sMonthly),                                            // 매달 월세
+        money_H: round1(sCash),                                               // 보증금
+        cond_N:  round1(0.70 * sYear + 0.30 * sTerrain),                     // 신축·컨디션
+        cond_V:  round1(0.55 * sUnit + 0.25 * sArea + 0.20 * round1(sCash))  // 가성비·실속
+      };
       r.scores = {};
       Object.keys(WEIGHTS).forEach(function(k) {
         const w = WEIGHTS[k];
         let sum = 0;
-        Object.keys(w).forEach(function(sk) { sum += w[sk] * r.subs[sk]; });
+        Object.keys(w).forEach(function(sk) { sum += w[sk] * (r.subs[sk] || 0); });
         r.scores[k] = round1(sum / 100);
       });
     });
@@ -1581,11 +1606,14 @@
     if (it.walk != null) chips.push('<span class="lc-chip">도보 ' + it.walk + '분</span>');
     if (it.year != null) chips.push('<span class="lc-chip">' + it.year + (it.year >= 2023 ? '년 신축' : '년 준공') + '</span>');
 
+    // money축: H=보증금 중심, C=월세 중심
+    var isH = currentType.length === 3 && currentType.charAt(1) === "H";
+    var isT = currentType.length === 3 && currentType.charAt(0) === "T";
     let reason = "";
-    if (currentType === "cash_new" || currentType === "cash_value") {
+    if (isH) {
       const cr = 1 + pool.filter(function(r) { return r.cash < it.cash; }).length;
       reason = "처음 내는 목돈 " + pool.length + "곳 중 " + cr + "위(" + fmtEok(Math.round(it.cash)) + ")";
-      if (currentType === "cash_new" && it.walk != null) reason += " · 역 도보 " + it.walk + "분";
+      if (isT && it.walk != null) reason += " · 역 도보 " + it.walk + "분";
       else if (it.area != null) reason += " · 전용 " + round1(it.area) + "㎡";
     } else {
       const mr = 1 + pool.filter(function(r) { return r.monthly < it.monthly; }).length;
@@ -1705,11 +1733,13 @@
     }
 
     // 쿼리 파라미터 t={typeKey}가 있으면 해당 유형 결과로 바로 이동
+    // aliases resolve: 기존 4유형 키(monthly_new 등)도 새 8유형 코드로 변환
     var tParam = sp.get("t");
     if (tParam) {
       _typeDataPromise.then(function() {
-        if (TYPES[tParam]) {
-          currentType = tParam;
+        var resolved = TYPE_ALIASES[tParam] || tParam;
+        if (TYPES[resolved]) {
+          currentType = resolved;
           renderResult();
           showScreen("screen-result");
         }
