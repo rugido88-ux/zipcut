@@ -10,6 +10,8 @@
  *        → 커밋 직후 CDN 캐시 지연 없이 즉시 반영
  *  - v3: safeRunAll에서 발송(sent)된 건 다음 건 전에 400ms 간격 → 메신저봇R 연속 발송 충돌 방지
  *  - v3: response() 명령 허용 목록에 !오늘픽상태·!오늘픽테스트를 !오늘픽 prefix와 별개로 명시
+ *  - v3.1 (2026-12-28): 유저 명령어 3종 — !보증보험(!126)·!위반(!위반건축물)·!체크(!체크리스트)
+ *         → Termux 에이전트 중계. !도움말 추가. 공백 trim 방어.
  */
 
 // =====================================================================
@@ -38,7 +40,7 @@ const FETCH_TIMEOUT_MS  = 8000;
 const AGENT_TIMEOUT_MS  = 12000;
 const MENTION_COOLDOWN_MS = 5000;
 const SEND_GAP_MS         = 400; // 연속 발송(공고→픽→마감) 사이 간격
-const BOT_VERSION         = "v3";
+const BOT_VERSION         = "v3.1";
 
 const DB_PICK_SENT     = "last_sent_date";
 const DB_NOTICE_SENT   = "notice_last_sent_date";
@@ -302,7 +304,44 @@ function response(room, msg, sender, isGroupChat, replier, imageDB, packageName)
     return;
   }
 
-  // 2) 방장 전용 테스트/수동 명령
+  // 2) 유저 명령어 — 모든 사용자 (에이전트 중계)
+  //   쉬운 별칭: !보증보험, !위반, !체크  (docs/BRAND-CONSTITUTION.md §4-12)
+  //   구 명령어 하위 호환: !126, !위반건축물, !체크리스트
+  var cmdText = text.replace(/^\s+|\s+$/g, "").replace(/^!\s+/, "!");
+  var userQuery = null;
+
+  if (cmdText === "!도움말" || cmdText === "!help") {
+    replier.reply(
+      "집컷 명령어 안내\n\n"
+      + "!보증보험 — 보증금 안전 진단 (126% 확인)\n"
+      + "!위반 — 위반건축물 여부 확인\n"
+      + "!체크 — 계약 전 체크리스트\n"
+      + "!도움말 — 이 안내\n\n"
+      + "@집컷매니저 에게 질문하면 뭐든 답해 드려요"
+    );
+    return;
+  }
+
+  if (cmdText.indexOf("!보증보험") === 0 || cmdText.indexOf("!126") === 0) {
+    userQuery = "보증보험 안전 진단 " + cmdText.replace(/^!(보증보험|126)\s*/, "");
+  } else if (cmdText.indexOf("!위반건축물") === 0 || cmdText.indexOf("!위반") === 0) {
+    userQuery = "위반건축물 확인 " + cmdText.replace(/^!위반(건축물)?\s*/, "");
+  } else if (cmdText.indexOf("!체크리스트") === 0 || cmdText.indexOf("!체크") === 0) {
+    userQuery = "계약 전 체크리스트 " + cmdText.replace(/^!체크(리스트)?\s*/, "");
+  }
+
+  if (userQuery !== null) {
+    try {
+      var agentReply = askLocalAgent(room, sender, userQuery.replace(/\s+$/g, ""));
+      replier.reply(agentReply);
+    } catch (e) {
+      replier.reply("잠시 연결이 원활하지 않아요. 집컷 웹앱에서 바로 확인하실 수 있어요 👉 https://zipcut.kr/");
+      log("유저 명령 에이전트 호출 실패: " + e);
+    }
+    return;
+  }
+
+  // 3) 방장 전용 테스트/수동 명령
   if (
     text.indexOf("!오늘픽") !== 0 &&
     text.indexOf("!오늘픽상태") !== 0 &&
