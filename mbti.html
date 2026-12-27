@@ -1020,7 +1020,7 @@
 
   /* ══════════ 4. 유형 데이터 — data/house-types.json SSOT ══════════ */
   let _typeData = null;        // JSON 원본
-  let BRAND_NAME = "집컷 코드"; // 기본값, JSON 로딩 후 갱신
+  let BRAND_NAME = "집타입"; // 기본값, JSON 로딩 후 갱신
   let WEIGHT_LABEL = {};
   let WEIGHTS = {};
   let TYPES = {};              // letter → { key, name, headline, points, share }
@@ -1068,7 +1068,7 @@
   var _typeDataPromise = loadTypeData().catch(function() {
     // 폴백: 하드코딩 8유형 (JSON 로딩 실패 시에도 동작)
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
-    var fb = function(n,h,r,p,s) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집컷 코드 → https://zipcut.kr/type/"+s, storyImage:"/assets/mascot/mbti/story/story-"+s+".png" }; };
+    var fb = function(n,h,r,p,s) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s, storyImage:"/assets/mascot/mbti/story/story-"+s+".png" }; };
     TYPES = {
       TCN: fb("월세 방어 신축러","역 가깝고 깨끗한 새집, 매달 나가는 돈도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"],"monthly_new"),
       TCV: fb("역세권 가성비 월세러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"],"monthly_new"),
