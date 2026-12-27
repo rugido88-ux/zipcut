@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light only" />
   <title>나는 어떤 집타입? 집컷</title>
   <meta name="description" content="6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
@@ -38,7 +39,7 @@
 
     /* ── 디자인 토큰 ───────────────────────────── */
     :root {
-      color-scheme: light;
+      color-scheme: light only;
       --bg: #F7F8FA;
       --surface: #FFFFFF;
       --surface-2: #F2F4F6;
@@ -69,29 +70,6 @@
       --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
       --shadow-float: 0 2px 6px rgba(15,23,42,.05), 0 18px 40px -20px rgba(15,23,42,.22);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0B0E14;
-        --surface: #161B25;
-        --surface-2: #1E2534;
-        --line: #252D3D;
-        --ink: #F2F4F7;
-        --ink-2: #9BA8B8;
-        --ink-3: #6C798A;
-        --accent-soft: #2A2410;
-        --accent-line: #3D3010;
-        --accent-ink: #FDE047;
-        --deep: #212938;
-        --on-deep: #F8FAFC;
-        --btn-bg: #F7C242;
-        --btn-fg: #18181B;
-        --flat: #4ADE9B;
-        --flat-soft: rgba(52,211,153,.16);
-        --hill: #FDBA74;
-        --hill-soft: rgba(251,146,60,.16);
-      }
-    }
-
     /* ── 리셋 ────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; }
     html, body { padding: 0; margin: 0; }
@@ -361,31 +339,68 @@
       box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
       object-fit: contain;
     }
-    /* ── 공유 3-아이콘 바 ──────────────────────── */
-    .share-icon-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      width: 100%;
-      margin-top: 10px;
+    /* ── 공유 바텀시트 (토스식) ──────────────────── */
+    .share-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 500;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
     }
-    .share-icon-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-      padding: 10px 4px 8px;
+    .share-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .share-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #FFFFFF;
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+      z-index: 501;
+      transform: translateY(100%);
+      transition: transform .32s var(--ease-toss);
+      box-shadow: 0 -4px 24px rgba(0,0,0,.12);
+    }
+    .share-backdrop.is-open .share-sheet { transform: translateY(0); }
+    .share-sheet-handle {
+      width: 36px; height: 4px; border-radius: 2px;
+      background: #E5E8EB; margin: 0 auto 20px;
+    }
+    .share-channel-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .share-ch {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 8px 4px 12px;
       background: none; border: none;
       font-size: 11px; font-weight: 700; color: var(--ink-3);
       letter-spacing: -.01em;
       cursor: pointer;
-      transition: transform .12s var(--ease-toss);
+      transition: transform .05s;
     }
-    .share-icon-btn:active { transform: scale(.92); }
-    .share-icon-btn .si-circle {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      background: var(--surface-2);
+    .share-ch:active { transform: scale(0.94); }
+    .share-ch .ch-icon {
+      width: 56px; height: 56px; border-radius: 50%;
       display: grid; place-items: center;
+      transition: transform .05s;
     }
-    .share-icon-btn .si-circle svg { width: 22px; height: 22px; }
+    .share-ch .ch-icon svg { width: 28px; height: 28px; }
+    .share-ch .ch-icon.c-copy { background: #3182F6; }
+    .share-ch .ch-icon.c-kakao { background: #FEE500; }
+    .share-ch .ch-icon.c-insta { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
+    .share-ch .ch-icon.c-more { background: #E5E8EB; }
+    /* 복사 ✓ 전환 */
+    .share-ch.is-done .ch-icon.c-copy { background: #0E7C4A; }
+    .share-ch.is-done .ch-label { color: #0E7C4A; }
+    /* 우상단 공유 버튼 */
+    .topbar-share-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-2);
+      transition: transform .05s;
+    }
+    .topbar-share-btn:active { transform: scale(0.96); }
+    .topbar-share-btn svg { width: 22px; height: 22px; }
     /* ── 조심 함정 1줄 (접힘 밖) ────────────── */
     .result-caution-line {
       display: flex; align-items: flex-start; gap: 6px;
@@ -400,15 +415,17 @@
 
     /* ── 토스트 ─────────────────────────────────── */
     .share-toast {
-      position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom));
+      position: fixed; left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
       transform: translate(-50%, 20px);
-      background: var(--deep); color: var(--on-deep);
-      padding: 11px 20px; border-radius: var(--r-lg);
+      background: #191F28; color: #FFFFFF;
+      padding: 11px 20px; border-radius: 20px;
       font-size: 13px; font-weight: 700;
       opacity: 0; pointer-events: none;
       transition: opacity .22s, transform .22s var(--ease-toss);
-      z-index: 200;
+      z-index: 9999;
       text-align: center; max-width: calc(100vw - 40px);
+      word-break: keep-all;
     }
     .share-toast.is-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
@@ -705,21 +722,7 @@
       <h2 class="result-headline" id="res-headline"></h2>
       <!-- 우선순위 3줄 카드 -->
       <div class="priority-list" id="res-priorities"></div>
-      <!-- 공유 3-아이콘 바 -->
-      <div class="share-icon-bar">
-        <button class="share-icon-btn" type="button" onclick="ShareService.send('kakao')">
-          <span class="si-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FEE500"/><path d="M12 6.4c-3.7 0-6.7 2.3-6.7 5.2 0 1.9 1.3 3.5 3.2 4.4l-.8 2.9c-.05.18.16.33.3.22l3.3-2.2h.7c3.7 0 6.7-2.3 6.7-5.3s-3-5.2-6.7-5.2Z" fill="#3C1E1E"/></svg></span>
-          카톡
-        </button>
-        <button class="share-icon-btn" type="button" onclick="ShareService.send('insta')">
-          <span class="si-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#E1306C"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#FFF" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="#FFF"/></svg></span>
-          인스타
-        </button>
-        <button class="share-icon-btn" type="button" onclick="ShareService.send('copy')">
-          <span class="si-circle"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 13.4a3 3 0 0 1 0-4.2l2-2a3 3 0 1 1 4.2 4.2l-.9.9"/><path d="M13.4 10.6a3 3 0 0 1 0 4.2l-2 2a3 3 0 0 1-4.2-4.2l.9-.9"/></svg></span>
-          URL 복사
-        </button>
-      </div>
+      <!-- 공유는 우상단 헤더 버튼 → 바텀시트로 이동 (토스 UX §2-1) -->
       <!-- 조심 함정 1줄 (접힘 밖) -->
       <div class="result-caution-line" id="res-caution"></div>
       <!-- 아코디언: 3줄 포인트 + 매칭 텍스트 -->
@@ -757,6 +760,31 @@
       <a class="top3-all" href="/" onclick="track('type_to_main', { type: currentType || '' })">전체 매물 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
+    </div>
+  </div>
+
+  <!-- 공유 바텀시트 (토스 UX §2-1) -->
+  <div class="share-backdrop" id="share-backdrop" onclick="closeShareSheet()">
+    <div class="share-sheet" onclick="event.stopPropagation()">
+      <div class="share-sheet-handle"></div>
+      <div class="share-channel-row">
+        <button class="share-ch" id="share-ch-copy" type="button" onclick="ShareService.send('copy')">
+          <span class="ch-icon c-copy"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+          <span class="ch-label">복사</span>
+        </button>
+        <button class="share-ch" type="button" onclick="ShareService.send('kakao')">
+          <span class="ch-icon c-kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-4.97 0-9 3.19-9 7.12 0 2.54 1.67 4.77 4.2 6.07l-1.06 3.88c-.07.26.22.46.42.3l4.5-3c.31.03.62.04.94.04 4.97 0 9-3.19 9-7.12S16.97 4 12 4Z" fill="#3C1E1E"/></svg></span>
+          <span class="ch-label">카카오톡</span>
+        </button>
+        <button class="share-ch" type="button" onclick="ShareService.send('insta')">
+          <span class="ch-icon c-insta"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FFF" stroke="none"/></svg></span>
+          <span class="ch-label">인스타그램</span>
+        </button>
+        <button class="share-ch" id="share-ch-more" type="button" onclick="ShareService.send('more')">
+          <span class="ch-icon c-more"><svg viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg></span>
+          <span class="ch-label">더보기</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1089,10 +1117,10 @@
       right.innerHTML = "";
     } else if (id === "screen-result") {
       center.innerHTML = LOGO_HTML;
-      right.innerHTML = '<button class="top-link" type="button" onclick="retryQuiz()">다시 하기</button>';
+      right.innerHTML = '<button class="topbar-share-btn" type="button" onclick="openShareSheet()" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>';
     } else if (id === "screen-top3") {
       center.innerHTML = LOGO_HTML;
-      right.innerHTML = '<button class="top-icon-btn" type="button" onclick="shareTop3()" aria-label="공유하기">' + ICON.share + '</button>';
+      right.innerHTML = '<button class="topbar-share-btn" type="button" onclick="openShareSheet()" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>';
     } else {
       center.innerHTML = LOGO_HTML;
       right.innerHTML = "";
@@ -1344,10 +1372,23 @@
   }
 
   /* ══════════ ShareService — 공유 단일 모듈 (SSOT) ══════════
-     모든 공유는 ShareService.send(channel) 한 줄로 호출.
-     channel: 'kakao' | 'insta' | 'copy'
-     페이로드 생성·GA4 이벤트·어댑터 호출을 여기서 관리.
-     향후 매물·홈·가이드에서도 재사용 가능. */
+     공유 → openShareSheet() → 바텀시트 → 채널 버튼 → ShareService.send(channel)
+     channel: 'copy' | 'kakao' | 'insta' | 'more'
+     BRAND-CONSTITUTION.md §3 준수. */
+
+  function openShareSheet() {
+    var bd = document.getElementById("share-backdrop");
+    if (!bd) return;
+    /* navigator.share 미지원 시 더보기 숨김 */
+    var moreBtn = document.getElementById("share-ch-more");
+    if (moreBtn) moreBtn.hidden = !navigator.share;
+    bd.classList.add("is-open");
+    track("share_sheet_open", { type_key: currentType || "" });
+  }
+  function closeShareSheet() {
+    var bd = document.getElementById("share-backdrop");
+    if (bd) bd.classList.remove("is-open");
+  }
 
   var ShareService = {
     /* ── 페이로드 생성 (SSOT: typeKey 1개로 모든 공유 데이터 도출) ── */
@@ -1373,13 +1414,42 @@
       var p = ShareService.buildSharePayload(currentType);
       track("share_click", { channel: channel, content_type: "house_type", type_key: p.typeKey });
 
-      if (channel === "kakao") ShareService._kakao(p);
+      if (channel === "copy") ShareService._copy(p);
+      else if (channel === "kakao") ShareService._kakao(p);
       else if (channel === "insta") ShareService._insta(p);
-      else if (channel === "copy") ShareService._copy(p);
+      else if (channel === "more") ShareService._more(p);
     },
 
-    /* ── 카톡 어댑터 ── */
+    /* ── 복사 어댑터 (1.5s ✓ 전환 + 토스트) ── */
+    _copy: function(p) {
+      var btn = document.getElementById("share-ch-copy");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(p.url).then(function() {
+          if (btn) {
+            btn.classList.add("is-done");
+            var label = btn.querySelector(".ch-label");
+            var iconEl = btn.querySelector(".ch-icon");
+            if (label) label.textContent = "완료";
+            if (iconEl) iconEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+            setTimeout(function() {
+              btn.classList.remove("is-done");
+              if (label) label.textContent = "복사";
+              if (iconEl) iconEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+            }, 1500);
+          }
+          showToast("링크 복사 완료!");
+          closeShareSheet();
+        }).catch(function() {
+          showToast("주소창을 길게 눌러 복사해 주세요");
+        });
+      } else {
+        showToast("주소창을 길게 눌러 복사해 주세요");
+      }
+    },
+
+    /* ── 카톡 어댑터 (url만 전송 → OG 카드 1장) ── */
     _kakao: function(p) {
+      closeShareSheet();
       if (window.Kakao && window.ZIPCUT_KAKAO_JS_KEY) {
         if (!Kakao.isInitialized()) Kakao.init(window.ZIPCUT_KAKAO_JS_KEY);
         var ogImg = p.ogImage;
@@ -1396,9 +1466,9 @@
         });
         return;
       }
-      /* Kakao SDK 미설정 → navigator.share (files 없이 title+text+url → OG 카드) */
+      /* Kakao SDK 미설정 → navigator.share (url만) */
       if (navigator.share) {
-        navigator.share({ title: p.title, text: p.text, url: p.url }).catch(function() {});
+        navigator.share({ url: p.url }).catch(function() {});
       } else {
         ShareService._copy(p);
       }
@@ -1406,7 +1476,7 @@
 
     /* ── 인스타 어댑터: 이미지 저장 + URL 클립보드 + 토스트 ── */
     _insta: async function(p) {
-      /* 클립보드에 URL 먼저 복사 */
+      closeShareSheet();
       if (navigator.clipboard) {
         navigator.clipboard.writeText(p.url).catch(function() {});
       }
@@ -1417,22 +1487,21 @@
         var file = new File([blob], p.fileName, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file] });
-          showToast("카드 저장 + 링크 복사 완료! 인스타 스토리에서 붙여 넣기");
+          showToast("카드 저장 + 링크 복사 완료!\n공유 창에서 Instagram을 선택해 주세요");
           return;
         }
       } catch (e) { /* 미지원/실패 → 다운로드 폴백 */ }
       ShareService._downloadImage(p);
-      showToast("카드 저장 + 링크 복사 완료! 인스타 스토리에서 붙여 넣기");
+      showToast("카드 저장 + 링크 복사 완료!\n공유 창에서 Instagram을 선택해 주세요");
     },
 
-    /* ── URL 복사 어댑터 ── */
-    _copy: function(p) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(p.url).then(function() {
-          showToast("링크 복사 완료!");
-        }).catch(function() {
-          showToast("링크 복사에 실패했어요");
-        });
+    /* ── 더보기 어댑터 (navigator.share url만) ── */
+    _more: function(p) {
+      closeShareSheet();
+      if (navigator.share) {
+        navigator.share({ url: p.url }).catch(function() {});
+      } else {
+        showToast("주소창을 길게 눌러 복사해 주세요");
       }
     },
 
@@ -1447,19 +1516,6 @@
       }).catch(function() { window.open(p.storyImage, "_blank"); });
     }
   };
-
-  /* TOP3 화면 상단 공유 아이콘 */
-  function shareTop3() {
-    if (!currentType) return;
-    var p = ShareService.buildSharePayload(currentType);
-    var text = p.typeName + " 집타입에 맞는 안전 매물 TOP 3 " + BRAND_NAME;
-    track("share_click", { channel: "native", content_type: "house_type", type_key: p.typeKey });
-    if (navigator.share) {
-      navigator.share({ title: BRAND_NAME, text: text, url: p.url }).catch(function() {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text + "\n" + p.url).catch(function() {});
-    }
-  }
 
   /* ══════════ 9. 실데이터 로딩 (P0 수정) ══════════
      실제 구조: data/listings/index.json → regions[].file = "data/regions/11620.json"
