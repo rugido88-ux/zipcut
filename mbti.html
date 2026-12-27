@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>나는 어떤 자취 유형? — 집컷</title>
-  <meta name="description" content="6가지 밸런스 게임으로 내 자취 유형과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <title>나는 어떤 집타입? — 집컷</title>
+  <meta name="description" content="6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="나는 어떤 자취 유형? — 집컷 여우 탐정의 6가지 질문" />
-  <meta property="og:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 자취 유형과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta property="og:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
+  <meta property="og:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta property="og:url" content="https://zipcut.kr/mbti" />
   <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
-  <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 자취 유형 찾기" />
+  <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 집타입 찾기" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="나는 어떤 자취 유형? — 집컷 여우 탐정의 6가지 질문" />
-  <meta name="twitter:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 자취 유형과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="twitter:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
+  <meta name="twitter:description" content="통학 vs 출퇴근, 가성비 vs 넓은 방… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta name="twitter:image" content="https://zipcut.kr/og-image.png?v=3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -694,8 +694,8 @@
   <!-- 화면 1: 인트로 -->
   <div class="screen active" id="screen-intro">
     <div class="intro-art" id="intro-art" aria-hidden="true"></div>
-    <div class="intro-category-tag">1분 자취 유형</div>
-    <h1 class="intro-title">나는 어떤<br>자취 유형일까?</h1>
+    <div class="intro-category-tag">1분 집타입</div>
+    <h1 class="intro-title">나는 어떤<br>집타입일까?</h1>
     <p class="intro-sub">둘 중 끌리는 쪽만 고르면,<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
     <p class="intro-teaser">6가지 밸런스 게임 · 정답은 없어요</p>
     <div class="intro-foot">
@@ -720,7 +720,7 @@
   <div class="screen" id="screen-reveal">
     <div class="reveal-wrap">
       <div class="reveal-art" id="reveal-art" aria-hidden="true"></div>
-      <p class="reveal-text" role="status">당신의 자취 유형 찾는 중…</p>
+      <p class="reveal-text" role="status">당신의 집타입 찾는 중…</p>
       <div class="reveal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -1072,7 +1072,7 @@
   var _typeDataPromise = loadTypeData().catch(function() {
     // 폴백: 하드코딩 8유형 (JSON 로딩 실패 시에도 동작)
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
-    var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s+".html", storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
+    var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 유형!\n"+h.replace(/\n/g," ")+"\n집타입 → https://zipcut.kr/type/"+s, storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
     TYPES = {
       TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
       TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
@@ -1298,11 +1298,14 @@
     return id;
   }
 
+  /**
+   * 공유 URL 단일 헬퍼 — Universal Links / App Links 직결 대비
+   * 형식: https://zipcut.kr/type/{key}?src={channel}
+   */
   function buildShareUrl(typeKey, channel) {
-    var base = "https://zipcut.kr/type/" + typeKey + ".html";
+    var base = "https://zipcut.kr/type/" + typeKey;
     var params = new URLSearchParams();
-    params.set("ch", channel);
-    params.set("src", "type");
+    params.set("src", channel);
     params.set("ref", getAnonId());
     // 현재 URL의 utm_* 보존
     var cur = new URLSearchParams(location.search);
