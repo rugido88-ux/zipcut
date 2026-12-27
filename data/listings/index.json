@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-27T10:22:59+09:00",
+ "generated_at": "2026-12-27T19:30:04+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -26,10 +26,10 @@
   "dedup_key",
   "region_chips"
  ],
- "count": 185,
+ "count": 187,
  "stats": {
-  "active": 130,
-  "closed": 50,
+  "active": 125,
+  "closed": 57,
   "inactive": 5
  },
  "regions": {
@@ -37,8 +37,8 @@
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 68,
-   "active": 46,
-   "closed": 17,
+   "active": 44,
+   "closed": 19,
    "inactive": 5,
    "dongs": {
     "봉천동": 35,
@@ -50,8 +50,8 @@
    "lawd_cd": "11590",
    "file": "data/regions/11590.json",
    "count": 41,
-   "active": 27,
-   "closed": 14,
+   "active": 25,
+   "closed": 16,
    "inactive": 0,
    "dongs": {
     "사당동": 12,
@@ -86,9 +86,9 @@
   "영등포구": {
    "lawd_cd": "11560",
    "file": "data/regions/11560.json",
-   "count": 31,
-   "active": 22,
-   "closed": 9,
+   "count": 32,
+   "active": 21,
+   "closed": 11,
    "inactive": 0,
    "dongs": {
     "신길동": 7,
@@ -101,7 +101,8 @@
     "여의도동": 1,
     "당산동4가": 2,
     "문래동1가": 1,
-    "당산동5가": 1
+    "당산동5가": 1,
+    "영등포동6가": 1
    }
   },
   "용산구": {
@@ -133,8 +134,8 @@
    "lawd_cd": "11650",
    "file": "data/regions/11650.json",
    "count": 5,
-   "active": 5,
-   "closed": 0,
+   "active": 4,
+   "closed": 1,
    "inactive": 0,
    "dongs": {
     "방배동": 5
@@ -166,13 +167,14 @@
   "금천구": {
    "lawd_cd": "11545",
    "file": "data/regions/11545.json",
-   "count": 5,
-   "active": 5,
+   "count": 6,
+   "active": 6,
    "closed": 0,
    "inactive": 0,
    "dongs": {
     "시흥동": 4,
-    "독산동": 1
+    "독산동": 1,
+    "가산동": 1
    }
   },
   "미분류": {
@@ -1051,7 +1053,7 @@
    "deposit": "14000",
    "rent": "0",
    "maint": "25",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.465335,126.939560",
    "article_id": "2667548860",
@@ -2906,7 +2908,7 @@
    "deposit": "25000",
    "rent": "50",
    "maint": "12",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.494227,126.9499689",
    "article_id": "2669506751",
@@ -2926,7 +2928,7 @@
    "deposit": "18000",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.483375,126.980841",
    "article_id": "2663308247",
@@ -2987,7 +2989,7 @@
    "deposit": "21900",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.4824836,126.9945803",
    "article_id": "2669549791",
@@ -3087,7 +3089,7 @@
    "deposit": "22500",
    "rent": "0",
    "maint": "7",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.5288439,126.8993096",
    "article_id": "2669649571",
@@ -3167,7 +3169,7 @@
    "deposit": "13000",
    "rent": "21.1",
    "maint": "12",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.47265,126.97855",
    "article_id": "2669750831",
@@ -3287,7 +3289,7 @@
    "deposit": "9000",
    "rent": "25",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.525968,126.908721",
    "article_id": "2669923443",
@@ -3910,6 +3912,46 @@
    "dedup_key": "aid:2666964357",
    "region_chips": [
     "영등포·당산"
+   ]
+  },
+  {
+   "rank": "187",
+   "gu": "영등포구",
+   "dong": "영등포동6가",
+   "badge": "🆕 영등포시장역 도보 5분 2021년 준공 다세대 2룸 전세(2억6,000)",
+   "title": "영등포동6가 121-17 골든빌(121-17) 1동 · 2021년 준공 다세대 2룸 전세(2억6,000·전용 23.17㎡)",
+   "spec": "다세대(공동주택) · 전용 23.17㎡(7.0평·공급 31.66) · 2021.01 사용승인 · 3/6층 · 방2/화1 · 남향(거실) · 단층 · 12세대 · 주차 7대(0.58/세대·자주식 100%) · 승강기 1대 · 내진설계",
+   "deposit": "26000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.521499,126.902541",
+   "article_id": "2670280418",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670280418",
+   "region_chips": [
+    "영등포·당산"
+   ]
+  },
+  {
+   "rank": "188",
+   "gu": "금천구",
+   "dong": "가산동",
+   "badge": "🆕 가산디지털단지역 인근 2013년 준공 오피스텔 1.5룸 월세(2억/29)",
+   "title": "가산동 139-3 램킨푸르지오시티 1동 · 2013년 준공 오피스텔 1.5룸 월세(2억/29·전용 32.27㎡)",
+   "spec": "오피스텔(업무시설) · 전용 32.27㎡(9.8평·계약 65.14) · 2013.07 사용승인 · 16/16층 · 방1/화1 · 남서향(거실) · 단층 · 270세대 · 복도식 · 주차 143대(0.52/세대) · 개별난방 도시가스",
+   "deposit": "20000",
+   "rent": "29",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.479673,126.888304",
+   "article_id": "2670444304",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670444304",
+   "region_chips": [
+    "독산·가산"
    ]
   }
  ]
