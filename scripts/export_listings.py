@@ -115,6 +115,20 @@ SAFE_COLUMNS = [
 DERIVED_FIELDS = ["gu", "dong", "source", "dedup_key", "region_chips"]
 DEFAULT_SOURCE_LABEL = f"sheet:{SHEET_TAB}"
 
+# ── source_channel 확장 포인트 ─────────────────────────────────────────────────
+# Phase 2에서 여러 공급 채널(구글 시트 외 직접 크롤링·API·중개사 협력 등)을 구분할 때 사용.
+# 현재는 모든 매물이 "sheet:시트1" 로 고정되지만, 향후 아래와 같이 확장한다:
+#
+#   "sheet:시트1"       — 현재: 구글 시트 직접 입력
+#   "crawl:naver"       — 미래: 네이버 부동산 크롤러
+#   "api:직방"          — 미래: 직방 오픈 API
+#   "partner:중개사코드" — 미래: 협력 중개사 직접 제공
+#
+# 사용 방법: build_listing_obj() 에서 obj["source_channel"] = DEFAULT_SOURCE_LABEL 처럼 세팅.
+# 이 필드는 공개 JSON 에 포함되어도 되는 비-개인정보 메타데이터임.
+# (SAFE_COLUMNS 에 넣지 않는 이유: 시트 원본 컬럼이 아니라 스크립트 파생값이기 때문)
+SOURCE_CHANNEL = DEFAULT_SOURCE_LABEL  # Phase 2: 채널별로 다른 값으로 오버라이드
+
 KST = timezone(timedelta(hours=9))
 DATA_DIR = REPO_ROOT / "data"
 JSON_PATH = DATA_DIR / "listings.json"
