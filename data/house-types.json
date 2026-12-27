@@ -2,7 +2,7 @@
   "brandName": "집타입",
   "baseUrl": "https://zipcut.kr",
   "quizPath": "/mbti",
-  "version": 2,
+  "version": 3,
   "axes": [
     { "id": "move", "labels": ["T", "S"], "question": "통학·역세권 vs 넓은 공간" },
     { "id": "money", "labels": ["C", "H"], "question": "매달 월세 vs 목돈 보증금" },
@@ -15,11 +15,11 @@
       "reaction": "나는 매달 돈 새는 게 제일 싫어!",
       "points": [
         "월 고정지출이 적은 집부터 봐요",
-        "역에서 가깝고 새집·평지인 집이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "역에서 가깝고 새집인 집이 좋아요",
+        "역세권 신축은 보증금이 높을 수 있어요, 공시가 대비 꼭 확인"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 출근 5분 새집 덕후! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 출근 5분 새집 덕후! 집타입",
       "ogDesc": "역 가깝고 깨끗한 새집, 월 고정지출도 가볍게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-TCN.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-TCN.webp",
@@ -33,10 +33,10 @@
       "points": [
         "월 고정지출이 적은 집부터 봐요",
         "역에서 가까운 집이 좋아요",
-        "조금 오래돼도 가성비 좋으면 OK"
+        "너무 싼 역세권 구축은 관리비 폭탄일 수 있어요"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 역 앞 실속 자취러! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 역 앞 실속 자취러! 집타입",
       "ogDesc": "역 가까운 건 포기 못 해, 대신 집값은 알뜰하게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-TCV.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-TCV.webp",
@@ -44,16 +44,16 @@
       "weights": { "move_T": 25, "money_C": 25, "cond_V": 25, "move_S": 5, "money_H": 10, "cond_N": 10 }
     },
     "THN": {
-      "name": "가볍게 역 앞 새집러",
+      "name": "역세권 새집 입문자",
       "headline": "첫 목돈은 가볍게,\n역세권·새집은 포기 안 해요",
       "reaction": "첫 목돈은 가볍게, 새집은 포기 못 해!",
       "points": [
         "처음 내는 목돈이 적은 집부터 봐요",
-        "역에서 가깝고 새집·평지인 집이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "역에서 가깝고 새집인 집이 좋아요",
+        "보증금 낮은 신축은 월세가 높을 수 있어요"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 가볍게 역 앞 새집러! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 역세권 새집 입문자! 집타입",
       "ogDesc": "첫 목돈은 가볍게, 역세권·새집은 포기 안 해요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-THN.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-THN.webp",
@@ -67,10 +67,10 @@
       "points": [
         "처음 내는 목돈이 적은 집부터 봐요",
         "역에서 가까운 집이 좋아요",
-        "조금 오래돼도 가성비 좋으면 OK"
+        "싼 집일수록 등기부등본 꼼꼼히 확인하세요"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 첫 자취 생존왕! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 첫 자취 생존왕! 집타입",
       "ogDesc": "보증금은 아끼고, 역 가까운 알뜰한 집. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-THV.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-THV.webp",
@@ -84,10 +84,10 @@
       "points": [
         "월 고정지출이 적은 집부터 봐요",
         "같은 돈이면 한 평이라도 넓은 새 방이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "넓은 신축은 보증금이 높아요, 대출 한도 먼저 확인"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 넓고 예쁜 집순이! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 넓고 예쁜 집순이! 집타입",
       "ogDesc": "월 고정지출은 아껴도, 넓고 새로운 방은 양보 못 해. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SCN.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-SCN.webp",
@@ -95,16 +95,16 @@
       "weights": { "move_S": 25, "money_C": 25, "cond_N": 25, "move_T": 5, "money_H": 10, "cond_V": 10 }
     },
     "SCV": {
-      "name": "큰 방 진심 알뜰러",
+      "name": "가성비 대왕방러",
       "headline": "월 고정지출은 아껴도,\n방은 한 평이라도 넓게",
       "reaction": "한 평이라도 넓은 게 진짜 가성비지!",
       "points": [
         "월 고정지출이 적은 집부터 봐요",
         "같은 돈이면 한 평이라도 넓은 방이 좋아요",
-        "조금 오래돼도 넓으면 OK"
+        "싸고 넓은 집은 역에서 멀 수 있어요, 출퇴근 시간 확인"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 큰 방 진심 알뜰러! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 가성비 대왕방러! 집타입",
       "ogDesc": "월 고정지출은 아껴도, 방은 한 평이라도 넓게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SCV.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-SCV.webp",
@@ -112,16 +112,16 @@
       "weights": { "move_S": 25, "money_C": 25, "cond_V": 25, "move_T": 5, "money_H": 10, "cond_N": 10 }
     },
     "SHN": {
-      "name": "넓고 깨끗한 첫자취",
+      "name": "넓은 새집 첫자취",
       "headline": "보증금은 아끼고,\n넓고 깨끗한 새집에서",
       "reaction": "목돈은 아끼고 넓은 새집에서 살래!",
       "points": [
         "처음 내는 목돈이 적은 집부터 봐요",
         "같은 돈이면 넓고 새로운 집이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "넓고 새 집은 월 고정지출이 올라갈 수 있어요"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 넓고 깨끗한 첫자취! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 넓은 새집 첫자취! 집타입",
       "ogDesc": "보증금은 아끼고, 넓고 깨끗한 새집에서. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SHN.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-SHN.webp",
@@ -135,10 +135,10 @@
       "points": [
         "처음 내는 목돈이 적은 집부터 봐요",
         "같은 돈이면 넓고 가성비 좋은 방이 좋아요",
-        "보증금 안전이 확인된 집만 보여드려요"
+        "너무 싼 큰 방은 관리 상태 직접 확인하세요"
       ],
-      "shareText": "나는 '{name}' 유형!\n{headline}\n{brandName} → {typeUrl}",
-      "ogTitle": "나는 통장 지키는 큰방러! — 집타입",
+      "shareText": "나 \"{name}\" 나왔어 ㅋㅋ 너는 뭐 나와?\n{typeUrl}",
+      "ogTitle": "나는 통장 지키는 큰방러! 집타입",
       "ogDesc": "첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SHV.png",
       "foxImage": "/assets/mascot/mbti/fox/fox-SHV.webp",

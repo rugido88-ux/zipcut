@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>나는 어떤 집타입? — 집컷</title>
+  <title>나는 어떤 집타입? 집컷</title>
   <meta name="description" content="6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
+  <meta property="og:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
   <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta property="og:url" content="https://zipcut.kr/mbti" />
   <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="1254" />
   <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 집타입 찾기" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="나는 어떤 집타입? — 집컷 여우 탐정의 6가지 질문" />
+  <meta name="twitter:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
   <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta name="twitter:image" content="https://zipcut.kr/og-image.png?v=3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -250,7 +250,7 @@
       box-shadow: var(--shadow-card);
     }
     .quiz-opt:active { transform: scale(0.97); }
-    .quiz-opt.is-selected { background: var(--accent-soft); border-color: var(--accent); }
+    .quiz-opt.is-selected { background: var(--accent-soft); border-color: var(--accent); border-width: 2px; }
     .opt-icon {
       width: 42px; height: 42px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -264,21 +264,7 @@
     .opt-kicker { font-size: 11px; font-weight: 700; color: var(--accent-ink); letter-spacing: .01em; margin-bottom: 2px; }
     .opt-label { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.02em; }
     .opt-desc { font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
-    .opt-radio {
-      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      display: flex; align-items: center; justify-content: center;
-      transition: background .15s, border-color .15s;
-    }
-    .opt-radio svg { width: 15px; height: 15px; opacity: 0; transform: scale(.3); }
-    .quiz-opt.is-selected .opt-radio { background: var(--accent); border-color: var(--accent); }
-    .quiz-opt.is-selected .opt-radio svg { opacity: 1; animation: checkPop .3s cubic-bezier(.34,1.56,.64,1) forwards; }
-    @keyframes checkPop {
-      0% { transform: scale(.3); }
-      60% { transform: scale(1.25); }
-      100% { transform: scale(1); }
-    }
+    /* opt-radio 제거됨: 탭 시 노란 테두리 강조로 대체 */
 
     /* ── 리빌 (0.9초) ─────────────────────────── */
     .reveal-wrap {
@@ -318,6 +304,16 @@
     .result-points li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.02em; }
     .pt-check { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0px; }
     .pt-check svg { display: block; width: 20px; height: 20px; }
+    .pt-caution {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--accent-ink);
+      font-size: 13px;
+    }
+    .pt-caution-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .pt-caution-icon svg { display: block; width: 18px; height: 18px; }
     /* ── 여우 리액션 카드 (C안) ─────────────── */
     .fox-reaction { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; margin: 2px 0 8px; }
     .fox-bubble {
@@ -672,7 +668,7 @@
       .quiz-body.slide-in, .quiz-body.slide-in-back { animation: none; }
       .progress-fill { transition: none; }
       .quiz-opt, .region-tab, .lc-btn, .btn-primary, .btn-secondary { transition: none; }
-      .quiz-opt.is-selected .opt-radio svg { animation: none; opacity: 1; transform: none; }
+      /* opt-radio 제거됨 */
       .reveal-art, .reveal-dots span { animation: none; }
       .top3-skeleton { animation: none; }
       .carousel { scroll-behavior: auto; }
@@ -840,6 +836,7 @@
     clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#E8F2FA" stroke="#1A6FA8" stroke-width="1.7"/><path d="M12 7.4V12l3.1 2" fill="none" stroke="#1A6FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     sprout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c-3.4 0-5.5-1.8-5.5-5 3.4 0 5.5 1.8 5.5 5Z" fill="#BFE8CE" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11c3.4 0 5.5-1.8 5.5-5-3.4 0-5.5 1.8-5.5 5Z" fill="#DDF1E4" stroke="#0E7C4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20h8" stroke="#0E7C4A" stroke-width="1.8" stroke-linecap="round"/></svg>',
     checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFF6DC"/><path d="M7.4 12.4l3.1 3.1 6.1-6.5" fill="none" stroke="#5E4B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    alertTriangle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.7 18.5A2 2 0 0 0 3.4 21h17.2a2 2 0 0 0 1.7-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="#FFF6DC" stroke="#B8860B" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#B8860B" stroke-width="2" stroke-linecap="round"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
@@ -962,61 +959,61 @@
     {
       id: "q1-commute", axis: "move",
       art: "assets/mascot/mbti/mbti-q1-commute.png",
-      q: "아침 8시 50분,\n눈 뜨자마자 드는 생각은?",
-      hint: "출퇴근 길, 솔직하게 골라요",
+      q: "아침 8시 50분,\n알람이 세 번째 울렸어요",
+      hint: "아침 루틴을 상상해 봐요",
       opts: [
-        { vote: "move_T", kicker: "역 3분", label: "3분만 더 자고, 역까지 3분", desc: "방은 조금 좁아도 괜찮아요" },
-        { vote: "move_S", kicker: "역 13분", label: "10분 더 일찍 나와도 넓은 방", desc: "아침에 일찍 나가는 건 괜찮아요" }
+        { vote: "move_T", kicker: "역 3분", label: "3분만 더… 역까지 3분이니까", desc: "좁아도 괜찮아, 조금이라도 더 잘래" },
+        { vote: "move_S", kicker: "넓은 방", label: "일찍 나가도 넓은 방이 좋아", desc: "팔 벌리고 일어나면 기분이 달라요" }
       ]
     },
     {
       id: "q2-space", axis: "move",
       art: "assets/mascot/mbti/mbti-q2-space.png",
-      q: "둘 중 하나만 고를 수 있다면?",
-      hint: "눈을 감고 살아본다고 상상해 봐요",
+      q: "친구가 우리 집에\n놀러 온다고 했어요",
+      hint: "어떤 집을 보여주고 싶어요?",
       opts: [
-        { vote: "move_S", kicker: "넓은 방", label: "조금 오래돼도 팔 벌릴 수 있는 방", desc: "한 평이라도 더 넓게" },
-        { vote: "move_T", kicker: "역세권", label: "좁아도 역 가깝고 편리한 동네", desc: "출퇴근이 가벼운 게 최고" }
+        { vote: "move_S", kicker: "넓은 방", label: "좀 멀어도 넓은 거실에서 같이 먹자!", desc: "사람 부를 수 있는 집이 좋아요" },
+        { vote: "move_T", kicker: "역세권", label: "역 바로 앞이라 찾아오기 편해!", desc: "좁아도 위치가 최고예요" }
       ]
     },
     {
       id: "q3-budget", axis: "money",
       art: "assets/mascot/mbti/mbti-q3-budget.png",
-      q: "돈을 아낄 때,\n어느 쪽이 더 뿌듯해요?",
-      hint: "저금통 앞에서 잠깐 고민해 봐요",
+      q: "월급날,\n통장 잔고를 보는데…",
+      hint: "더 뿌듯한 순간을 골라요",
       opts: [
-        { vote: "money_C", kicker: "매달 아끼기", label: "월 고정지출이 3만 원 줄어들 때", desc: "월세·관리비가 조금씩 줄어요" },
-        { vote: "money_H", kicker: "한 번에 아끼기", label: "보증금이 300만 원 덜 나갈 때", desc: "처음 내는 목돈이 확 줄어요" }
+        { vote: "money_C", kicker: "매달 아끼기", label: "이번 달도 고정지출 3만 원 아꼈다!", desc: "매달 조금씩 모이는 게 뿌듯해요" },
+        { vote: "money_H", kicker: "한 번에 아끼기", label: "보증금 300만 원 덜 냈다!", desc: "목돈이 남아 있으면 마음이 편해요" }
       ]
     },
     {
       id: "q4-stairs", axis: "money",
       art: "assets/mascot/mbti/mbti-q4-stairs.png",
-      q: "집 보러 가는 길에\n이런 갈림길이 나왔어요",
-      hint: "같은 집값이면 어느 길로 갈까요?",
+      q: "같은 조건인 두 집,\n차이는 딱 하나예요",
+      hint: "내 지갑 사정에 맞는 집은?",
       opts: [
-        { vote: "money_C", kicker: "매달 가볍게", label: "월 고정지출이 적은 쪽", desc: "월세·관리비 걱정 없는 평지 집" },
-        { vote: "money_H", kicker: "목돈 가볍게", label: "보증금이 적은 쪽", desc: "처음 목돈이 가벼운 게 좋아요" }
+        { vote: "money_C", kicker: "매달 가볍게", label: "보증금은 좀 더 내고, 월 지출 3만 원 적은 집", desc: "매달 나가는 돈이 적으면 마음이 편해요" },
+        { vote: "money_H", kicker: "목돈 가볍게", label: "월 지출은 좀 더 내고, 보증금 300만 원 적은 집", desc: "처음 목돈이 가벼우면 시작이 편해요" }
       ]
     },
     {
       id: "q5-vibe", axis: "cond",
       art: "assets/mascot/mbti/mbti-q5-vibe.png",
-      q: "2년 동안 이 집에서 지낼 마음,\n어느 쪽이 더 가벼워요?",
-      hint: "입주 첫날을 상상해 봐요",
+      q: "입주 첫날,\n현관문을 여는 순간",
+      hint: "어느 쪽에서 더 설렐 것 같아요?",
       opts: [
-        { vote: "cond_N", kicker: "새집 컨디션", label: "조금 비싸도 반짝반짝 새 방이 좋아요", desc: "깨끗한 게 최고, 새집이면 마음이 편해요" },
-        { vote: "cond_V", kicker: "가성비 실속", label: "조금 오래돼도 넓고 싼 집이 좋아요", desc: "남은 돈으로 방 꾸미고 저축해요" }
+        { vote: "cond_N", kicker: "새집 컨디션", label: "반짝반짝한 새 방 냄새가 나요", desc: "좀 비싸도 깨끗한 새집이면 기분 최고" },
+        { vote: "cond_V", kicker: "가성비 실속", label: "넓은 방에 살림 놓을 데가 넉넉해요", desc: "좀 오래돼도 넓고 싸면 남은 돈으로 꾸며요" }
       ]
     },
     {
       id: "q6-ready", axis: "cond",
       art: "assets/mascot/mbti/mbti-q6-ready.png",
-      q: "드디어 계약하는 날,\n마지막 두 집 중 어디에 열쇠를 꽂을까요?",
+      q: "계약서에 도장 찍기 직전,\n마지막 두 집이 남았어요",
       hint: "마음이 가는 집 하나만 골라요",
       opts: [
-        { vote: "cond_V", kicker: "가성비 방", label: "5년 됐지만 넓고 한 달에 3만 원 싼 집", desc: "실속이 좋아요, 충분히 살 만해요" },
-        { vote: "cond_N", kicker: "신축 방", label: "좁지만 올해 지은 반짝반짝 새집", desc: "새집이면 기분이 달라요" }
+        { vote: "cond_V", kicker: "가성비 방", label: "5년 됐지만 넓고 월 3만 원 싼 집", desc: "충분히 살 만하고 돈도 아껴요" },
+        { vote: "cond_N", kicker: "신축 방", label: "좁지만 올해 지은 반짝반짝 새집", desc: "새집이면 기분부터 달라요" }
       ]
     }
   ];
@@ -1076,11 +1073,11 @@
     TYPES = {
       TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
       TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
-      THN: fb("THN","가볍게 역 앞 새집러","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      THN: fb("THN","역세권 새집 입문자","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집인 집이 좋아요","보증금 낮은 신축은 월세가 높을 수 있어요"]),
       THV: fb("THV","첫 자취 생존왕","보증금은 아끼고, 역 가까운 알뜰한 집","보증금 아끼면서 역세권? 그게 나야!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
       SCN: fb("SCN","넓고 예쁜 집순이","월 고정지출은 아껴도, 넓고 새로운 방은 양보 못 해","넓고 새로운 방이면 기분부터 달라!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 새 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
-      SCV: fb("SCV","큰 방 진심 알뜰러","월 고정지출은 아껴도, 방은 한 평이라도 넓게","한 평이라도 넓은 게 진짜 가성비지!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","조금 오래돼도 넓으면 OK"]),
-      SHN: fb("SHN","넓고 깨끗한 첫자취","보증금은 아끼고, 넓고 깨끗한 새집에서","목돈은 아끼고 넓은 새집에서 살래!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 새로운 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      SCV: fb("SCV","가성비 대왕방러","월 고정지출은 아껴도, 방은 한 평이라도 넓게","한 평이라도 넓은 게 진짜 가성비지!",["월 고정지출이 적은 집부터 봐요","같은 돈이면 한 평이라도 넓은 방이 좋아요","싸고 넓은 집은 역에서 멀 수 있어요, 출퇴근 시간 확인"]),
+      SHN: fb("SHN","넓은 새집 첫자취","보증금은 아끼고, 넓고 깨끗한 새집에서","목돈은 아끼고 넓은 새집에서 살래!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 새로운 집이 좋아요","넓고 새 집은 월 고정지출이 올라갈 수 있어요"]),
       SHV: fb("SHV","통장 지키는 큰방러","첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요","시드머니는 소중하니까, 가성비 끝까지!",["처음 내는 목돈이 적은 집부터 봐요","같은 돈이면 넓고 가성비 좋은 방이 좋아요","보증금 안전이 확인된 집만 보여드려요"])
     };
     WEIGHTS = {};
@@ -1182,7 +1179,6 @@
       +   '<span class="opt-label">' + escHtml(opt.label) + '</span>'
       +   (opt.desc ? '<span class="opt-desc">' + escHtml(opt.desc) + '</span>' : '')
       + '</span>'
-      + '<span class="opt-radio" aria-hidden="true">' + CHECK_HTML + '</span>'
       + '</button>';
   }
 
@@ -1218,7 +1214,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = prefersReduced ? 0 : 260;
+    const wait = prefersReduced ? 0 : 180;
     setTimeout(function() {
       quizLocked = false;
       if (step < QUESTIONS.length - 1) {
@@ -1282,7 +1278,10 @@
       }).join("");
     }
     // 아코디언 내 포인트
-    document.getElementById("res-points").innerHTML = info.points.map(function(p) {
+    document.getElementById("res-points").innerHTML = info.points.map(function(p, idx) {
+      if (idx === 2) {
+        return '<li class="pt-caution"><span class="pt-caution-icon" aria-hidden="true">' + ICON.alertTriangle + '</span><span>' + escHtml(p) + '</span></li>';
+      }
       return '<li><span class="pt-check" aria-hidden="true">' + ICON.checkCircle + '</span><span>' + escHtml(p) + '</span></li>';
     }).join("");
     const matchEl = document.getElementById("res-match");
