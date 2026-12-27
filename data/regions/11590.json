@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "동작구",
  "lawd_cd": "11590",
- "generated_at": "2026-12-27T08:08:53+09:00",
+ "generated_at": "2026-12-27T10:22:59+09:00",
  "count": 41,
  "stats": {
   "active": 27,
@@ -954,7 +954,7 @@
    "parking": "주차 12대(자주식·월 5만원)·엘리베이터 1대 · 사당역 2·4호선 588m 도보 10분 · 입주 즉시입주 협의",
    "active": "TRUE",
    "photo_url": "",
-   "coords": "",
+   "coords": "37.478171,126.975725",
    "article_id": "2668735827",
    "terrain": "",
    "gu": "동작구",
