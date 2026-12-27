@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <title>집컷 데일리 · 주거 정보 모음</title>
+  <meta name="description" content="전세 안전·정책 변화·주의 매물을 매일 정리합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="집컷 (ZipCut)" />
+  <meta property="og:title" content="집컷 데일리 · 주거 정보 모음" />
+  <meta property="og:description" content="전세 안전·정책 변화·주의 매물을 매일 정리합니다." />
+  <meta property="og:url" content="https://zipcut.kr/daily/" />
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --line: #E5E8EB;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #66707C;
+      --accent: #F7C242;
+      --accent-soft: #FFF8DE;
+      --accent-text: #5E4B00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background: rgba(247,248,250,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+    }
+    .header a { text-decoration: none; color: var(--ink-3); font-size: 14px; }
+    .header .sep { color: var(--ink-3); font-size: 14px; }
+    .header .cur { color: var(--ink); font-size: 14px; font-weight: 600; }
+    .container { max-width: 390px; margin: 0 auto; padding: 28px 20px 100px; }
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .page-desc { font-size: 14px; color: var(--ink-3); margin-bottom: 28px; line-height: 1.6; }
+    .issue-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 12px;
+    }
+    .issue-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .issue-no {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .issue-date { font-size: 12px; color: var(--ink-3); }
+    .issue-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+    .issue-summary { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+    .issue-arrow { display: flex; justify-content: flex-end; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      background: #191F28;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.18);
+      white-space: nowrap;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="https://zipcut.kr/">집컷</a>
+    <span class="sep">/</span>
+    <span class="cur">데일리</span>
+  </header>
+  <main class="container">
+    <h1 class="page-title">집컷 데일리</h1>
+    <p class="page-desc">전세 안전·정책 변화·주의 매물을 매일 정리합니다.</p>
+    <a href="/daily/2026-12-28/" class="issue-card">
+      <div class="issue-meta">
+        <span class="issue-no">#1</span>
+        <span class="issue-date">2026.12.28</span>
+      </div>
+      <div class="issue-title">전세 계약 전 확인할 연말 정책 변화 5가지</div>
+      <div class="issue-summary">2027년 공공임대 소득 기준 완화 · 청년 역세권 임대 2만 호 신규 공급까지 담았습니다.</div>
+      <div class="issue-arrow">자세히 보기 →</div>
+    </a>
+  </main>
+  <a href="https://zipcut.kr/?utm_source=daily&utm_medium=list" class="fab">내 조건 안전한 집 보기 →</a>
+</body>
+</html>

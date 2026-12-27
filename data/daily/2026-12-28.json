@@ -1,0 +1,51 @@
+{
+  "issueNo": 1,
+  "date": "2026-12-28",
+  "title": "전세 계약 전 확인할 연말 정책 변화 5가지",
+  "summary2Lines": [
+    "2027년 공공임대 소득 기준 완화 · 청년 역세권 임대 2만 호 신규 공급까지 담았습니다.",
+    "활성 매물 125건 중 과대 할인 주의 사례(#127 대방동)도 함께 정리했습니다."
+  ],
+  "items": [
+    {
+      "no": 1,
+      "title": "보편형 임대주택 소득 기준 150% → 200%",
+      "body": "2027년부터 중위소득 200% 이하면 공공임대 신청이 가능합니다. 1인 가구 기준 월 소득 약 460만 원까지 넓어져 사회초년생도 해당될 수 있습니다.",
+      "source": "대한민국 정책브리핑",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148978692"
+    },
+    {
+      "no": 2,
+      "title": "빈 공적임대 3개월 이상 공실, 무주택자라면 소득 무관 신청 가능",
+      "body": "소득·자산 조건 없이 무주택자라면 신청할 수 있습니다. LH 청약플러스에서 공실 현황을 확인하고 바로 신청하세요.",
+      "source": "대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978630"
+    },
+    {
+      "no": 3,
+      "title": "청년 전용 보편형 공공임대 2만 호 신규 공급",
+      "body": "역세권 위주로 2027년부터 단계 공급 예정입니다. 비수도권 청년지원주택 1조 원도 함께 편성됐습니다.",
+      "source": "대한민국 정책브리핑",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148978698"
+    },
+    {
+      "no": 4,
+      "title": "LH 매입임대 공실, 전담 공인중개사 매칭 강화",
+      "body": "공실 발생 시 전담 공인중개사가 빠른 매칭을 도와줍니다. 입주 초기 주거 수요 대응을 목표로 추진 중입니다.",
+      "source": "대한민국 정책브리핑",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795207"
+    },
+    {
+      "no": 5,
+      "title": "#127 대방동 파크힐스 · 과대 할인 주의",
+      "body": "시세 대비 과도한 할인가 매물. 집컷 자동 판정 결과 '권리·공실 확인 필요' 경고 중입니다. 계약 전 등기부등본 확인이 필수입니다.",
+      "source": "집컷",
+      "url": "https://zipcut.kr/?utm_source=daily"
+    }
+  ],
+  "sources": [
+    { "name": "대한민국 정책브리핑", "url": "https://www.korea.kr/" },
+    { "name": "LH 청약플러스", "url": "https://apply.lh.or.kr/" },
+    { "name": "집컷", "url": "https://zipcut.kr/?utm_source=daily" }
+  ]
+}
