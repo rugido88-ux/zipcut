@@ -2551,12 +2551,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 27890,
+      "transactions": 27894,
       "cohorts": 752,
-      "listingsChecked": 67,
+      "listingsChecked": 73,
       "badged": 14,
       "suspects": 3,
-      "skipped": 106
+      "skipped": 113
     },
     "entries": {
       "2664977618": {
@@ -4018,6 +4018,53 @@
         "sampleCount": 6,
         "buildingCount": 6,
         "reason": "할인 폭 미달(+4,750만 · +25.2%)"
+      },
+      {
+        "rank": "180",
+        "title": "사당동 419-52 태영힐하우스 · 2021년 준공 빌라 분리형 1.5룸 전세(2억7,000·전용 20.01㎡)",
+        "sampleCount": 6,
+        "buildingCount": 5,
+        "reason": "할인 폭 미달(+4,125만 · +18.0%)"
+      },
+      {
+        "rank": "181",
+        "title": "봉천동 853-3 케이뷰타워2차 · 2024년 준공 오피스텔 분리형 원룸 전세(3억 900·전용 21㎡)",
+        "sampleCount": 10,
+        "buildingCount": 4,
+        "reason": "할인 폭 미달(+10,800만 · +53.7%)"
+      },
+      {
+        "rank": "182",
+        "title": "상암동 1596 상암DMC푸르지오시티 · 2017년 준공 오피스텔 원룸 월세(1억6,500/15·전용 18.81㎡)",
+        "reason": "전세가 아님(월세)"
+      },
+      {
+        "rank": "183",
+        "title": "염리동 81-47 도스펠리체 · 2020년 준공 빌라 원룸 전세(2억·전용 19.2㎡)",
+        "sampleCount": 16,
+        "buildingCount": 10,
+        "reason": "할인 폭 미달(+3,000만 · +17.6%)"
+      },
+      {
+        "rank": "184",
+        "title": "현석동 225 래미안웰스트림 · 2016년 준공 원룸형 아파트 전세(3억·전용 18.11㎡)",
+        "sampleCount": 0,
+        "buildingCount": 0,
+        "reason": "표본 부족"
+      },
+      {
+        "rank": "185",
+        "title": "당산동 121-26 브라보(도시형) · 2016년 준공 1.5룸 전세(2억4,000·전용 32.28㎡)",
+        "sampleCount": 0,
+        "buildingCount": 0,
+        "reason": "표본 부족"
+      },
+      {
+        "rank": "186",
+        "title": "당산동4가 32-21 해라톤시티2 · 2021년 준공 오피스텔 원룸 전세(2억5,400·전용 16.96㎡)",
+        "sampleCount": 0,
+        "buildingCount": 0,
+        "reason": "표본 부족"
       }
     ],
     "sources": {
@@ -4097,9 +4144,9 @@
         "pure_jeonse": 36
       },
       "강남구 202612 아파트": {
-        "reported": 981,
-        "received": 981,
-        "pure_jeonse": 279
+        "reported": 982,
+        "received": 982,
+        "pure_jeonse": 280
       },
       "강남구 202612 연립다세대": {
         "reported": 292,
@@ -4172,8 +4219,8 @@
         "pure_jeonse": 23
       },
       "관악구 202611 아파트": {
-        "reported": 467,
-        "received": 467,
+        "reported": 468,
+        "received": 468,
         "pure_jeonse": 164
       },
       "관악구 202611 연립다세대": {
@@ -4232,8 +4279,8 @@
         "pure_jeonse": 30
       },
       "광명시 202609 아파트": {
-        "reported": 518,
-        "received": 518,
+        "reported": 519,
+        "received": 519,
         "pure_jeonse": 317
       },
       "광명시 202609 연립다세대": {
@@ -4287,9 +4334,9 @@
         "pure_jeonse": 24
       },
       "광명시 202612 오피스텔": {
-        "reported": 93,
-        "received": 93,
-        "pure_jeonse": 27
+        "reported": 92,
+        "received": 92,
+        "pure_jeonse": 26
       },
       "구로구 202607 아파트": {
         "reported": 1256,
@@ -4357,9 +4404,9 @@
         "pure_jeonse": 237
       },
       "구로구 202611 연립다세대": {
-        "reported": 259,
-        "received": 259,
-        "pure_jeonse": 78
+        "reported": 260,
+        "received": 260,
+        "pure_jeonse": 79
       },
       "구로구 202611 오피스텔": {
         "reported": 311,
@@ -4377,8 +4424,8 @@
         "pure_jeonse": 46
       },
       "구로구 202612 오피스텔": {
-        "reported": 158,
-        "received": 158,
+        "reported": 159,
+        "received": 159,
         "pure_jeonse": 31
       },
       "금천구 202607 아파트": {
@@ -4622,9 +4669,9 @@
         "pure_jeonse": 47
       },
       "마포구 202611 아파트": {
-        "reported": 822,
-        "received": 822,
-        "pure_jeonse": 280
+        "reported": 823,
+        "received": 823,
+        "pure_jeonse": 281
       },
       "마포구 202611 연립다세대": {
         "reported": 539,
@@ -4637,8 +4684,8 @@
         "pure_jeonse": 45
       },
       "마포구 202612 아파트": {
-        "reported": 735,
-        "received": 735,
+        "reported": 736,
+        "received": 736,
         "pure_jeonse": 277
       },
       "마포구 202612 연립다세대": {
@@ -4697,8 +4744,8 @@
         "pure_jeonse": 41
       },
       "서초구 202610 아파트": {
-        "reported": 1204,
-        "received": 1204,
+        "reported": 1205,
+        "received": 1205,
         "pure_jeonse": 427
       },
       "서초구 202610 연립다세대": {
@@ -4727,14 +4774,14 @@
         "pure_jeonse": 38
       },
       "서초구 202612 아파트": {
-        "reported": 680,
-        "received": 680,
-        "pure_jeonse": 170
+        "reported": 682,
+        "received": 682,
+        "pure_jeonse": 171
       },
       "서초구 202612 연립다세대": {
-        "reported": 293,
-        "received": 293,
-        "pure_jeonse": 123
+        "reported": 294,
+        "received": 294,
+        "pure_jeonse": 124
       },
       "서초구 202612 오피스텔": {
         "reported": 118,
@@ -4812,8 +4859,8 @@
         "pure_jeonse": 76
       },
       "영등포구 202611 오피스텔": {
-        "reported": 754,
-        "received": 754,
+        "reported": 755,
+        "received": 755,
         "pure_jeonse": 181
       },
       "영등포구 202612 아파트": {
@@ -4827,8 +4874,8 @@
         "pure_jeonse": 54
       },
       "영등포구 202612 오피스텔": {
-        "reported": 483,
-        "received": 483,
+        "reported": 481,
+        "received": 481,
         "pure_jeonse": 130
       },
       "용산구 202607 아파트": {
@@ -4892,8 +4939,8 @@
         "pure_jeonse": 66
       },
       "용산구 202611 아파트": {
-        "reported": 749,
-        "received": 749,
+        "reported": 752,
+        "received": 752,
         "pure_jeonse": 143
       },
       "용산구 202611 연립다세대": {
@@ -4907,8 +4954,8 @@
         "pure_jeonse": 48
       },
       "용산구 202612 아파트": {
-        "reported": 443,
-        "received": 443,
+        "reported": 445,
+        "received": 445,
         "pure_jeonse": 82
       },
       "용산구 202612 연립다세대": {
@@ -4927,6 +4974,6 @@
     "errors": [],
     "generated_at": "2026-12-25T12:05:31+09:00"
   },
-  "updated_at": "2026-12-26T11:56:29+09:00",
-  "last_success_at": "2026-12-26T11:56:29+09:00"
+  "updated_at": "2026-12-27T11:22:36+09:00",
+  "last_success_at": "2026-12-27T11:22:36+09:00"
 }
