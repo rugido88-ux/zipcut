@@ -749,8 +749,7 @@
     </div>
     <div class="result-cta">
       <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 보러 가기 →</button>
-      <!-- 연락처를 실제로 저장하는 기능이 생길 때까지 숨김: hidden만 지우면 다시 보인다 -->
-      <button class="btn-alert-link" type="button" hidden onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })">내 조건 새 매물 뜨면 알림 받기 (베타)</button>
+      <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })">내 조건 새 매물 뜨면 알림 받기</button>
     </div>
   </div>
 
@@ -807,11 +806,12 @@
   <div class="alert-backdrop" id="alert-backdrop" onclick="closeAlertSheet()">
     <div class="alert-sheet" onclick="event.stopPropagation()">
       <div class="alert-sheet-handle"></div>
-      <p class="alert-sheet-title">곧 오픈 예정이에요!</p>
-      <p class="alert-sheet-sub">오픈하면 제일 먼저 알려드릴게요.<br>연락처 하나만 남겨주세요.</p>
-      <div class="alert-input-row">
-        <input class="alert-input" id="alert-contact-input" type="text" placeholder="이메일 또는 카톡 ID" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-        <button class="alert-submit-btn" id="alert-submit-btn" type="button" onclick="submitAlertWaitlist()">신청</button>
+      <p class="alert-sheet-title">동네·예산 고르면 오픈 즉시 알려드릴게요</p>
+      <p class="alert-sheet-sub">알림 기능을 준비 중이에요. 수요가 모이면 먼저 열어드려요.</p>
+      <div class="alert-input-row" style="flex-direction:column; gap:10px;">
+        <input class="alert-input" id="alert-region-input" type="text" placeholder="관심 동네 · 역 (예: 봉천동, 신림역)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <input class="alert-input" id="alert-contact-input" type="email" placeholder="이메일 (선택)" autocomplete="email" />
+        <button class="alert-submit-btn" id="alert-submit-btn" type="button" onclick="submitAlertWaitlist()" style="width:100%">알림 신청</button>
       </div>
       <div class="alert-done" id="alert-done">
         <span>신청 완료!</span><span style="font-weight:600;color:var(--ink-2)">새 매물 뜨면 먼저 알려드릴게요.</span>
@@ -1338,23 +1338,36 @@
   function openAlertSheet() {
     var done = document.getElementById("alert-done");
     if (done) done.classList.remove("is-show");
-    var input = document.getElementById("alert-contact-input");
-    if (input) input.value = "";
+    var regionInput = document.getElementById("alert-region-input");
+    var contactInput = document.getElementById("alert-contact-input");
+    if (regionInput) regionInput.value = "";
+    if (contactInput) contactInput.value = "";
+    var inputRow = document.querySelector("#alert-backdrop .alert-input-row");
+    if (inputRow) inputRow.style.display = "";
     var btn = document.getElementById("alert-submit-btn");
-    if (btn) { btn.disabled = false; btn.textContent = "신청"; }
+    if (btn) { btn.disabled = false; btn.textContent = "알림 신청"; }
     document.getElementById("alert-backdrop").classList.add("is-open");
-    if (input) setTimeout(function(){ input.focus(); }, 300);
+    if (regionInput) setTimeout(function(){ regionInput.focus(); }, 300);
   }
   function closeAlertSheet() {
     document.getElementById("alert-backdrop").classList.remove("is-open");
   }
   function submitAlertWaitlist() {
-    var input = document.getElementById("alert-contact-input");
-    var contact = input ? input.value.trim() : "";
-    if (!contact) { if (input) input.focus(); return; }
+    var regionInput = document.getElementById("alert-region-input");
+    var contactInput = document.getElementById("alert-contact-input");
+    var region = regionInput ? regionInput.value.trim() : "";
+    var contact = contactInput ? contactInput.value.trim() : "";
+    if (!region) { if (regionInput) regionInput.focus(); return; }
     var btn = document.getElementById("alert-submit-btn");
     if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
-    track("alert_waitlist_submit", { type_code: currentType || "", contact_hint: contact.indexOf("@") >= 0 ? "email" : "other" });
+    // localStorage 저장 (서버 전송 없음)
+    var entry = { type_code: currentType || "", region: region, contact: contact, ts: new Date().toISOString() };
+    try {
+      var prev = JSON.parse(localStorage.getItem("zc_alert_waitlist") || "[]");
+      prev.push(entry);
+      localStorage.setItem("zc_alert_waitlist", JSON.stringify(prev));
+    } catch(e) {}
+    track("alert_waitlist_submit", { type_code: currentType || "", region: region, contact_hint: contact.indexOf("@") >= 0 ? "email" : contact ? "other" : "none" });
     var done = document.getElementById("alert-done");
     if (done) done.classList.add("is-show");
     var inputRow = document.querySelector(".alert-input-row");
