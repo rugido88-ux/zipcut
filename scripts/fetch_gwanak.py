@@ -1110,6 +1110,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
     entries: dict = {}
     skipped: list = []
     suspects: list = []
+    all_by_article: dict = {}  # articleId → 통합 레코드 (bucket 으로 상태 구분)
     checked = 0
 
     for row in listings:
@@ -1151,9 +1152,25 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         }
         if len(cohort) < MIN_COHORT_SAMPLES:
             skipped.append({**base, "reason": "표본 부족"})
+            if terms["article_id"]:
+                all_by_article[terms["article_id"]] = {
+                    "articleId": terms["article_id"], "rank": terms["rank"],
+                    "deposit": terms["deposit"], "medianDepositManwon": None,
+                    "diffManwon": None, "diffPct": None,
+                    "sampleCount": len(cohort), "buildingCount": len(buildings),
+                    "cohortLabel": None, "bucket": "normal", "reason": "표본 부족",
+                }
             continue
         if len(buildings) < MIN_COHORT_BUILDINGS:
             skipped.append({**base, "reason": "표본이 한 건물에 몰림"})
+            if terms["article_id"]:
+                all_by_article[terms["article_id"]] = {
+                    "articleId": terms["article_id"], "rank": terms["rank"],
+                    "deposit": terms["deposit"], "medianDepositManwon": None,
+                    "diffManwon": None, "diffPct": None,
+                    "sampleCount": len(cohort), "buildingCount": len(buildings),
+                    "cohortLabel": None, "bucket": "normal", "reason": "표본이 한 건물에 몰림",
+                }
             continue
 
         med = median_of([r["deposit"] for r in cohort])
@@ -1166,11 +1183,27 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             f"전용 {min(areas):.1f}~{max(areas):.1f}㎡ · 순수 전세"
         )
         if diff > -MIN_DIFF_MANWON or pct > -MIN_DIFF_PCT:
-            skipped.append({**base, "reason": f"할인 폭 미달({diff:+,.0f}만 · {pct:+.1f}%)"})
+            reason = f"할인 폭 미달({diff:+,.0f}만 · {pct:+.1f}%)"
+            skipped.append({**base, "reason": reason})
+            # 표본이 계산된 매물이므로 all_by_article 에도 등록
+            if terms["article_id"]:
+                all_by_article[terms["article_id"]] = {
+                    "articleId": terms["article_id"],
+                    "rank": terms["rank"],
+                    "deposit": terms["deposit"],
+                    "medianDepositManwon": int(round(med / 10.0) * 10),
+                    "diffManwon": int(round(diff / 10.0) * 10),
+                    "diffPct": round(pct, 1),
+                    "sampleCount": len(cohort),
+                    "buildingCount": len(buildings),
+                    "cohortLabel": cohort_label,
+                    "bucket": "normal",
+                    "reason": reason,
+                }
             continue
         if pct <= -MAX_DIFF_PCT:
             # 중앙값보다 25% 넘게 싸면 대개 시트 값 오류·다른 계약 조건이다. 사용자에게는 안 보여 주고 확인 대상으로 남긴다.
-            suspects.append({
+            suspect_entry = {
                 **base,
                 "deposit": terms["deposit"],
                 "medianDepositManwon": int(round(med / 10.0) * 10),
@@ -1178,7 +1211,22 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
                 "diffPct": round(pct, 1),
                 "cohortLabel": cohort_label,
                 "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요",
-            })
+            }
+            suspects.append(suspect_entry)
+            if terms["article_id"]:
+                all_by_article[terms["article_id"]] = {
+                    "articleId": terms["article_id"],
+                    "rank": terms["rank"],
+                    "deposit": terms["deposit"],
+                    "medianDepositManwon": suspect_entry["medianDepositManwon"],
+                    "diffManwon": suspect_entry["diffManwon"],
+                    "diffPct": suspect_entry["diffPct"],
+                    "sampleCount": len(cohort),
+                    "buildingCount": len(buildings),
+                    "cohortLabel": cohort_label,
+                    "bucket": "suspect",
+                    "reason": suspect_entry["reason"],
+                }
             log(f"[bench] 확인 필요 {label} → {diff:+,.0f}만({pct:+.1f}%) · {cohort_label}")
             continue
 
@@ -1213,6 +1261,20 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
             ],
         }
         log(f"[bench] 배지 {label} → {entries[key]['badgeText']} · {cohort_label}")
+        if terms["article_id"]:
+            all_by_article[terms["article_id"]] = {
+                "articleId": terms["article_id"],
+                "rank": terms["rank"],
+                "deposit": terms["deposit"],
+                "medianDepositManwon": entries[key]["medianDepositManwon"],
+                "diffManwon": entries[key]["diffManwon"],
+                "diffPct": entries[key]["diffPct"],
+                "sampleCount": len(cohort),
+                "buildingCount": len(buildings),
+                "cohortLabel": cohort_label,
+                "bucket": "badge",
+                "reason": entries[key]["badgeText"],
+            }
 
     month_min, month_max = min(BENCH_MONTHS), max(BENCH_MONTHS)
     return {
@@ -1245,6 +1307,7 @@ def build_benchmarks(trades: dict, listings: list[dict]) -> dict:
         "entries": entries,
         "suspects": suspects,
         "skipped": skipped,
+        "all_by_article": all_by_article,
         "sources": {
             tag: stat for tag, stat in sorted(trades.get("sources", {}).items()) if stat.get("reported")
         },

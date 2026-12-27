@@ -108,12 +108,12 @@
     "minDiffPct": 7.0
   },
   "stats": {
-    "transactions": 27887,
+    "transactions": 27894,
     "cohorts": 752,
-    "listingsChecked": 68,
-    "badged": 15,
+    "listingsChecked": 73,
+    "badged": 14,
     "suspects": 3,
-    "skipped": 105
+    "skipped": 113
   },
   "entries": {
     "2664977618": {
@@ -622,61 +622,6 @@
           "deposit": 25500,
           "month": "202610",
           "jibun": "94-420"
-        }
-      ]
-    },
-    "2669215594": {
-      "key": "2669215594",
-      "articleId": "2669215594",
-      "rank": "121",
-      "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
-      "deposit": 20000,
-      "medianDepositManwon": 22500,
-      "diffManwon": -2500,
-      "diffPct": -11.1,
-      "sampleCount": 5,
-      "buildingCount": 2,
-      "areaBandPct": 15,
-      "cohortLabel": "양평동3가 오피스텔 · 2018년 이후 · 전용 21.5~23.8㎡ · 순수 전세",
-      "basisLabel": "최근 6개월 동일 조건 5건 중앙값 기준",
-      "badgeText": "실거래 중앙값 대비 -2,500만 (표본 5건)",
-      "buildYearRange": [
-        2020,
-        2020
-      ],
-      "houseTypes": [],
-      "cohortDepositRange": [
-        22000,
-        23300
-      ],
-      "cohortDeciles": [
-        22000,
-        22000,
-        22500,
-        22500,
-        22980
-      ],
-      "nearest": [
-        {
-          "area": 21.5,
-          "year": 2020,
-          "deposit": 23300,
-          "month": "202612",
-          "jibun": "37-2"
-        },
-        {
-          "area": 23.5,
-          "year": 2020,
-          "deposit": 22500,
-          "month": "202612",
-          "jibun": "56-3"
-        },
-        {
-          "area": 23.5,
-          "year": 2020,
-          "deposit": 22000,
-          "month": "202611",
-          "jibun": "56-3"
         }
       ]
     },
@@ -1351,6 +1296,11 @@
       "reason": "전세가 아님(월세)"
     },
     {
+      "rank": "121",
+      "title": "양평동3가 37-1 그랜드타워 1동 · 2020년 오피스텔 분리형 원룸 반전세(2억/28.6)",
+      "reason": "전세가 아님(월세)"
+    },
+    {
       "rank": "123",
       "title": "신림동 JC스튜디오(1432-101) 1동 · 2018년 준공 1.5룸 반전세(1억2,000/35·전용 23.46㎡)",
       "reason": "전세가 아님(월세)"
@@ -1475,9 +1425,7 @@
     {
       "rank": "149",
       "title": "남현동 602-171 썬하이빌 1동 · 2010년 준공 다세대 1.5룸 월세(1억3,000/21·전용 24.88㎡)",
-      "sampleCount": 0,
-      "buildingCount": 0,
-      "reason": "표본 부족"
+      "reason": "전세가 아님(월세)"
     },
     {
       "rank": "150",
@@ -1559,11 +1507,6 @@
       "reason": "할인 폭 미달(+2,100만 · +6.8%)"
     },
     {
-      "rank": "167",
-      "title": "신림동 다산빌 1동 · 2012년 준공 다세대 3룸 반전세(1억 5,000/40·전용 41.83㎡)",
-      "reason": "전세가 아님(월세)"
-    },
-    {
       "rank": "168",
       "title": "신림동 다온쉐르빌(도시형) 1동 · 2016년 준공 다세대 2룸 반전세(1억8,700/32·전용 32.15㎡)",
       "reason": "전세가 아님(월세)"
@@ -1625,6 +1568,60 @@
       "sampleCount": 8,
       "buildingCount": 3,
       "reason": "할인 폭 미달(+3,900만 · +19.5%)"
+    },
+    {
+      "rank": "179",
+      "title": "용산구 용문동 5-134 라온빌(5-134) A동 · 2017년 준공 다세대 1룸 전세(2억3,600·전용 23.96㎡)",
+      "sampleCount": 6,
+      "buildingCount": 6,
+      "reason": "할인 폭 미달(+4,750만 · +25.2%)"
+    },
+    {
+      "rank": "180",
+      "title": "사당동 419-52 태영힐하우스 · 2021년 준공 빌라 분리형 1.5룸 전세(2억7,000·전용 20.01㎡)",
+      "sampleCount": 6,
+      "buildingCount": 5,
+      "reason": "할인 폭 미달(+4,125만 · +18.0%)"
+    },
+    {
+      "rank": "181",
+      "title": "봉천동 853-3 케이뷰타워2차 · 2024년 준공 오피스텔 분리형 원룸 전세(3억 900·전용 21㎡)",
+      "sampleCount": 10,
+      "buildingCount": 4,
+      "reason": "할인 폭 미달(+10,800만 · +53.7%)"
+    },
+    {
+      "rank": "182",
+      "title": "상암동 1596 상암DMC푸르지오시티 · 2017년 준공 오피스텔 원룸 월세(1억6,500/15·전용 18.81㎡)",
+      "reason": "전세가 아님(월세)"
+    },
+    {
+      "rank": "183",
+      "title": "염리동 81-47 도스펠리체 · 2020년 준공 빌라 원룸 전세(2억·전용 19.2㎡)",
+      "sampleCount": 16,
+      "buildingCount": 10,
+      "reason": "할인 폭 미달(+3,000만 · +17.6%)"
+    },
+    {
+      "rank": "184",
+      "title": "현석동 225 래미안웰스트림 · 2016년 준공 원룸형 아파트 전세(3억·전용 18.11㎡)",
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "reason": "표본 부족"
+    },
+    {
+      "rank": "185",
+      "title": "당산동 121-26 브라보(도시형) · 2016년 준공 1.5룸 전세(2억4,000·전용 32.28㎡)",
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "reason": "표본 부족"
+    },
+    {
+      "rank": "186",
+      "title": "당산동4가 32-21 해라톤시티2 · 2021년 준공 오피스텔 원룸 전세(2억5,400·전용 16.96㎡)",
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "reason": "표본 부족"
     }
   ],
   "sources": {
@@ -1704,9 +1701,9 @@
       "pure_jeonse": 36
     },
     "강남구 202612 아파트": {
-      "reported": 981,
-      "received": 981,
-      "pure_jeonse": 279
+      "reported": 982,
+      "received": 982,
+      "pure_jeonse": 280
     },
     "강남구 202612 연립다세대": {
       "reported": 292,
@@ -1779,8 +1776,8 @@
       "pure_jeonse": 23
     },
     "관악구 202611 아파트": {
-      "reported": 467,
-      "received": 467,
+      "reported": 468,
+      "received": 468,
       "pure_jeonse": 164
     },
     "관악구 202611 연립다세대": {
@@ -1839,8 +1836,8 @@
       "pure_jeonse": 30
     },
     "광명시 202609 아파트": {
-      "reported": 518,
-      "received": 518,
+      "reported": 519,
+      "received": 519,
       "pure_jeonse": 317
     },
     "광명시 202609 연립다세대": {
@@ -1894,9 +1891,9 @@
       "pure_jeonse": 24
     },
     "광명시 202612 오피스텔": {
-      "reported": 93,
-      "received": 93,
-      "pure_jeonse": 27
+      "reported": 92,
+      "received": 92,
+      "pure_jeonse": 26
     },
     "구로구 202607 아파트": {
       "reported": 1256,
@@ -1964,9 +1961,9 @@
       "pure_jeonse": 237
     },
     "구로구 202611 연립다세대": {
-      "reported": 259,
-      "received": 259,
-      "pure_jeonse": 78
+      "reported": 260,
+      "received": 260,
+      "pure_jeonse": 79
     },
     "구로구 202611 오피스텔": {
       "reported": 311,
@@ -1984,8 +1981,8 @@
       "pure_jeonse": 46
     },
     "구로구 202612 오피스텔": {
-      "reported": 158,
-      "received": 158,
+      "reported": 159,
+      "received": 159,
       "pure_jeonse": 31
     },
     "금천구 202607 아파트": {
@@ -2014,8 +2011,8 @@
       "pure_jeonse": 88
     },
     "금천구 202608 오피스텔": {
-      "reported": 456,
-      "received": 456,
+      "reported": 457,
+      "received": 457,
       "pure_jeonse": 110
     },
     "금천구 202609 아파트": {
@@ -2029,9 +2026,9 @@
       "pure_jeonse": 67
     },
     "금천구 202609 오피스텔": {
-      "reported": 425,
-      "received": 425,
-      "pure_jeonse": 100
+      "reported": 428,
+      "received": 428,
+      "pure_jeonse": 102
     },
     "금천구 202610 아파트": {
       "reported": 250,
@@ -2229,9 +2226,9 @@
       "pure_jeonse": 47
     },
     "마포구 202611 아파트": {
-      "reported": 822,
-      "received": 822,
-      "pure_jeonse": 280
+      "reported": 823,
+      "received": 823,
+      "pure_jeonse": 281
     },
     "마포구 202611 연립다세대": {
       "reported": 539,
@@ -2244,8 +2241,8 @@
       "pure_jeonse": 45
     },
     "마포구 202612 아파트": {
-      "reported": 735,
-      "received": 735,
+      "reported": 736,
+      "received": 736,
       "pure_jeonse": 277
     },
     "마포구 202612 연립다세대": {
@@ -2254,8 +2251,8 @@
       "pure_jeonse": 171
     },
     "마포구 202612 오피스텔": {
-      "reported": 265,
-      "received": 265,
+      "reported": 267,
+      "received": 267,
       "pure_jeonse": 44
     },
     "서초구 202607 아파트": {
@@ -2304,8 +2301,8 @@
       "pure_jeonse": 41
     },
     "서초구 202610 아파트": {
-      "reported": 1204,
-      "received": 1204,
+      "reported": 1205,
+      "received": 1205,
       "pure_jeonse": 427
     },
     "서초구 202610 연립다세대": {
@@ -2319,8 +2316,8 @@
       "pure_jeonse": 40
     },
     "서초구 202611 아파트": {
-      "reported": 1014,
-      "received": 1014,
+      "reported": 1015,
+      "received": 1015,
       "pure_jeonse": 251
     },
     "서초구 202611 연립다세대": {
@@ -2334,14 +2331,14 @@
       "pure_jeonse": 38
     },
     "서초구 202612 아파트": {
-      "reported": 680,
-      "received": 680,
-      "pure_jeonse": 170
+      "reported": 682,
+      "received": 682,
+      "pure_jeonse": 171
     },
     "서초구 202612 연립다세대": {
-      "reported": 293,
-      "received": 293,
-      "pure_jeonse": 123
+      "reported": 294,
+      "received": 294,
+      "pure_jeonse": 124
     },
     "서초구 202612 오피스텔": {
       "reported": 118,
@@ -2419,14 +2416,14 @@
       "pure_jeonse": 76
     },
     "영등포구 202611 오피스텔": {
-      "reported": 754,
-      "received": 754,
+      "reported": 755,
+      "received": 755,
       "pure_jeonse": 181
     },
     "영등포구 202612 아파트": {
-      "reported": 480,
-      "received": 480,
-      "pure_jeonse": 199
+      "reported": 481,
+      "received": 481,
+      "pure_jeonse": 200
     },
     "영등포구 202612 연립다세대": {
       "reported": 196,
@@ -2434,8 +2431,8 @@
       "pure_jeonse": 54
     },
     "영등포구 202612 오피스텔": {
-      "reported": 483,
-      "received": 483,
+      "reported": 481,
+      "received": 481,
       "pure_jeonse": 130
     },
     "용산구 202607 아파트": {
@@ -2499,8 +2496,8 @@
       "pure_jeonse": 66
     },
     "용산구 202611 아파트": {
-      "reported": 749,
-      "received": 749,
+      "reported": 752,
+      "received": 752,
       "pure_jeonse": 143
     },
     "용산구 202611 연립다세대": {
@@ -2514,8 +2511,8 @@
       "pure_jeonse": 48
     },
     "용산구 202612 아파트": {
-      "reported": 440,
-      "received": 440,
+      "reported": 445,
+      "received": 445,
       "pure_jeonse": 82
     },
     "용산구 202612 연립다세대": {
@@ -2532,5 +2529,1567 @@
   "apiErrors": [],
   "notSubscribedTypes": [],
   "errors": [],
-  "generated_at": "2026-12-25T10:11:01+09:00"
+  "generated_at": "2026-12-25T12:05:31+09:00",
+  "all_by_article": {
+    "2664977618": {
+      "articleId": "2664977618",
+      "rank": "30",
+      "deposit": 20000,
+      "medianDepositManwon": 24000,
+      "diffManwon": -4000,
+      "diffPct": -16.7,
+      "sampleCount": 13,
+      "buildingCount": 7,
+      "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 23.1~25.1㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -4,000만 (표본 13건)"
+    },
+    "2667997382": {
+      "articleId": "2667997382",
+      "rank": "43",
+      "deposit": 26000,
+      "medianDepositManwon": 28000,
+      "diffManwon": -2000,
+      "diffPct": -7.1,
+      "sampleCount": 5,
+      "buildingCount": 3,
+      "cohortLabel": "공덕동 다세대·빌라 · 2018년 이후 · 전용 28.4~29.8㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -2,000만 (표본 5건)"
+    },
+    "2666824595": {
+      "articleId": "2666824595",
+      "rank": "49",
+      "deposit": 26300,
+      "medianDepositManwon": 29500,
+      "diffManwon": -3200,
+      "diffPct": -10.8,
+      "sampleCount": 10,
+      "buildingCount": 9,
+      "cohortLabel": "사당동 다세대·빌라 · 2018년 이후 · 전용 25.8~29.0㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -3,200만 (표본 10건)"
+    },
+    "2665510127": {
+      "articleId": "2665510127",
+      "rank": "78",
+      "deposit": 19000,
+      "medianDepositManwon": 20600,
+      "diffManwon": -1600,
+      "diffPct": -7.8,
+      "sampleCount": 10,
+      "buildingCount": 5,
+      "cohortLabel": "봉천동 오피스텔 · 2018년 이후 · 전용 18.3~20.2㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -1,600만 (표본 10건)"
+    },
+    "2668058983": {
+      "articleId": "2668058983",
+      "rank": "80",
+      "deposit": 20900,
+      "medianDepositManwon": 23360,
+      "diffManwon": -2460,
+      "diffPct": -10.5,
+      "sampleCount": 28,
+      "buildingCount": 15,
+      "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 27.1~31.0㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -2,460만 (표본 28건)"
+    },
+    "2666073910": {
+      "articleId": "2666073910",
+      "rank": "88",
+      "deposit": 10000,
+      "medianDepositManwon": 11720,
+      "diffManwon": -1720,
+      "diffPct": -14.7,
+      "sampleCount": 24,
+      "buildingCount": 21,
+      "cohortLabel": "신림동 다세대·빌라 · 2012년 이전 · 전용 34.0~37.5㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -1,720만 (표본 24건)"
+    },
+    "2669135801": {
+      "articleId": "2669135801",
+      "rank": "109",
+      "deposit": 27000,
+      "medianDepositManwon": 35000,
+      "diffManwon": -8000,
+      "diffPct": -22.9,
+      "sampleCount": 49,
+      "buildingCount": 27,
+      "cohortLabel": "방배동 다세대·빌라 · 2018년 이후 · 전용 26.0~29.8㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -8,000만 (표본 49건)"
+    },
+    "2669109934": {
+      "articleId": "2669109934",
+      "rank": "111",
+      "deposit": 23000,
+      "medianDepositManwon": 25350,
+      "diffManwon": -2350,
+      "diffPct": -9.3,
+      "sampleCount": 30,
+      "buildingCount": 5,
+      "cohortLabel": "영등포동7가 오피스텔 · 2018년 이후 · 전용 24.8~26.7㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -2,350만 (표본 30건)"
+    },
+    "2669489438": {
+      "articleId": "2669489438",
+      "rank": "134",
+      "deposit": 24150,
+      "medianDepositManwon": 27950,
+      "diffManwon": -3800,
+      "diffPct": -13.6,
+      "sampleCount": 34,
+      "buildingCount": 15,
+      "cohortLabel": "효창동 다세대·빌라 · 2018년 이후 · 전용 27.2~30.0㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -3,800만 (표본 34건)"
+    },
+    "2669509016": {
+      "articleId": "2669509016",
+      "rank": "139",
+      "deposit": 26000,
+      "medianDepositManwon": 28150,
+      "diffManwon": -2150,
+      "diffPct": -7.6,
+      "sampleCount": 30,
+      "buildingCount": 12,
+      "cohortLabel": "방배동 다세대·빌라 · 2018년 이후 · 전용 23.2~26.6㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -2,150만 (표본 30건)"
+    },
+    "2669888236": {
+      "articleId": "2669888236",
+      "rank": "154",
+      "deposit": 17000,
+      "medianDepositManwon": 22500,
+      "diffManwon": -5500,
+      "diffPct": -24.4,
+      "sampleCount": 6,
+      "buildingCount": 4,
+      "cohortLabel": "봉천동 다세대·빌라 · 2018년 이후 · 전용 20.8~23.4㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -5,500만 (표본 6건)"
+    },
+    "2668748005": {
+      "articleId": "2668748005",
+      "rank": "158",
+      "deposit": 25059,
+      "medianDepositManwon": 29000,
+      "diffManwon": -3940,
+      "diffPct": -13.6,
+      "sampleCount": 11,
+      "buildingCount": 2,
+      "cohortLabel": "광명동 아파트 · 2018년 이후 · 전용 32.6~32.8㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -3,940만 (표본 11건)"
+    },
+    "2669861732": {
+      "articleId": "2669861732",
+      "rank": "159",
+      "deposit": 26000,
+      "medianDepositManwon": 31500,
+      "diffManwon": -5500,
+      "diffPct": -17.5,
+      "sampleCount": 7,
+      "buildingCount": 2,
+      "cohortLabel": "광명동 오피스텔 · 2018년 이후 · 전용 45.9~45.9㎡ · 순수 전세",
+      "bucket": "badge",
+      "reason": "실거래 중앙값 대비 -5,500만 (표본 7건)"
+    },
+    "2667548860": {
+      "articleId": "2667548860",
+      "rank": "44",
+      "deposit": 14000,
+      "medianDepositManwon": 23360,
+      "diffManwon": -9360,
+      "diffPct": -40.1,
+      "sampleCount": 30,
+      "buildingCount": 18,
+      "cohortLabel": "신림동 다세대·빌라 · 2018년 이후 · 전용 26.3~29.9㎡ · 순수 전세",
+      "bucket": "suspect",
+      "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
+    },
+    "2669462052": {
+      "articleId": "2669462052",
+      "rank": "127",
+      "deposit": 19400,
+      "medianDepositManwon": 27000,
+      "diffManwon": -7600,
+      "diffPct": -28.1,
+      "sampleCount": 7,
+      "buildingCount": 4,
+      "cohortLabel": "대방동 다세대·빌라 · 2018년 이후 · 전용 26.9~29.9㎡ · 순수 전세",
+      "bucket": "suspect",
+      "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
+    },
+    "2669325048": {
+      "articleId": "2669325048",
+      "rank": "128",
+      "deposit": 22000,
+      "medianDepositManwon": 29800,
+      "diffManwon": -7800,
+      "diffPct": -26.2,
+      "sampleCount": 53,
+      "buildingCount": 18,
+      "cohortLabel": "신길동 다세대·빌라 · 2018년 이후 · 전용 26.2~29.6㎡ · 순수 전세",
+      "bucket": "suspect",
+      "reason": "할인 폭 과대 — 시트 보증금·월세를 확인하세요"
+    },
+    "2665197050": {
+      "articleId": "2665197050",
+      "rank": "1",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2665818848": {
+      "articleId": "2665818848",
+      "rank": "4",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667667725": {
+      "articleId": "2667667725",
+      "rank": "15",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 0,
+      "diffPct": 0.0,
+      "sampleCount": 26,
+      "buildingCount": 17,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+0만 · +0.0%)"
+    },
+    "2667627802": {
+      "articleId": "2667627802",
+      "rank": "25",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "준공연도 없음"
+    },
+    "2666580826": {
+      "articleId": "2666580826",
+      "rank": "32",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 1,
+      "buildingCount": 1,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2666737664": {
+      "articleId": "2666737664",
+      "rank": "35",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3500,
+      "diffPct": 16.3,
+      "sampleCount": 29,
+      "buildingCount": 21,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,500만 · +16.3%)"
+    },
+    "2667672182": {
+      "articleId": "2667672182",
+      "rank": "39",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667759893": {
+      "articleId": "2667759893",
+      "rank": "41",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667560930": {
+      "articleId": "2667560930",
+      "rank": "45",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2663957227": {
+      "articleId": "2663957227",
+      "rank": "47",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667239594": {
+      "articleId": "2667239594",
+      "rank": "48",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 1200,
+      "diffPct": 4.8,
+      "sampleCount": 5,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+1,200만 · +4.8%)"
+    },
+    "2666581881": {
+      "articleId": "2666581881",
+      "rank": "50",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3350,
+      "diffPct": 16.2,
+      "sampleCount": 22,
+      "buildingCount": 17,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,350만 · +16.2%)"
+    },
+    "2664857924": {
+      "articleId": "2664857924",
+      "rank": "52",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -887,
+      "diffPct": -4.7,
+      "sampleCount": 4,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-887만 · -4.7%)"
+    },
+    "2664892158": {
+      "articleId": "2664892158",
+      "rank": "53",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 1100,
+      "diffPct": 5.8,
+      "sampleCount": 24,
+      "buildingCount": 18,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+1,100만 · +5.8%)"
+    },
+    "2667683158": {
+      "articleId": "2667683158",
+      "rank": "56",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 3,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2665477289": {
+      "articleId": "2665477289",
+      "rank": "57",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 5200,
+      "diffPct": 19.0,
+      "sampleCount": 7,
+      "buildingCount": 6,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+5,200만 · +19.0%)"
+    },
+    "2666806593": {
+      "articleId": "2666806593",
+      "rank": "59",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 2500,
+      "diffPct": 11.1,
+      "sampleCount": 22,
+      "buildingCount": 21,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+2,500만 · +11.1%)"
+    },
+    "2667722213": {
+      "articleId": "2667722213",
+      "rank": "60",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667999324": {
+      "articleId": "2667999324",
+      "rank": "61",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2666568605": {
+      "articleId": "2666568605",
+      "rank": "62",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 755,
+      "diffPct": 2.4,
+      "sampleCount": 6,
+      "buildingCount": 5,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+755만 · +2.4%)"
+    },
+    "2665030809": {
+      "articleId": "2665030809",
+      "rank": "63",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 8000,
+      "diffPct": 61.5,
+      "sampleCount": 5,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+8,000만 · +61.5%)"
+    },
+    "2668087959": {
+      "articleId": "2668087959",
+      "rank": "64",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2666909289": {
+      "articleId": "2666909289",
+      "rank": "65",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667972987": {
+      "articleId": "2667972987",
+      "rank": "67",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -500,
+      "diffPct": -1.8,
+      "sampleCount": 17,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-500만 · -1.8%)"
+    },
+    "2666480712": {
+      "articleId": "2666480712",
+      "rank": "68",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2667232359": {
+      "articleId": "2667232359",
+      "rank": "69",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667564015": {
+      "articleId": "2667564015",
+      "rank": "70",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 880,
+      "diffPct": 3.1,
+      "sampleCount": 5,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+880만 · +3.1%)"
+    },
+    "2666595966": {
+      "articleId": "2666595966",
+      "rank": "71",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2667749145": {
+      "articleId": "2667749145",
+      "rank": "74",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "준공연도 없음"
+    },
+    "2667229746": {
+      "articleId": "2667229746",
+      "rank": "75",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2667032456": {
+      "articleId": "2667032456",
+      "rank": "76",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2667947022": {
+      "articleId": "2667947022",
+      "rank": "81",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668145954": {
+      "articleId": "2668145954",
+      "rank": "83",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669193966": {
+      "articleId": "2669193966",
+      "rank": "84",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 2800,
+      "diffPct": 10.7,
+      "sampleCount": 29,
+      "buildingCount": 20,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+2,800만 · +10.7%)"
+    },
+    "2668210481": {
+      "articleId": "2668210481",
+      "rank": "86",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2664987519": {
+      "articleId": "2664987519",
+      "rank": "89",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "준공연도 없음"
+    },
+    "2666033337": {
+      "articleId": "2666033337",
+      "rank": "90",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 0,
+      "diffPct": 0.0,
+      "sampleCount": 7,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+0만 · +0.0%)"
+    },
+    "2668351713": {
+      "articleId": "2668351713",
+      "rank": "93",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 2,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2668520965": {
+      "articleId": "2668520965",
+      "rank": "96",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668077655": {
+      "articleId": "2668077655",
+      "rank": "98",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668682474": {
+      "articleId": "2668682474",
+      "rank": "100",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 800,
+      "diffPct": 3.1,
+      "sampleCount": 30,
+      "buildingCount": 21,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+800만 · +3.1%)"
+    },
+    "2668791176": {
+      "articleId": "2668791176",
+      "rank": "103",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668329172": {
+      "articleId": "2668329172",
+      "rank": "104",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668851648": {
+      "articleId": "2668851648",
+      "rank": "105",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -200,
+      "diffPct": -0.8,
+      "sampleCount": 30,
+      "buildingCount": 21,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-200만 · -0.8%)"
+    },
+    "2669138778": {
+      "articleId": "2669138778",
+      "rank": "107",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669165089": {
+      "articleId": "2669165089",
+      "rank": "112",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3000,
+      "diffPct": 12.0,
+      "sampleCount": 18,
+      "buildingCount": 9,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,000만 · +12.0%)"
+    },
+    "2669201843": {
+      "articleId": "2669201843",
+      "rank": "115",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 863,
+      "diffPct": 3.4,
+      "sampleCount": 9,
+      "buildingCount": 6,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+863만 · +3.4%)"
+    },
+    "2669195559": {
+      "articleId": "2669195559",
+      "rank": "116",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669154993": {
+      "articleId": "2669154993",
+      "rank": "117",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 750,
+      "diffPct": 3.5,
+      "sampleCount": 10,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+750만 · +3.5%)"
+    },
+    "2669215500": {
+      "articleId": "2669215500",
+      "rank": "118",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1400,
+      "diffPct": -4.5,
+      "sampleCount": 4,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,400만 · -4.5%)"
+    },
+    "2669242052": {
+      "articleId": "2669242052",
+      "rank": "120",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669215594": {
+      "articleId": "2669215594",
+      "rank": "121",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669230695": {
+      "articleId": "2669230695",
+      "rank": "123",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669208962": {
+      "articleId": "2669208962",
+      "rank": "124",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669227016": {
+      "articleId": "2669227016",
+      "rank": "125",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669420419": {
+      "articleId": "2669420419",
+      "rank": "126",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669400234": {
+      "articleId": "2669400234",
+      "rank": "129",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1900,
+      "diffPct": -6.4,
+      "sampleCount": 50,
+      "buildingCount": 17,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,900만 · -6.4%)"
+    },
+    "2669449885": {
+      "articleId": "2669449885",
+      "rank": "130",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1000,
+      "diffPct": -3.6,
+      "sampleCount": 10,
+      "buildingCount": 6,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,000만 · -3.6%)"
+    },
+    "2669410870": {
+      "articleId": "2669410870",
+      "rank": "131",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669493926": {
+      "articleId": "2669493926",
+      "rank": "132",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -2000,
+      "diffPct": -6.9,
+      "sampleCount": 26,
+      "buildingCount": 17,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-2,000만 · -6.9%)"
+    },
+    "2669382860": {
+      "articleId": "2669382860",
+      "rank": "133",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669512800": {
+      "articleId": "2669512800",
+      "rank": "135",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1200,
+      "diffPct": -4.6,
+      "sampleCount": 25,
+      "buildingCount": 19,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,200만 · -4.6%)"
+    },
+    "2669506751": {
+      "articleId": "2669506751",
+      "rank": "136",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2663308247": {
+      "articleId": "2663308247",
+      "rank": "137",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 0,
+      "diffPct": 0.0,
+      "sampleCount": 4,
+      "buildingCount": 3,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+0만 · +0.0%)"
+    },
+    "2669649610": {
+      "articleId": "2669649610",
+      "rank": "138",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 5,
+      "buildingCount": 1,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본이 한 건물에 몰림"
+    },
+    "2669549791": {
+      "articleId": "2669549791",
+      "rank": "140",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 7000,
+      "diffPct": 47.0,
+      "sampleCount": 5,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+7,000만 · +47.0%)"
+    },
+    "2669521570": {
+      "articleId": "2669521570",
+      "rank": "141",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669617653": {
+      "articleId": "2669617653",
+      "rank": "142",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 9000,
+      "diffPct": 46.2,
+      "sampleCount": 6,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+9,000만 · +46.2%)"
+    },
+    "2669536154": {
+      "articleId": "2669536154",
+      "rank": "143",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669649571": {
+      "articleId": "2669649571",
+      "rank": "145",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 2,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2669687539": {
+      "articleId": "2669687539",
+      "rank": "146",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 2,
+      "buildingCount": 1,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2669782902": {
+      "articleId": "2669782902",
+      "rank": "147",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3000,
+      "diffPct": 15.8,
+      "sampleCount": 7,
+      "buildingCount": 5,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,000만 · +15.8%)"
+    },
+    "2669750831": {
+      "articleId": "2669750831",
+      "rank": "149",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669709758": {
+      "articleId": "2669709758",
+      "rank": "150",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669921173": {
+      "articleId": "2669921173",
+      "rank": "152",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1200,
+      "diffPct": -4.6,
+      "sampleCount": 29,
+      "buildingCount": 20,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,200만 · -4.6%)"
+    },
+    "2669895952": {
+      "articleId": "2669895952",
+      "rank": "153",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 1600,
+      "diffPct": 5.9,
+      "sampleCount": 6,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+1,600만 · +5.9%)"
+    },
+    "2669923443": {
+      "articleId": "2669923443",
+      "rank": "155",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669799017": {
+      "articleId": "2669799017",
+      "rank": "156",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669947389": {
+      "articleId": "2669947389",
+      "rank": "157",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669853235": {
+      "articleId": "2669853235",
+      "rank": "160",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 6,
+      "buildingCount": 1,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본이 한 건물에 몰림"
+    },
+    "2669297405": {
+      "articleId": "2669297405",
+      "rank": "161",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -2000,
+      "diffPct": -6.2,
+      "sampleCount": 7,
+      "buildingCount": 6,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-2,000만 · -6.2%)"
+    },
+    "2669987950": {
+      "articleId": "2669987950",
+      "rank": "162",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 1000,
+      "diffPct": 3.7,
+      "sampleCount": 9,
+      "buildingCount": 5,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+1,000만 · +3.7%)"
+    },
+    "2669962321": {
+      "articleId": "2669962321",
+      "rank": "163",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2670035734": {
+      "articleId": "2670035734",
+      "rank": "165",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669973810": {
+      "articleId": "2669973810",
+      "rank": "166",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 2100,
+      "diffPct": 6.8,
+      "sampleCount": 38,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+2,100만 · +6.8%)"
+    },
+    "2670181234": {
+      "articleId": "2670181234",
+      "rank": "168",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2670183072": {
+      "articleId": "2670183072",
+      "rank": "169",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2670159341": {
+      "articleId": "2670159341",
+      "rank": "170",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668903567": {
+      "articleId": "2668903567",
+      "rank": "171",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": -1200,
+      "diffPct": -3.9,
+      "sampleCount": 38,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(-1,200만 · -3.9%)"
+    },
+    "2665247078": {
+      "articleId": "2665247078",
+      "rank": "172",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669368745": {
+      "articleId": "2669368745",
+      "rank": "173",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 447,
+      "diffPct": 2.5,
+      "sampleCount": 27,
+      "buildingCount": 2,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+447만 · +2.5%)"
+    },
+    "2670182380": {
+      "articleId": "2670182380",
+      "rank": "174",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668267706": {
+      "articleId": "2668267706",
+      "rank": "175",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 1100,
+      "diffPct": 5.5,
+      "sampleCount": 19,
+      "buildingCount": 14,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+1,100만 · +5.5%)"
+    },
+    "2670132442": {
+      "articleId": "2670132442",
+      "rank": "176",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669027662": {
+      "articleId": "2669027662",
+      "rank": "177",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2669701569": {
+      "articleId": "2669701569",
+      "rank": "178",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3900,
+      "diffPct": 19.5,
+      "sampleCount": 8,
+      "buildingCount": 3,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,900만 · +19.5%)"
+    },
+    "2670290146": {
+      "articleId": "2670290146",
+      "rank": "179",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 4750,
+      "diffPct": 25.2,
+      "sampleCount": 6,
+      "buildingCount": 6,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+4,750만 · +25.2%)"
+    },
+    "2668735827": {
+      "articleId": "2668735827",
+      "rank": "180",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 4125,
+      "diffPct": 18.0,
+      "sampleCount": 6,
+      "buildingCount": 5,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+4,125만 · +18.0%)"
+    },
+    "2664961774": {
+      "articleId": "2664961774",
+      "rank": "181",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 10800,
+      "diffPct": 53.7,
+      "sampleCount": 10,
+      "buildingCount": 4,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+10,800만 · +53.7%)"
+    },
+    "2669921521": {
+      "articleId": "2669921521",
+      "rank": "182",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": null,
+      "buildingCount": null,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "전세가 아님(월세)"
+    },
+    "2668261602": {
+      "articleId": "2668261602",
+      "rank": "183",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": 3000,
+      "diffPct": 17.6,
+      "sampleCount": 16,
+      "buildingCount": 10,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "할인 폭 미달(+3,000만 · +17.6%)"
+    },
+    "2669638636": {
+      "articleId": "2669638636",
+      "rank": "184",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2668869730": {
+      "articleId": "2668869730",
+      "rank": "185",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    },
+    "2666964357": {
+      "articleId": "2666964357",
+      "rank": "186",
+      "deposit": null,
+      "medianDepositManwon": null,
+      "diffManwon": null,
+      "diffPct": null,
+      "sampleCount": 0,
+      "buildingCount": 0,
+      "cohortLabel": null,
+      "bucket": "normal",
+      "reason": "표본 부족"
+    }
+  }
 }
