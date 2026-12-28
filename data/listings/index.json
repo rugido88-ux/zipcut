@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-28T16:49:19+09:00",
+ "generated_at": "2026-12-28T19:11:56+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,9 +30,9 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 192,
+ "count": 193,
  "stats": {
-  "active": 123,
+  "active": 124,
   "closed": 64,
   "inactive": 5
  },
@@ -40,12 +40,12 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 70,
-   "active": 44,
+   "count": 71,
+   "active": 45,
    "closed": 21,
    "inactive": 5,
    "dongs": {
-    "봉천동": 37,
+    "봉천동": 38,
     "신림동": 28,
     "남현동": 5
    }
@@ -4763,6 +4763,30 @@
    "exit_reasons": [
     "평지",
     "엘리베이터"
+   ]
+  },
+  {
+   "rank": "194",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "badge": "🆕 서울대입구역 도보 4분 2015년 도시형 아파트 분리형 1.5룸 월세(9,000/52)",
+   "title": "봉천동 1667-13 노들리안3(도시형) 1동 · 2015년 준공 도시형 아파트 1.5룸 월세(9,000/52·전용 23.79㎡)",
+   "spec": "아파트(도시형생활주택) · 전용 23.79㎡(7.2평·공급 32.42) · 2015.05 사용승인 · 7/11층 · 방1/화1 · 북향(거실 기준) · 단층 · 21세대 · 복도식 · 주차 19대(0.9/세대) · 개별난방 도시가스 · 용적률 408%/건폐율 52% · 신예종합개발(주)",
+   "deposit": "9000",
+   "rent": "52",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.480024,126.950148",
+   "article_id": "2670740472",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670740472",
+   "region_chips": [
+    "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
    ]
   }
  ]
