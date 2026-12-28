@@ -667,12 +667,13 @@
     /* ── 2지선다 A/B 배지 & 구분자 ────────────────── */
     .quiz-opt--ab { align-items: flex-start; }
     .opt-letter {
-      width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+      width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto;
       display: flex; align-items: center; justify-content: center;
-      background: var(--ink); color: var(--surface);
-      font-size: 13px; font-weight: 800; margin-top: 2px;
+      background: #F3F4F6; color: var(--ink);
+      font-size: 19px; line-height: 1; margin-top: 2px;
     }
-    .quiz-opt.is-selected .opt-letter { background: var(--accent); color: var(--ink); }
+    .quiz-opts .quiz-opt:nth-child(1) .opt-letter { background: #FFF6DC; }
+    .quiz-opt.is-selected .opt-letter { background: var(--accent); }
     .vs-or {
       display: flex; align-items: center; gap: 8px;
       margin: 8px 0; font-size: 12px; font-weight: 700; color: var(--ink-3);
@@ -1025,8 +1026,8 @@
       q: "비 쏟아지는 금요일 밤,\n퇴근길에 더 간절한 건?",
       hint: "퇴근 후 집으로 가는 길을 상상해 봐요",
       opts: [
-        { vote: "move_T", kicker: "초역세권", label: "슬리퍼 신고 3분 만에 이불 속", desc: "택시비 0원, 집은 아담해도 OK" },
-        { vote: "move_S", kicker: "넓은 집", label: "15분 더 걸려도 집에 가면 천국", desc: "주말 내내 뒹굴 수 있는 큰 방" }
+        { vote: "move_T", icon: "🌧️", kicker: "초역세권", label: "슬리퍼 신고 3분 만에 이불 속", desc: "택시비 0원, 집은 아담해도 OK" },
+        { vote: "move_S", icon: "🛋️", kicker: "넓은 집", label: "15분 더 걸려도 집에 가면 천국", desc: "주말 내내 뒹굴 수 있는 큰 방" }
       ]
     },
     {
@@ -1035,38 +1036,38 @@
       q: "내 일상에서\n절대 못 버리는 쪽은?",
       hint: "솔직하게 골라요",
       opts: [
-        { vote: "move_S", kicker: "내 아지트", label: "친구 3명 불러도 넉넉한 방", desc: "홈파티·요리·짐 넉넉한 공간" },
-        { vote: "move_T", kicker: "동네가 거실", label: "문 열면 올영·편의점·카페 1분", desc: "집은 잠만 자도 동네 인프라 최고" }
+        { vote: "move_S", icon: "🍕", kicker: "내 아지트", label: "친구 3명 불러도 넉넉한 방", desc: "홈파티·요리·짐 넉넉한 공간" },
+        { vote: "move_T", icon: "🏪", kicker: "동네가 거실", label: "문 열면 올영·편의점·카페 1분", desc: "집은 잠만 자도 동네 인프라 최고" }
       ]
     },
     {
       id: "q3-budget", axis: "money",
-      art: "assets/mascot/mbti/mbti-q3-budget.png",
+      art: "assets/mascot/mbti/mbti-q5-vibe.png",
       q: "월급날 통장 볼 때,\n어느 쪽이 더 편해요?",
       hint: "더 편안한 순간을 골라요",
       opts: [
-        { vote: "money_C", kicker: "고정비 킬러", label: "매달 나가는 돈이 최대한 적을 때", desc: "월세·이자·관리비 새는 게 제일 싫어요" },
-        { vote: "money_H", kicker: "현금 든든", label: "지금 내 통장에 잔고가 빵빵할 때", desc: "비상금·여행·투자 시드 지키는 게 먼저" }
+        { vote: "money_C", icon: "✂️", kicker: "고정비 킬러", label: "매달 나가는 돈이 최대한 적을 때", desc: "월세·이자·관리비 새는 게 제일 싫어요" },
+        { vote: "money_H", icon: "🏦", kicker: "현금 든든", label: "지금 내 통장에 잔고가 빵빵할 때", desc: "비상금·여행·투자 시드 지키는 게 먼저" }
       ]
     },
     {
       id: "q4-stairs", axis: "money",
-      art: "assets/mascot/mbti/mbti-q4-stairs.png",
+      art: "assets/mascot/mbti/mbti-q3-budget.png",
       q: "갑자기 500만 원이 생겼어요!\n어디에 쓸래요?",
       hint: "솔직한 내 마음을 골라요",
       opts: [
-        { vote: "money_C", kicker: "보증금 투입", label: "보증금 올려서 매달 나가는 돈 줄이기", desc: "매달 커피 10잔 값 아끼는 기분" },
-        { vote: "money_H", kicker: "내 통장 킵", label: "보증금 낮추고 내 통장에 남겨두기", desc: "이직·여행·변수 생길 때 바로 꺼내 씀" }
+        { vote: "money_C", icon: "🐷", kicker: "보증금 투입", label: "보증금 올려서 매달 나가는 돈 줄이기", desc: "매달 커피 10잔 값 아끼는 기분" },
+        { vote: "money_H", icon: "💸", kicker: "내 통장 킵", label: "보증금 낮추고 내 통장에 남겨두기", desc: "이직·여행·변수 생길 때 바로 꺼내 씀" }
       ]
     },
     {
       id: "q5-vibe", axis: "cond",
-      art: "assets/mascot/mbti/mbti-q5-vibe.png",
+      art: "assets/mascot/mbti/mbti-q4-stairs.png",
       q: "집 보러 현관문 딱 열었을 때,\n더 끌리는 쪽은?",
       hint: "첫인상에 솔직하게 골라요",
       opts: [
-        { vote: "cond_N", kicker: "무조건 새거", label: "화장실·싱크대 반짝반짝 새 컨디션", desc: "물때·낡은 타일 보면 바로 탈락" },
-        { vote: "cond_V", kicker: "꾸미기 가능", label: "조명·커튼으로 내가 살릴 수 있는 구조", desc: "5년 차라도 넓고 탄탄하면 OK" }
+        { vote: "cond_N", icon: "✨", kicker: "무조건 새거", label: "화장실·싱크대 반짝반짝 새 컨디션", desc: "물때·낡은 타일 보면 바로 탈락" },
+        { vote: "cond_V", icon: "🪴", kicker: "꾸미기 가능", label: "조명·커튼으로 내가 살릴 수 있는 구조", desc: "5년 차라도 넓고 탄탄하면 OK" }
       ]
     },
     {
@@ -1075,8 +1076,8 @@
       q: "집들이 때 친구한테\n듣고 싶은 칭찬은?",
       hint: "더 기분 좋을 말을 골라요",
       opts: [
-        { vote: "cond_N", kicker: "감성 합격", label: "우와, 너 집 인스타 감성이다!", desc: "매일 들어올 때마다 기분 좋아짐" },
-        { vote: "cond_V", kicker: "가성비 합격", label: "헐, 이 조건에 이 가격이라고?!", desc: "똑똑하게 잘 구했다는 승리감" }
+        { vote: "cond_N", icon: "📸", kicker: "감성 합격", label: "우와, 너 집 인스타 감성이다!", desc: "매일 들어올 때마다 기분 좋아짐" },
+        { vote: "cond_V", icon: "🏆", kicker: "가성비 합격", label: "헐, 이 조건에 이 가격이라고?!", desc: "똑똑하게 잘 구했다는 승리감" }
       ]
     }
   ];
@@ -1247,8 +1248,9 @@
 
   const AB_LABEL = ["A", "B"];
   function optionHTML(opt, i) {
-    return '<button class="quiz-opt quiz-opt--ab" type="button" data-vote="' + opt.vote + '" aria-pressed="false" onclick="pickOption(' + i + ', this)">'
-      + '<span class="opt-letter" aria-hidden="true">' + AB_LABEL[i] + '</span>'
+    const badge = opt.icon || AB_LABEL[i];
+    return '<button class="quiz-opt quiz-opt--ab" type="button" data-vote="' + opt.vote + '" aria-pressed="false" aria-label="' + AB_LABEL[i] + '" onclick="pickOption(' + i + ', this)">'
+      + '<span class="opt-letter" aria-hidden="true">' + badge + '</span>'
       + '<span class="opt-text">'
       +   '<span class="opt-kicker">' + escHtml(opt.kicker) + '</span>'
       +   '<span class="opt-label">' + escHtml(opt.label) + '</span>'
