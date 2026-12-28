@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- GA4 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -67,6 +68,9 @@
       --pad: clamp(18px, 5vw, 22px);
       --tap: 44px;
       --ease-toss: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-spring-quick: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-spring-pop: 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      --motion-stamp: 360ms;
       --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
       --shadow-float: 0 2px 6px rgba(15,23,42,.05), 0 18px 40px -20px rgba(15,23,42,.22);
     }
@@ -224,11 +228,12 @@
       border-radius: var(--r-md);
       text-align: left;
       min-height: 76px;
-      transition: transform .16s var(--ease-toss), border-color .15s, background .15s;
+      transition: transform var(--motion-spring-quick), border-color .15s, background .15s;
       box-shadow: var(--shadow-card);
     }
-    .quiz-opt:active { transform: scale(0.97); }
-    .quiz-opt.is-selected { background: var(--accent-soft); border-color: var(--accent); border-width: 2px; }
+    .quiz-opt:active { transform: scale(0.96); }
+    @keyframes optSelect { from { transform: scale(0.96); } to { transform: scale(1); } }
+    .quiz-opt.is-selected { background: var(--accent-soft); border-color: var(--accent); border-width: 2px; animation: optSelect var(--motion-spring-pop) forwards; }
     .opt-icon {
       width: 42px; height: 42px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -678,6 +683,12 @@
     /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img에만 적용 */
     .quiz-art { width: 154px; margin: 6px auto 2px; }
     .quiz-art img { display: block; width: 100%; height: auto; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
+    .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
+    .quiz-opts.pop-in .quiz-opt:nth-child(1) { animation: popIn var(--motion-spring-pop) 60ms both; }
+    .quiz-opts.pop-in .quiz-opt:nth-child(3) { animation: popIn var(--motion-spring-pop) 120ms both; }
+    .result-wrap.card-pop { animation: cardPop var(--motion-spring-pop) both; }
 
     /* ── 상단 바 브랜드 (.top-bar-brand) ──────────── */
     .top-bar-brand {
@@ -704,6 +715,11 @@
       .reveal-art, .reveal-dots span { animation: none; }
       .top3-skeleton { animation: none; }
       .carousel { scroll-behavior: auto; }
+      .quiz-art.pop-in img,
+      .quiz-opts.pop-in .quiz-opt:nth-child(1),
+      .quiz-opts.pop-in .quiz-opt:nth-child(3),
+      .quiz-opt.is-selected,
+      .result-wrap.card-pop { animation: none; }
     }
   </style>
 </head>
@@ -1147,6 +1163,7 @@
   let poolPromise = null;
   let top3Items = [];
   let carouselIndex = 0;
+  let confettiFired = false;
 
   /* ══════════ 6. 화면 전환 · 상단 바 ══════════ */
   function showScreen(id) {
@@ -1157,6 +1174,17 @@
     if (id !== "screen-reveal") clearTimeout(revealTimer);
     syncTopBar();
     window.scrollTo(0, 0);
+    if (id === "screen-result") {
+      const wrap = document.querySelector(".result-wrap");
+      if (wrap) { wrap.classList.remove("card-pop"); void wrap.offsetWidth; wrap.classList.add("card-pop"); }
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!confettiFired && !prefersReduced && typeof confetti === "function") {
+        confettiFired = true;
+        setTimeout(function() {
+          confetti({ particleCount: 24, spread: 60, origin: { y: 0.55 }, disableForReducedMotion: true });
+        }, 120);
+      }
+    }
   }
 
   function syncTopBar() {
@@ -1232,11 +1260,20 @@
   function renderQuestion(dir) {
     const q = QUESTIONS[step];
     const art = document.getElementById("quiz-art");
-    if (art) art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
+    if (art) {
+      art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
+      art.classList.remove("pop-in");
+      void art.offsetWidth;
+      art.classList.add("pop-in");
+    }
     document.getElementById("quiz-q").innerHTML = escHtml(q.q).replace(/\n/g, "<br>");
     document.getElementById("quiz-hint").textContent = q.hint;
-    document.getElementById("quiz-opts").innerHTML =
+    const optsEl = document.getElementById("quiz-opts");
+    optsEl.innerHTML =
       optionHTML(q.opts[0], 0) + '<div class="vs-or" aria-hidden="true">또는</div>' + optionHTML(q.opts[1], 1);
+    optsEl.classList.remove("pop-in");
+    void optsEl.offsetWidth;
+    optsEl.classList.add("pop-in");
     syncTopBar();
     const fill = document.getElementById("progress-fill");
     if (fill) fill.style.width = ((step + 1) / QUESTIONS.length * 100) + "%";
@@ -1255,6 +1292,7 @@
     const opt = q.opts[i];
     answers[step] = opt.vote;
     track("type_answer", { step: step + 1, vote: opt.vote });
+    navigator.vibrate?.(12);
     document.querySelectorAll("#quiz-opts .quiz-opt").forEach(function(b) {
       const on = b === btn;
       b.classList.toggle("is-selected", on);
