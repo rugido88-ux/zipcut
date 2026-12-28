@@ -7,6 +7,19 @@
   <meta name="theme-color" content="#FAFAF8" />
   <title>내 드림방 꾸미기 — 집컷</title>
   <meta name="description" content="벽 컬러·침대·조명·러그·소품을 골라 나만의 드림방을 완성하고, 그 느낌 그대로 안전한 전세 매물을 집컷에서 찾아보세요." />
+  <link rel="canonical" href="https://zipcut.kr/room/" />
+  <meta property="og:title" content="내 드림방 꾸미기 — 집컷" />
+  <meta property="og:description" content="벽 컬러·침대·조명·러그·소품을 골라 나만의 드림방을 완성하고, 그 느낌 그대로 안전한 전세 매물을 집컷에서 찾아보세요." />
+  <meta property="og:url" content="https://zipcut.kr/room/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://zipcut.kr/assets/og-image.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8JB70C4XZM');
+  </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -87,7 +100,7 @@
       margin-top: 2px;
       letter-spacing: -0.2px;
     }
-    .cta-wrap { padding: 8px 16px 10px; }
+    .cta-wrap { padding: 8px 16px 4px; }
     .cta-btn {
       display: flex;
       align-items: center;
@@ -107,6 +120,27 @@
       transition: background .12s;
     }
     .cta-btn:active { background: var(--yellow-hover); }
+    .save-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      background: none;
+      color: var(--ink2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 20px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: border-color .12s, color .12s;
+    }
+    .save-btn:active { border-color: var(--ink); color: var(--ink); }
+    .save-btn.saving { opacity: .6; pointer-events: none; }
     .options-row {
       display: flex;
       gap: 7px;
@@ -357,9 +391,13 @@
 </div>
 
 <div class="cta-wrap">
-  <a href="https://zipcut.kr/?utm_source=room&utm_medium=cta" class="cta-btn">
+  <a href="https://zipcut.kr/?utm_source=room&utm_medium=cta" class="cta-btn"
+    onclick="if(typeof gtag==='function'){gtag('event','room_cta_click',{vibe:document.getElementById('mv').textContent});}">
     이 느낌으로 안전한 집 3곳 보기 →
   </a>
+  <button class="save-btn" id="save-btn" onclick="savePng()">
+    📷 스토리 카드 저장 (9:16 PNG)
+  </button>
 </div>
 
 <div class="options-row" id="opts"></div>
@@ -431,7 +469,14 @@ function tab(btn, slot) {
   renderOpts();
 }
 
-function pick(slot, idx) { S[slot]=idx; renderOpts(); render(); }
+function pick(slot, idx) {
+  S[slot] = idx;
+  renderOpts();
+  render();
+  if (typeof gtag === 'function') {
+    gtag('event', 'room_slot_pick', { slot: slot, option: CFG[slot].labels[idx] });
+  }
+}
 
 function doReset() {
   S = {wall:0,bed:0,lamp:0,rug:0,prop:0};
@@ -447,6 +492,128 @@ FOX.forEach(id => {
     render();
   });
 });
+
+/* ── Canvas PNG 저장 (9:16 스토리 카드) ── */
+function rrClip(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+async function savePng() {
+  const btn = document.getElementById('save-btn');
+  btn.classList.add('saving');
+  btn.textContent = '저장 중…';
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'room_save_png', {
+      vibe: document.getElementById('mv').textContent
+    });
+  }
+
+  try {
+    // 여우 이미지를 base64로 변환 (canvas taint 방지)
+    let foxB64 = null;
+    try {
+      const resp = await fetch('../assets/mascot/zipcut-fox-official.png');
+      const blob = await resp.blob();
+      foxB64 = await new Promise(res => {
+        const r = new FileReader();
+        r.onload = e => res(e.target.result);
+        r.readAsDataURL(blob);
+      });
+    } catch(_) {}
+
+    // SVG 직렬화 (여우 href 교체)
+    const svgEl = document.getElementById('room').cloneNode(true);
+    if (foxB64) {
+      svgEl.querySelectorAll('image').forEach(img => {
+        if (img.getAttribute('href')?.includes('zipcut-fox-official')) {
+          img.setAttribute('href', foxB64);
+        }
+      });
+    }
+    // linearGradient url 참조가 blob URL에서 깨지지 않도록 색상으로 대체
+    svgEl.querySelectorAll('rect[fill="url(#ceil-grad)"], rect[fill="url(#floor-grad)"]').forEach(r => {
+      r.setAttribute('fill', 'rgba(0,0,0,0.04)');
+    });
+
+    const svgStr = new XMLSerializer().serializeToString(svgEl);
+    const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+
+    await new Promise((resolve, reject) => {
+      const W = 540, H = 960;
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const svgImg = new Image();
+      svgImg.onload = () => {
+        // 배경
+        ctx.fillStyle = '#FAFAF8';
+        ctx.fillRect(0, 0, W, H);
+
+        // 방 SVG (460×460, 가운데 정렬, 상단 여백 100)
+        const sz = 460, sx = (W - sz) / 2, sy = 100;
+        ctx.save();
+        rrClip(ctx, sx, sy, sz, sz, 28);
+        ctx.clip();
+        ctx.drawImage(svgImg, sx, sy, sz, sz);
+        ctx.restore();
+
+        // 조합 감성 텍스트
+        const vibe = document.getElementById('mv').textContent;
+        const price = document.getElementById('mp').textContent;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = 'bold 38px system-ui, -apple-system, sans-serif';
+        ctx.fillText(vibe, W / 2, sy + sz + 68);
+
+        ctx.fillStyle = '#666666';
+        ctx.font = '28px system-ui, -apple-system, sans-serif';
+        ctx.fillText(price, W / 2, sy + sz + 110);
+
+        // 워터마크
+        ctx.fillStyle = '#CCCCCC';
+        ctx.font = '22px system-ui, -apple-system, sans-serif';
+        ctx.fillText('zipcut.kr/room', W / 2, H - 52);
+
+        URL.revokeObjectURL(svgUrl);
+
+        // 다운로드
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `dreamroom-${vibe.replace(/\s/g,'')}-${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          resolve();
+        }, 'image/png');
+      };
+      svgImg.onerror = reject;
+      svgImg.src = svgUrl;
+    });
+  } catch(e) {
+    console.warn('PNG 저장 실패:', e);
+    alert('저장에 실패했어요. 스크린샷을 이용해 주세요.');
+  } finally {
+    btn.classList.remove('saving');
+    btn.innerHTML = '📷 스토리 카드 저장 (9:16 PNG)';
+  }
+}
 
 renderOpts();
 render();
