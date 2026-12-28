@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-28T09:25:20+09:00",
+ "generated_at": "2026-12-28T14:06:52+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -202,7 +202,7 @@
    "gu": "관악구",
    "dong": "봉천동",
    "badge": "🥇 가성비 추천",
-   "title": "봉천동 · 서울대입구역 도보 9분 분리형 1.5룸",
+   "title": "봉천동 · 서울대입구역 도보 9분 소형 투룸",
    "spec": "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공 · 방2/화1",
    "deposit": "22000",
    "rent": "25",
@@ -216,6 +216,13 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 9분",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -237,6 +244,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 10분"
    ]
   },
   {
@@ -258,6 +270,10 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -278,6 +294,11 @@
    "dedup_key": "aid:2665818848",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분"
    ]
   },
   {
@@ -299,6 +320,12 @@
    "region_chips": [
     "봉천",
     "낙성대"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 10분",
+    "평지"
    ]
   },
   {
@@ -319,6 +346,11 @@
    "dedup_key": "sig:0303ff9ab4a5",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -340,6 +372,10 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -361,6 +397,10 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -381,6 +421,11 @@
    "dedup_key": "sig:14a5043c879b",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -401,6 +446,11 @@
    "dedup_key": "sig:88646cf57103",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -421,6 +471,11 @@
    "dedup_key": "sig:0f1bb60fff5f",
    "region_chips": [
     "신도림·구디·대림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -439,7 +494,12 @@
    "article_id": "",
    "source": "sheet:시트1",
    "dedup_key": "sig:f7370688e117",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
+   ]
   },
   {
    "rank": "14",
@@ -460,7 +520,9 @@
    "region_chips": [
     "영등포·당산",
     "신도림·구디·대림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "15",
@@ -481,6 +543,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -501,6 +568,13 @@
    "dedup_key": "aid:2667675054",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 6분",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -521,6 +595,11 @@
    "dedup_key": "aid:2662389238",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -541,7 +620,9 @@
    "dedup_key": "aid:2665215821",
    "region_chips": [
     "숙대·청파·효창"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "19",
@@ -561,6 +642,12 @@
    "dedup_key": "aid:2662163756",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분",
+    "평지"
    ]
   },
   {
@@ -582,6 +669,12 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "평지"
    ]
   },
   {
@@ -603,6 +696,10 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -624,6 +721,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -645,6 +747,12 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 5분",
+    "평지"
    ]
   },
   {
@@ -665,6 +773,10 @@
    "dedup_key": "aid:2661708435",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -686,6 +798,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 6분",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -706,6 +825,12 @@
    "dedup_key": "aid:2667591028",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "엘리베이터"
    ]
   },
   {
@@ -727,6 +852,12 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 2분",
+    "평지"
    ]
   },
   {
@@ -748,7 +879,9 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "29",
@@ -769,6 +902,11 @@
    "region_chips": [
     "마포·공덕",
     "숙대·청파·효창"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -789,7 +927,9 @@
    "dedup_key": "aid:2664977618",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "31",
@@ -809,6 +949,11 @@
    "dedup_key": "aid:2662056956",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -829,6 +974,12 @@
    "dedup_key": "aid:2666580826",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 9분",
+    "엘리베이터"
    ]
   },
   {
@@ -849,6 +1000,11 @@
    "dedup_key": "aid:2667642979",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -869,6 +1025,10 @@
    "dedup_key": "aid:2667456012",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -889,6 +1049,11 @@
    "dedup_key": "aid:2666737664",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -909,6 +1074,11 @@
    "dedup_key": "aid:2666936882",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -929,6 +1099,10 @@
    "dedup_key": "aid:2667739276",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -949,6 +1123,10 @@
    "dedup_key": "aid:2667738989",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -970,7 +1148,9 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "40",
@@ -990,6 +1170,10 @@
    "dedup_key": "aid:2667718824",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1010,6 +1194,10 @@
    "dedup_key": "aid:2667759893",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1030,6 +1218,11 @@
    "dedup_key": "aid:2667483245",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1050,6 +1243,11 @@
    "dedup_key": "aid:2667997382",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -1070,7 +1268,9 @@
    "dedup_key": "aid:2667548860",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "45",
@@ -1090,6 +1290,11 @@
    "dedup_key": "aid:2667560930",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -1110,6 +1315,12 @@
    "dedup_key": "aid:2663681638",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분",
+    "평지"
    ]
   },
   {
@@ -1122,7 +1333,7 @@
    "deposit": "27000",
    "rent": "30",
    "maint": "4",
-   "active": "계약완료",
+   "active": "TRUE",
    "terrain": "완만한 언덕",
    "coords": "37.497000,126.932296",
    "article_id": "2663957227",
@@ -1130,6 +1341,11 @@
    "dedup_key": "aid:2663957227",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1150,6 +1366,12 @@
    "dedup_key": "aid:2667239594",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분",
+    "평지"
    ]
   },
   {
@@ -1171,7 +1393,9 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "50",
@@ -1192,7 +1416,9 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "51",
@@ -1212,7 +1438,9 @@
    "dedup_key": "aid:2666834911",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "52",
@@ -1232,7 +1460,9 @@
    "dedup_key": "aid:2664857924",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "53",
@@ -1252,7 +1482,9 @@
    "dedup_key": "aid:2664892158",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "54",
@@ -1272,6 +1504,11 @@
    "dedup_key": "aid:2666700499",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 9분"
    ]
   },
   {
@@ -1292,6 +1529,11 @@
    "dedup_key": "aid:2666886064",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1312,7 +1554,9 @@
    "dedup_key": "aid:2667683158",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "57",
@@ -1332,7 +1576,9 @@
    "dedup_key": "aid:2665477289",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "58",
@@ -1353,7 +1599,9 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "59",
@@ -1374,6 +1622,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분"
    ]
   },
   {
@@ -1394,6 +1647,10 @@
    "dedup_key": "aid:2667722213",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1414,6 +1671,10 @@
    "dedup_key": "aid:2667999324",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1434,7 +1695,9 @@
    "dedup_key": "aid:2666568605",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "63",
@@ -1454,6 +1717,11 @@
    "dedup_key": "aid:2665030809",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1474,6 +1742,11 @@
    "dedup_key": "aid:2668087959",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -1494,6 +1767,11 @@
    "dedup_key": "aid:2666909289",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1514,7 +1792,9 @@
    "dedup_key": "aid:2667666392",
    "region_chips": [
     "마포·공덕"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "67",
@@ -1534,6 +1814,11 @@
    "dedup_key": "aid:2667972987",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -1554,6 +1839,12 @@
    "dedup_key": "aid:2666480712",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분",
+    "평지"
    ]
   },
   {
@@ -1574,7 +1865,9 @@
    "dedup_key": "aid:2667232359",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "70",
@@ -1594,6 +1887,12 @@
    "dedup_key": "aid:2667564015",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 10분",
+    "평지"
    ]
   },
   {
@@ -1614,6 +1913,11 @@
    "dedup_key": "aid:2666595966",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -1634,6 +1938,12 @@
    "dedup_key": "aid:2667714247",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 10분",
+    "평지"
    ]
   },
   {
@@ -1654,6 +1964,11 @@
    "dedup_key": "aid:2666579866",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -1675,6 +1990,12 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 8분",
+    "엘리베이터"
    ]
   },
   {
@@ -1696,7 +2017,9 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "76",
@@ -1717,6 +2040,12 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "평지"
    ]
   },
   {
@@ -1738,6 +2067,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1759,6 +2093,12 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지"
    ]
   },
   {
@@ -1780,6 +2120,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -1800,6 +2145,11 @@
    "dedup_key": "aid:2668058983",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -1820,6 +2170,10 @@
    "dedup_key": "aid:2667947022",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1827,7 +2181,7 @@
    "gu": "동작구",
    "dong": "상도동",
    "badge": "🔥 상도 2023 신축",
-   "title": "상도동 승원주택 · 신대방삼거리역 도보 10분 2023년 신축 투룸형 전세",
+   "title": "상도동 승원주택 · 신대방삼거리역 도보 10분 2023년 신축 분리형 원룸 전세",
    "spec": "다세대 · 전용 29.79㎡(9.0평) · 2023.08 준공 · 6/6층 · 방1(분리형)/화1 · 테라스",
    "deposit": "26300",
    "rent": "0",
@@ -1840,6 +2194,13 @@
    "dedup_key": "sig:ffc493ba91dd",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 10분",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -1861,7 +2222,9 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "84",
@@ -1881,6 +2244,12 @@
    "dedup_key": "aid:2669193966",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -1902,6 +2271,10 @@
    "region_chips": [
     "봉천",
     "낙성대"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -1922,7 +2295,9 @@
    "dedup_key": "aid:2668210481",
    "region_chips": [
     "마포·공덕"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "87",
@@ -1942,6 +2317,11 @@
    "dedup_key": "aid:2665830244",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -1962,6 +2342,11 @@
    "dedup_key": "aid:2666073910",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -1983,6 +2368,11 @@
    "region_chips": [
     "봉천",
     "낙성대"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2004,6 +2394,12 @@
    "region_chips": [
     "봉천",
     "낙성대"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -2025,6 +2421,12 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 1분",
+    "엘리베이터"
    ]
   },
   {
@@ -2046,6 +2448,12 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 2분",
+    "엘리베이터"
    ]
   },
   {
@@ -2067,6 +2475,12 @@
    "region_chips": [
     "서울대입구",
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "평지"
    ]
   },
   {
@@ -2087,6 +2501,13 @@
    "dedup_key": "aid:2668487284",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2107,6 +2528,12 @@
    "dedup_key": "sig:532c2e7218f9",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 7분",
+    "엘리베이터"
    ]
   },
   {
@@ -2127,7 +2554,9 @@
    "dedup_key": "aid:2668520965",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "97",
@@ -2147,6 +2576,12 @@
    "dedup_key": "aid:2668546834",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "도보 3분",
+    "엘리베이터"
    ]
   },
   {
@@ -2167,7 +2602,9 @@
    "dedup_key": "aid:2668077655",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "99",
@@ -2187,6 +2624,11 @@
    "dedup_key": "aid:2668679943",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2207,6 +2649,11 @@
    "dedup_key": "aid:2668682474",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2227,7 +2674,9 @@
    "dedup_key": "aid:2668641002",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "102",
@@ -2247,7 +2696,9 @@
    "dedup_key": "aid:2668311097",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "103",
@@ -2267,6 +2718,11 @@
    "dedup_key": "aid:2668791176",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2287,6 +2743,11 @@
    "dedup_key": "aid:2668329172",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -2307,6 +2768,12 @@
    "dedup_key": "aid:2668851648",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -2327,6 +2794,11 @@
    "dedup_key": "aid:2669035265",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2347,6 +2819,12 @@
    "dedup_key": "aid:2669138778",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2367,6 +2845,11 @@
    "dedup_key": "aid:2669164427",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2387,6 +2870,13 @@
    "dedup_key": "aid:2669135801",
    "region_chips": [
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2407,6 +2897,11 @@
    "dedup_key": "aid:2669163207",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2427,6 +2922,12 @@
    "dedup_key": "aid:2669109934",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지"
    ]
   },
   {
@@ -2447,6 +2948,12 @@
    "dedup_key": "aid:2669165089",
    "region_chips": [
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2467,6 +2974,11 @@
    "dedup_key": "aid:2669609542",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -2487,7 +2999,9 @@
    "dedup_key": "aid:2669195548",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "115",
@@ -2507,6 +3021,11 @@
    "dedup_key": "aid:2669201843",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2527,6 +3046,12 @@
    "dedup_key": "aid:2669195559",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2545,7 +3070,13 @@
    "article_id": "2669154993",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669154993",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
+   ]
   },
   {
    "rank": "118",
@@ -2565,6 +3096,12 @@
    "dedup_key": "aid:2669215500",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지"
    ]
   },
   {
@@ -2585,6 +3122,10 @@
    "dedup_key": "aid:2669193786",
    "region_chips": [
     "숙대·청파·효창"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -2605,6 +3146,11 @@
    "dedup_key": "aid:2669242052",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -2625,6 +3171,10 @@
    "dedup_key": "aid:2669215594",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -2645,6 +3195,10 @@
    "dedup_key": "aid:2669245343",
    "region_chips": [
     "숙대·청파·효창"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -2665,6 +3219,12 @@
    "dedup_key": "aid:2669230695",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2685,7 +3245,9 @@
    "dedup_key": "aid:2669208962",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "125",
@@ -2705,6 +3267,11 @@
    "dedup_key": "aid:2669227016",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2723,14 +3290,19 @@
    "article_id": "2669420419",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669420419",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
+   ]
   },
   {
    "rank": "127",
    "gu": "동작구",
    "dong": "대방동",
    "badge": "🆕 대방역 도보 6분 2018년 투룸 전세",
-   "title": "대방동 351-5 파크힐스 · 2018년 준공 투룸 전세(1억9,400·전용 28.46㎡)",
+   "title": "대방동 351-5 파크힐스 · 2018년 준공 원룸 전세(1억9,400·전용 28.46㎡)",
    "spec": "빌라/연립(다세대·도시형생활주택) · 전용 28.46㎡(8.6평) · 2018.12 사용승인 · 4/4층 · 방1/화1 · 남서향(안방 기준) · 단층 · 주차 가능 · 엘리베이터",
    "deposit": "19400",
    "rent": "0",
@@ -2743,7 +3315,9 @@
    "dedup_key": "aid:2669462052",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "128",
@@ -2763,7 +3337,9 @@
    "dedup_key": "aid:2669325048",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "129",
@@ -2783,6 +3359,13 @@
    "dedup_key": "aid:2669400234",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2803,6 +3386,11 @@
    "dedup_key": "aid:2669449885",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -2823,6 +3411,11 @@
    "dedup_key": "aid:2669410870",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -2844,6 +3437,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -2865,6 +3463,11 @@
    "region_chips": [
     "마포·공덕",
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2885,6 +3488,12 @@
    "dedup_key": "aid:2669489438",
    "region_chips": [
     "숙대·청파·효창"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -2905,6 +3514,12 @@
    "dedup_key": "aid:2669512800",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -2925,6 +3540,11 @@
    "dedup_key": "aid:2669506751",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2946,6 +3566,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -2958,7 +3585,7 @@
    "deposit": "24500",
    "rent": "0",
    "maint": "",
-   "active": "계약완료",
+   "active": "TRUE",
    "terrain": "완만한 언덕",
    "coords": "37.5264201,126.9179422",
    "article_id": "2669649610",
@@ -2966,6 +3593,11 @@
    "dedup_key": "aid:2669649610",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -2986,6 +3618,12 @@
    "dedup_key": "aid:2669509016",
    "region_chips": [
     "사당·방배"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -3006,7 +3644,9 @@
    "dedup_key": "aid:2669549791",
    "region_chips": [
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "141",
@@ -3026,6 +3666,11 @@
    "dedup_key": "aid:2669521570",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -3046,6 +3691,12 @@
    "dedup_key": "aid:2669617653",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3066,6 +3717,11 @@
    "dedup_key": "aid:2669536154",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3086,6 +3742,12 @@
    "dedup_key": "aid:2669678949",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3106,6 +3768,11 @@
    "dedup_key": "aid:2669649571",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -3126,6 +3793,12 @@
    "dedup_key": "aid:2669687539",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3146,6 +3819,10 @@
    "dedup_key": "aid:2669782902",
    "region_chips": [
     "사당·방배"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3166,6 +3843,11 @@
    "dedup_key": "aid:2669778228",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -3186,6 +3868,11 @@
    "dedup_key": "aid:2669750831",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3206,7 +3893,9 @@
    "dedup_key": "aid:2669709758",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "151",
@@ -3226,6 +3915,12 @@
    "dedup_key": "aid:2669778576",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3246,6 +3941,12 @@
    "dedup_key": "aid:2669921173",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -3266,7 +3967,9 @@
    "dedup_key": "aid:2669895952",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "154",
@@ -3286,6 +3989,12 @@
    "dedup_key": "aid:2669888236",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지"
    ]
   },
   {
@@ -3306,6 +4015,12 @@
    "dedup_key": "aid:2669923443",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3326,6 +4041,12 @@
    "dedup_key": "aid:2669799017",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3346,6 +4067,12 @@
    "dedup_key": "aid:2669947389",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3366,6 +4093,11 @@
    "dedup_key": "aid:2668748005",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴"
    ]
   },
   {
@@ -3386,6 +4118,12 @@
    "dedup_key": "aid:2669861732",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "평지"
    ]
   },
   {
@@ -3404,7 +4142,12 @@
    "article_id": "2669853235",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669853235",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
+   ]
   },
   {
    "rank": "161",
@@ -3424,6 +4167,12 @@
    "dedup_key": "aid:2669297405",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "시세 대비 저렴",
+    "엘리베이터"
    ]
   },
   {
@@ -3444,6 +4193,12 @@
    "dedup_key": "aid:2669987950",
    "region_chips": [
     "동작·사당"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3464,6 +4219,12 @@
    "dedup_key": "aid:2669962321",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3484,7 +4245,9 @@
    "dedup_key": "sig:0a6ffe85dfe3",
    "region_chips": [
     "숙대·청파·효창"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "165",
@@ -3504,6 +4267,11 @@
    "dedup_key": "aid:2670035734",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3524,6 +4292,10 @@
    "dedup_key": "aid:2669973810",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3544,6 +4316,11 @@
    "dedup_key": "aid:2669980241",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   },
   {
@@ -3564,14 +4341,16 @@
    "dedup_key": "aid:2670181234",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "169",
    "gu": "관악구",
    "dong": "신림동",
    "badge": "🆕 당곡역 도보 11분 2017년 다세대 1.5룸 월세(1억3,000/29)",
-   "title": "신림동 다세대(1452-36) 1동 · 2017년 준공 다세대 1.5룸 월세(1억3,000/29·전용 25.9㎡)",
+   "title": "신림동 다세대(1452-36) 1동 · 2017년 준공 다세대 소형 투룸 월세(1억3,000/29·전용 25.9㎡)",
    "spec": "다세대(공동주택) · 전용 25.9㎡(7.8평·공급 32.79) · 2017.03 사용승인 · 3/5층 · 방2/화1 · 동향(안방 기준) · 단층 · 15세대(해당 면적 2세대) · 주차 8대(0.53/세대)",
    "deposit": "13000",
    "rent": "29",
@@ -3584,6 +4363,11 @@
    "dedup_key": "aid:2670183072",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3604,6 +4388,12 @@
    "dedup_key": "aid:2670159341",
    "region_chips": [
     "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지",
+    "엘리베이터"
    ]
   },
   {
@@ -3624,7 +4414,9 @@
    "dedup_key": "aid:2668903567",
    "region_chips": [
     "광명"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "172",
@@ -3644,7 +4436,9 @@
    "dedup_key": "aid:2665247078",
    "region_chips": [
     "독산·가산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "173",
@@ -3664,6 +4458,10 @@
    "dedup_key": "aid:2669368745",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3684,7 +4482,9 @@
    "dedup_key": "aid:2670182380",
    "region_chips": [
     "독산·가산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "175",
@@ -3704,7 +4504,9 @@
    "dedup_key": "aid:2668267706",
    "region_chips": [
     "독산·가산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "176",
@@ -3724,6 +4526,11 @@
    "dedup_key": "aid:2670132442",
    "region_chips": [
     "독산·가산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3744,6 +4551,10 @@
    "dedup_key": "aid:2669027662",
    "region_chips": [
     "광명"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3764,6 +4575,10 @@
    "dedup_key": "aid:2669701569",
    "region_chips": [
     "독산·가산"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3784,7 +4599,9 @@
    "dedup_key": "aid:2670290146",
    "region_chips": [
     "숙대·청파·효창"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "180",
@@ -3805,6 +4622,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3825,6 +4647,10 @@
    "dedup_key": "aid:2664961774",
    "region_chips": [
     "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3843,7 +4669,11 @@
    "article_id": "2669921521",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669921521",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
+   ]
   },
   {
    "rank": "183",
@@ -3863,6 +4693,11 @@
    "dedup_key": "aid:2668261602",
    "region_chips": [
     "마포·공덕"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
    ]
   },
   {
@@ -3881,7 +4716,12 @@
    "article_id": "2669638636",
    "source": "sheet:시트1",
    "dedup_key": "aid:2669638636",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "엘리베이터"
+   ]
   },
   {
    "rank": "185",
@@ -3901,6 +4741,10 @@
    "dedup_key": "aid:2668869730",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3921,6 +4765,10 @@
    "dedup_key": "aid:2666964357",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [
+    "보증보험 통과"
    ]
   },
   {
@@ -3941,7 +4789,9 @@
    "dedup_key": "aid:2670280418",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
   },
   {
    "rank": "188",
@@ -3961,6 +4811,11 @@
    "dedup_key": "aid:2670444304",
    "region_chips": [
     "독산·가산"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "보증보험 통과",
+    "평지"
    ]
   }
  ]
