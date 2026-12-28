@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "영등포구",
  "lawd_cd": "11560",
- "generated_at": "2026-12-28T09:25:20+09:00",
+ "generated_at": "2026-12-28T14:19:58+09:00",
  "count": 32,
  "stats": {
   "active": 20,
@@ -32,7 +32,11 @@
    "region_chips": [
     "영등포·당산",
     "신도림·구디·대림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "16",
@@ -55,7 +59,15 @@
    "dedup_key": "aid:2667675054",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 6분",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "30",
@@ -78,7 +90,11 @@
    "dedup_key": "aid:2664977618",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "31",
@@ -101,7 +117,13 @@
    "dedup_key": "aid:2662056956",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "46",
@@ -124,7 +146,14 @@
    "dedup_key": "aid:2663681638",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 8분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "68",
@@ -147,7 +176,14 @@
    "dedup_key": "aid:2666480712",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 8분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "69",
@@ -170,7 +206,11 @@
    "dedup_key": "aid:2667232359",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "70",
@@ -193,7 +233,14 @@
    "dedup_key": "aid:2667564015",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 10분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "71",
@@ -216,7 +263,13 @@
    "dedup_key": "aid:2666595966",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "72",
@@ -239,7 +292,14 @@
    "dedup_key": "aid:2667714247",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 10분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "73",
@@ -262,7 +322,13 @@
    "dedup_key": "aid:2666579866",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "94",
@@ -285,7 +351,15 @@
    "dedup_key": "aid:2668487284",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "111",
@@ -308,7 +382,14 @@
    "dedup_key": "aid:2669109934",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "114",
@@ -331,7 +412,11 @@
    "dedup_key": "aid:2669195548",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "116",
@@ -354,7 +439,14 @@
    "dedup_key": "aid:2669195559",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "118",
@@ -377,7 +469,14 @@
    "dedup_key": "aid:2669215500",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "120",
@@ -400,7 +499,13 @@
    "dedup_key": "aid:2669242052",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "121",
@@ -423,7 +528,11 @@
    "dedup_key": "aid:2669215594",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "128",
@@ -446,7 +555,11 @@
    "dedup_key": "aid:2669325048",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "129",
@@ -469,7 +582,15 @@
    "dedup_key": "aid:2669400234",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "130",
@@ -492,7 +613,13 @@
    "dedup_key": "aid:2669449885",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "시세 대비 저렴"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "131",
@@ -515,7 +642,13 @@
    "dedup_key": "aid:2669410870",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "138",
@@ -538,7 +671,13 @@
    "dedup_key": "aid:2669649610",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "141",
@@ -561,7 +700,13 @@
    "dedup_key": "aid:2669521570",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "145",
@@ -584,7 +729,13 @@
    "dedup_key": "aid:2669649571",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "146",
@@ -607,7 +758,14 @@
    "dedup_key": "aid:2669687539",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "148",
@@ -630,7 +788,13 @@
    "dedup_key": "aid:2669778228",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "155",
@@ -653,7 +817,14 @@
    "dedup_key": "aid:2669923443",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "156",
@@ -676,7 +847,14 @@
    "dedup_key": "aid:2669799017",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "185",
@@ -699,7 +877,11 @@
    "dedup_key": "aid:2668869730",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "186",
@@ -722,7 +904,11 @@
    "dedup_key": "aid:2666964357",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "187",
@@ -745,7 +931,11 @@
    "dedup_key": "aid:2670280418",
    "region_chips": [
     "영등포·당산"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   }
  ]
 }

@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "강남구",
  "lawd_cd": "11680",
- "generated_at": "2026-12-28T09:25:20+09:00",
+ "generated_at": "2026-12-28T14:19:58+09:00",
  "count": 1,
  "stats": {
   "active": 1,
@@ -29,7 +29,13 @@
    "dong": "대치동",
    "source": "sheet:시트1",
    "dedup_key": "sig:f7370688e117",
-   "region_chips": []
+   "region_chips": [],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   }
  ]
 }

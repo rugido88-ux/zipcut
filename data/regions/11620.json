@@ -2,10 +2,10 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "관악구",
  "lawd_cd": "11620",
- "generated_at": "2026-12-28T09:25:20+09:00",
- "count": 68,
+ "generated_at": "2026-12-28T14:19:58+09:00",
+ "count": 70,
  "stats": {
-  "active": 44,
+  "active": 46,
   "closed": 19,
   "inactive": 5
  },
@@ -32,7 +32,15 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 9분",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "2",
@@ -56,7 +64,13 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "도보 10분"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "3",
@@ -80,7 +94,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "4",
@@ -103,7 +121,13 @@
    "dedup_key": "aid:2665818848",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "도보 8분"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "5",
@@ -127,7 +151,14 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 10분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "6",
@@ -150,7 +181,13 @@
    "dedup_key": "sig:0303ff9ab4a5",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "7",
@@ -174,7 +211,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "8",
@@ -198,7 +239,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "9",
@@ -221,7 +266,13 @@
    "dedup_key": "sig:14a5043c879b",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "10",
@@ -244,7 +295,13 @@
    "dedup_key": "sig:88646cf57103",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "21",
@@ -268,7 +325,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "22",
@@ -292,7 +353,13 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "23",
@@ -316,7 +383,14 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 5분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "26",
@@ -339,7 +413,14 @@
    "dedup_key": "aid:2667591028",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "28",
@@ -363,7 +444,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "39",
@@ -387,7 +472,11 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "40",
@@ -410,7 +499,11 @@
    "dedup_key": "aid:2667718824",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "41",
@@ -433,7 +526,11 @@
    "dedup_key": "aid:2667759893",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "44",
@@ -456,7 +553,11 @@
    "dedup_key": "aid:2667548860",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "45",
@@ -479,7 +580,13 @@
    "dedup_key": "aid:2667560930",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "52",
@@ -502,7 +609,11 @@
    "dedup_key": "aid:2664857924",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "53",
@@ -525,7 +636,11 @@
    "dedup_key": "aid:2664892158",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "55",
@@ -548,7 +663,13 @@
    "dedup_key": "aid:2666886064",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "56",
@@ -571,7 +692,11 @@
    "dedup_key": "aid:2667683158",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "62",
@@ -594,7 +719,11 @@
    "dedup_key": "aid:2666568605",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "74",
@@ -618,7 +747,14 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 8분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "75",
@@ -642,7 +778,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "76",
@@ -666,7 +806,14 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "77",
@@ -690,7 +837,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "78",
@@ -714,7 +867,14 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "79",
@@ -738,7 +898,13 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "80",
@@ -761,7 +927,13 @@
    "dedup_key": "aid:2668058983",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "시세 대비 저렴"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "81",
@@ -784,7 +956,11 @@
    "dedup_key": "aid:2667947022",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "83",
@@ -808,7 +984,11 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "85",
@@ -832,7 +1012,11 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "87",
@@ -855,7 +1039,13 @@
    "dedup_key": "aid:2665830244",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "88",
@@ -878,7 +1068,13 @@
    "dedup_key": "aid:2666073910",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "시세 대비 저렴"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "89",
@@ -902,7 +1098,13 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "90",
@@ -926,7 +1128,14 @@
    "region_chips": [
     "봉천",
     "낙성대"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "91",
@@ -950,7 +1159,14 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 1분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "93",
@@ -974,7 +1190,14 @@
    "region_chips": [
     "서울대입구",
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "96",
@@ -997,7 +1220,11 @@
    "dedup_key": "aid:2668520965",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "98",
@@ -1020,7 +1247,11 @@
    "dedup_key": "aid:2668077655",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "101",
@@ -1043,7 +1274,11 @@
    "dedup_key": "aid:2668641002",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "102",
@@ -1066,7 +1301,11 @@
    "dedup_key": "aid:2668311097",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "103",
@@ -1089,7 +1328,13 @@
    "dedup_key": "aid:2668791176",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "104",
@@ -1112,7 +1357,13 @@
    "dedup_key": "aid:2668329172",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "106",
@@ -1135,7 +1386,13 @@
    "dedup_key": "aid:2669035265",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "107",
@@ -1158,7 +1415,14 @@
    "dedup_key": "aid:2669138778",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "108",
@@ -1181,7 +1445,13 @@
    "dedup_key": "aid:2669164427",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "123",
@@ -1204,7 +1474,14 @@
    "dedup_key": "aid:2669230695",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "124",
@@ -1227,7 +1504,11 @@
    "dedup_key": "aid:2669208962",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "125",
@@ -1250,7 +1531,13 @@
    "dedup_key": "aid:2669227016",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "142",
@@ -1273,7 +1560,14 @@
    "dedup_key": "aid:2669617653",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "143",
@@ -1296,7 +1590,13 @@
    "dedup_key": "aid:2669536154",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "144",
@@ -1319,7 +1619,14 @@
    "dedup_key": "aid:2669678949",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "149",
@@ -1342,7 +1649,13 @@
    "dedup_key": "aid:2669750831",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "150",
@@ -1365,7 +1678,11 @@
    "dedup_key": "aid:2669709758",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "151",
@@ -1388,7 +1705,14 @@
    "dedup_key": "aid:2669778576",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "154",
@@ -1411,7 +1735,14 @@
    "dedup_key": "aid:2669888236",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "157",
@@ -1434,7 +1765,14 @@
    "dedup_key": "aid:2669947389",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "163",
@@ -1457,7 +1795,14 @@
    "dedup_key": "aid:2669962321",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "165",
@@ -1480,7 +1825,13 @@
    "dedup_key": "aid:2670035734",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "167",
@@ -1503,7 +1854,13 @@
    "dedup_key": "aid:2669980241",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "168",
@@ -1526,7 +1883,11 @@
    "dedup_key": "aid:2670181234",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "169",
@@ -1549,7 +1910,13 @@
    "dedup_key": "aid:2670183072",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "170",
@@ -1572,7 +1939,14 @@
    "dedup_key": "aid:2670159341",
    "region_chips": [
     "신림"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "181",
@@ -1595,7 +1969,68 @@
    "dedup_key": "aid:2664961774",
    "region_chips": [
     "봉천"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
+  },
+  {
+   "rank": "189",
+   "badge": "🆕 서울대입구역 도보 3분 2019년 준공 오피스텔 원룸 월세(3,000/90)",
+   "title": "봉천동 868-25 라온2 1동 · 2019년 준공 오피스텔 원룸 월세(3,000/90·전용 21.49㎡)",
+   "spec": "오피스텔(업무시설) · 전용 21.49㎡(6.5평·계약 34.04) · 2019.06 사용승인 · 10/15층 · 방1/화1 · 남향(거실 기준) · 단층 · 108세대(해당 면적 24세대) · 계단식 · 주차 62대(0.57/세대)",
+   "deposit": "3000",
+   "rent": "90",
+   "maint": "10",
+   "gongsi": "월세 3,000/90 · 관리비 정액 10만 · 2019.06.19 사용승인(7년차)·봉천동 868-25·관악로17길 9·108세대(해당 면적 24세대)·지상15층/지하2층·계단식·개별난방 도시가스·주차 62대(0.57/세대)·승강기 1대·용적률 656%/건폐율 57%·(주)서유종합건설 · 건축물용도 업무시설(오피스텔) · 융자금·위반건축물 항목 미표시(계약 전 확인) · 국세청 2026 기준시가(오피스텔 108호·2026.1.1 고시) 1억 2,612만~1억 5,363만(전용 18.8~22.8㎡) → 최저 기준 126% 한도 1억 5,890만 > 보증금 3,000(한도 대비 18.9%·여유 1억 4,590만) · 대출 한도 최대 2,400만(80%)·대출 외 필요 600만·최저금리 3.213%(IBK) 예상 월이자 약 6만 4,260원·HUG 예상 보증료 약 9만 · 실거래 동일면적 월세 26.07.24 4층 1,000/83·26.01.19 13층 갱신 3,000/91(기존 3,000/90)·25.05.09 12층 5,000/80 → 호가 3,000/90은 26.01.19 갱신과 동일 수준 · 매물설명 「서울대 초역세권 1분 거리 보안철저 오피스텔 보증금조정가능·완전 풀옵션·CCTV 24시간」 · 확인매물 2026.12.28(최초게재)·부동산뱅크 제공·집주인 확인 · 입주 즉시입주 협의",
+   "parking": "주차 62대(0.57/세대)·승강기 1대·계단식·개별난방 · 서울대입구역 2호선 147m 도보 3분·봉천역 821m 도보 13분·서부선(예정) 151m 도보 3분 · 배정 서울청룡초 690m 도보 11분 · 즉시입주 협의",
+   "active": "TRUE",
+   "photo_url": "",
+   "coords": "37.480619,126.951245",
+   "article_id": "2670649866",
+   "terrain": "완전 평지",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670649866",
+   "region_chips": [
+    "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
+  },
+  {
+   "rank": "190",
+   "badge": "🆕 서울대입구역 도보 11분 2013년 준공 도시형 아파트 원룸 월세(5,000/66)",
+   "title": "봉천동 1606-9 골드하임(도시형) 1동 · 2013년 준공 도시형 아파트 원룸 월세(5,000/66·전용 17.8㎡)",
+   "spec": "아파트(도시형생활주택) · 전용 17.8㎡(5.4평·공급 23.03) · 2013.12 사용승인 · 6/7층 · 방1/화1 · 남향(안방 기준) · 단층 · 41세대(해당 면적 2세대) · 계단식 · 주차 21대",
+   "deposit": "5000",
+   "rent": "66",
+   "maint": "15",
+   "gongsi": "월세 5,000/66 · 관리비 15만(중개사 세부내역 미제시) · 2013.12.03 사용승인(14년차)·봉천동 1606-9·관악로6길 54·41세대(해당 면적 2세대)·지상7층/지하1층·계단식·개별난방 도시가스·주차 21대·용적률 199%/건폐율 42%·(주)관전종합건설 · 건축물용도 공동주택(아파트 도시형생활주택) · 융자금·위반건축물 항목 미표시(계약 전 확인) · 2026 공동주택 공시가 17.8㎡ 1억 1,700만 → 126% 한도 1억 4,742만 > 보증금 5,000(한도 대비 33.9%·여유 1억 4,242만) · 대출 한도 최대 4,000만(80%)·대출 외 필요 1,000만·최저금리 3.213%(IBK) 예상 월이자 약 10만 7,100원·HUG 예상 보증료 약 13만 · 실거래 동일면적 월세 25.02.11 6층 5,000/62·22.12.09 6층 갱신 1억 8,000/4 → 호가 5,000/66은 직전 거래 5,000/62 대비 +4만 · 매물설명 「서울대입구초역세권·베란다 있어 공간활용 좋음·입주 2월말 협의·주차는 협의 필요·전입신고/확정일자 즉시 가능」 · 확인매물 2026.12.28(최초게재)·공실클럽 제공·집주인 확인 · 입주 즉시입주 협의(설명상 2월말)",
+   "parking": "주차 21대(협의 필요)·계단식·개별난방 · 서울대입구역 2호선 553m 도보 11분·서부선(예정) 528m 도보 8분 · 배정 서울청룡초 312m 도보 6분 · 입주 2월말 협의",
+   "active": "TRUE",
+   "photo_url": "",
+   "coords": "37.476465,126.953583",
+   "article_id": "2670564671",
+   "terrain": "언덕길",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670564671",
+   "region_chips": [
+    "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   }
  ]
 }

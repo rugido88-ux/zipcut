@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-28T14:06:52+09:00",
+ "generated_at": "2026-12-28T14:19:58+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -24,11 +24,15 @@
   "dong",
   "source",
   "dedup_key",
-  "region_chips"
+  "region_chips",
+  "exit_ease",
+  "exit_reasons",
+  "first_seen_at",
+  "closed_days"
  ],
- "count": 187,
+ "count": 189,
  "stats": {
-  "active": 123,
+  "active": 125,
   "closed": 59,
   "inactive": 5
  },
@@ -36,12 +40,12 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 68,
-   "active": 44,
+   "count": 70,
+   "active": 46,
    "closed": 19,
    "inactive": 5,
    "dongs": {
-    "봉천동": 35,
+    "봉천동": 37,
     "신림동": 28,
     "남현동": 5
    }
@@ -202,7 +206,7 @@
    "gu": "관악구",
    "dong": "봉천동",
    "badge": "🥇 가성비 추천",
-   "title": "봉천동 · 서울대입구역 도보 9분 소형 투룸",
+   "title": "봉천동 · 서울대입구역 도보 9분 분리형 1.5룸",
    "spec": "다세대 · 전용 28.1㎡(8.5평) · 2018년 준공 · 방2/화1",
    "deposit": "22000",
    "rent": "25",
@@ -219,7 +223,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 9분",
     "평지",
     "엘리베이터"
@@ -247,7 +250,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 10분"
    ]
   },
@@ -272,9 +274,7 @@
     "봉천"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "4",
@@ -297,7 +297,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분"
    ]
   },
@@ -323,7 +322,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 10분",
     "평지"
    ]
@@ -349,7 +347,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -374,9 +371,7 @@
     "봉천"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "8",
@@ -399,9 +394,7 @@
     "사당·방배"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "9",
@@ -424,7 +417,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -449,7 +441,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -474,7 +465,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -497,7 +487,6 @@
    "region_chips": [],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -546,7 +535,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -571,7 +559,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 6분",
     "평지",
     "엘리베이터"
@@ -598,7 +585,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -645,7 +631,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분",
     "평지"
    ]
@@ -672,7 +657,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "평지"
    ]
@@ -698,9 +682,7 @@
     "봉천"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "22",
@@ -724,7 +706,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -750,7 +731,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 5분",
     "평지"
    ]
@@ -775,9 +755,7 @@
     "마포·공덕"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "25",
@@ -801,7 +779,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 6분",
     "평지",
     "엘리베이터"
@@ -828,7 +805,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "엘리베이터"
    ]
@@ -855,7 +831,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 2분",
     "평지"
    ]
@@ -905,7 +880,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -952,7 +926,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -977,7 +950,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 9분",
     "엘리베이터"
    ]
@@ -1003,7 +975,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1027,9 +998,7 @@
     "동작·사당"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "35",
@@ -1052,7 +1021,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1077,7 +1045,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1101,9 +1068,7 @@
     "동작·사당"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "38",
@@ -1125,9 +1090,7 @@
     "동작·사당"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "39",
@@ -1172,9 +1135,7 @@
     "신림"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "41",
@@ -1196,9 +1157,7 @@
     "신림"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "42",
@@ -1221,7 +1180,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1246,7 +1204,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -1293,7 +1250,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -1318,7 +1274,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분",
     "평지"
    ]
@@ -1333,7 +1288,7 @@
    "deposit": "27000",
    "rent": "30",
    "maint": "4",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완만한 언덕",
    "coords": "37.497000,126.932296",
    "article_id": "2663957227",
@@ -1344,7 +1299,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1369,7 +1323,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분",
     "평지"
    ]
@@ -1507,7 +1460,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 9분"
    ]
   },
@@ -1532,7 +1484,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1625,7 +1576,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분"
    ]
   },
@@ -1649,9 +1599,7 @@
     "동작·사당"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "61",
@@ -1673,9 +1621,7 @@
     "동작·사당"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "62",
@@ -1720,7 +1666,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1745,7 +1690,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -1770,7 +1714,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -1817,7 +1760,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -1842,7 +1784,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분",
     "평지"
    ]
@@ -1890,7 +1831,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 10분",
     "평지"
    ]
@@ -1916,7 +1856,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -1941,7 +1880,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 10분",
     "평지"
    ]
@@ -1967,7 +1905,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -1993,7 +1930,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 8분",
     "엘리베이터"
    ]
@@ -2043,7 +1979,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "평지"
    ]
@@ -2070,7 +2005,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2096,7 +2030,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지"
    ]
@@ -2123,7 +2056,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -2148,7 +2080,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -2172,16 +2103,14 @@
     "신림"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "82",
    "gu": "동작구",
    "dong": "상도동",
    "badge": "🔥 상도 2023 신축",
-   "title": "상도동 승원주택 · 신대방삼거리역 도보 10분 2023년 신축 분리형 원룸 전세",
+   "title": "상도동 승원주택 · 신대방삼거리역 도보 10분 2023년 신축 투룸형 전세",
    "spec": "다세대 · 전용 29.79㎡(9.0평) · 2023.08 준공 · 6/6층 · 방1(분리형)/화1 · 테라스",
    "deposit": "26300",
    "rent": "0",
@@ -2197,7 +2126,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 10분",
     "평지",
     "엘리베이터"
@@ -2247,7 +2175,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -2273,9 +2200,7 @@
     "낙성대"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "86",
@@ -2320,7 +2245,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2345,7 +2269,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -2371,7 +2294,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2397,7 +2319,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -2424,7 +2345,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 1분",
     "엘리베이터"
    ]
@@ -2451,7 +2371,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 2분",
     "엘리베이터"
    ]
@@ -2478,7 +2397,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "평지"
    ]
@@ -2504,7 +2422,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "평지",
     "엘리베이터"
@@ -2531,7 +2448,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 7분",
     "엘리베이터"
    ]
@@ -2579,7 +2495,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "도보 3분",
     "엘리베이터"
    ]
@@ -2627,7 +2542,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2652,7 +2566,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2721,7 +2634,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2746,7 +2658,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -2771,7 +2682,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -2797,7 +2707,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2822,7 +2731,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -2848,7 +2756,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2873,7 +2780,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지",
     "엘리베이터"
@@ -2900,7 +2806,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -2925,7 +2830,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지"
    ]
@@ -2951,7 +2855,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -2977,7 +2880,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3024,7 +2926,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3049,7 +2950,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3073,7 +2973,6 @@
    "region_chips": [],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3099,7 +2998,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지"
    ]
@@ -3124,9 +3022,7 @@
     "숙대·청파·효창"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "120",
@@ -3149,7 +3045,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3173,9 +3068,7 @@
     "영등포·당산"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "122",
@@ -3197,9 +3090,7 @@
     "숙대·청파·효창"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "123",
@@ -3222,7 +3113,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3270,7 +3160,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3293,7 +3182,6 @@
    "region_chips": [],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3302,7 +3190,7 @@
    "gu": "동작구",
    "dong": "대방동",
    "badge": "🆕 대방역 도보 6분 2018년 투룸 전세",
-   "title": "대방동 351-5 파크힐스 · 2018년 준공 원룸 전세(1억9,400·전용 28.46㎡)",
+   "title": "대방동 351-5 파크힐스 · 2018년 준공 투룸 전세(1억9,400·전용 28.46㎡)",
    "spec": "빌라/연립(다세대·도시형생활주택) · 전용 28.46㎡(8.6평) · 2018.12 사용승인 · 4/4층 · 방1/화1 · 남서향(안방 기준) · 단층 · 주차 가능 · 엘리베이터",
    "deposit": "19400",
    "rent": "0",
@@ -3362,7 +3250,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지",
     "엘리베이터"
@@ -3389,7 +3276,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -3414,7 +3300,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3440,7 +3325,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -3466,7 +3350,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3491,7 +3374,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -3517,7 +3399,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -3543,7 +3424,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3569,7 +3449,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지",
     "엘리베이터"
@@ -3585,7 +3464,7 @@
    "deposit": "24500",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완만한 언덕",
    "coords": "37.5264201,126.9179422",
    "article_id": "2669649610",
@@ -3596,7 +3475,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3621,7 +3499,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -3669,7 +3546,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3694,7 +3570,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3720,7 +3595,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3745,7 +3619,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3771,7 +3644,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3796,7 +3668,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3821,9 +3692,7 @@
     "사당·방배"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "148",
@@ -3846,7 +3715,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -3871,7 +3739,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -3918,7 +3785,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -3944,7 +3810,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -3992,7 +3857,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지"
    ]
@@ -4018,7 +3882,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4044,7 +3907,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4070,7 +3932,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4096,7 +3957,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴"
    ]
   },
@@ -4121,7 +3981,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "평지"
    ]
@@ -4145,7 +4004,6 @@
    "region_chips": [],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -4170,7 +4028,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "시세 대비 저렴",
     "엘리베이터"
    ]
@@ -4196,7 +4053,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4222,7 +4078,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4270,7 +4125,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4294,9 +4148,7 @@
     "광명"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "167",
@@ -4319,7 +4171,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
   },
@@ -4350,7 +4201,7 @@
    "gu": "관악구",
    "dong": "신림동",
    "badge": "🆕 당곡역 도보 11분 2017년 다세대 1.5룸 월세(1억3,000/29)",
-   "title": "신림동 다세대(1452-36) 1동 · 2017년 준공 다세대 소형 투룸 월세(1억3,000/29·전용 25.9㎡)",
+   "title": "신림동 다세대(1452-36) 1동 · 2017년 준공 다세대 1.5룸 월세(1억3,000/29·전용 25.9㎡)",
    "spec": "다세대(공동주택) · 전용 25.9㎡(7.8평·공급 32.79) · 2017.03 사용승인 · 3/5층 · 방2/화1 · 동향(안방 기준) · 단층 · 15세대(해당 면적 2세대) · 주차 8대(0.53/세대)",
    "deposit": "13000",
    "rent": "29",
@@ -4366,7 +4217,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4391,7 +4241,6 @@
    ],
    "exit_ease": "high",
    "exit_reasons": [
-    "보증보험 통과",
     "평지",
     "엘리베이터"
    ]
@@ -4460,9 +4309,7 @@
     "광명"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "174",
@@ -4529,7 +4376,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4553,9 +4399,7 @@
     "광명"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "178",
@@ -4577,9 +4421,7 @@
     "독산·가산"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "179",
@@ -4625,7 +4467,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4649,9 +4490,7 @@
     "봉천"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "182",
@@ -4671,9 +4510,7 @@
    "dedup_key": "aid:2669921521",
    "region_chips": [],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "183",
@@ -4696,7 +4533,6 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4719,7 +4555,6 @@
    "region_chips": [],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "엘리베이터"
    ]
   },
@@ -4743,9 +4578,7 @@
     "영등포·당산"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "186",
@@ -4767,9 +4600,7 @@
     "영등포·당산"
    ],
    "exit_ease": "low",
-   "exit_reasons": [
-    "보증보험 통과"
-   ]
+   "exit_reasons": []
   },
   {
    "rank": "187",
@@ -4814,9 +4645,55 @@
    ],
    "exit_ease": "mid",
    "exit_reasons": [
-    "보증보험 통과",
     "평지"
    ]
+  },
+  {
+   "rank": "189",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "badge": "🆕 서울대입구역 도보 3분 2019년 준공 오피스텔 원룸 월세(3,000/90)",
+   "title": "봉천동 868-25 라온2 1동 · 2019년 준공 오피스텔 원룸 월세(3,000/90·전용 21.49㎡)",
+   "spec": "오피스텔(업무시설) · 전용 21.49㎡(6.5평·계약 34.04) · 2019.06 사용승인 · 10/15층 · 방1/화1 · 남향(거실 기준) · 단층 · 108세대(해당 면적 24세대) · 계단식 · 주차 62대(0.57/세대)",
+   "deposit": "3000",
+   "rent": "90",
+   "maint": "10",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.480619,126.951245",
+   "article_id": "2670649866",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670649866",
+   "region_chips": [
+    "봉천"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ]
+  },
+  {
+   "rank": "190",
+   "gu": "관악구",
+   "dong": "봉천동",
+   "badge": "🆕 서울대입구역 도보 11분 2013년 준공 도시형 아파트 원룸 월세(5,000/66)",
+   "title": "봉천동 1606-9 골드하임(도시형) 1동 · 2013년 준공 도시형 아파트 원룸 월세(5,000/66·전용 17.8㎡)",
+   "spec": "아파트(도시형생활주택) · 전용 17.8㎡(5.4평·공급 23.03) · 2013.12 사용승인 · 6/7층 · 방1/화1 · 남향(안방 기준) · 단층 · 41세대(해당 면적 2세대) · 계단식 · 주차 21대",
+   "deposit": "5000",
+   "rent": "66",
+   "maint": "15",
+   "active": "TRUE",
+   "terrain": "언덕길",
+   "coords": "37.476465,126.953583",
+   "article_id": "2670564671",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670564671",
+   "region_chips": [
+    "봉천"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": []
   }
  ]
 }

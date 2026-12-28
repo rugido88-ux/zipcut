@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "동작구",
  "lawd_cd": "11590",
- "generated_at": "2026-12-28T09:25:20+09:00",
+ "generated_at": "2026-12-28T14:19:58+09:00",
  "count": 41,
  "stats": {
   "active": 24,
@@ -32,7 +32,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "시세 대비 저렴"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "20",
@@ -56,7 +62,14 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "25",
@@ -80,7 +93,15 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 6분",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "27",
@@ -104,7 +125,14 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 2분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "32",
@@ -127,7 +155,14 @@
    "dedup_key": "aid:2666580826",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 9분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "33",
@@ -150,7 +185,13 @@
    "dedup_key": "aid:2667642979",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "34",
@@ -173,7 +214,11 @@
    "dedup_key": "aid:2667456012",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "35",
@@ -196,7 +241,13 @@
    "dedup_key": "aid:2666737664",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "36",
@@ -219,7 +270,13 @@
    "dedup_key": "aid:2666936882",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "37",
@@ -242,7 +299,11 @@
    "dedup_key": "aid:2667739276",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "38",
@@ -265,7 +326,11 @@
    "dedup_key": "aid:2667738989",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "47",
@@ -288,7 +353,13 @@
    "dedup_key": "aid:2663957227",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "48",
@@ -311,7 +382,14 @@
    "dedup_key": "aid:2667239594",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 8분",
+    "평지"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "49",
@@ -335,7 +413,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "50",
@@ -359,7 +441,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "51",
@@ -382,7 +468,11 @@
    "dedup_key": "aid:2666834911",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "54",
@@ -405,7 +495,13 @@
    "dedup_key": "aid:2666700499",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "도보 9분"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "57",
@@ -428,7 +524,11 @@
    "dedup_key": "aid:2665477289",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "58",
@@ -452,7 +552,11 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "59",
@@ -476,7 +580,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "도보 8분"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "60",
@@ -499,7 +609,11 @@
    "dedup_key": "aid:2667722213",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "61",
@@ -522,7 +636,11 @@
    "dedup_key": "aid:2667999324",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "low",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "82",
@@ -545,7 +663,15 @@
    "dedup_key": "sig:ffc493ba91dd",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 10분",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "84",
@@ -568,7 +694,14 @@
    "dedup_key": "aid:2669193966",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "92",
@@ -592,7 +725,14 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 2분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "95",
@@ -615,7 +755,14 @@
    "dedup_key": "sig:532c2e7218f9",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 7분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "97",
@@ -638,7 +785,14 @@
    "dedup_key": "aid:2668546834",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "도보 3분",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "99",
@@ -661,7 +815,13 @@
    "dedup_key": "aid:2668679943",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "100",
@@ -684,7 +844,13 @@
    "dedup_key": "aid:2668682474",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "105",
@@ -707,7 +873,14 @@
    "dedup_key": "aid:2668851648",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "110",
@@ -730,7 +903,13 @@
    "dedup_key": "aid:2669163207",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "127",
@@ -753,7 +932,11 @@
    "dedup_key": "aid:2669462052",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "132",
@@ -777,7 +960,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "시세 대비 저렴"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "133",
@@ -801,7 +990,13 @@
    "region_chips": [
     "마포·공덕",
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "135",
@@ -824,7 +1019,14 @@
    "dedup_key": "aid:2669512800",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "136",
@@ -847,7 +1049,13 @@
    "dedup_key": "aid:2669506751",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "137",
@@ -871,7 +1079,15 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "152",
@@ -894,7 +1110,14 @@
    "dedup_key": "aid:2669921173",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "시세 대비 저렴",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "153",
@@ -917,7 +1140,11 @@
    "dedup_key": "aid:2669895952",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "none",
+   "exit_reasons": [],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "162",
@@ -940,7 +1167,14 @@
    "dedup_key": "aid:2669987950",
    "region_chips": [
     "동작·사당"
-   ]
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   },
   {
    "rank": "180",
@@ -964,7 +1198,13 @@
    "region_chips": [
     "동작·사당",
     "사당·방배"
-   ]
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
+   ],
+   "first_seen_at": "2026-12-28",
+   "closed_days": null
   }
  ]
 }
