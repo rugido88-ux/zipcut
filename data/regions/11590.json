@@ -2,11 +2,11 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "동작구",
  "lawd_cd": "11590",
- "generated_at": "2026-12-27T19:30:04+09:00",
+ "generated_at": "2026-12-28T09:25:20+09:00",
  "count": 41,
  "stats": {
-  "active": 25,
-  "closed": 16,
+  "active": 24,
+  "closed": 17,
   "inactive": 0
  },
  "listings": [
@@ -277,7 +277,7 @@
    "maint": "4",
    "gongsi": "건축물용도 공동주택·무융자·위반건축물 없음·공시지가 2.16억(126%=2.72억)·가등기 계약후 말소 조건 확인 필요·관리비 4만(공과금 별도 여부 확인)",
    "parking": "가능(12대/14세대 자주식) · 엘리베이터 1대",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.497000,126.932296",
    "article_id": "2663957227",

@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-27T19:30:04+09:00",
+ "generated_at": "2026-12-28T09:25:20+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -28,8 +28,8 @@
  ],
  "count": 187,
  "stats": {
-  "active": 125,
-  "closed": 57,
+  "active": 123,
+  "closed": 59,
   "inactive": 5
  },
  "regions": {
@@ -50,8 +50,8 @@
    "lawd_cd": "11590",
    "file": "data/regions/11590.json",
    "count": 41,
-   "active": 25,
-   "closed": 16,
+   "active": 24,
+   "closed": 17,
    "inactive": 0,
    "dongs": {
     "사당동": 12,
@@ -87,8 +87,8 @@
    "lawd_cd": "11560",
    "file": "data/regions/11560.json",
    "count": 32,
-   "active": 21,
-   "closed": 11,
+   "active": 20,
+   "closed": 12,
    "inactive": 0,
    "dongs": {
     "신길동": 7,
@@ -176,6 +176,15 @@
     "독산동": 1,
     "가산동": 1
    }
+  },
+  "서대문구": {
+   "lawd_cd": "11410",
+   "file": "data/regions/11410.json",
+   "count": 0,
+   "active": 0,
+   "closed": 0,
+   "inactive": 0,
+   "dongs": {}
   },
   "미분류": {
    "lawd_cd": "_unclassified",
@@ -1113,7 +1122,7 @@
    "deposit": "27000",
    "rent": "30",
    "maint": "4",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완만한 언덕",
    "coords": "37.497000,126.932296",
    "article_id": "2663957227",
@@ -2949,7 +2958,7 @@
    "deposit": "24500",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완만한 언덕",
    "coords": "37.5264201,126.9179422",
    "article_id": "2669649610",
