@@ -2551,12 +2551,12 @@
       "minDiffPct": 7.0
     },
     "stats": {
-      "transactions": 27894,
+      "transactions": 27896,
       "cohorts": 752,
-      "listingsChecked": 70,
+      "listingsChecked": 69,
       "badged": 14,
       "suspects": 2,
-      "skipped": 109
+      "skipped": 107
     },
     "entries": {
       "2664977618": {
@@ -3464,11 +3464,6 @@
         "reason": "전세가 아님(월세)"
       },
       {
-        "rank": "47",
-        "title": "상도동 · 신대방삼거리역 도보 12분 2014년 3룸 반전세",
-        "reason": "전세가 아님(월세)"
-      },
-      {
         "rank": "48",
         "title": "신대방동 · 신대방역 도보 8분 2026년 신축 투룸 전세",
         "sampleCount": 5,
@@ -3513,9 +3508,9 @@
       {
         "rank": "59",
         "title": "사당동 220-90 · 남성역 도보 8분 무융자 투룸 전세",
-        "sampleCount": 22,
-        "buildingCount": 21,
-        "reason": "할인 폭 미달(+2,500만 · +11.1%)"
+        "sampleCount": 23,
+        "buildingCount": 22,
+        "reason": "할인 폭 미달(+2,000만 · +8.7%)"
       },
       {
         "rank": "60",
@@ -3788,13 +3783,6 @@
         "sampleCount": 25,
         "buildingCount": 19,
         "reason": "할인 폭 미달(-1,200만 · -4.6%)"
-      },
-      {
-        "rank": "138",
-        "title": "여의도동 17-9 더하우스소호여의도 1동 · 2017년 준공 오피스텔 전세(2억4,500·전용 23.63㎡)",
-        "sampleCount": 5,
-        "buildingCount": 1,
-        "reason": "표본이 한 건물에 몰림"
       },
       {
         "rank": "141",
@@ -4192,14 +4180,14 @@
         "articleId": "2666806593",
         "rank": "59",
         "deposit": 25000,
-        "medianDepositManwon": 22500,
-        "diffManwon": 2500,
-        "diffPct": 11.1,
-        "sampleCount": 22,
-        "buildingCount": 21,
+        "medianDepositManwon": 23000,
+        "diffManwon": 2000,
+        "diffPct": 8.7,
+        "sampleCount": 23,
+        "buildingCount": 22,
         "cohortLabel": "사당동 다세대·빌라 · 2012년 이전 · 전용 39.9~44.9㎡ · 순수 전세",
         "bucket": "normal",
-        "reason": "할인 폭 미달(+2,500만 · +11.1%)"
+        "reason": "할인 폭 미달(+2,000만 · +8.7%)"
       },
       "2666568605": {
         "articleId": "2666568605",
@@ -4564,19 +4552,6 @@
         "cohortLabel": "상도동 다세대·빌라 · 2018년 이후 · 전용 26.6~29.8㎡ · 순수 전세",
         "bucket": "normal",
         "reason": "할인 폭 미달(-1,200만 · -4.6%)"
-      },
-      "2669649610": {
-        "articleId": "2669649610",
-        "rank": "138",
-        "deposit": 24500,
-        "medianDepositManwon": null,
-        "diffManwon": null,
-        "diffPct": null,
-        "sampleCount": 5,
-        "buildingCount": 1,
-        "cohortLabel": null,
-        "bucket": "normal",
-        "reason": "표본이 한 건물에 몰림"
       },
       "2669509016": {
         "articleId": "2669509016",
@@ -5431,14 +5406,14 @@
         "pure_jeonse": 14
       },
       "동작구 202612 아파트": {
-        "reported": 399,
-        "received": 399,
+        "reported": 400,
+        "received": 400,
         "pure_jeonse": 212
       },
       "동작구 202612 연립다세대": {
-        "reported": 251,
-        "received": 251,
-        "pure_jeonse": 87
+        "reported": 253,
+        "received": 253,
+        "pure_jeonse": 89
       },
       "동작구 202612 오피스텔": {
         "reported": 57,
@@ -5811,6 +5786,6 @@
     "errors": [],
     "generated_at": "2026-12-25T12:05:31+09:00"
   },
-  "updated_at": "2026-12-28T01:58:41+09:00",
-  "last_success_at": "2026-12-28T01:58:41+09:00"
+  "updated_at": "2026-12-28T11:49:06+09:00",
+  "last_success_at": "2026-12-28T11:49:06+09:00"
 }
