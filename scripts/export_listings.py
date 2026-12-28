@@ -112,7 +112,8 @@ SAFE_COLUMNS = [
 ]
 
 # 표준 파생 필드(시트 컬럼이 아니라 이 스크립트가 계산). legacy JSON 에도 각 listing 안에 추가된다.
-DERIVED_FIELDS = ["gu", "dong", "source", "dedup_key", "region_chips"]
+DERIVED_FIELDS = ["gu", "dong", "source", "dedup_key", "region_chips",
+                  "exit_ease", "exit_reasons", "first_seen_at", "closed_days"]
 DEFAULT_SOURCE_LABEL = f"sheet:{SHEET_TAB}"
 
 # ── source_channel 확장 포인트 ─────────────────────────────────────────────────
@@ -566,6 +567,88 @@ def count_private_hits(rows: list[list[str]]) -> dict[str, int]:
 
 # ── 페이로드 가공 ────────────────────────────────────────────────────
 
+_WALK_RE = re.compile(r"도보\s*(\d+)\s*분")
+_GONGSI_BAD_KW = ["초과", "불가", "주의", "미확인"]
+_GONGSI_GOOD_KW = ["126%", "HUG", "버팀목", "통과", "안전", "가능"]
+
+
+def compute_exit_ease(item: dict, bench_map: dict, existing: dict | None = None) -> dict:
+    """exit_ease 파생 필드를 계산한다.
+
+    Args:
+        item:        listings 항목(SAFE_COLUMNS 화이트리스트 적용 후 객체)
+        bench_map:   market-benchmarks.json의 all_by_article dict
+        existing:    기존 listings.json의 같은 article_id 항목(first_seen_at 보존용). None 가능.
+
+    Returns:
+        dict with keys: exit_ease, exit_reasons, first_seen_at, closed_days
+    """
+    gongsi = item.get("gongsi", "") or ""
+    aid = str(item.get("article_id", "") or "").strip()
+    bm = bench_map.get(aid, {}) if aid else {}
+    bucket = bm.get("bucket", "")
+
+    # 필수 조건: gongsi에 BAD 없고 GOOD 포함, 그리고 bucket != 'suspect'
+    has_bad = any(k in gongsi for k in _GONGSI_BAD_KW)
+    has_good = any(k in gongsi for k in _GONGSI_GOOD_KW)
+    is_suspect = bucket == "suspect"
+
+    if has_bad or not has_good or is_suspect:
+        ease = "none"
+        reasons: list[str] = []
+    else:
+        score = 0
+        reasons = []
+        # a) diffPct <= 0
+        diff = bm.get("diffPct")
+        if diff is not None and bucket != "suspect":
+            try:
+                if float(diff) <= 0:
+                    score += 1
+                    reasons.append("시세 대비 저렴")
+            except (TypeError, ValueError):
+                pass
+        # b) title 내 '도보 N분' N <= 10
+        m = _WALK_RE.search(item.get("title", "") or "")
+        if m and int(m.group(1)) <= 10:
+            score += 1
+            reasons.append(f"도보 {m.group(1)}분")
+        # c) terrain에 '평지' 포함, 언덕/오르막 없음
+        terrain = item.get("terrain", "") or ""
+        if "평지" in terrain and "언덕" not in terrain and "오르막" not in terrain:
+            score += 1
+            reasons.append("평지")
+        # d) parking에 엘리베이터 or 승강기
+        parking = item.get("parking", "") or ""
+        if "엘리베이터" in parking or "승강기" in parking:
+            score += 1
+            reasons.append("엘리베이터")
+
+        if score >= 2:
+            ease = "high"
+        elif score == 1:
+            ease = "mid"
+        else:
+            ease = "low"
+
+    # first_seen_at: 기존 값 보존, 없으면 오늘 날짜로 신규 기록
+    today_str = datetime.now(KST).date().isoformat()
+    old_fsa = (existing or {}).get("first_seen_at") or ""
+    first_seen_at = old_fsa if old_fsa else today_str
+
+    # closed_days: 추후 실측용(계약완료 시 채울 예정)
+    closed_days: int | None = None
+    old_cd = (existing or {}).get("closed_days")
+    if old_cd is not None:
+        closed_days = old_cd
+
+    return {
+        "exit_ease": ease,
+        "exit_reasons": reasons,
+        "first_seen_at": first_seen_at,
+        "closed_days": closed_days,
+    }
+
 
 def is_closed(item: dict) -> bool:
     return str(item.get("active", "")).strip() == "계약완료"
@@ -596,6 +679,19 @@ def build_payload(rows: list[list[str]], source: str, regions: RegionIndex, sour
     missing = [c for c in SAFE_COLUMNS if c not in kept]
     order = [header.index(h) for h in kept]
 
+    # exit_ease 계산에 쓸 시세 벤치마크 + 기존 JSON(first_seen_at 보존)
+    bench = load_market_benchmarks()
+    bench_map: dict = bench.get("all_by_article", {}) if bench else {}
+    existing_map: dict[str, dict] = {}
+    try:
+        old_data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+        for x in old_data.get("listings", []):
+            aid = str(x.get("article_id", "") or "").strip()
+            if aid:
+                existing_map[aid] = x
+    except (OSError, ValueError):
+        pass
+
     listings = []
     for row in rows[1:]:
         cells = list(row) + [""] * (len(header) - len(row))
@@ -612,6 +708,10 @@ def build_payload(rows: list[list[str]], source: str, regions: RegionIndex, sour
         item["source"] = source_label
         item["dedup_key"] = make_dedup_key(item)
         item["region_chips"] = regions.chips_for(item)
+        # exit_ease 파생 필드
+        aid_str = str(item.get("article_id", "") or "").strip()
+        ee = compute_exit_ease(item, bench_map, existing_map.get(aid_str))
+        item.update(ee)
         listings.append(item)
 
     stats = {
@@ -666,6 +766,7 @@ def check_duplicates(listings: list[dict]) -> dict[str, list[str]]:
 INDEX_SUMMARY_FIELDS = [
     "rank", "gu", "dong", "badge", "title", "spec", "deposit", "rent", "maint",
     "active", "terrain", "coords", "article_id", "source", "dedup_key", "region_chips",
+    "exit_ease", "exit_reasons",
 ]
 
 
