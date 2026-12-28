@@ -708,6 +708,31 @@
     }
     .top-bar-brand .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* ── Q3 통장 WebP 크로스페이드 ─────────────────────── */
+    .q3-passbook { position: relative; width: 100%; max-width: 190px; margin: 0 auto; aspect-ratio: 1/1; }
+    .q3-passbook img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; mix-blend-mode: multiply;
+    }
+    .q3-passbook .pb-closed { opacity: 1; }
+    .q3-passbook .pb-open   { opacity: 0; transform: translateY(0) scale(1); }
+    /* 모션 허용 시: 320ms 호흡 딜레이 후 450ms 스프링 크로스페이드 */
+    @media (prefers-reduced-motion: no-preference) {
+      .q3-passbook.is-anim .pb-closed {
+        animation: pbFadeOut .45s cubic-bezier(.34,1.56,.64,1) .32s both;
+      }
+      .q3-passbook.is-anim .pb-open {
+        animation: pbFadeIn .45s cubic-bezier(.34,1.56,.64,1) .32s both;
+      }
+    }
+    /* 감소 모션: open 즉시 표시 */
+    @media (prefers-reduced-motion: reduce) {
+      .q3-passbook .pb-closed { opacity: 0; }
+      .q3-passbook .pb-open   { opacity: 1; }
+    }
+    @keyframes pbFadeOut { from{opacity:1} to{opacity:0} }
+    @keyframes pbFadeIn  { from{opacity:0;transform:translateY(4px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+
     @media (prefers-reduced-motion: reduce) {
       .quiz-body.slide-in, .quiz-body.slide-in-back { animation: none; }
       .progress-fill { transition: none; }
@@ -1167,12 +1192,32 @@
   let confettiFired = false;
 
   /* ══════════ 6. 화면 전환 · 상단 바 ══════════ */
+
+  /* ── history.pushState / popstate 위계 (mbti) ───────────────────
+     screen-intro → replaceState (최초 진입점, 히스토리 추가 없음)
+     screen-quiz / screen-reveal / screen-result / screen-top3 → pushState
+     뒤로가기(popstate) 시 e.state.screen 으로 해당 화면으로 복귀합니다. */
+  let _mbtiFromPopstate = false;
+
+  /* 초기 상태 등록 */
+  try { history.replaceState({ screen: "screen-intro" }, ""); } catch (e) {}
+
   function showScreen(id) {
     SCREENS.forEach(function(s) {
       const el = document.getElementById(s);
       if (el) el.classList.toggle("active", s === id);
     });
     if (id !== "screen-reveal") clearTimeout(revealTimer);
+    /* pushState — screen-intro 는 replaceState, screen-reveal 은 intro 와 같은 슬롯 */
+    if (!_mbtiFromPopstate) {
+      try {
+        if (id === "screen-intro" || id === "screen-reveal") {
+          history.replaceState({ screen: id }, "");
+        } else {
+          history.pushState({ screen: id }, "");
+        }
+      } catch (e) {}
+    }
     syncTopBar();
     window.scrollTo(0, 0);
     if (id === "screen-result") {
@@ -1187,6 +1232,21 @@
       }
     }
   }
+
+  window.addEventListener("popstate", function(e) {
+    _mbtiFromPopstate = true;
+    const screenId = e.state && e.state.screen;
+    if (screenId && SCREENS.indexOf(screenId) !== -1) {
+      /* quiz 화면으로 복귀 시 step 도 복원합니다 */
+      if (screenId === "screen-quiz") {
+        if (step > 0) { step--; renderQuestion("back"); }
+        else { showScreen("screen-intro"); }
+      } else {
+        showScreen(screenId);
+      }
+    }
+    setTimeout(function() { _mbtiFromPopstate = false; }, 0);
+  });
 
   function syncTopBar() {
     const active = document.querySelector(".screen.active");
@@ -1264,8 +1324,9 @@
     const art = document.getElementById("quiz-art");
     if (art) {
       if (q.art === '__bankbook__') {
-        art.innerHTML = getBankbookSVG();
+        art.innerHTML = getPassbookHTML();
         art.classList.remove("pop-in");
+        setTimeout(playPassbookAnim, 16);
       } else {
         art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
         art.classList.remove("pop-in");
@@ -2021,59 +2082,20 @@
     return n.toLocaleString() + "만";
   }
 
-  /* ══════════ 통장 SVG 모션 그래픽 (Q3 전용) ══════════
-     viewBox 120×96 / 3색: #F7C242·#191F28·#E5E8EB / spring cubic-bezier(0.34,1.56,0.64,1)
-     stagger: 0.00s 본체+그림자 → 0.14s 표지 flips → 0.34s 내역줄 순차 등장 */
-  function getBankbookSVG() {
-    return '<svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"'
-      + ' style="display:block;width:100%;max-width:154px;margin:0 auto;cursor:pointer;overflow:visible"'
-      + ' role="img" aria-label="통장 펼침 애니메이션">'
-      + '<style>'
-      /* shadow: 0.14s 시작, scaleX 0.3→1, 표지 오픈과 동기화 */
-      + '.bk-shadow{transform-box:fill-box;transform-origin:center center;'
-      + 'animation:bkShadowIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.14s both;}'
-      /* 본체(속지): 0.00s fadeUp */
-      + '.bk-pages{animation:bkFadeUp 0.3s ease-out 0s both;}'
-      /* 표지: 0.14s, rotateX 0→-135deg, backface hidden → -90deg 넘으면 사라져 속지 노출 */
-      + '.bk-cover-g{transform-box:fill-box;transform-origin:center bottom;'
-      + 'backface-visibility:hidden;-webkit-backface-visibility:hidden;'
-      + 'animation:bkCoverFlip 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.14s both;}'
-      /* 내역줄: scaleX 0→1, 왼쪽→오른쪽 순차 */
-      + '.bk-line{transform-box:fill-box;transform-origin:left center;'
-      + 'animation:bkLineScale 0.28s cubic-bezier(0.34,1.56,0.64,1) both;}'
-      + '.bk-line-1{animation-delay:0.34s;}'
-      + '.bk-line-2{animation-delay:0.44s;}'
-      + '.bk-line-3{animation-delay:0.54s;}'
-      + '@keyframes bkShadowIn{from{opacity:0;transform:scaleX(0.3);}to{opacity:1;transform:scaleX(1);}}'
-      + '@keyframes bkFadeUp{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}'
-      + '@keyframes bkCoverFlip{from{transform:perspective(600px) rotateX(0deg);}to{transform:perspective(600px) rotateX(-135deg);}}'
-      + '@keyframes bkLineScale{from{transform:scaleX(0);opacity:0;}to{transform:scaleX(1);opacity:1;}}'
-      + '@media(prefers-reduced-motion:reduce){'
-      + '.bk-shadow,.bk-pages,.bk-cover-g,.bk-line{animation:none!important;opacity:1!important;}'
-      + '.bk-cover-g{transform:perspective(600px) rotateX(-135deg)!important;}'
-      + '}'
-      + '</style>'
-      /* 그림자 타원 */
-      + '<ellipse class="bk-shadow" cx="60" cy="84" rx="22" ry="4" fill="#191F28" opacity="0.14"/>'
-      /* 속지(pages) — cover 뒤에 먼저 그려짐 */
-      + '<g class="bk-pages">'
-      +   '<rect x="30" y="8" width="60" height="72" rx="3" fill="#fff" stroke="#E5E8EB" stroke-width="1"/>'
-      +   '<rect x="30" y="8" width="7" height="72" fill="#F5F6F8"/>'
-      +   '<line x1="37" y1="8" x2="37" y2="80" stroke="#E5E8EB" stroke-width="0.75"/>'
-      /* 내역줄 3개: 황색 강조 1줄 + 연회색 2줄 */
-      +   '<rect class="bk-line bk-line-1" x="39" y="50" width="43" height="3" rx="1.5" fill="#F7C242"/>'
-      +   '<rect class="bk-line bk-line-2" x="39" y="59" width="33" height="2.5" rx="1.25" fill="#E5E8EB"/>'
-      +   '<rect class="bk-line bk-line-3" x="39" y="67" width="38" height="2.5" rx="1.25" fill="#E5E8EB"/>'
-      + '</g>'
-      /* 표지 — 나중에 그려져 속지 위에 올라감, flip 후 사라지며 속지 노출 */
-      + '<g class="bk-cover-g">'
-      +   '<rect x="30" y="8" width="60" height="36" rx="3" fill="#F7C242"/>'
-      +   '<rect x="30" y="8" width="7" height="36" fill="#E8B320"/>'
-      +   '<line x1="37" y1="8" x2="37" y2="44" stroke="#D9A80A" stroke-width="0.75"/>'
-      +   '<rect x="39" y="19" width="38" height="5" rx="2.5" fill="#191F28" opacity="0.5"/>'
-      +   '<rect x="39" y="29" width="24" height="3.5" rx="1.75" fill="#191F28" opacity="0.3"/>'
-      + '</g>'
-      + '</svg>';
+  /* ══════════ 통장 WebP 크로스페이드 (Q3 전용) ══════════
+     320ms 호흡 딜레이 후 450ms 스프링 크로스페이드 (closed → open) */
+  function getPassbookHTML() {
+    return '<div class="q3-passbook" role="img" aria-label="통장 펼침 애니메이션">'
+      + '<img class="pb-closed" src="assets/mbti/q3-passbook-closed.webp" alt="" draggable="false" />'
+      + '<img class="pb-open" src="assets/mbti/q3-passbook-open.webp" alt="" draggable="false" />'
+      + '</div>';
+  }
+  function playPassbookAnim() {
+    var el = document.querySelector('.q3-passbook');
+    if (!el) return;
+    el.classList.remove('is-anim');
+    void el.offsetWidth;
+    el.classList.add('is-anim');
   }
 
   function escHtml(s) {
@@ -2099,12 +2121,12 @@
     QUESTIONS.forEach(function(q) {
       if (q.art && q.art.charAt(0) !== '_') { var im = new Image(); im.src = q.art; }
     });
-    /* Q3 통장 SVG 탭 시 애니메이션 재생 */
+    /* Q3 통장 WebP 탭 시 애니메이션 1회 재생 */
     var _artEl = document.getElementById("quiz-art");
     if (_artEl) {
       _artEl.addEventListener('click', function() {
         if (QUESTIONS[step] && QUESTIONS[step].art === '__bankbook__') {
-          _artEl.innerHTML = getBankbookSVG();
+          playPassbookAnim();
         }
       });
     }
