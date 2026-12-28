@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-28T14:19:58+09:00",
+ "generated_at": "2026-12-28T16:49:19+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,10 +30,10 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 189,
+ "count": 192,
  "stats": {
-  "active": 125,
-  "closed": 59,
+  "active": 123,
+  "closed": 64,
   "inactive": 5
  },
  "regions": {
@@ -41,8 +41,8 @@
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 70,
-   "active": 46,
-   "closed": 19,
+   "active": 44,
+   "closed": 21,
    "inactive": 5,
    "dongs": {
     "봉천동": 37,
@@ -54,8 +54,8 @@
    "lawd_cd": "11590",
    "file": "data/regions/11590.json",
    "count": 41,
-   "active": 24,
-   "closed": 17,
+   "active": 23,
+   "closed": 18,
    "inactive": 0,
    "dongs": {
     "사당동": 12,
@@ -90,9 +90,9 @@
   "영등포구": {
    "lawd_cd": "11560",
    "file": "data/regions/11560.json",
-   "count": 32,
+   "count": 33,
    "active": 20,
-   "closed": 12,
+   "closed": 13,
    "inactive": 0,
    "dongs": {
     "신길동": 7,
@@ -106,7 +106,8 @@
     "당산동4가": 2,
     "문래동1가": 1,
     "당산동5가": 1,
-    "영등포동6가": 1
+    "영등포동6가": 1,
+    "당산동1가": 1
    }
   },
   "용산구": {
@@ -125,21 +126,21 @@
   "구로구": {
    "lawd_cd": "11530",
    "file": "data/regions/11530.json",
-   "count": 2,
-   "active": 2,
+   "count": 3,
+   "active": 3,
    "closed": 0,
    "inactive": 0,
    "dongs": {
     "구로동": 1,
-    "천왕동": 1
+    "천왕동": 2
    }
   },
   "서초구": {
    "lawd_cd": "11650",
    "file": "data/regions/11650.json",
    "count": 5,
-   "active": 4,
-   "closed": 1,
+   "active": 3,
+   "closed": 2,
    "inactive": 0,
    "dongs": {
     "방배동": 5
@@ -159,13 +160,14 @@
   "광명시": {
    "lawd_cd": "41210",
    "file": "data/regions/41210.json",
-   "count": 7,
-   "active": 7,
+   "count": 8,
+   "active": 8,
    "closed": 0,
    "inactive": 0,
    "dongs": {
     "광명동": 5,
-    "일직동": 2
+    "일직동": 2,
+    "철산동": 1
    }
   },
   "금천구": {
@@ -211,7 +213,7 @@
    "deposit": "22000",
    "rent": "25",
    "maint": "10",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.484659,126.954848",
    "article_id": "2665197050",
@@ -2093,7 +2095,7 @@
    "deposit": "17300",
    "rent": "10",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.475488,126.941146",
    "article_id": "2667947022",
@@ -3488,7 +3490,7 @@
    "deposit": "26000",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.4760511,126.9941675",
    "article_id": "2669509016",
@@ -4042,7 +4044,7 @@
    "deposit": "28000",
    "rent": "0",
    "maint": "7",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.5086529,126.9456841",
    "article_id": "2669987950",
@@ -4590,7 +4592,7 @@
    "deposit": "25400",
    "rent": "0",
    "maint": "10",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "",
    "coords": "37.529084,126.900320",
    "article_id": "2666964357",
@@ -4694,6 +4696,74 @@
    ],
    "exit_ease": "low",
    "exit_reasons": []
+  },
+  {
+   "rank": "191",
+   "gu": "영등포구",
+   "dong": "당산동1가",
+   "badge": "🆕 영등포구청역 도보 6분 2022년 오피스텔 1.5룸 반전세(2억4,800/16)",
+   "title": "당산동1가 188-3 에버그린스타 101동 · 2022년 준공 오피스텔 1.5룸 반전세(2억4,800/16·전용 27.54㎡)",
+   "spec": "오피스텔(업무시설) · 전용 27.54㎡(8.3평·계약 36.43) · 2022.01 사용승인 · 2/10층 · 방1/화1 · 북동향(거실 기준) · 단층 · 44세대 · 계단식 · 주차 48대(1.09/세대) · 개별난방 도시가스 · 용적률 152%/건폐율 20% · 세종주택건설(주)",
+   "deposit": "24800",
+   "rent": "16",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.522585,126.900683",
+   "article_id": "2670712890",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670712890",
+   "region_chips": [
+    "영등포·당산"
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
+  },
+  {
+   "rank": "192",
+   "gu": "광명시",
+   "dong": "철산동",
+   "badge": "🆕 철산역 도보 12분 2014년 다세대 3룸 전세(2억1,000)",
+   "title": "철산동 187 대흥아이빌(도시형) 1동 · 2014년 준공 다세대 3룸 전세(2억1,000·전용 30.08㎡)",
+   "spec": "다세대(공동주택·도시형) · 전용 30.08㎡(9.1평·공급 37.64) · 2014.11 사용승인 · 3/5층 · 방3/화1 · 남서향(거실 기준) · 단층 · 8세대 · 주차 가능 · 용적률 157%/건폐율 56%",
+   "deposit": "21000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "언덕길",
+   "coords": "37.482079,126.863246",
+   "article_id": "2670552525",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670552525",
+   "region_chips": [
+    "마포·공덕",
+    "광명"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": []
+  },
+  {
+   "rank": "193",
+   "gu": "구로구",
+   "dong": "천왕동",
+   "badge": "🆕 천왕역 도보 9분 2014년 오피스텔 1.5룸 월세(1억/26)",
+   "title": "천왕동 277-7 쿠앤하우스 1동 · 2014년 준공 오피스텔 1.5룸 월세(1억/26·전용 29.98㎡)",
+   "spec": "오피스텔(업무시설) · 전용 29.98㎡(9.1평·계약 42.89) · 2014.03 사용승인 · 8/10층 · 방1/화1 · 남서향(거실 기준) · 단층 · 45세대 · 계단식 · 주차 41대(0.91/세대) · 개별난방 도시가스 · 용적률 399%/건폐율 59% · 메트로종합건설(주)",
+   "deposit": "10000",
+   "rent": "26",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.481296,126.838943",
+   "article_id": "2670622918",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670622918",
+   "region_chips": [],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ]
   }
  ]
 }
