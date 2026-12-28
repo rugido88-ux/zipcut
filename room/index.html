@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#FAFAF8" />
+  <title>내 드림방 꾸미기 — 집컷</title>
+  <meta name="description" content="벽 컬러·침대·조명·러그·소품을 골라 나만의 드림방을 완성하고, 그 느낌 그대로 안전한 전세 매물을 집컷에서 찾아보세요." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --yellow: #FFCD40;
+      --yellow-hover: #F0B800;
+      --ink: #1A1A1A;
+      --ink2: #666;
+      --bg: #FAFAF8;
+      --white: #FFFFFF;
+      --border: #E5E3DF;
+    }
+    html, body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      max-width: 390px;
+      margin: 0 auto;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 10px;
+    }
+    .back-link {
+      font-size: 14px;
+      color: var(--ink2);
+      text-decoration: none;
+      padding: 4px 0;
+    }
+    .page-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .reset-btn {
+      font-size: 13px;
+      color: var(--ink2);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: inherit;
+    }
+    .canvas-wrap { padding: 0 16px; }
+    .room-svg {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,.09);
+    }
+    .fox-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #BBB;
+      margin-top: 5px;
+      letter-spacing: -0.1px;
+    }
+    .match-wrap {
+      text-align: center;
+      padding: 10px 20px 6px;
+    }
+    .match-vibe {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .match-price {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 2px;
+      letter-spacing: -0.2px;
+    }
+    .cta-wrap { padding: 8px 16px 10px; }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .12s;
+    }
+    .cta-btn:active { background: var(--yellow-hover); }
+    .options-row {
+      display: flex;
+      gap: 7px;
+      padding: 2px 16px 10px;
+    }
+    .opt-btn {
+      flex: 1;
+      padding: 10px 2px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.35;
+      transition: all .1s;
+    }
+    .opt-btn.sel {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--white);
+    }
+    .tab-bar {
+      display: flex;
+      border-top: 1px solid #EBEBEB;
+      background: var(--white);
+      position: sticky;
+      bottom: 0;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 10px 2px 12px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 10px;
+      color: #BBB;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      transition: color .1s;
+    }
+    .tab-btn.on { color: var(--ink); }
+    .tab-icon { font-size: 20px; line-height: 1.1; }
+  </style>
+</head>
+<body>
+
+<header class="page-header">
+  <a href="https://zipcut.kr/" class="back-link">← 집컷</a>
+  <h1 class="page-title">내 드림방 꾸미기</h1>
+  <button class="reset-btn" onclick="doReset()">초기화</button>
+</header>
+
+<div class="canvas-wrap">
+  <svg id="room" class="room-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" aria-label="드림방 미리보기">
+    <defs>
+      <pattern id="pcheck" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+        <rect width="9" height="9" fill="#C8A87A"/>
+        <rect x="9" y="9" width="9" height="9" fill="#C8A87A"/>
+        <rect x="9" y="0" width="9" height="9" fill="#E0C9A6"/>
+        <rect x="0" y="9" width="9" height="9" fill="#E0C9A6"/>
+      </pattern>
+      <linearGradient id="ceil-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0.07"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0.07"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ROOM BASE -->
+    <rect id="wall-rect" x="0" y="0" width="340" height="215" fill="#F5F3F0"/>
+    <rect x="0" y="0" width="340" height="28" fill="url(#ceil-grad)"/>
+    <rect x="0" y="210" width="340" height="130" fill="#D4B896"/>
+    <line x1="0" y1="230" x2="340" y2="230" stroke="#C4A880" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="252" x2="340" y2="252" stroke="#C4A880" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="274" x2="340" y2="274" stroke="#C4A880" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="296" x2="340" y2="296" stroke="#C4A880" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="318" x2="340" y2="318" stroke="#C4A880" stroke-width="0.8" opacity="0.6"/>
+    <rect x="0" y="207" width="340" height="6" fill="#E0C8A5"/>
+    <rect x="0" y="208" width="340" height="22" fill="url(#floor-grad)"/>
+
+    <!-- RUGS (z=1, below bed) -->
+    <g id="rug-check">
+      <rect x="65" y="208" width="210" height="78" rx="5" fill="url(#pcheck)"/>
+      <rect x="65" y="208" width="210" height="78" rx="5" fill="none" stroke="#B09055" stroke-width="1" opacity="0.35"/>
+    </g>
+    <g id="rug-circle" display="none">
+      <ellipse cx="170" cy="248" rx="108" ry="38" fill="#E8D9C0"/>
+      <ellipse cx="170" cy="248" rx="93" ry="30" fill="none" stroke="#C8B598" stroke-width="1.5"/>
+      <ellipse cx="170" cy="248" rx="74" ry="21" fill="none" stroke="#C8B598" stroke-width="1" opacity="0.6"/>
+    </g>
+    <g id="rug-stripe" display="none">
+      <rect x="65" y="208" width="210" height="78" rx="5" fill="#EAD8BE"/>
+      <rect x="65" y="217" width="210" height="4" fill="#C8AE88"/>
+      <rect x="65" y="229" width="210" height="4" fill="#C8AE88"/>
+      <rect x="65" y="241" width="210" height="4" fill="#C8AE88"/>
+      <rect x="65" y="253" width="210" height="4" fill="#C8AE88"/>
+      <rect x="65" y="265" width="210" height="4" fill="#C8AE88"/>
+      <rect x="65" y="277" width="210" height="4" fill="#C8AE88"/>
+    </g>
+
+    <!-- PROPS: left corner (z=2) -->
+    <g id="prop-monstera">
+      <rect x="20" y="186" width="28" height="22" rx="5" fill="#D4A574"/>
+      <rect x="17" y="183" width="34" height="6" rx="3" fill="#BC8C60"/>
+      <rect x="22" y="182" width="24" height="5" rx="2" fill="#7A5235"/>
+      <line x1="34" y1="182" x2="34" y2="143" stroke="#5E8050" stroke-width="2.5"/>
+      <line x1="34" y1="166" x2="19" y2="153" stroke="#5E8050" stroke-width="2"/>
+      <line x1="34" y1="158" x2="51" y2="146" stroke="#5E8050" stroke-width="2"/>
+      <ellipse cx="34" cy="136" rx="22" ry="14" fill="#6B9060" transform="rotate(-15 34 136)"/>
+      <ellipse cx="16" cy="150" rx="16" ry="10" fill="#5A7A50" transform="rotate(15 16 150)"/>
+      <ellipse cx="53" cy="142" rx="17" ry="10" fill="#78A068" transform="rotate(-10 53 142)"/>
+      <ellipse cx="38" cy="132" rx="3.5" ry="4.5" fill="#B4D4A8"/>
+      <ellipse cx="28" cy="138" rx="3" ry="4" fill="#B4D4A8"/>
+    </g>
+    <g id="prop-succulent" display="none">
+      <rect x="22" y="192" width="24" height="16" rx="4" fill="#94B2C6"/>
+      <rect x="20" y="189" width="28" height="6" rx="3" fill="#7A98B2"/>
+      <ellipse cx="34" cy="188" rx="5" ry="6.5" fill="#7EC8A0"/>
+      <ellipse cx="25" cy="183" rx="4.5" ry="6" fill="#6BB892" transform="rotate(-25 25 183)"/>
+      <ellipse cx="43" cy="183" rx="4.5" ry="6" fill="#6BB892" transform="rotate(25 43 183)"/>
+      <ellipse cx="34" cy="178" rx="4" ry="5.5" fill="#8ACEAD"/>
+      <ellipse cx="26" cy="176" rx="3.5" ry="5" fill="#7EC8A0" transform="rotate(-15 26 176)"/>
+      <ellipse cx="42" cy="176" rx="3.5" ry="5" fill="#7EC8A0" transform="rotate(15 42 176)"/>
+      <ellipse cx="34" cy="174" rx="3" ry="4" fill="#A0D4B8"/>
+    </g>
+    <g id="prop-books" display="none">
+      <rect x="17" y="192" width="40" height="10" rx="2" fill="#E8744A"/>
+      <rect x="19" y="182" width="36" height="10" rx="2" fill="#4A7CE8"/>
+      <rect x="21" y="174" width="32" height="8" rx="2" fill="#F0C040"/>
+      <rect x="23" y="166" width="28" height="8" rx="2" fill="#C8D4E0"/>
+      <rect x="20" y="148" width="22" height="20" rx="4" fill="#FAF8F5"/>
+      <rect x="20" y="148" width="22" height="20" rx="4" fill="none" stroke="#E0DDD8" stroke-width="1.2"/>
+      <path d="M42 155 Q50 155 50 160 Q50 165 42 165" fill="none" stroke="#DDD" stroke-width="2" stroke-linecap="round"/>
+      <path d="M27 146 Q29 140 27 136" fill="none" stroke="#CCC" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M33 146 Q35 140 33 136" fill="none" stroke="#CCC" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- LAMPS (z=3) -->
+    <g id="lamp-stand">
+      <rect x="284" y="203" width="22" height="8" rx="4" fill="#B89060"/>
+      <rect x="293" y="88" width="5" height="118" fill="#C8A060"/>
+      <path d="M272 92 L284 52 L308 52 L318 92 Z" fill="#FFE08A"/>
+      <rect x="272" y="88" width="46" height="7" rx="3" fill="#C89020"/>
+      <rect x="284" y="50" width="24" height="5" rx="2" fill="#C89020"/>
+      <path d="M278 92 L286 56 L306 56 L312 92 Z" fill="#FFF2A0" opacity="0.5"/>
+      <ellipse cx="295" cy="98" rx="22" ry="8" fill="#FFF5C0" opacity="0.25"/>
+    </g>
+    <g id="lamp-pendant" display="none">
+      <line x1="170" y1="0" x2="170" y2="50" stroke="#999" stroke-width="2"/>
+      <rect x="162" y="47" width="16" height="6" rx="3" fill="#888"/>
+      <circle cx="170" cy="72" r="22" fill="#FFF6DC"/>
+      <circle cx="170" cy="72" r="22" fill="none" stroke="#E8C840" stroke-width="1.5"/>
+      <ellipse cx="170" cy="72" rx="4" ry="6" fill="#F0A030" opacity="0.7"/>
+      <ellipse cx="170" cy="92" rx="38" ry="14" fill="#FFF5C0" opacity="0.3"/>
+    </g>
+    <g id="lamp-arc" display="none">
+      <rect x="288" y="200" width="34" height="10" rx="5" fill="#3A3A3A"/>
+      <path d="M305 200 Q322 128 228 66" fill="none" stroke="#484848" stroke-width="6" stroke-linecap="round"/>
+      <path d="M210 66 L220 40 L248 40 L258 66 Z" fill="#F0EDE8"/>
+      <rect x="210" y="64" width="48" height="7" rx="3" fill="#A0A0A0"/>
+      <ellipse cx="234" cy="74" rx="20" ry="8" fill="#FFF8E0" opacity="0.3"/>
+    </g>
+
+    <!-- BEDS (z=4) -->
+    <!-- bed-wood: 따뜻한 오크 헤드보드 -->
+    <g id="bed-wood">
+      <rect x="80" y="96" width="180" height="62" rx="6" fill="#A07050"/>
+      <rect x="86" y="102" width="168" height="50" rx="4" fill="#BC8C68"/>
+      <line x1="122" y1="102" x2="122" y2="152" stroke="#A07050" stroke-width="1.5" opacity="0.5"/>
+      <line x1="156" y1="102" x2="156" y2="152" stroke="#A07050" stroke-width="1.5" opacity="0.5"/>
+      <line x1="190" y1="102" x2="190" y2="152" stroke="#A07050" stroke-width="1.5" opacity="0.5"/>
+      <line x1="224" y1="102" x2="224" y2="152" stroke="#A07050" stroke-width="1.5" opacity="0.5"/>
+      <rect x="76" y="150" width="12" height="62" rx="4" fill="#A07050"/>
+      <rect x="252" y="150" width="12" height="62" rx="4" fill="#A07050"/>
+      <rect x="80" y="150" width="180" height="62" rx="6" fill="#F0EDEA"/>
+      <rect x="88" y="156" width="68" height="34" rx="8" fill="#E5E0D8"/>
+      <rect x="184" y="156" width="68" height="34" rx="8" fill="#E5E0D8"/>
+      <rect x="80" y="174" width="180" height="38" rx="6" fill="#E8E3DC"/>
+      <line x1="80" y1="183" x2="260" y2="183" stroke="#D8D0C5" stroke-width="1"/>
+      <line x1="80" y1="193" x2="260" y2="193" stroke="#D8D0C5" stroke-width="1"/>
+      <line x1="80" y1="203" x2="260" y2="203" stroke="#D8D0C5" stroke-width="1"/>
+    </g>
+    <!-- bed-fabric: 곡선 터프팅 헤드보드 -->
+    <g id="bed-fabric" display="none">
+      <rect x="78" y="100" width="184" height="56" rx="24" fill="#DDDAD5"/>
+      <circle cx="116" cy="120" r="4" fill="#C8C4BE"/>
+      <circle cx="150" cy="115" r="4" fill="#C8C4BE"/>
+      <circle cx="184" cy="120" r="4" fill="#C8C4BE"/>
+      <circle cx="218" cy="115" r="4" fill="#C8C4BE"/>
+      <circle cx="133" cy="134" r="4" fill="#C8C4BE"/>
+      <circle cx="167" cy="129" r="4" fill="#C8C4BE"/>
+      <circle cx="201" cy="134" r="4" fill="#C8C4BE"/>
+      <rect x="76" y="150" width="12" height="60" rx="4" fill="#D5D1CB"/>
+      <rect x="252" y="150" width="12" height="60" rx="4" fill="#D5D1CB"/>
+      <rect x="78" y="150" width="184" height="60" rx="6" fill="#FAFAF8"/>
+      <rect x="88" y="156" width="68" height="34" rx="10" fill="#EDEBE7"/>
+      <rect x="184" y="156" width="68" height="34" rx="10" fill="#EDEBE7"/>
+      <rect x="78" y="174" width="184" height="36" rx="6" fill="#F2F0EC"/>
+      <line x1="78" y1="183" x2="262" y2="183" stroke="#E5E2DD" stroke-width="1.2"/>
+      <line x1="78" y1="193" x2="262" y2="193" stroke="#E5E2DD" stroke-width="1.2"/>
+    </g>
+    <!-- bed-low: 다크 플랫폼 침대 -->
+    <g id="bed-low" display="none">
+      <rect x="76" y="162" width="188" height="50" rx="4" fill="#252525"/>
+      <rect x="78" y="148" width="184" height="18" rx="4" fill="#1E1E1E"/>
+      <rect x="80" y="162" width="180" height="46" rx="3" fill="#E6E8EA"/>
+      <rect x="88" y="166" width="62" height="28" rx="4" fill="#D6D9DC"/>
+      <rect x="190" y="166" width="62" height="28" rx="4" fill="#D6D9DC"/>
+      <rect x="80" y="186" width="180" height="22" rx="3" fill="#DCDFE2"/>
+      <line x1="80" y1="193" x2="260" y2="193" stroke="#C8CBCE" stroke-width="1"/>
+      <line x1="80" y1="200" x2="260" y2="200" stroke="#C8CBCE" stroke-width="1"/>
+    </g>
+
+    <!-- FOX (z=5, mix-blend-mode: multiply) -->
+    <image id="fox-l" href="../assets/mascot/zipcut-fox-official.png"
+      x="80" y="150" width="58" height="58"
+      preserveAspectRatio="xMidYMid meet"
+      style="mix-blend-mode:multiply;cursor:pointer"/>
+    <image id="fox-r" href="../assets/mascot/zipcut-fox-official.png"
+      x="202" y="150" width="58" height="58"
+      preserveAspectRatio="xMidYMid meet"
+      style="mix-blend-mode:multiply;cursor:pointer" display="none"/>
+    <image id="fox-t" href="../assets/mascot/zipcut-fox-official.png"
+      x="145" y="80" width="50" height="50"
+      preserveAspectRatio="xMidYMid meet"
+      style="mix-blend-mode:multiply;cursor:pointer" display="none"/>
+  </svg>
+  <p class="fox-hint">🦊 여우를 탭하면 위치가 바뀌어요</p>
+</div>
+
+<div class="match-wrap">
+  <div class="match-vibe" id="mv">자연소재 미니멀</div>
+  <div class="match-price" id="mp">서울 1.5룸 전세 약 1.8~2.3억대</div>
+</div>
+
+<div class="cta-wrap">
+  <a href="https://zipcut.kr/?utm_source=room&utm_medium=cta" class="cta-btn">
+    이 느낌으로 안전한 집 3곳 보기 →
+  </a>
+</div>
+
+<div class="options-row" id="opts"></div>
+
+<nav class="tab-bar">
+  <button class="tab-btn on" onclick="tab(this,'wall')">
+    <span class="tab-icon">🎨</span>벽 컬러
+  </button>
+  <button class="tab-btn" onclick="tab(this,'bed')">
+    <span class="tab-icon">🛏</span>침대
+  </button>
+  <button class="tab-btn" onclick="tab(this,'lamp')">
+    <span class="tab-icon">💡</span>조명
+  </button>
+  <button class="tab-btn" onclick="tab(this,'rug')">
+    <span class="tab-icon">🟫</span>러그
+  </button>
+  <button class="tab-btn" onclick="tab(this,'prop')">
+    <span class="tab-icon">🌿</span>소품
+  </button>
+</nav>
+
+<script>
+const CFG = {
+  wall: { labels:['화이트','버터크림','세이지그린'], colors:['#F5F3F0','#FEF5DA','#D6E8D0'] },
+  bed:  { labels:['우드','화이트패브릭','저상형'],   ids:['bed-wood','bed-fabric','bed-low'] },
+  lamp: { labels:['노란스탠드','펜던트','장스탠드'], ids:['lamp-stand','lamp-pendant','lamp-arc'] },
+  rug:  { labels:['체크','원형베이지','스트라이프'], ids:['rug-check','rug-circle','rug-stripe'] },
+  prop: { labels:['몬스테라','작은화분','책더미+머그'], ids:['prop-monstera','prop-succulent','prop-books'] }
+};
+const VIBE = {
+  '00':'자연소재 미니멀','01':'화이트 풀코디','02':'모던 감성',
+  '10':'따뜻한 코티지','11':'빈티지 소프트','12':'레트로 모던',
+  '20':'숲속 북유럽', '21':'내추럴 그린', '22':'그린 미니멀'
+};
+const RANGE = {
+  '00':'1.8~2.3억대','01':'2.0~2.5억대','02':'1.6~2.2억대',
+  '10':'1.8~2.4억대','11':'1.9~2.5억대','12':'1.6~2.2억대',
+  '20':'1.8~2.3억대','21':'2.0~2.5억대','22':'1.6~2.1억대'
+};
+
+let S = {wall:0,bed:0,lamp:0,rug:0,prop:0}, curTab='wall', foxI=0;
+const FOX = ['fox-l','fox-r','fox-t'];
+
+function render() {
+  document.getElementById('wall-rect').setAttribute('fill', CFG.wall.colors[S.wall]);
+  ['bed','lamp','rug','prop'].forEach(k =>
+    CFG[k].ids.forEach((id,i) =>
+      document.getElementById(id)?.setAttribute('display', i===S[k]?'inline':'none')
+    )
+  );
+  FOX.forEach((id,i) =>
+    document.getElementById(id)?.setAttribute('display', i===foxI?'inline':'none')
+  );
+  const k = `${S.wall}${S.bed}`;
+  document.getElementById('mv').textContent = VIBE[k] || '나만의 감성';
+  document.getElementById('mp').textContent = '서울 1.5룸 전세 약 ' + (RANGE[k] || '1.8~2.3억대');
+}
+
+function renderOpts() {
+  document.getElementById('opts').innerHTML = CFG[curTab].labels.map((lb,i) =>
+    `<button class="opt-btn${S[curTab]===i?' sel':''}" onclick="pick('${curTab}',${i})">${lb}</button>`
+  ).join('');
+}
+
+function tab(btn, slot) {
+  curTab = slot;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b===btn));
+  renderOpts();
+}
+
+function pick(slot, idx) { S[slot]=idx; renderOpts(); render(); }
+
+function doReset() {
+  S = {wall:0,bed:0,lamp:0,rug:0,prop:0};
+  foxI = 0;
+  renderOpts();
+  render();
+}
+
+FOX.forEach(id => {
+  document.getElementById(id)?.addEventListener('click', e => {
+    e.stopPropagation();
+    foxI = (foxI + 1) % 3;
+    render();
+  });
+});
+
+renderOpts();
+render();
+</script>
+</body>
+</html>
