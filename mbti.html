@@ -682,14 +682,15 @@
 
     /* ── 문항별 비주얼 슬롯 ─────────────────────────── */
     /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img/video에만 적용 */
-    .quiz-art { width: 200px; margin: 6px auto 2px; }
+    .quiz-art { width: 200px; height: 200px; margin: 6px auto 2px; position: relative; }
     .quiz-art img { display: block; width: 100%; height: auto; }
     .quiz-art video {
-      display: none; width: 200px; height: 200px;
+      position: absolute; top: 0; left: 0;
+      display: block; width: 200px; height: 200px;
       object-fit: contain; mix-blend-mode: multiply; background: transparent;
-      margin: 0 auto;
+      opacity: 0;
     }
-    .quiz-art video.is-active { display: block; }
+    .quiz-art video.is-active { opacity: 1; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
