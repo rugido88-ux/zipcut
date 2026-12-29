@@ -680,10 +680,15 @@
     }
     .vs-or::before, .vs-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-    /* ── 문항별 여우 포즈 ─────────────────────────── */
-    /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img에만 적용 */
-    .quiz-art { width: 154px; margin: 6px auto 2px; }
+    /* ── 문항별 비주얼 슬롯 ─────────────────────────── */
+    /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img/video에만 적용 */
+    .quiz-art { width: 200px; margin: 6px auto 2px; }
     .quiz-art img { display: block; width: 100%; height: auto; }
+    .quiz-art video {
+      display: block; width: 200px; height: 200px;
+      object-fit: contain; mix-blend-mode: multiply; background: transparent;
+      margin: 0 auto;
+    }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -1047,7 +1052,7 @@
   const QUESTIONS = [
     {
       id: "q1-commute", axis: "move",
-      art: "assets/mascot/mbti/mbti-q1-commute.png",
+      art: "assets/mbti/q1-umbrella-512.mp4",
       q: "비 쏟아지는 금요일 밤,\n퇴근길에 더 간절한 건?",
       hint: "퇴근 후 집으로 가는 길을 상상해 봐요",
       opts: [
@@ -1057,7 +1062,7 @@
     },
     {
       id: "q2-space", axis: "move",
-      art: "assets/mascot/mbti/mbti-q2-space.png",
+      art: "assets/mbti/q2-box-512.mp4",
       q: "내 일상에서\n절대 못 버리는 쪽은?",
       hint: "솔직하게 골라요",
       opts: [
@@ -1067,7 +1072,7 @@
     },
     {
       id: "q3-budget", axis: "money",
-      art: "__bankbook__",
+      art: "assets/mbti/q3-passbook-v2-512.mp4",
       q: "월급날 통장 볼 때,\n어느 쪽이 더 편해요?",
       hint: "더 편안한 순간을 골라요",
       opts: [
@@ -1077,7 +1082,7 @@
     },
     {
       id: "q4-stairs", axis: "money",
-      art: "assets/mascot/mbti/mbti-q3-budget.png",
+      art: "assets/mbti/q4-piggy-512.mp4",
       q: "갑자기 500만 원이 생겼어요!\n어디에 쓸래요?",
       hint: "솔직한 내 마음을 골라요",
       opts: [
@@ -1087,7 +1092,7 @@
     },
     {
       id: "q5-vibe", axis: "cond",
-      art: "assets/mascot/mbti/mbti-q4-stairs.png",
+      art: "assets/mbti/q5-door-512.mp4",
       q: "집 보러 현관문 딱 열었을 때,\n더 끌리는 쪽은?",
       hint: "첫인상에 솔직하게 골라요",
       opts: [
@@ -1097,7 +1102,7 @@
     },
     {
       id: "q6-ready", axis: "cond",
-      art: "assets/mascot/mbti/mbti-q6-ready.png",
+      art: "assets/mbti/q6-party-512.mp4",
       q: "집들이 때 친구한테\n듣고 싶은 칭찬은?",
       hint: "더 기분 좋을 말을 골라요",
       opts: [
@@ -1239,8 +1244,15 @@
     if (screenId && SCREENS.indexOf(screenId) !== -1) {
       /* quiz 화면으로 복귀 시 step 도 복원합니다 */
       if (screenId === "screen-quiz") {
-        if (step > 0) { step--; renderQuestion("back"); }
-        else { showScreen("screen-intro"); }
+        if (typeof e.state.step === "number") {
+          step = e.state.step;
+          renderQuestion("back");
+        } else if (step > 0) {
+          step--;
+          renderQuestion("back");
+        } else {
+          showScreen("screen-intro");
+        }
       } else {
         showScreen(screenId);
       }
@@ -1296,7 +1308,10 @@
     quizTaken = true;
     currentType = null;
     quizLocked = false;
-    showScreen("screen-quiz");
+    showScreen("screen-quiz"); // showScreen 이 { screen:"screen-quiz" } pushState → step=0 로 덮어쓴다
+    if (!_mbtiFromPopstate) {
+      try { history.replaceState({ screen: "screen-quiz", step: 0 }, ""); } catch (e) {}
+    }
     renderQuestion("forward");
     ensurePool().catch(function() {});
   }
@@ -1323,10 +1338,18 @@
     const q = QUESTIONS[step];
     const art = document.getElementById("quiz-art");
     if (art) {
-      if (q.art === '__bankbook__') {
-        art.innerHTML = getPassbookHTML();
+      if (q.art && q.art.endsWith('.mp4')) {
+        art.innerHTML = '<video muted playsinline preload="auto" aria-hidden="true"></video>';
+        var vid = art.querySelector('video');
+        vid.src = q.art;
         art.classList.remove("pop-in");
-        setTimeout(playPassbookAnim, 16);
+        var _vidRm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+        if (!_vidRm) {
+          setTimeout(function() {
+            vid.currentTime = 0;
+            vid.play().catch(function() {});
+          }, 320);
+        }
       } else {
         art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
         art.classList.remove("pop-in");
@@ -1373,7 +1396,7 @@
       if (step < QUESTIONS.length - 1) {
         step++;
         if (!_mbtiFromPopstate) {
-          try { history.pushState({ screen: "screen-quiz" }, ""); } catch (e) {}
+          try { history.pushState({ screen: "screen-quiz", step: step }, ""); } catch (e) {}
         }
         renderQuestion("forward");
       } else {
@@ -2126,14 +2149,18 @@
     const car = document.getElementById("carousel");
     car.addEventListener("scroll", onCarouselScroll, { passive: true });
     QUESTIONS.forEach(function(q) {
-      if (q.art && q.art.charAt(0) !== '_') { var im = new Image(); im.src = q.art; }
+      if (q.art && !q.art.endsWith('.mp4') && q.art.charAt(0) !== '_') {
+        var im = new Image(); im.src = q.art;
+      }
     });
-    /* Q3 통장 WebP 탭 시 애니메이션 1회 재생 */
+    /* 비주얼 슬롯 탭 시 MP4 다시 재생 */
     var _artEl = document.getElementById("quiz-art");
     if (_artEl) {
       _artEl.addEventListener('click', function() {
-        if (QUESTIONS[step] && QUESTIONS[step].art === '__bankbook__') {
-          playPassbookAnim();
+        var vid = _artEl.querySelector('video');
+        if (vid) {
+          vid.currentTime = 0;
+          vid.play().catch(function() {});
         }
       });
     }
