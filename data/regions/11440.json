@@ -2,11 +2,11 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "마포구",
  "lawd_cd": "11440",
- "generated_at": "2026-12-28T19:11:56+09:00",
+ "generated_at": "2026-12-29T09:38:24+09:00",
  "count": 18,
  "stats": {
-  "active": 11,
-  "closed": 7,
+  "active": 10,
+  "closed": 8,
   "inactive": 0
  },
  "listings": [
@@ -223,7 +223,7 @@
    "maint": "",
    "gongsi": "건축물용도 공동주택·무융자·전입·보증보험·대출 가능(대출한도 1억9,200=80%)·주차 287대(세대당 0.54)·관리비 미고지·입주 2026-11 하순 협의·공덕역 도보 6분·애오개역 인접",
    "parking": "가능(287대/468세대)",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.547778,126.954282",
    "article_id": "2668087959",

@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "동작구",
  "lawd_cd": "11590",
- "generated_at": "2026-12-28T19:11:56+09:00",
+ "generated_at": "2026-12-29T09:38:24+09:00",
  "count": 41,
  "stats": {
   "active": 23,
@@ -670,7 +670,7 @@
     "평지",
     "엘리베이터"
    ],
-   "first_seen_at": "2026-12-28",
+   "first_seen_at": "2026-12-29",
    "closed_days": null
   },
   {
@@ -761,7 +761,7 @@
     "도보 7분",
     "엘리베이터"
    ],
-   "first_seen_at": "2026-12-28",
+   "first_seen_at": "2026-12-29",
    "closed_days": null
   },
   {
