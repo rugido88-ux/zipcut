@@ -685,10 +685,11 @@
     .quiz-art { width: 200px; margin: 6px auto 2px; }
     .quiz-art img { display: block; width: 100%; height: auto; }
     .quiz-art video {
-      display: block; width: 200px; height: 200px;
+      display: none; width: 200px; height: 200px;
       object-fit: contain; mix-blend-mode: multiply; background: transparent;
       margin: 0 auto;
     }
+    .quiz-art video.is-active { display: block; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -784,7 +785,14 @@
   <div class="screen" id="screen-quiz">
     <div class="quiz-progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="quiz-body" id="quiz-body">
-      <div class="quiz-art" id="quiz-art" aria-hidden="true"></div>
+      <div class="quiz-art" id="quiz-art" aria-hidden="true">
+        <video data-q="0" src="assets/mbti/q1-umbrella-512.mp4" poster="assets/mbti/q1-umbrella-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video data-q="1" src="assets/mbti/q2-box-512.mp4" poster="assets/mbti/q2-box-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video data-q="2" src="assets/mbti/q3-passbook-v2-512.mp4" poster="assets/mbti/q3-passbook-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video data-q="3" src="assets/mbti/q4-piggy-512.mp4" poster="assets/mbti/q4-piggy-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video data-q="4" src="assets/mbti/q5-door-512.mp4" poster="assets/mbti/q5-door-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video data-q="5" src="assets/mbti/q6-party-512.mp4" poster="assets/mbti/q6-party-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
       <p class="quiz-hint" id="quiz-hint"></p>
       <div class="quiz-opts" id="quiz-opts"></div>
@@ -1339,15 +1347,22 @@
     const art = document.getElementById("quiz-art");
     if (art) {
       if (q.art && q.art.endsWith('.mp4')) {
-        art.innerHTML = '<video muted playsinline preload="auto" aria-hidden="true"></video>';
-        var vid = art.querySelector('video');
-        vid.src = q.art;
+        var vids = art.querySelectorAll('video');
+        var activeVid = null;
+        vids.forEach(function(v) {
+          if (parseInt(v.dataset.q, 10) === step) {
+            v.classList.add('is-active');
+            activeVid = v;
+          } else {
+            v.classList.remove('is-active');
+          }
+        });
         art.classList.remove("pop-in");
         var _vidRm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-        if (!_vidRm) {
+        if (!_vidRm && activeVid) {
           setTimeout(function() {
-            vid.currentTime = 0;
-            vid.play().catch(function() {});
+            activeVid.currentTime = 0;
+            activeVid.play().catch(function() {});
           }, 320);
         }
       } else {
@@ -2157,7 +2172,7 @@
     var _artEl = document.getElementById("quiz-art");
     if (_artEl) {
       _artEl.addEventListener('click', function() {
-        var vid = _artEl.querySelector('video');
+        var vid = _artEl.querySelector('video.is-active');
         if (vid) {
           vid.currentTime = 0;
           vid.play().catch(function() {});
