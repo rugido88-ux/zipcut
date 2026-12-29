@@ -26,6 +26,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- GA4 -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="/public/js/story-card-gen.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -353,6 +354,58 @@
     .result-cta { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 calc(22px + env(safe-area-inset-bottom)); margin-top: auto; }
     /* 알림 버튼을 숨긴 동안에도 주 버튼 위치 유지(하단 ≤772px) */
     .result-cta:has(.btn-alert-link[hidden]) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+    /* ── 스토리 카드 생성기 패널 ─────────────────── */
+    .story-gen-panel {
+      margin: 0 calc(-1 * var(--pad));
+      padding: 20px var(--pad) calc(24px + env(safe-area-inset-bottom));
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+    }
+    .story-gen-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+      letter-spacing: .02em;
+    }
+    .story-theme-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .story-theme-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink-3);
+      border: 1.5px solid var(--line);
+      transition: background 150ms, color 150ms, border-color 150ms;
+    }
+    .story-theme-btn.is-active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .story-preview-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+      min-height: 0;
+    }
+    .story-preview-wrap img {
+      display: block;
+      max-height: 44dvh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
+      object-fit: contain;
+    }
 
     /* ── 결과 스토리 카드 이미지 ─────────────────── */
     .result-story-img-wrap {
@@ -889,6 +942,20 @@
       <div style="font-size:14px; color:var(--ink-3); margin-bottom:8px;">더 정확한 매물 순위를 보고 싶다면</div>
       <div style="font-size:16px; font-weight:600; color:var(--ink); margin-bottom:16px;">내 기준 +6문항으로 순위 더 정확히 뽑기</div>
       <button id="tier2-btn" type="button" style="background:var(--deep); color:var(--on-deep); border:none; border-radius:var(--r-pill); padding:12px 24px; font-size:15px; font-weight:600; cursor:pointer;" onclick="console.log('[tier2] start'); alert('준비 중이에요. 다음 업데이트에서 만나요!');">6문항 더 답하기</button>
+    </div>
+    <!-- 스토리 카드 생성기 패널 -->
+    <div class="story-gen-panel" id="story-gen-panel" style="display:none;">
+      <div class="story-gen-label">인스타 스토리 카드</div>
+      <div class="story-theme-row">
+        <button id="story-btn-receipt"  class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
+        <button id="story-btn-magazine" class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
+      </div>
+      <div class="story-preview-wrap" id="story-preview-wrap" style="display:none;">
+        <img id="story-preview-img" alt="스토리 카드 미리보기" />
+      </div>
+      <button id="story-save-btn" type="button"
+        style="width:100%; height:48px; border-radius:var(--r-pill); background:var(--deep); color:var(--on-deep); font-size:15px; font-weight:700; border:none; cursor:pointer;"
+        onclick="StoryGenUI.save()">스토리 카드 이미지 저장</button>
     </div>
   </div>
 
@@ -1592,6 +1659,8 @@
     // tier 2 진입 패널 표시
     var tier2Panel = document.getElementById("tier2-panel");
     if (tier2Panel) tier2Panel.style.display = "";
+    // 스토리 카드 생성기 초기화
+    if (window.StoryCardGen && typeof StoryGenUI !== 'undefined') StoryGenUI.init();
   }
 
   function setMatchText() {
@@ -2307,6 +2376,149 @@
           showScreen("screen-result");
         }
       });
+    }
+  })();
+
+  /* ══════════ 14. 스토리 카드 생성기 UI ══════════ */
+  var StoryGenUI = (function() {
+    var _theme   = 'receipt';
+    var _foxImg  = null;
+    var _blobs   = { receipt: null, magazine: null };
+    var _busy    = false;
+
+    function _loadFox(onDone) {
+      if (!currentType) return;
+      var info = TYPES[currentType] || {};
+      var src  = info.foxImage || ('/assets/mascot/mbti/fox/fox-' + currentType + '.webp');
+      var img  = new Image();
+      img.onload  = function() { _foxImg = img; if (onDone) onDone(); };
+      img.onerror = function() { _foxImg = null; if (onDone) onDone(); };
+      img.src = src;
+    }
+
+    function _revokeAll() {
+      ['receipt', 'magazine'].forEach(function(t) {
+        if (_blobs[t]) { URL.revokeObjectURL(_blobs[t]); _blobs[t] = null; }
+      });
+    }
+
+    /* 3축 비율 계산 — votes 전역 변수 참조 */
+    function _computePriorities(typeKey) {
+      var C2V = { T:'move_T', S:'move_S', C:'money_C', H:'money_H', N:'cond_N', V:'cond_V' };
+      var PAIR = { T:'S', S:'T', C:'H', H:'C', N:'V', V:'N' };
+      var LBL  = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
+      return (typeKey || '').split('').map(function(ch) {
+        var won = (votes && C2V[ch]       && votes[C2V[ch]])       ? votes[C2V[ch]]       : 0;
+        var alt = (votes && C2V[PAIR[ch]] && votes[C2V[PAIR[ch]]]) ? votes[C2V[PAIR[ch]]] : 0;
+        var total = won + alt;
+        return { label: LBL[ch] || ch, ratio: total > 0 ? Math.round(won / total * 100) : 65 };
+      });
+    }
+
+    function _refresh() {
+      if (!window.StoryCardGen || !currentType || _busy) return;
+      var info = TYPES[currentType] || {};
+      var opts = {
+        typeKey   : currentType,
+        typeName  : info.name || '',
+        headline  : (info.reaction || info.headline || '').replace(/\n/g, ' '),
+        theme     : _theme,
+        foxImgEl  : _foxImg,
+        priorities: _computePriorities(currentType)
+      };
+      _busy = true;
+      StoryCardGen.renderToBlob(opts, function(blob) {
+        _busy = false;
+        if (!blob) return;
+        if (_blobs[_theme]) URL.revokeObjectURL(_blobs[_theme]);
+        _blobs[_theme] = URL.createObjectURL(blob);
+        var img  = document.getElementById('story-preview-img');
+        var wrap = document.getElementById('story-preview-wrap');
+        if (img)  { img.src = _blobs[_theme]; }
+        if (wrap) { wrap.style.display = 'flex'; }
+      });
+    }
+
+    return {
+      init: function() {
+        var panel = document.getElementById('story-gen-panel');
+        if (panel) panel.style.display = '';
+        _revokeAll();
+        _foxImg = null;
+        _theme  = 'receipt';
+        var r = document.getElementById('story-btn-receipt');
+        var m = document.getElementById('story-btn-magazine');
+        if (r) r.classList.add('is-active');
+        if (m) m.classList.remove('is-active');
+        var wrap = document.getElementById('story-preview-wrap');
+        if (wrap) wrap.style.display = 'none';
+        _loadFox(function() {
+          setTimeout(_refresh, 200); /* 0.2s 호흡 딜레이 */
+        });
+      },
+
+      setTheme: function(theme) {
+        _theme = theme;
+        var r = document.getElementById('story-btn-receipt');
+        var m = document.getElementById('story-btn-magazine');
+        if (r) r.classList.toggle('is-active', theme === 'receipt');
+        if (m) m.classList.toggle('is-active', theme === 'magazine');
+        if (_blobs[theme]) {
+          /* 이미 생성된 블롭이 있으면 즉시 표시 */
+          var img  = document.getElementById('story-preview-img');
+          var wrap = document.getElementById('story-preview-wrap');
+          if (img)  img.src = _blobs[theme];
+          if (wrap) wrap.style.display = 'flex';
+        } else {
+          setTimeout(_refresh, 200);
+        }
+      },
+
+      save: function() {
+        var self = this;
+        var info = TYPES[currentType] || {};
+        var opts = {
+          typeKey   : currentType,
+          typeName  : info.name || '',
+          headline  : (info.reaction || info.headline || '').replace(/\n/g, ' '),
+          theme     : _theme,
+          foxImgEl  : _foxImg,
+          priorities: _computePriorities(currentType)
+        };
+        var btn = document.getElementById('story-save-btn');
+        if (btn) { btn.disabled = true; btn.textContent = '생성 중…'; }
+        if (!window.StoryCardGen) {
+          if (btn) { btn.disabled = false; btn.textContent = '스토리 카드 이미지 저장'; }
+          showToast('카드 생성기 로딩 중이에요. 잠시 후 다시 눌러 주세요.'); return;
+        }
+        StoryCardGen.renderToBlob(opts, function(blob) {
+          if (btn) { btn.disabled = false; btn.textContent = '스토리 카드 이미지 저장'; }
+          if (!blob) { showToast('이미지 생성에 실패했어요.'); return; }
+          var filename = 'zipcut-story-' + _theme + '.png';
+          var blobUrl  = URL.createObjectURL(blob);
+          /* navigator.share(files) 지원 시 공유, 아니면 다운로드 */
+          if (navigator.canShare) {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file] })
+                .then(function() { showToast('✓ 사진첩에 저장했어요. 인스타 스토리로 올려 보세요!'); })
+                .catch(function() { _doDownload(blobUrl, filename); });
+              track('story_card_save', { type_key: currentType || '', theme: _theme, method: 'share' });
+              return;
+            }
+          }
+          _doDownload(blobUrl, filename);
+          showToast('✓ PNG 저장 완료! 인스타 스토리로 올려 보세요.');
+          track('story_card_save', { type_key: currentType || '', theme: _theme, method: 'download' });
+        });
+      }
+    };
+
+    function _doDownload(url, filename) {
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 15000);
     }
   })();
 </script>

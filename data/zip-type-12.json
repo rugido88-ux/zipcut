@@ -1,158 +1,275 @@
 {
   "version": "1.0",
   "axes": {
-    "A": { "label": "위치·이동·밤길" },
-    "B": { "label": "공간·컨디션·채광" },
-    "C": { "label": "돈·유연성·시세" },
-    "D": { "label": "안전·물리·하드컷" }
+    "A": "위치·이동·밤길",
+    "B": "공간·컨디션·채광",
+    "C": "돈·유연성·시세",
+    "D": "안전·물리·하드컷"
   },
   "questions": [
     {
       "id": "A1",
-      "tier": 1,
       "axis": "A",
-      "text": "역 3분 거리 vs 방이 3평 더 넓은 집",
-      "options": [
-        { "value": "station_close", "label": "역 3분" },
-        { "value": "room_wide", "label": "방 3평 더 넓게" }
-      ],
-      "matcher_field": "distance_to_station",
-      "weight": 2
-    },
-    {
-      "id": "A2",
       "tier": 1,
-      "axis": "A",
-      "text": "오르막 3분 경사 vs 월 5만 원 더 싸면",
-      "options": [
-        { "value": "slope_cut", "label": "오르막 탈락" },
-        { "value": "slope_ok_if_cheap", "label": "5만 싸면 OK" }
-      ],
-      "matcher_field": "slope_grade",
-      "weight": 2
+      "q": "비 쏟아지는 금요일 밤,\n퇴근길에 더 간절한 건?",
+      "hint": "퇴근 후 집으로 가는 길을 상상해 봐요",
+      "opts": [
+        {
+          "id": "a1_station",
+          "kicker": "초역세권",
+          "label": "슬리퍼 신고 3분 만에 이불 속",
+          "desc": "택시비 0원, 집은 아담해도 OK"
+        },
+        {
+          "id": "a1_space",
+          "kicker": "넓은 집",
+          "label": "15분 더 걸려도 집에 가면 천국",
+          "desc": "주말 내내 뒹굴 수 있는 큰 방"
+        }
+      ]
     },
     {
       "id": "B1",
-      "tier": 1,
       "axis": "B",
-      "text": "화장실·싱크대 새것 vs 넓고 탄탄한 구축",
-      "options": [
-        { "value": "new_interior", "label": "새 인테리어" },
-        { "value": "old_spacious", "label": "구축이어도 넓게" }
-      ],
-      "matcher_field": "built_year",
-      "weight": 1.5
-    },
-    {
-      "id": "B2",
       "tier": 1,
-      "axis": "B",
-      "text": "햇볕 잘 드는 1층 vs 북향이어도 4층",
-      "options": [
-        { "value": "sunny_low", "label": "햇볕 1층" },
-        { "value": "high_floor", "label": "높은 층 선택" }
-      ],
-      "matcher_fields": ["floor", "direction"],
-      "weight": 1.5
-    },
-    {
-      "id": "C1",
-      "tier": 1,
-      "axis": "C",
-      "text": "월세 최소화(보증금 많이) vs 보증금 최소화(월세 더)",
-      "options": [
-        { "value": "min_monthly", "label": "월세 최소" },
-        { "value": "min_deposit", "label": "보증금 최소" }
-      ],
-      "matcher_field": "deposit",
-      "weight": 2
-    },
-    {
-      "id": "D1",
-      "tier": 1,
-      "axis": "D",
-      "text": "보증보험 안 되는 집, 월 10만 싸도 패스 vs 등기부 직접 확인 후 검토",
-      "options": [
-        { "value": "insurance_cut", "label": "보증보험 필수" },
-        { "value": "check_registry", "label": "직접 확인 후 검토" }
-      ],
-      "matcher_field": "insurance_eligible",
-      "weight": 3
-    },
-    {
-      "id": "A3",
-      "tier": 2,
-      "axis": "A",
-      "text": "밤에 혼자 걸을 때 CCTV·편의점 필수 vs 무관",
-      "options": [
-        { "value": "night_safe_required", "label": "밤길 안전 필수" },
-        { "value": "night_safe_optional", "label": "무관" }
-      ],
-      "matcher_field": "night_safe",
-      "weight": 2
+      "q": "집 보러 현관문 딱 열었을 때,\n더 끌리는 쪽은?",
+      "hint": "첫인상에 솔직하게 골라요",
+      "opts": [
+        {
+          "id": "b1_new_must",
+          "kicker": "무조건 새거",
+          "label": "화장실·싱크대 반짝반짝 새 컨디션",
+          "desc": "물때·낡은 타일 보면 바로 탈락"
+        },
+        {
+          "id": "b1_old_ok",
+          "kicker": "꾸미기 가능",
+          "label": "조명·커튼으로 내가 살릴 수 있는 구조",
+          "desc": "5년 차라도 넓고 탄탄하면 OK"
+        }
+      ]
     },
     {
       "id": "B6",
-      "tier": 2,
       "axis": "B",
-      "text": "친구 3명이 우리 집에 vs 동네 카페 1분",
-      "options": [
-        { "value": "home_gather", "label": "집 모임" },
-        { "value": "cafe_close", "label": "카페 1분" }
-      ],
-      "matcher_field": "area_m2",
-      "weight": 1.5
+      "tier": 1,
+      "q": "집들이 때 친구한테\n듣고 싶은 칭찬은?",
+      "hint": "더 기분 좋을 말을 골라요",
+      "opts": [
+        {
+          "id": "b6_home_party",
+          "kicker": "내 아지트",
+          "label": "친구 3명 불러도 넉넉한 방",
+          "desc": "홈파티·요리·짐 넉넉한 공간"
+        },
+        {
+          "id": "b6_infra",
+          "kicker": "동네가 거실",
+          "label": "문 열면 올영·편의점·카페 1분",
+          "desc": "집은 잠만 자도 동네 인프라 최고"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "axis": "C",
+      "tier": 1,
+      "q": "월급날 통장 볼 때,\n어느 쪽이 더 편해요?",
+      "hint": "더 편안한 순간을 골라요",
+      "opts": [
+        {
+          "id": "c1_low_monthly",
+          "kicker": "고정비 킬러",
+          "label": "매달 나가는 돈이 최대한 적을 때",
+          "desc": "월세·이자·관리비 새는 게 제일 싫어요"
+        },
+        {
+          "id": "c1_keep_cash",
+          "kicker": "현금 든든",
+          "label": "지금 내 통장에 잔고가 빵빵할 때",
+          "desc": "비상금·여행·투자 시드 지키는 게 먼저"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "axis": "D",
+      "tier": 1,
+      "q": "보증보험 안 되는 집,\n월 10만 싸도 어떻게 할까요?",
+      "hint": "솔직하게 골라요",
+      "opts": [
+        {
+          "id": "d1_insurance_must",
+          "kicker": "보증보험 필수",
+          "label": "아무리 싸도 무조건 패스",
+          "desc": "전세사기 뉴스 보고 나서 더 단호해졌어요"
+        },
+        {
+          "id": "d1_check_ok",
+          "kicker": "직접 확인",
+          "label": "등기부·건물 상태 보고 나서 검토",
+          "desc": "조건이 좋으면 직접 확인하고 결정"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "axis": "A",
+      "tier": 2,
+      "q": "오르막 3분 경사,\n월 5만 원 더 싸면 어떻게 해요?",
+      "hint": "장보거나 비 오는 날을 상상해 봐요",
+      "opts": [
+        {
+          "id": "a2_flat_only",
+          "kicker": "평지 필수",
+          "label": "오르막은 아무리 싸도 탈락",
+          "desc": "장볼 때·비 올 때 생각하면 절대 못 살아요"
+        },
+        {
+          "id": "a2_cheap_ok",
+          "kicker": "경사 OK",
+          "label": "5만 원 더 싸면 오르막도 OK",
+          "desc": "운동된다 생각하면 별거 아니에요"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "axis": "A",
+      "tier": 2,
+      "q": "밤 11시, 편의점 다녀오는 길.\n어느 쪽이 더 중요해요?",
+      "hint": "혼자 사는 걸 기준으로 골라요",
+      "opts": [
+        {
+          "id": "a3_night_must",
+          "kicker": "밤길 안전",
+          "label": "CCTV·편의점 없는 골목은 무조건 탈락",
+          "desc": "어두운 골목이 하루에 한 번이어도 싫어요"
+        },
+        {
+          "id": "a3_night_ok",
+          "kicker": "밤길 무관",
+          "label": "조금 어두워도 괜찮아, 집만 좋으면",
+          "desc": "어차피 택시 타거나 운동 삼아 걸을 수 있어요"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "axis": "B",
+      "tier": 2,
+      "q": "아침에 눈 떴을 때,\n어느 쪽이 더 중요해요?",
+      "hint": "매일 아침을 상상해 봐요",
+      "opts": [
+        {
+          "id": "b2_light_must",
+          "kicker": "채광 필수",
+          "label": "햇볕 잘 드는 창문이 없으면 탈락",
+          "desc": "날씨 좋은 날 햇살이 집 안을 채워야 해요"
+        },
+        {
+          "id": "b2_floor_ok",
+          "kicker": "채광 무관",
+          "label": "조금 어두워도 조명·인테리어로 살릴게요",
+          "desc": "채광보다 층수·가격이 더 중요해요"
+        }
+      ]
     },
     {
       "id": "C4",
-      "tier": 2,
       "axis": "C",
-      "text": "중도 퇴실 부담 없는 집 vs 2년 고정 계약",
-      "options": [
-        { "value": "flexible_exit", "label": "자유로운 퇴실" },
-        { "value": "fixed_2yr", "label": "2년 안정" }
-      ],
-      "matcher_field": "exit_ease",
-      "weight": 1
+      "tier": 2,
+      "q": "계약 기간 중 사정이 생겨\n일찍 나가야 할 수도 있다면?",
+      "hint": "이직·유학·동거 계획이 있다면 솔직하게",
+      "opts": [
+        {
+          "id": "c4_exit_easy",
+          "kicker": "퇴실 자유",
+          "label": "중도 퇴실이 부담 없는 집이 훨씬 좋아요",
+          "desc": "유연성이 있어야 맘 편히 살 수 있어요"
+        },
+        {
+          "id": "c4_fix_2yr",
+          "kicker": "2년 안정",
+          "label": "2년 꽉 채울 거니까 조건 더 좋은 게 낫죠",
+          "desc": "안정적인 계약이 월세 절약으로 이어져요"
+        }
+      ]
     },
     {
       "id": "C5",
-      "tier": 2,
       "axis": "C",
-      "text": "동네 시세보다 10만 비싸면 탈락 vs 취향 100%면 OK",
-      "options": [
-        { "value": "price_cut", "label": "시세 초과 탈락" },
-        { "value": "vibe_ok", "label": "취향이면 OK" }
-      ],
-      "matcher_field": "market_price",
-      "weight": 2
+      "tier": 2,
+      "q": "마음에 드는 집, 동네 시세보다\n10만 원 더 비싸요. 어떻게 해요?",
+      "hint": "KB시세·부동산114 비교 습관 있으면 솔직하게",
+      "opts": [
+        {
+          "id": "c5_market_strict",
+          "kicker": "시세 엄격",
+          "label": "시세보다 비싸면 아무리 좋아도 탈락",
+          "desc": "감정보다 숫자가 먼저예요"
+        },
+        {
+          "id": "c5_vibe_ok",
+          "kicker": "취향 OK",
+          "label": "취향에 딱 맞으면 조금 비싸도 OK",
+          "desc": "살고 싶다는 느낌이 더 중요해요"
+        }
+      ]
     },
     {
       "id": "D3",
-      "tier": 2,
       "axis": "D",
-      "text": "엘리베이터 없는 4층, 월 5만 싸도 탈락 vs OK",
-      "options": [
-        { "value": "elevator_cut", "label": "엘베 없으면 탈락" },
-        { "value": "elevator_ok_if_cheap", "label": "5만 싸면 OK" }
-      ],
-      "matcher_fields": ["elevator", "floor"],
-      "weight": 2
+      "tier": 2,
+      "q": "엘리베이터 없는 4층,\n월 5만 원 더 싸면 어떻게 해요?",
+      "hint": "장보거나 짐 많을 때를 상상해 봐요",
+      "opts": [
+        {
+          "id": "d3_elev_must",
+          "kicker": "엘베 필수",
+          "label": "4층 계단 아무리 싸도 탈락",
+          "desc": "짐 들고 오르내리는 거 상상만 해도 싫어요"
+        },
+        {
+          "id": "d3_cheap_ok",
+          "kicker": "계단 OK",
+          "label": "5만 원 더 싸면 계단도 OK",
+          "desc": "운동된다 생각하면 적응돼요"
+        }
+      ]
     },
     {
       "id": "D4",
-      "tier": 2,
       "axis": "D",
-      "text": "절대 못 포기하는 옵션 1개",
-      "options": [
-        { "value": "none", "label": "없음" },
-        { "value": "pet", "label": "반려동물" },
-        { "value": "parking", "label": "주차" },
-        { "value": "full_option", "label": "풀옵션·건조기" }
-      ],
-      "matcher_field": "options",
-      "weight": 3,
-      "is_hard_cut": true
+      "tier": 2,
+      "q": "이것만큼은 반드시 있어야 해요.\n절대 못 포기하는 옵션 하나만 골라요.",
+      "hint": "없으면 계약 안 할 조건이면 골라요",
+      "opts": [
+        {
+          "id": "d4_none",
+          "kicker": "없음",
+          "label": "특별히 없어요",
+          "desc": "조건이 유연해서 선택지가 더 많아요"
+        },
+        {
+          "id": "d4_pet",
+          "kicker": "반려동물",
+          "label": "반려동물 OK 아니면 절대 안 봐요",
+          "desc": "강아지·고양이가 함께 살아야 집"
+        },
+        {
+          "id": "d4_parking",
+          "kicker": "주차",
+          "label": "주차 공간 없으면 탈락",
+          "desc": "차가 있어서 주차는 필수예요"
+        },
+        {
+          "id": "d4_full_option",
+          "kicker": "풀옵션·건조기",
+          "label": "세탁기·건조기·에어컨 풀옵션 필수",
+          "desc": "짐 최소화가 이사의 핵심이에요"
+        }
+      ]
     }
   ]
 }
