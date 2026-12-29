@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매물 붙여넣기 126%·시세 즉시 진단 | 집컷</title>
+  <meta name="color-scheme" content="light only" />
+  <meta name="description" content="카톡·당근·네이버 매물 설명을 붙여 넣으면 126% 안전 여부와 동네 중앙값 대비 적정 가격을 바로 알려드려요." />
+
+  <!-- OG / 카카오 미리보기 -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="집컷 (ZipCut)" />
+  <meta property="og:locale"      content="ko_KR" />
+  <meta property="og:title"       content="매물 붙여넣기 126%·시세 즉시 진단 | 집컷" />
+  <meta property="og:description" content="카톡·당근 매물 설명을 붙여 넣으면 126% 안전 여부와 동네 시세 대비 꿀매/적정/비쌈을 바로 알려드려요." />
+  <meta property="og:url"         content="https://zipcut.kr/check.html" />
+  <meta property="og:image"       content="https://zipcut.kr/og-image.png?v=3" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <meta property="og:image:alt"   content="집컷 - 매물 붙여넣기 126%·시세 즉시 진단" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="매물 붙여넣기 126%·시세 즉시 진단 | 집컷" />
+  <meta name="twitter:description" content="카톡·당근 매물을 붙여 넣으면 126% 안전 여부와 시세 판정을 바로 알려드려요." />
+  <meta name="twitter:image"      content="https://zipcut.kr/og-image.png?v=3" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light only;
+      --bg:          #F7F8FA;
+      --surface:     #FFFFFF;
+      --surface-2:   #F2F4F6;
+      --line:        #E5E8EB;
+      --ink:         #191F28;
+      --ink-2:       #4E5968;
+      --ink-3:       #66707C;
+      --accent:      #F7C242;
+      --accent-soft: #FFF8DE;
+      --accent-ink:  #5E4B00;
+
+      --r-sm:  12px;
+      --r-md:  16px;
+      --r-lg:  20px;
+      --r-pill: 9999px;
+
+      --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+      --dur-short: 150ms;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                   "Apple SD Gothic Neo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ─────────────────── */
+    .header {
+      padding: 20px 0 0;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+      line-height: 1.4;
+    }
+    .header .sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 6px;
+      word-break: keep-all;
+      line-height: 1.6;
+    }
+
+    /* ── Card ───────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.14);
+    }
+
+    /* ── Textarea ───────────────── */
+    .paste-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .paste-area {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      resize: vertical;
+      outline: none;
+      line-height: 1.6;
+      transition: border-color var(--dur-short) var(--ease-apple);
+    }
+    .paste-area:focus { border-color: var(--accent); }
+    .paste-area::placeholder { color: var(--ink-3); font-weight: 400; }
+
+    .parse-hint {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* ── 추출 결과 칩 ───────────── */
+    .extracted {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+    .chip.filled { background: var(--accent-soft); color: var(--accent-ink); }
+
+    /* ── 보정 필드 ──────────────── */
+    .adjust-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin: 16px 0 10px;
+    }
+    .fields { display: flex; flex-direction: column; gap: 10px; }
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .field-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      width: 56px;
+      flex-shrink: 0;
+    }
+    .field-row select,
+    .field-row input[type="number"] {
+      flex: 1;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color var(--dur-short) var(--ease-apple);
+    }
+    .field-row select:focus,
+    .field-row input[type="number"]:focus { border-color: var(--accent); }
+    .field-row select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%234E5968' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+    .field-row input[type="number"]::placeholder { color: var(--ink-3); font-weight: 400; }
+    .field-row input[type="number"]::-webkit-inner-spin-button,
+    .field-row input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .field-row input[type="number"] { -moz-appearance: textfield; }
+    .unit-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── 진단 버튼 ──────────────── */
+    .diag-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      margin-top: 20px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-apple);
+      font-family: inherit;
+    }
+    .diag-btn:active { transform: scale(0.97); }
+    .diag-btn:disabled {
+      background: var(--surface-2);
+      color: var(--ink-3);
+      cursor: not-allowed;
+    }
+
+    /* ── 결과 카드 ──────────────── */
+    .result-card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.14);
+    }
+
+    /* 판정 배지 */
+    .verdict {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 10px 20px;
+      border-radius: var(--r-pill);
+    }
+    .verdict-badge.good      { background: #E8F5E9; color: #2E7D32; }
+    .verdict-badge.fair      { background: #E3F2FD; color: #1565C0; }
+    .verdict-badge.expensive { background: #FFF3E0; color: #BF360C; }
+    .verdict-desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 8px;
+      word-break: keep-all;
+    }
+
+    /* 통계 행 */
+    .stats { display: flex; flex-direction: column; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .stat-value.safe    { color: #2E7D32; }
+    .stat-value.danger  { color: #BF360C; }
+
+    /* 126% 배너 */
+    .safe-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #E8F5E9;
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .safe-banner.danger { background: #FFF3E0; }
+    .safe-banner-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .safe-banner-text { flex: 1; }
+    .safe-banner-title {
+      font-size: 14px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+    .safe-banner.safe   .safe-banner-title { color: #2E7D32; }
+    .safe-banner.danger .safe-banner-title { color: #BF360C; }
+    .safe-banner-desc {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* 등기부 안내 */
+    .notice-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .notice-row-text {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.6;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    /* ── CTA 버튼 ───────────────── */
+    .cta-wrap {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 56px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-apple);
+      font-family: inherit;
+      word-break: keep-all;
+    }
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-btn.secondary {
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 14px;
+      height: 48px;
+    }
+    .cta-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    /* ── Footer ─────────────────── */
+    .footer {
+      margin-top: auto;
+      padding-top: 32px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    /* ── 모션 ───────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <h1>카톡·당근 매물<br>바로 진단</h1>
+      <p class="sub">설명 붙여 넣으면 보증금 안전 여부와<br>동네 시세 대비 가격을 바로 알려드려요</p>
+    </header>
+
+    <!-- ── 입력 카드 ── -->
+    <div class="card" id="input-card">
+      <label class="paste-label" for="paste-box">매물 설명 붙여 넣기</label>
+      <textarea
+        id="paste-box"
+        class="paste-area"
+        placeholder="예) 관악구 신림동 전세 1억5천 24평&#10;관리비 5만 / 주변 편의시설 도보 5분..."
+        rows="5"
+      ></textarea>
+      <p class="parse-hint">동네·보증금·월세·면적·관리비를 자동으로 찾아요. 없으면 아래에서 직접 입력하세요.</p>
+
+      <!-- 추출 칩 미리보기 -->
+      <div class="extracted" id="extracted-chips" hidden></div>
+
+      <!-- 보정 필드 -->
+      <p class="adjust-title">직접 입력 / 수정</p>
+      <div class="fields">
+        <div class="field-row">
+          <label for="f-region">동네</label>
+          <select id="f-region">
+            <option value="">선택</option>
+            <option value="관악구">관악구</option>
+            <option value="동작구">동작구</option>
+            <option value="마포구">마포구</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="f-area">면적</label>
+          <select id="f-area">
+            <option value="">선택</option>
+            <option value="~20㎡">20㎡ 이하</option>
+            <option value="20~30㎡">20~30㎡</option>
+            <option value="30~40㎡">30~40㎡</option>
+            <option value="40㎡~">40㎡ 이상</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="f-deposit">보증금</label>
+          <input type="number" id="f-deposit" placeholder="예: 5000" inputmode="numeric" />
+          <span class="unit-label">만원</span>
+        </div>
+        <div class="field-row">
+          <label for="f-rent">월세</label>
+          <input type="number" id="f-rent" placeholder="예: 50" inputmode="numeric" />
+          <span class="unit-label">만원</span>
+        </div>
+        <div class="field-row">
+          <label for="f-admin">관리비</label>
+          <input type="number" id="f-admin" placeholder="예: 7" inputmode="numeric" />
+          <span class="unit-label">만원</span>
+        </div>
+        <div class="field-row">
+          <label for="f-official">공시가</label>
+          <input type="number" id="f-official" placeholder="예: 20000" inputmode="numeric" />
+          <span class="unit-label">만원</span>
+        </div>
+      </div>
+
+      <button class="diag-btn" id="diag-btn" disabled>진단하기</button>
+    </div>
+
+    <!-- ── 결과 카드 ── -->
+    <div class="result-card" id="result-card" hidden>
+      <!-- 시세 판정 -->
+      <div class="verdict">
+        <div class="verdict-badge" id="verdict-badge"></div>
+        <p class="verdict-desc" id="verdict-desc"></p>
+      </div>
+
+      <div class="stats" id="stats-rows"></div>
+
+      <!-- 126% 배너 -->
+      <div id="safe-banner" hidden></div>
+
+      <!-- 등기부 안내 -->
+      <div class="notice-row" id="notice-row" hidden>
+        <svg class="safe-banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="#66707C" stroke-width="1.4"/>
+          <path d="M10 9v5" stroke="#66707C" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="10" cy="6.5" r="0.8" fill="#66707C"/>
+        </svg>
+        <p class="notice-row-text">공시가격·근저당은 계약 전 등기부등본(1,100원)으로 직접 확인하세요.</p>
+      </div>
+
+      <div class="cta-wrap">
+        <a class="cta-btn" href="/">보증금 안전진단 받기</a>
+        <a class="cta-btn secondary" href="calc.html">전월세 전환율 계산기</a>
+        <span class="cta-sub">집컷이 126% 기준으로 깐깐하게 따져볼게요</span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>출처: 국토교통부 전월세 실거래가 (최근 6개월 중앙값 기준)<br>
+      본 서비스는 참고용이며 법적 효력이 없습니다.</p>
+    </footer>
+  </div>
+
+<script src="public/js/listing-parser.js?v=20261230"></script>
+<script>
+(function () {
+  /* ── FALLBACK 데이터 ─────────────────────── */
+  var FALLBACK = {
+    '관악구': {
+      area_ranges: {
+        '~20㎡':   { deposit_median: 5000,  rent_median: 45,  conversion_rate: 10.8, count: 31 },
+        '20~30㎡': { deposit_median: 7000,  rent_median: 55,  conversion_rate: 9.4,  count: 42 },
+        '30~40㎡': { deposit_median: 12000, rent_median: 65,  conversion_rate: 6.5,  count: 28 },
+        '40㎡~':   { deposit_median: 18000, rent_median: 80,  conversion_rate: 5.3,  count: 15 },
+      }
+    },
+    '동작구': {
+      area_ranges: {
+        '~20㎡':   { deposit_median: 5500,  rent_median: 45,  conversion_rate: 9.8,  count: 24 },
+        '20~30㎡': { deposit_median: 8000,  rent_median: 60,  conversion_rate: 9.0,  count: 35 },
+        '30~40㎡': { deposit_median: 14000, rent_median: 70,  conversion_rate: 6.0,  count: 19 },
+        '40㎡~':   { deposit_median: 20000, rent_median: 85,  conversion_rate: 5.1,  count: 11 },
+      }
+    },
+    '마포구': {
+      area_ranges: {
+        '~20㎡':   { deposit_median: 7000,  rent_median: 55,  conversion_rate: 9.4,  count: 27 },
+        '20~30㎡': { deposit_median: 10000, rent_median: 70,  conversion_rate: 8.4,  count: 38 },
+        '30~40㎡': { deposit_median: 18000, rent_median: 85,  conversion_rate: 5.7,  count: 22 },
+        '40㎡~':   { deposit_median: 25000, rent_median: 100, conversion_rate: 4.8,  count: 14 },
+      }
+    }
+  };
+
+  var DATA = null;
+
+  function loadData() {
+    return fetch('public/data/market-medians.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (json) { DATA = json.regions; })
+      .catch(function () { DATA = FALLBACK; });
+  }
+
+  /* ── 요소 참조 ───────────────────────────── */
+  var elPaste    = document.getElementById('paste-box');
+  var elChips    = document.getElementById('extracted-chips');
+  var elRegion   = document.getElementById('f-region');
+  var elArea     = document.getElementById('f-area');
+  var elDeposit  = document.getElementById('f-deposit');
+  var elRent     = document.getElementById('f-rent');
+  var elAdmin    = document.getElementById('f-admin');
+  var elOfficial = document.getElementById('f-official');
+  var elDiagBtn  = document.getElementById('diag-btn');
+  var elResult   = document.getElementById('result-card');
+  var elBadge    = document.getElementById('verdict-badge');
+  var elDesc     = document.getElementById('verdict-desc');
+  var elStats    = document.getElementById('stats-rows');
+  var elBanner   = document.getElementById('safe-banner');
+  var elNotice   = document.getElementById('notice-row');
+
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+
+  /* ── 버튼 활성화 체크 ───────────────────── */
+  function checkReady() {
+    var dep  = parseFloat(elDeposit.value);
+    var rgn  = elRegion.value;
+    var ar   = elArea.value;
+    elDiagBtn.disabled = !(rgn && ar && dep > 0);
+  }
+
+  /* ── 파서 → 필드 자동 채우기 ────────────── */
+  function applyParsed(parsed) {
+    // 칩 미리보기
+    var chips = [];
+    if (parsed.region)   chips.push({ label: parsed.region, filled: true });
+    if (parsed.area_sqm) chips.push({ label: parsed.area_sqm + '㎡', filled: true });
+    if (parsed.deposit)  chips.push({ label: '보증금 ' + fmt(parsed.deposit) + '만', filled: true });
+    if (parsed.rent)     chips.push({ label: '월세 ' + parsed.rent + '만', filled: true });
+    if (parsed.admin_fee) chips.push({ label: '관리비 ' + parsed.admin_fee + '만', filled: false });
+    if (parsed.official_price) chips.push({ label: '공시가 ' + fmt(parsed.official_price) + '만', filled: false });
+
+    if (chips.length) {
+      elChips.innerHTML = chips.map(function (c) {
+        return '<span class="chip' + (c.filled ? ' filled' : '') + '">' + c.label + '</span>';
+      }).join('');
+      elChips.hidden = false;
+    } else {
+      elChips.hidden = true;
+    }
+
+    // 필드 채우기 (기존 값 없을 때만)
+    if (parsed.region && !elRegion.value)
+      elRegion.value = parsed.region;
+    if (parsed.area_range && !elArea.value)
+      elArea.value = parsed.area_range;
+    if (parsed.deposit && !elDeposit.value)
+      elDeposit.value = parsed.deposit;
+    if (parsed.rent && !elRent.value)
+      elRent.value = parsed.rent;
+    if (parsed.admin_fee && !elAdmin.value)
+      elAdmin.value = parsed.admin_fee;
+    if (parsed.official_price && !elOfficial.value)
+      elOfficial.value = parsed.official_price;
+
+    checkReady();
+  }
+
+  /* ── 붙여넣기 / 입력 이벤트 ─────────────── */
+  elPaste.addEventListener('input', function () {
+    var text = elPaste.value.trim();
+    if (!text) { elChips.hidden = true; return; }
+    // 필드 초기화 후 재파싱
+    elRegion.value = '';
+    elArea.value = '';
+    elDeposit.value = '';
+    elRent.value = '';
+    elAdmin.value = '';
+    elOfficial.value = '';
+    var parsed = ListingParser.parse(text);
+    applyParsed(parsed);
+  });
+
+  [elRegion, elArea, elDeposit, elRent, elAdmin, elOfficial].forEach(function (el) {
+    el.addEventListener('change', checkReady);
+    el.addEventListener('input', checkReady);
+  });
+
+  /* ── 진단 실행 ───────────────────────────── */
+  elDiagBtn.addEventListener('click', function () {
+    var region   = elRegion.value;
+    var areaKey  = elArea.value;
+    var deposit  = parseFloat(elDeposit.value) || 0;
+    var rent     = parseFloat(elRent.value)    || 0;
+    var adminFee = parseFloat(elAdmin.value)   || 0;
+    var official = parseFloat(elOfficial.value) || 0;
+
+    var regionData = DATA && DATA[region];
+    var medians    = regionData && regionData.area_ranges && regionData.area_ranges[areaKey];
+
+    /* ── 시세 판정 ── */
+    var verdict, label, desc;
+    if (medians) {
+      // 월세 기반 판정 (전세면 보증금 기준)
+      if (rent > 0) {
+        var ratio = rent / medians.rent_median;
+        if (ratio <= 0.85)       { verdict = 'good';      label = '꿀매물';     desc = '동네 중앙값보다 월세가 저렴해요'; }
+        else if (ratio <= 1.15)  { verdict = 'fair';      label = '적정 수준';  desc = '동네 중앙값과 비슷한 가격이에요'; }
+        else                     { verdict = 'expensive'; label = '조금 비싸요'; desc = '동네 중앙값보다 월세가 높은 편이에요'; }
+      } else {
+        var dRatio = deposit / medians.deposit_median;
+        if (dRatio <= 0.85)      { verdict = 'good';      label = '꿀매물';     desc = '동네 전세 중앙값보다 보증금이 낮아요'; }
+        else if (dRatio <= 1.15) { verdict = 'fair';      label = '적정 수준';  desc = '동네 전세 중앙값과 비슷해요'; }
+        else                     { verdict = 'expensive'; label = '조금 비싸요'; desc = '동네 전세 중앙값보다 보증금이 높아요'; }
+      }
+    } else {
+      verdict = 'fair'; label = '비교 불가'; desc = '이 지역·면적 데이터가 아직 없어요';
+    }
+
+    elBadge.textContent = label;
+    elBadge.className = 'verdict-badge ' + verdict;
+    elDesc.textContent = desc;
+
+    /* ── 통계 행 ── */
+    var rows = [];
+    rows.push({ label: '보증금', val: fmt(deposit) + '만원' });
+    if (rent > 0) {
+      rows.push({ label: '월세', val: fmt(rent) + '만원' });
+      if (adminFee > 0)
+        rows.push({ label: '월 고정지출', val: fmt(rent + adminFee) + '만원', note: '(월세+관리비)' });
+    }
+    if (medians) {
+      rows.push({ label: '동네 보증금 중앙값', val: fmt(medians.deposit_median) + '만원' });
+      if (rent > 0)
+        rows.push({ label: '동네 월세 중앙값', val: fmt(medians.rent_median) + '만원' });
+    }
+
+    elStats.innerHTML = rows.map(function (r) {
+      return '<div class="stat-row">'
+        + '<span class="stat-label">' + r.label + (r.note ? ' <small style="font-weight:400;color:var(--ink-3)">' + r.note + '</small>' : '') + '</span>'
+        + '<span class="stat-value">' + r.val + '</span>'
+        + '</div>';
+    }).join('');
+
+    /* ── 126% 배너 ── */
+    if (official > 0) {
+      var check = ListingParser.check126(deposit, official);
+      var isSafe = check.safe;
+      elBanner.className = 'safe-banner ' + (isSafe ? 'safe' : 'danger');
+      elBanner.innerHTML =
+        '<svg class="safe-banner-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">'
+        + (isSafe
+          ? '<circle cx="16" cy="16" r="14" fill="#E8F5E9"/><path d="M10 16.5l4 4 8-8" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '<circle cx="16" cy="16" r="14" fill="#FFF3E0"/><path d="M16 10v7" stroke="#BF360C" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="21" r="1.2" fill="#BF360C"/>')
+        + '</svg>'
+        + '<div class="safe-banner-text">'
+        + '<div class="safe-banner-title">' + (isSafe ? '보증금 안전 범위 이내' : '보증금 주의 — 126% 한도 초과') + '</div>'
+        + '<div class="safe-banner-desc">'
+        + '공시가 ' + fmt(official) + '만 × 126% = 한도 ' + fmt(check.limit) + '만 / 내 보증금 ' + fmt(deposit) + '만'
+        + '</div></div>';
+      elBanner.hidden = false;
+      elNotice.hidden = true;
+    } else {
+      elBanner.hidden = true;
+      elNotice.hidden = false;
+    }
+
+    /* ── 결과 표시 ── */
+    elResult.hidden = false;
+    // 300ms 딜레이 후 스크롤
+    setTimeout(function () {
+      elResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  });
+
+  /* ── 초기화 ─────────────────────────────── */
+  loadData();
+})();
+</script>
+
+<script>
+/* ── GA4 + Meta Pixel 계측 (check.html) ─── ?qa=1 시 전체 스킵 */
+(function () {
+  var _IS_QA = new URLSearchParams(location.search).has('qa');
+  if (_IS_QA) return;
+
+  var GA_ID = 'G-8JB70C4XZM';
+  var META_PIXEL_ID = '';
+
+  /* GA4 로드 */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', GA_ID, { send_page_view: false });
+
+  function fireGA(name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  }
+
+  /* Meta Pixel 초기화 */
+  function fireMeta(eventName, params) {
+    if (!META_PIXEL_ID) return;
+    if (!window.fbq) return;
+    try { window.fbq('trackCustom', eventName, params || {}); } catch (e) {}
+  }
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  /* ── check_view ── */
+  fireGA('check_view');
+  fireMeta('check_view');
+
+  /* ── check_diagnose_submit (진단하기 버튼 클릭 — 동네·판정만 전송, 원문 절대 금지) ── */
+  var diagBtn = document.getElementById('diag-btn');
+  if (diagBtn) {
+    diagBtn.addEventListener('click', function () {
+      var region  = (document.getElementById('f-region')  || {}).value || '';
+      var areaKey = (document.getElementById('f-area')    || {}).value || '';
+      // 판정 배지 텍스트만 추출 (개인정보·원문 전혀 미포함)
+      var badge   = (document.getElementById('verdict-badge') || {}).textContent || '';
+      var params  = { region: region, area: areaKey, verdict: badge };
+      fireGA('check_diagnose_submit', params);
+      fireMeta('check_diagnose_submit', params);
+    });
+  }
+
+  /* ── check_to_calc (전월세 환산기 링크 클릭) ── */
+  document.querySelectorAll('a[href="calc.html"]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      fireGA('check_to_calc');
+      fireMeta('check_to_calc');
+    });
+  });
+})();
+</script>
+</body>
+</html>

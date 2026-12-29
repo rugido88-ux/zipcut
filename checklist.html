@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 자취·전세 계약 체크리스트 | 집컷</title>
+  <meta name="color-scheme" content="light only" />
+  <meta name="description" content="계약 전부터 전입·확정일자까지 5단계 체크리스트. PDF로 저장하거나 인쇄해서 계약 현장에서 써보세요." />
+
+  <!-- OG / 카카오 미리보기 -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="집컷 (ZipCut)" />
+  <meta property="og:locale"      content="ko_KR" />
+  <meta property="og:title"       content="2027 자취·전세 계약 체크리스트 | 집컷" />
+  <meta property="og:description" content="계약 전부터 전입·확정일자까지 5단계 체크리스트. PDF로 저장하거나 인쇄해서 계약 현장에서 써보세요." />
+  <meta property="og:url"         content="https://zipcut.kr/checklist.html" />
+  <meta property="og:image"       content="https://zipcut.kr/og-image.png?v=3" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <meta property="og:image:alt"   content="집컷 - 2027 자취·전세 계약 체크리스트" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="2027 자취·전세 계약 체크리스트 | 집컷" />
+  <meta name="twitter:description" content="계약 전부터 전입·확정일자까지 5단계 체크리스트. 무료 PDF 저장." />
+  <meta name="twitter:image"      content="https://zipcut.kr/og-image.png?v=3" />
+
+  <!-- Pretendard Variable -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light only;
+      --bg:          #F7F8FA;
+      --surface:     #FFFFFF;
+      --surface-2:   #F2F4F6;
+      --line:        #E5E8EB;
+      --ink:         #191F28;
+      --ink-2:       #4E5968;
+      --ink-3:       #66707C;
+      --accent:      #F7C242;
+      --accent-soft: #FFF8DE;
+      --accent-ink:  #5E4B00;
+      --green:       #27AE60;
+      --green-soft:  #E8F8EF;
+      --green-ink:   #0E5C2E;
+      --red:         #E74C3C;
+      --red-soft:    #FEF0EE;
+
+      --r-sm:  10px;
+      --r-md:  14px;
+      --r-lg:  18px;
+      --r-pill: 9999px;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                   "Apple SD Gothic Neo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+    }
+
+    /* ── Header ─────────────────── */
+    .header {
+      padding: 20px 0 0;
+      text-align: center;
+    }
+    .header .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-radius: var(--r-pill);
+      padding: 3px 10px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
+    .header .sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 6px;
+      word-break: keep-all;
+      line-height: 1.6;
+    }
+
+    /* ── Print Button ────────────── */
+    .print-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .btn-print {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: opacity 120ms;
+    }
+    .btn-print:active { opacity: 0.75; }
+    .btn-print.primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-print.secondary {
+      background: var(--surface);
+      color: var(--ink-2);
+      border: 1.5px solid var(--line);
+    }
+    .btn-print svg { flex-shrink: 0; }
+
+    /* ── Progress bar ────────────── */
+    .progress-wrap {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--line);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 9999px;
+      width: 0%;
+      transition: width 300ms cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+      white-space: nowrap;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ── Section ─────────────────── */
+    .section {
+      margin-top: 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── Check Card ──────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px -8px rgba(15,23,42,.10);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background 120ms;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item:active { background: var(--surface-2); }
+
+    .check-item input[type="checkbox"] {
+      display: none;
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 150ms;
+    }
+    .check-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .check-box svg { display: none; }
+    .check-item.done .check-box svg { display: block; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .check-label {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: keep-all;
+      transition: color 150ms;
+    }
+    .check-item.done .check-label {
+      color: var(--ink-3);
+      text-decoration: line-through;
+      text-decoration-color: var(--ink-3);
+    }
+    .check-desc {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 2px;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: var(--r-pill);
+      padding: 1.5px 7px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .tag-warn {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .tag-green {
+      background: var(--green-soft);
+      color: var(--green-ink);
+    }
+
+    /* ── Special: 특약 카드 ───────── */
+    .clause-card {
+      background: var(--accent-soft);
+      border: 1.5px solid #F0D88A;
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      margin-top: 20px;
+    }
+    .clause-card-head {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      margin-bottom: 10px;
+    }
+    .clause-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #EDD47A;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .clause-line:last-child { border-bottom: none; }
+    .clause-line input[type="checkbox"] { display: none; }
+    .clause-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 2px solid #D4A800;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 150ms;
+    }
+    .clause-line.done .clause-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .clause-box svg { display: none; }
+    .clause-line.done .clause-box svg { display: block; }
+    .clause-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .clause-line.done .clause-text {
+      text-decoration: line-through;
+      text-decoration-color: #B8970080;
+      opacity: 0.7;
+    }
+
+    /* ── Reset button ────────────── */
+    .reset-row {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .btn-reset {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ── Mini CTA ────────────────── */
+    .cta-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 18px 16px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px -8px rgba(15,23,42,.10);
+    }
+    .cta-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .cta-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cta-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      transition: background 120ms;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cta-link:active { background: var(--line); }
+    .cta-link-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cta-link-body { flex: 1; min-width: 0; }
+    .cta-link-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cta-link-desc {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 1px;
+    }
+    .cta-link-arrow {
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      text-align: center;
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* ═══════════════════════════════
+       @media print
+    ═══════════════════════════════ */
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 16mm 20mm;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 10pt;
+      }
+
+      .page {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .print-row,
+      .btn-print,
+      .btn-reset,
+      .footer-note,
+      .cta-section { display: none !important; }
+
+      .header {
+        padding: 0 0 6pt;
+        border-bottom: 1.5pt solid #000;
+        margin-bottom: 8pt;
+      }
+      .header h1 { font-size: 16pt; }
+      .header .sub { font-size: 9pt; }
+      .header .badge { display: none; }
+
+      .progress-wrap { display: none; }
+
+      .section { margin-top: 12pt; break-inside: avoid; }
+      .section-head { margin-bottom: 5pt; }
+      .section-num {
+        width: 18pt; height: 18pt;
+        font-size: 9pt;
+        background: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section-title { font-size: 11pt; }
+
+      .card {
+        box-shadow: none !important;
+        border: 1pt solid #DDD;
+      }
+
+      .check-item {
+        padding: 7pt 10pt;
+        break-inside: avoid;
+      }
+      .check-box {
+        width: 16pt; height: 16pt;
+        border-radius: 3pt;
+        border: 1.5pt solid #999;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .check-item.done .check-box {
+        background: #27AE60 !important;
+        border-color: #27AE60 !important;
+      }
+      .check-label { font-size: 10pt; }
+      .check-desc  { font-size: 8.5pt; }
+      .tag { font-size: 8pt; }
+
+      .clause-card {
+        margin-top: 12pt;
+        background: #FFFDE7 !important;
+        border-color: #F7C242 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+      .clause-card-head { font-size: 10pt; }
+      .clause-line { padding: 5pt 0; }
+      .clause-box {
+        width: 14pt; height: 14pt;
+        border-radius: 3pt;
+        border: 1.5pt solid #C89600;
+      }
+      .clause-text { font-size: 9.5pt; }
+
+      /* 인쇄용 하단 URL 표시 */
+      .print-footer {
+        display: block !important;
+        margin-top: 16pt;
+        padding-top: 8pt;
+        border-top: 1pt solid #DDD;
+        font-size: 8pt;
+        color: #666;
+        text-align: center;
+      }
+    }
+
+    /* 화면에서는 인쇄 푸터 숨김 */
+    .print-footer { display: none; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">무료 체크리스트</div>
+    <h1>2027 자취·전세<br>계약 체크리스트</h1>
+    <p class="sub">계약 전부터 전입신고까지 5단계<br>빠뜨리면 보증금 날릴 수 있어요</p>
+  </div>
+
+  <!-- Print buttons -->
+  <div class="print-row">
+    <button class="btn-print primary" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 16l-4-4h3V4h2v8h3l-4 4z"/>
+        <path d="M4 18h16v2H4z"/>
+      </svg>
+      PDF로 저장
+    </button>
+    <button class="btn-print secondary" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="6" y="1" width="12" height="14" rx="1"/>
+        <path d="M4 7h16v10H4z"/>
+        <rect x="8" y="14" width="8" height="6"/>
+      </svg>
+      인쇄
+    </button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 / 0</div>
+  </div>
+
+  <!-- STEP 1: 계약 전 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title">계약 전</div>
+      <div class="section-hint">현장 방문 전</div>
+    </div>
+    <div class="card">
+      <label class="check-item" data-id="pre1">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">건물 등기부 등본 열람</div>
+          <div class="check-desc"><span class="tag tag-warn">필수</span> 대법원 인터넷등기소 1,100원. 근저당·가압류 확인</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="pre2">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">건축물대장 확인</div>
+          <div class="check-desc">정부24 무료. 위반건축물·용도 불일치 여부 체크</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="pre3">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">공시가격 × 1.26 = 보증금 상한 계산</div>
+          <div class="check-desc"><span class="tag tag-warn">핵심</span> 보증금이 공시가의 126%를 넘으면 보증보험 가입 불가</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="pre4">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">임대인 본인 확인 (신분증 대조)</div>
+          <div class="check-desc">등기부 소유자와 계약자 동일인 여부 반드시 확인</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="pre5">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">동네 시세 대비 적정 가격 확인</div>
+          <div class="check-desc">집컷 환산기에서 꿀매·적정·비쌈 판정 먼저 받기</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 2: 등기부 체크 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title">등기부 확인 (1,100원)</div>
+      <div class="section-hint">계약 당일 재확인</div>
+    </div>
+    <div class="card">
+      <label class="check-item" data-id="reg1">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">근저당권 설정 금액 확인</div>
+          <div class="check-desc">보증금 + 근저당 ≤ 공시가 × 1.26이어야 안전</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="reg2">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">가압류·압류·경매개시 없음 확인</div>
+          <div class="check-desc"><span class="tag tag-warn">위험</span> 하나라도 있으면 계약 중단 고려</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="reg3">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">계약 직전(잔금 당일) 등기부 최종 재확인</div>
+          <div class="check-desc">계약서 작성~잔금 사이에 근저당이 추가될 수 있음</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 3: 특약 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title">특약 3줄 삽입</div>
+      <div class="section-hint">계약서 서명 전</div>
+    </div>
+    <div class="clause-card">
+      <div class="clause-card-head">계약서에 아래 3줄을 직접 쓰거나 요청하세요</div>
+      <label class="clause-line" data-id="cl1">
+        <input type="checkbox" />
+        <div class="clause-box">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="clause-text">전세대출 미승인 시 계약을 해제하고 계약금 전액 반환한다.</div>
+      </label>
+      <label class="clause-line" data-id="cl2">
+        <input type="checkbox" />
+        <div class="clause-box">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="clause-text">보증보험(HUG·HF·SGI) 가입 불가 시 임대인은 보증금 전액을 반환한다.</div>
+      </label>
+      <label class="clause-line" data-id="cl3">
+        <input type="checkbox" />
+        <div class="clause-box">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="clause-text">잔금 지급 전 임대인은 추가 담보 설정을 하지 않는다.</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 4: 이사 당일 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title">이사 당일</div>
+      <div class="section-hint">잔금 지급 당일</div>
+    </div>
+    <div class="card">
+      <label class="check-item" data-id="move1">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">잔금 이체 직전 등기부 최종 확인</div>
+          <div class="check-desc"><span class="tag tag-warn">반드시</span> 돈 보내기 직전 마지막 확인. 이체 후엔 늦음</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move2">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">열쇠 수령 후 모든 열쇠(우편함 포함) 받기</div>
+          <div class="check-desc">전 세입자 열쇠 반납 완료 여부 현장 확인</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move3">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">하자 사진·영상 촬영 (전·후 비교용)</div>
+          <div class="check-desc">벽지 얼룩·창문 파손·누수 흔적 꼼꼼히 기록</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move4">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">관리비 체납 없음 확인</div>
+          <div class="check-desc">관리사무소 또는 관리비 영수증으로 확인</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 5: 전입·확정일자 -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title">전입신고 · 확정일자</div>
+      <div class="section-hint"><span class="tag tag-warn">당일 필수</span></div>
+    </div>
+    <div class="card">
+      <label class="check-item" data-id="move-in1">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">전입신고 (이사 당일)</div>
+          <div class="check-desc"><span class="tag tag-warn">당일 필수</span> 주민센터 또는 정부24. 하루라도 늦으면 대항력 소멸</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move-in2">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">확정일자 받기 (이사 당일)</div>
+          <div class="check-desc"><span class="tag tag-warn">당일 필수</span> 주민센터 600원 또는 등기소. 우선변제권 발생</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move-in3">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">전세보증보험 신청</div>
+          <div class="check-desc"><span class="tag tag-green">추천</span> 전입신고 후 HUG·HF·SGI 중 가능한 곳 신청 (기한 있음)</div>
+        </div>
+      </label>
+      <label class="check-item" data-id="move-in4">
+        <input type="checkbox" />
+        <div class="check-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-label">계약서 사본 + 영수증 보관</div>
+          <div class="check-desc">사진 찍어 클라우드 백업. 분쟁 시 핵심 증거</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- Reset -->
+  <div class="reset-row">
+    <button class="btn-reset" onclick="resetAll()">체크 초기화</button>
+  </div>
+
+  <!-- Mini CTA -->
+  <div class="cta-section">
+    <div class="cta-title">집컷 무료 도구 더 보기</div>
+    <div class="cta-links">
+      <a class="cta-link" href="calc.html">
+        <div class="cta-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="6" x2="13" y2="6"/></svg>
+        </div>
+        <div class="cta-link-body">
+          <div class="cta-link-label">전월세 환산기</div>
+          <div class="cta-link-desc">동네 중앙값 대비 꿀매·적정·비쌈 판정</div>
+        </div>
+        <svg class="cta-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="cta-link" href="check.html">
+        <div class="cta-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="cta-link-body">
+          <div class="cta-link-label">매물 즉시 진단</div>
+          <div class="cta-link-desc">카톡·당근 매물 붙여넣기 → 126% 안전 판정</div>
+        </div>
+        <svg class="cta-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="cta-link" href="https://zipcut.kr">
+        <div class="cta-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E4B00" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="cta-link-body">
+          <div class="cta-link-label">집컷 — 보증보험 안전 매물 검색</div>
+          <div class="cta-link-desc">zipcut.kr · 관악·동작·마포 126% 검증 매물</div>
+        </div>
+        <svg class="cta-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    계약 전 등기부(1,100원) 확인은 모든 판단의 기본입니다.<br>
+    법적 조언이 필요하면 주택임대차분쟁조정위원회를 이용하세요.
+  </div>
+
+  <!-- 인쇄 전용 하단 -->
+  <div class="print-footer">
+    집컷 zipcut.kr | 전월세 환산기 zipcut.kr/calc.html | 매물 진단 zipcut.kr/check.html
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'zc_checklist_v1';
+  var total = 0;
+  var checked = 0;
+
+  function save(id, val) {
+    var data = getAll();
+    data[id] = val;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function getAll() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return {}; }
+  }
+
+  function updateProgress() {
+    var items = document.querySelectorAll('.check-item[data-id], .clause-line[data-id]');
+    total = items.length;
+    checked = 0;
+    items.forEach(function(el) { if (el.classList.contains('done')) checked++; });
+    var pct = total ? Math.round(checked / total * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('progressLabel');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = checked + ' / ' + total;
+  }
+
+  function bindItem(el) {
+    var id = el.dataset.id;
+    var cb = el.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+
+    function toggle() {
+      var now = !el.classList.contains('done');
+      el.classList.toggle('done', now);
+      cb.checked = now;
+      save(id, now);
+      updateProgress();
+    }
+
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      toggle();
+    });
+  }
+
+  function init() {
+    var saved = getAll();
+
+    document.querySelectorAll('.check-item[data-id], .clause-line[data-id]').forEach(function(el) {
+      var id = el.dataset.id;
+      if (saved[id]) {
+        el.classList.add('done');
+        var cb = el.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = true;
+      }
+      bindItem(el);
+    });
+
+    updateProgress();
+  }
+
+  window.resetAll = function() {
+    if (!confirm('체크 항목을 모두 초기화할까요?')) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    document.querySelectorAll('.check-item[data-id], .clause-line[data-id]').forEach(function(el) {
+      el.classList.remove('done');
+      var cb = el.querySelector('input[type="checkbox"]');
+      if (cb) cb.checked = false;
+    });
+    updateProgress();
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
