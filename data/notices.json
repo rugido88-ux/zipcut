@@ -1,8 +1,53 @@
 {
   "schema": "zipcut.notices.v1",
-  "generated_at": "2026-12-28T08:30:00+09:00",
-  "count": 46,
+  "generated_at": "2026-12-30T08:45:00+09:00",
+  "count": 49,
   "notices": [
+    {
+      "id": "20261228-sh-youth3",
+      "title": "2026년 3차 청년안심주택(공공임대)",
+      "category": "청년안심주택",
+      "gu": "",
+      "lawd_cd": "",
+      "deposit_text": "보증 1,714만~1억 9,950만",
+      "rent_text": "월 5.6만~88.1만",
+      "target_summary": "서울 전역 1,609세대(신규 1,230·재공급 379 · 76개 단지) · 만 19~39세 무주택 청년·신혼부부 · 소득 100% 이하 · 총자산 2.51억(3순위)/3.45억(2순위) · 차량 4,542만 원 이하 · 청년·신혼I 시세 30~50%·신혼II 60~70% · 접수 1/25 10:00~1/27 17:00 · 당첨발표 2027.5.21 · 입주 2027.07",
+      "apply_start": "2027-01-25T10:00:00+09:00",
+      "apply_end": "2027-01-27T17:00:00+09:00",
+      "status": "upcoming",
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_241/view.do?seq=315784",
+      "source": "SH공사"
+    },
+    {
+      "id": "20261228-sh-youth-maeip2",
+      "title": "2026년 2차 청년 매입임대주택",
+      "category": "국민·행복임대",
+      "gu": "",
+      "lawd_cd": "",
+      "deposit_text": "보증 406만~7,380만",
+      "rent_text": "월 5.3만~76.1만",
+      "target_summary": "서울 전역 700호(신규 228·재공급 472) · 미혼 무주택 대학생·취업준비생·청년 · 소득 100% 이하 · 총자산 2.51억(3순위)/3.45억(2순위) · 차량 4,542만 원 이하 · 1순위 시세 30%·2순위 50% · 접수 1/18 10:00~1/20 17:00 · 당첨발표 2027.5.20 · 입주 2027.6.28~8.26",
+      "apply_start": "2027-01-18T10:00:00+09:00",
+      "apply_end": "2027-01-20T17:00:00+09:00",
+      "status": "upcoming",
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_241/view.do?seq=315686",
+      "source": "SH공사"
+    },
+    {
+      "id": "20261229-seocho-udhouse-special",
+      "title": "[청년형] 특화형 매입임대주택 방배·개포(유니버설하우징협동조합)",
+      "category": "국민·행복임대",
+      "gu": "서초구·강남구",
+      "lawd_cd": "",
+      "deposit_text": "보증 4,900만~6,000만",
+      "rent_text": "월 33.9만~57.9만",
+      "target_summary": "3호(방배 102동-304·502호 · 개포 201호 · 27~31㎡) · 만 19~39세 미혼 무주택 청년 · 소득 100% 이하 · 총자산 3.45억 · 차량 4,542만 원 이하 · 전대차계약(전세대출 불가) · 구글폼+이메일 서류 1/4 18:00까지 · 입주 2027.02~03",
+      "apply_start": "2026-12-29T00:00:00+09:00",
+      "apply_end": "2027-01-04T18:00:00+09:00",
+      "status": "open",
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_241/view.do?seq=315678",
+      "source": "SH공사"
+    },
     {
       "id": "20261228-junggu-cheonggye-norway15",
       "title": "청계 노르웨이숲(15차) 무순위",
@@ -59,7 +104,7 @@
       "target_summary": "공공지원민간임대 22세대(일반 22 · 54형 43.61㎡ 18·57형 39.66㎡ 4) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하 · 50% 2억 1,350만/76만~ · 계약 2027.01.02~09",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-29T18:00:00+09:00",
-      "status": "upcoming",
+      "status": "closed",
       "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/list.do?menuNo=400008",
       "source": "서울 청년안심주택"
     },
@@ -74,7 +119,7 @@
       "target_summary": "예비자 모집(1인A 18.29㎡·1인B 20.46㎡·청년/신혼 39S 39.51㎡) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하 · 타입별 예비자 200명",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-30T23:00:00+09:00",
-      "status": "upcoming",
+      "status": "open",
       "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/list.do?menuNo=400008",
       "source": "서울 청년안심주택"
     },
@@ -104,7 +149,7 @@
       "target_summary": "3세대(일반 3 · 30㎡형 1604·704·1101호) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-29T18:00:00+09:00",
-      "status": "upcoming",
+      "status": "closed",
       "url": "http://www.stkaja.co.kr",
       "source": "서울 청년안심주택"
     },
@@ -119,7 +164,7 @@
       "target_summary": "1세대(특별 1) · 청년특별 19.58㎡ · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
       "apply_start": "2026-12-28T10:00:00+09:00",
       "apply_end": "2026-12-28T18:00:00+09:00",
-      "status": "upcoming",
+      "status": "closed",
       "url": "https://thesummittower.co.kr",
       "source": "서울 청년안심주택"
     },
@@ -134,7 +179,7 @@
       "target_summary": "예비자 모집(14~32㎡) · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
       "apply_start": "2026-12-28T00:00:00+09:00",
       "apply_end": "2026-12-28T23:00:00+09:00",
-      "status": "open",
+      "status": "closed",
       "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/list.do?menuNo=400008",
       "source": "서울 청년안심주택"
     },
@@ -149,7 +194,7 @@
       "target_summary": "2세대(특별 1·일반 1) · 18.03·18.05㎡ · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-29T23:59:00+09:00",
-      "status": "upcoming",
+      "status": "closed",
       "url": "https://unit125.shineui.kr",
       "source": "서울 청년안심주택"
     },
@@ -164,7 +209,7 @@
       "target_summary": "5세대(특별 2·일반 3) · 14.07~32.72㎡ · 만 19~39세 무주택 · 소득 100~120% · 자산 2.51억 · 차량 4,542만 원 이하 · 입주 2027.01~04",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-30T23:00:00+09:00",
-      "status": "upcoming",
+      "status": "open",
       "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/list.do?menuNo=400008",
       "source": "서울 청년안심주택"
     },
@@ -239,7 +284,7 @@
       "target_summary": "불법행위 재공급 2세대(42C 101동 805호 일반 1·43D 101동 2002호 생애최초 1) · 서울 거주 무주택 세대주(일반) · 청약통장 무관 · 공동·금융인증서 · 투기과열·청약과열 · 재당첨 10년 · 전매 3년(~2027.07.03) · 거주의무 없음 · 잔금 90% 계약 후 30일 내 · 2027.01 입주",
       "apply_start": "2026-12-29T09:00:00+09:00",
       "apply_end": "2026-12-30T17:30:00+09:00",
-      "status": "upcoming",
+      "status": "open",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do",
       "source": "청약홈"
     },
@@ -284,7 +329,7 @@
       "target_summary": "무순위(사후) 128세대(84A 56·84B 33·84C 39) · 수도권 거주 무주택세대구성원 · 청약통장 무관·무작위 추첨 · 재당첨 10년 · 전매 3년 · 2030.03 입주",
       "apply_start": "2026-12-28T09:00:00+09:00",
       "apply_end": "2026-12-28T17:30:00+09:00",
-      "status": "upcoming",
+      "status": "closed",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do",
       "source": "청약홈"
     },
