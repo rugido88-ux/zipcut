@@ -32,7 +32,34 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-8JB70C4XZM', { page_path: '/mbti' });
-    function track(en, ep) { gtag('event', en, ep || {}); }
+    function track(en, ep) {
+      gtag('event', en, ep || {});
+      /* Meta Pixel 어댑터 */
+      if (typeof window.fireMeta === 'function') {
+        if (en === 'type_start')    fireMeta('ZipTypeStart',    {});
+        else if (en === 'type_complete') fireMeta('ZipTypeComplete', { type_code: (ep||{}).type||'' });
+        else if (en === 'share_click')   fireMeta('ShareClick',   { channel: (ep||{}).channel||'unknown', content_type: 'house_type' });
+        else if (en === 'type_openchat') fireMeta('Lead',         { place: 'mbti_result', type_code: (ep||{}).type||'' });
+      }
+    }
+  </script>
+  <!-- Meta Pixel (집컷 mbti) — META_PIXEL_ID 발급 후 아래 한 곳만 수정 -->
+  <script>
+  (function(id){
+    if(!id||new URLSearchParams(location.search).get('qa')==='1'){window.fireMeta=function(){};return;}
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    fbq('init',id);fbq('track','PageView');
+    var _S=new Set(['PageView','ViewContent','Lead','Purchase','AddToCart','Search','InitiateCheckout','CompleteRegistration']);
+    var _PII=new Set(['email','phone','name','fn','ln','ph','em']);
+    var _D=new Map();
+    window.fireMeta=function(en,p,dk){
+      if(dk&&_D.has(dk))return;if(dk)_D.set(dk,1);
+      var s={};if(p)Object.keys(p).forEach(function(k){if(!_PII.has(k.toLowerCase()))s[k]=p[k];});
+      _S.has(en)?fbq('track',en,s):fbq('trackCustom',en,s);
+    };
+  })('');/* ← Meta Events Manager Pixel ID 여기에 입력 */
   </script>
   <style>
     /* ── hidden 가드 (display:flex와 충돌 방지) ──────────────────── */

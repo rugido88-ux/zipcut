@@ -20,6 +20,14 @@
     gtag('js', new Date());
     gtag('config', 'G-8JB70C4XZM');
   </script>
+  <!-- Meta Pixel (집컷 room) — META_PIXEL_ID 발급 후 아래 한 곳만 수정 -->
+  <script>
+  (function(id){
+    if(!id||new URLSearchParams(location.search).get('qa')==='1')return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',id);fbq('track','PageView');fbq('track','ViewContent',{content_name:'room',content_type:'room_listing'});
+  })('');/* ← Meta Events Manager Pixel ID 여기에 입력 */
+  </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
