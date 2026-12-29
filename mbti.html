@@ -822,27 +822,27 @@
       <div class="quiz-art" id="quiz-art" aria-hidden="true">
         <div class="q-media" data-q="0">
           <img class="q-poster" src="assets/mbti/q1-umbrella-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="1">
           <img class="q-poster" src="assets/mbti/q2-sofa-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q2-sofa-512.mp4" muted playsinline preload="auto" loop aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q2-sofa-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="2">
           <img class="q-poster" src="assets/mbti/q3-passbook-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="3">
           <img class="q-poster" src="assets/mbti/q4-piggy-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="4">
           <img class="q-poster" src="assets/mbti/q5-door-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q5-door-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q5-door-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="5">
           <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q6-party-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q6-party-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
       </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
@@ -1425,8 +1425,19 @@
               });
             }
             setTimeout(function() {
+              activeVid.muted = true;
               activeVid.currentTime = 0;
-              activeVid.play().catch(function() {});
+              activeVid.play().catch(function() {
+                // iOS 인앱 브라우저에서 play() 거부 시 첫 터치에 재시도
+                if (!activeVid._touchRetryBound) {
+                  activeVid._touchRetryBound = true;
+                  document.addEventListener('touchstart', function retryPlay() {
+                    activeVid.muted = true;
+                    activeVid.play().catch(function() {});
+                    document.removeEventListener('touchstart', retryPlay);
+                  }, { once: true, passive: true });
+                }
+              });
             }, 320);
           }
         }
