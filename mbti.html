@@ -696,6 +696,7 @@
     .q-video { opacity: 0; }
     .q-video.is-ready { opacity: 1; }
     .q-media.is-playing .q-poster { opacity: 0; }
+    .q-media.is-playing .q-poster { opacity: 0; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -1115,11 +1116,11 @@
     {
       id: "q4-stairs", axis: "money",
       art: "assets/mbti/q4-piggy-512.mp4",
-      q: "갑자기 500만 원이 생겼어요!\n어디에 쓸래요?",
+      q: "집 계약할 때, 보증금에 넣을\n1,000만 원이 있다면?",
       hint: "솔직한 내 마음을 골라요",
       opts: [
-        { vote: "money_C", icon: "🐷", kicker: "보증금 투입", label: "보증금 올려서 매달 나가는 돈 줄이기", desc: "매달 커피 10잔 값 아끼는 기분" },
-        { vote: "money_H", icon: "💸", kicker: "내 통장 킵", label: "보증금 낮추고 내 통장에 남겨두기", desc: "이직·여행·변수 생길 때 바로 꺼내 씀" }
+        { vote: "money_C", icon: "🐷", kicker: "보증금 올리기", label: "매달 월세 5만 원 줄이기", desc: "커피 10잔 값 고정비 세이브" },
+        { vote: "money_H", icon: "💸", kicker: "내 통장 킵", label: "보증금 낮추고 내 통장에 두기", desc: "이직·여행·변수 생길 때 바로 꺼내 씀" }
       ]
     },
     {
