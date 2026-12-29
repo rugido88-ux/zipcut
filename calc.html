@@ -215,8 +215,8 @@
       border-radius: var(--r-pill);
     }
     .verdict-badge.good { background: #E8F5E9; color: #2E7D32; }
-    .verdict-badge.fair { background: #FFF8DE; color: #5E4B00; }
-    .verdict-badge.expensive { background: #FFEBEE; color: #C62828; }
+    .verdict-badge.fair { background: #E3F2FD; color: #1565C0; }
+    .verdict-badge.expensive { background: #FFF3E0; color: #BF360C; }
 
     .verdict-desc {
       font-size: 13px;
@@ -381,12 +381,13 @@
     </div>
 
     <div class="cta-wrap">
-      <a class="cta-btn" href="/">안전진단 받으러 가기</a>
+      <a class="cta-btn" href="/">보증금 안전진단 받기 (126% 기준)</a>
       <span class="cta-sub">집컷이 깐깐하게 따져볼게요</span>
     </div>
 
     <footer class="footer">
-      <p>출처: 국토교통부 전월세 실거래가 (최근 6개월 중앙값 기준)<br>
+      <p>근저당·경매 위험은 계약 전 등기부등본(1,100원)으로 직접 확인하세요.<br>
+      출처: 국토교통부 전월세 실거래가 (최근 6개월 중앙값 기준)<br>
       본 서비스는 참고용이며 법적 효력이 없습니다.</p>
     </footer>
   </div>
@@ -473,15 +474,15 @@
     var verdict, label, desc;
     if (ratio <= 0.85) {
       verdict = "good";
-      label = "\ud83d\udfe2 \uaf41\ub9e4\ubb3c";
+      label = "\uaf41\ub9e4\ubb3c";
       desc = "\ub3d9\ub124 \uc911\uc559\uac12\ubcf4\ub2e4 \uc6d4\uc138\uac00 \uc800\ub834\ud574\uc694";
     } else if (ratio <= 1.15) {
       verdict = "fair";
-      label = "\ud83d\udfe1 \uc801\uc815 \uc218\uc900";
+      label = "\uc801\uc815 \uc218\uc900";
       desc = "\ub3d9\ub124 \uc911\uc559\uac12\uacfc \ube44\uc2b7\ud55c \uac00\uaca9\uc774\uc5d0\uc694";
     } else {
       verdict = "expensive";
-      label = "\ud83d\udd34 \uc870\uae08 \ube44\uc2f8\uc694";
+      label = "\uc870\uae08 \ube44\uc2f8\uc694";
       desc = "\ub3d9\ub124 \uc911\uc559\uac12\ubcf4\ub2e4 \uc6d4\uc138\uac00 \ub192\uc740 \ud3b8\uc774\uc5d0\uc694";
     }
 
