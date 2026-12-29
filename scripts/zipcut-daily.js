@@ -312,10 +312,10 @@ function response(room, msg, sender, isGroupChat, replier, imageDB, packageName)
 
   if (cmdText === "!도움말" || cmdText === "!help") {
     replier.reply(
-      "집컷 명령어 안내\n\n"
-      + "!보증보험 — 보증금 안전 진단 (126% 확인)\n"
-      + "!위반 — 위반건축물 여부 확인\n"
-      + "!체크 — 계약 전 체크리스트\n"
+      "집컷 명령어 안내 (" + BOT_VERSION + ")\n\n"
+      + "!126 · !보증보험 — 보증금 안전 진단 (126% 기준)\n"
+      + "!위반건축물 · !위반 — 위반건축물 여부 조회\n"
+      + "!체크리스트 · !체크 — 계약 전 체크리스트\n"
       + "!도움말 — 이 안내\n\n"
       + "@집컷매니저 에게 질문하면 뭐든 답해 드려요"
     );
