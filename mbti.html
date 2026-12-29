@@ -41,7 +41,7 @@
     /* ── 디자인 토큰 ───────────────────────────── */
     :root {
       color-scheme: light only;
-      --bg: #F7F8FA;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
       --surface-2: #F2F4F6;
       --line: #E5E8EB;
@@ -695,6 +695,7 @@
     }
     .q-video { opacity: 0; }
     .q-video.is-ready { opacity: 1; }
+    .q-media.is-playing .q-poster { opacity: 0; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -1379,7 +1380,7 @@
           } else {
             var oldVid = m.querySelector('.q-video');
             if (oldVid) { oldVid.pause(); oldVid.classList.remove('is-ready'); }
-            m.classList.remove('is-active');
+            m.classList.remove('is-active', 'is-playing');
           }
         });
         art.classList.remove("pop-in");
@@ -1392,6 +1393,7 @@
               activeVid._playingBound = true;
               activeVid.addEventListener('playing', function() {
                 activeVid.classList.add('is-ready');
+                activeMedia.classList.add('is-playing');
               });
             }
             setTimeout(function() {
