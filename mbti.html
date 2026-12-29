@@ -1372,6 +1372,9 @@
       quizLocked = false;
       if (step < QUESTIONS.length - 1) {
         step++;
+        if (!_mbtiFromPopstate) {
+          try { history.pushState({ screen: "screen-quiz" }, ""); } catch (e) {}
+        }
         renderQuestion("forward");
       } else {
         finishQuiz();
@@ -1712,7 +1715,11 @@
       if (idxRes.ok) idx = await idxRes.json();
     } catch (e) { idx = null; }
 
-    const regionFiles = idx && idx.regions ? Object.keys(idx.regions).map(function(k) { return idx.regions[k] && idx.regions[k].file; }).filter(Boolean) : [];
+    const regionFiles = idx && idx.regions ? Object.keys(idx.regions).map(function(k) {
+      const r = idx.regions[k];
+      if (!r || !r.file || r.count === 0) return null; /* count=0 지역 404 방지 */
+      return r.file;
+    }).filter(Boolean) : [];
     if (regionFiles.length) {
       await Promise.all(regionFiles.map(function(f) {
         const url = /^(https?:)?\//.test(f) ? f : "./" + f;   /* f = "data/regions/11620.json" */
