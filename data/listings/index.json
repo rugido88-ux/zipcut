@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-29T14:18:06+09:00",
+ "generated_at": "2026-12-29T16:49:31+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,10 +30,10 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 201,
+ "count": 203,
  "stats": {
-  "active": 129,
-  "closed": 66,
+  "active": 124,
+  "closed": 73,
   "inactive": 6
  },
  "regions": {
@@ -41,8 +41,8 @@
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
    "count": 75,
-   "active": 48,
-   "closed": 21,
+   "active": 46,
+   "closed": 23,
    "inactive": 6,
    "dongs": {
     "봉천동": 41,
@@ -54,8 +54,8 @@
    "lawd_cd": "11590",
    "file": "data/regions/11590.json",
    "count": 41,
-   "active": 23,
-   "closed": 18,
+   "active": 22,
+   "closed": 19,
    "inactive": 0,
    "dongs": {
     "사당동": 12,
@@ -72,8 +72,8 @@
    "lawd_cd": "11440",
    "file": "data/regions/11440.json",
    "count": 18,
-   "active": 10,
-   "closed": 8,
+   "active": 8,
+   "closed": 10,
    "inactive": 0,
    "dongs": {
     "신공덕동": 1,
@@ -90,16 +90,16 @@
   "영등포구": {
    "lawd_cd": "11560",
    "file": "data/regions/11560.json",
-   "count": 36,
-   "active": 22,
-   "closed": 14,
+   "count": 38,
+   "active": 23,
+   "closed": 15,
    "inactive": 0,
    "dongs": {
     "신길동": 7,
     "문래동3가": 1,
     "당산동": 8,
     "영등포동7가": 2,
-    "영등포동2가": 6,
+    "영등포동2가": 7,
     "영등포동5가": 1,
     "양평동3가": 2,
     "여의도동": 1,
@@ -109,7 +109,8 @@
     "영등포동6가": 1,
     "당산동1가": 1,
     "영등포동3가": 1,
-    "도림동": 1
+    "도림동": 1,
+    "대림동": 1
    }
   },
   "용산구": {
@@ -163,8 +164,8 @@
    "lawd_cd": "41210",
    "file": "data/regions/41210.json",
    "count": 8,
-   "active": 8,
-   "closed": 0,
+   "active": 7,
+   "closed": 1,
    "inactive": 0,
    "dongs": {
     "광명동": 5,
@@ -1197,7 +1198,7 @@
    "deposit": "26000",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.547892,126.961668",
    "article_id": "2667997382",
@@ -1409,7 +1410,7 @@
    "deposit": "18000",
    "rent": "0",
    "maint": "7",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.476847,126.931172",
    "article_id": "2664857924",
@@ -1431,7 +1432,7 @@
    "deposit": "20000",
    "rent": "0",
    "maint": "5",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.480579,126.931227",
    "article_id": "2664892158",
@@ -3317,7 +3318,7 @@
    "deposit": "27000",
    "rent": "0",
    "maint": "5",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.479351,126.9687449",
    "article_id": "2669493926",
@@ -4550,7 +4551,7 @@
    "deposit": "30000",
    "rent": "0",
    "maint": "8",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "",
    "coords": "37.543145,126.935637",
    "article_id": "2669638636",
@@ -4572,7 +4573,7 @@
    "deposit": "24000",
    "rent": "0",
    "maint": "18",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "",
    "coords": "37.527331,126.908160",
    "article_id": "2668869730",
@@ -4731,7 +4732,7 @@
    "deposit": "21000",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "언덕길",
    "coords": "37.482079,126.863246",
    "article_id": "2670552525",
@@ -4973,6 +4974,52 @@
    ],
    "exit_ease": "none",
    "exit_reasons": []
+  },
+  {
+   "rank": "203",
+   "gu": "영등포구",
+   "dong": "영등포동2가",
+   "badge": "🆕 신길역 도보 5분 2023년 신축 오피스텔 투룸 반전세(3억/5) · 여의도 도보권 · 126% 여유 1억 4,283만",
+   "title": "영등포동2가 28-132 리코하이빌(민간임대) 1동 · 2023년 준공 오피스텔 투룸 반전세(3억/5만·전용 29.17㎡)",
+   "spec": "오피스텔(업무시설·민간임대) · 전용 29.17㎡(8.8평·계약 48.13·전용률 61%) · 2023.10 사용승인 · 7/10층 · 방2/화1 · 남동향(거실 기준) · 단층 · 45세대 · 복도식 · 주차 23대(0.51/세대) · 개별난방 도시가스 · 용적률 459%/건폐율 59% · 리코건설(주)",
+   "deposit": "30000",
+   "rent": "5",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.519843,126.912001",
+   "article_id": "2670796514",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670796514",
+   "region_chips": [
+    "영등포·당산"
+   ],
+   "exit_ease": "low",
+   "exit_reasons": []
+  },
+  {
+   "rank": "204",
+   "gu": "영등포구",
+   "dong": "대림동",
+   "badge": "🆕 대림역 도보 3분 2012년 오피스텔 원룸 월세(2,500/65) · 126% 통과",
+   "title": "대림동 709-6 건영타워(도시형) 1동 · 2012년 준공 오피스텔 원룸 월세(2,500/65·전용 19.12㎡)",
+   "spec": "아파트(공동주택·도시형) · 전용 19.12㎡(5.8평·공급 30.7) · 2012.02 사용승인 · 7/7층 · 방1/화1 · 남향(안방 기준) · 단층 · 20세대 · 복도식 · 주차 8대(0.4/세대) · 개별난방 도시가스 · 용적률 305%/건폐율 58% · 건영건설(주)",
+   "deposit": "2500",
+   "rent": "65",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.494188,126.899961",
+   "article_id": "2670865747",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670865747",
+   "region_chips": [
+    "신도림·구디·대림"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "평지"
+   ]
   }
  ]
 }

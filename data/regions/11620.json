@@ -2,11 +2,11 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "관악구",
  "lawd_cd": "11620",
- "generated_at": "2026-12-29T14:18:06+09:00",
+ "generated_at": "2026-12-29T16:49:31+09:00",
  "count": 75,
  "stats": {
-  "active": 48,
-  "closed": 21,
+  "active": 46,
+  "closed": 23,
   "inactive": 6
  },
  "listings": [
@@ -598,7 +598,7 @@
    "maint": "7",
    "gongsi": "건축물용도 공동주택·융자 시세대비 30% 미만·위반 표기 없음·주차 6대/10세대·엘리베이터 1대",
    "parking": "가능(6대/10세대) · 엘리베이터 1대",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.476847,126.931172",
    "article_id": "2664857924",
@@ -625,7 +625,7 @@
    "maint": "5",
    "gongsi": "건축물용도 공동주택·융자 시세대비 30% 미만·주차 불가(건물 8대/12세대)·실거래 1억8,100~1억8,600 대비 보증금 다소 높음",
    "parking": "불가 · 엘리베이터 1대",
-   "active": "TRUE",
+   "active": "계약완료",
    "photo_url": "",
    "coords": "37.480579,126.931227",
    "article_id": "2664892158",
