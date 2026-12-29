@@ -683,14 +683,18 @@
     /* ── 문항별 비주얼 슬롯 ─────────────────────────── */
     /* iOS Safari: 부모에 mix-blend-mode 쓰면 격리 레이어 생성 → 흰 배경 고착. img/video에만 적용 */
     .quiz-art { width: 200px; height: 200px; margin: 6px auto 2px; position: relative; }
-    .quiz-art img { display: block; width: 100%; height: auto; }
-    .quiz-art video {
-      position: absolute; top: 0; left: 0;
-      display: block; width: 200px; height: 200px;
-      object-fit: contain; mix-blend-mode: multiply; background: transparent;
-      opacity: 0;
+    .q-media {
+      position: absolute; inset: 0;
+      opacity: 0; pointer-events: none;
     }
-    .quiz-art video.is-active { opacity: 1; }
+    .q-media.is-active { opacity: 1; pointer-events: auto; }
+    .q-poster, .q-video {
+      position: absolute; top: 0; left: 0;
+      width: 200px; height: 200px;
+      object-fit: contain; mix-blend-mode: multiply; background: transparent;
+    }
+    .q-video { opacity: 0; }
+    .q-video.is-ready { opacity: 1; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -787,12 +791,30 @@
     <div class="quiz-progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="quiz-body" id="quiz-body">
       <div class="quiz-art" id="quiz-art" aria-hidden="true">
-        <video data-q="0" src="assets/mbti/q1-umbrella-512.mp4" poster="assets/mbti/q1-umbrella-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-        <video data-q="1" src="assets/mbti/q2-box-512.mp4" poster="assets/mbti/q2-box-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-        <video data-q="2" src="assets/mbti/q3-passbook-v2-512.mp4" poster="assets/mbti/q3-passbook-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-        <video data-q="3" src="assets/mbti/q4-piggy-512.mp4" poster="assets/mbti/q4-piggy-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-        <video data-q="4" src="assets/mbti/q5-door-512.mp4" poster="assets/mbti/q5-door-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-        <video data-q="5" src="assets/mbti/q6-party-512.mp4" poster="assets/mbti/q6-party-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="q-media" data-q="0">
+          <img class="q-poster" src="assets/mbti/q1-umbrella-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="1">
+          <img class="q-poster" src="assets/mbti/q2-box-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q2-box-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="2">
+          <img class="q-poster" src="assets/mbti/q3-passbook-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="3">
+          <img class="q-poster" src="assets/mbti/q4-piggy-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="4">
+          <img class="q-poster" src="assets/mbti/q5-door-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q5-door-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="5">
+          <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q6-party-512.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
       </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
       <p class="quiz-hint" id="quiz-hint"></p>
@@ -1348,23 +1370,35 @@
     const art = document.getElementById("quiz-art");
     if (art) {
       if (q.art && q.art.endsWith('.mp4')) {
-        var vids = art.querySelectorAll('video');
-        var activeVid = null;
-        vids.forEach(function(v) {
-          if (parseInt(v.dataset.q, 10) === step) {
-            v.classList.add('is-active');
-            activeVid = v;
+        var medias = art.querySelectorAll('.q-media');
+        var activeMedia = null;
+        medias.forEach(function(m) {
+          if (parseInt(m.dataset.q, 10) === step) {
+            m.classList.add('is-active');
+            activeMedia = m;
           } else {
-            v.classList.remove('is-active');
+            var oldVid = m.querySelector('.q-video');
+            if (oldVid) { oldVid.pause(); oldVid.classList.remove('is-ready'); }
+            m.classList.remove('is-active');
           }
         });
         art.classList.remove("pop-in");
         var _vidRm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-        if (!_vidRm && activeVid) {
-          setTimeout(function() {
-            activeVid.currentTime = 0;
-            activeVid.play().catch(function() {});
-          }, 320);
+        if (!_vidRm && activeMedia) {
+          var activeVid = activeMedia.querySelector('.q-video');
+          if (activeVid) {
+            activeVid.classList.remove('is-ready');
+            if (!activeVid._playingBound) {
+              activeVid._playingBound = true;
+              activeVid.addEventListener('playing', function() {
+                activeVid.classList.add('is-ready');
+              });
+            }
+            setTimeout(function() {
+              activeVid.currentTime = 0;
+              activeVid.play().catch(function() {});
+            }, 320);
+          }
         }
       } else {
         art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
@@ -2173,10 +2207,10 @@
     var _artEl = document.getElementById("quiz-art");
     if (_artEl) {
       _artEl.addEventListener('click', function() {
-        var vid = _artEl.querySelector('video.is-active');
-        if (vid) {
-          vid.currentTime = 0;
-          vid.play().catch(function() {});
+        var activeMedia = _artEl.querySelector('.q-media.is-active');
+        if (activeMedia) {
+          var vid = activeMedia.querySelector('.q-video');
+          if (vid) { vid.currentTime = 0; vid.play().catch(function() {}); }
         }
       });
     }
