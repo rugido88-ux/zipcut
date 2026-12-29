@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-29T09:38:24+09:00",
+ "generated_at": "2026-12-29T09:41:23+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,9 +30,9 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 197,
+ "count": 198,
  "stats": {
-  "active": 125,
+  "active": 126,
   "closed": 66,
   "inactive": 6
  },
@@ -40,13 +40,13 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 71,
-   "active": 44,
+   "count": 72,
+   "active": 45,
    "closed": 21,
    "inactive": 6,
    "dongs": {
     "봉천동": 38,
-    "신림동": 28,
+    "신림동": 29,
     "남현동": 5
    }
   },
@@ -4881,6 +4881,28 @@
    "dedup_key": "aid:2670621769",
    "region_chips": [
     "영등포·당산"
+   ],
+   "exit_ease": "none",
+   "exit_reasons": []
+  },
+  {
+   "rank": "199",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신림역 도보 3분 2019년 오피스텔 원룸 전세(1억6,000) · 당근 중개매물",
+   "title": "신림동 경원하이츠텔(도시형) 1동 · 2019년 준공 오피스텔 원룸 전세(1억6,000·전용 29.76㎡)",
+   "spec": "오피스텔(업무시설·도시형) · 전용 29.76㎡(9.0평·공급 48.98) · 2019.01 사용승인 · 8/12층 · 방1/화1 · 남동향(거실 기준) · 단층 · 주차 19대 · 용적률 529%/건폐율 56%",
+   "deposit": "16000",
+   "rent": "0",
+   "maint": "10",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.485438,126.931011",
+   "article_id": "",
+   "source": "sheet:시트1",
+   "dedup_key": "sig:f3449de4efb5",
+   "region_chips": [
+    "신림"
    ],
    "exit_ease": "none",
    "exit_reasons": []
