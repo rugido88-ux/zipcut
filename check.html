@@ -178,6 +178,10 @@
     .field-row select,
     .field-row input[type="number"] {
       flex: 1;
+      /* flex:1 만 두면 input 의 고유 너비(size 기본값)·min-width:auto 가 남아
+         카드 밖으로 밀려나요(+44px). width:0 + min-width:0 으로 남은 폭만 정확히 채웁니다. */
+      min-width: 0;
+      width: 0;
       height: 40px;
       border: 1px solid var(--line);
       border-radius: var(--r-sm);

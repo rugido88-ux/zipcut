@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "axes": {
+    "A": { "label": "위치·이동·밤길" },
+    "B": { "label": "공간·컨디션·채광" },
+    "C": { "label": "돈·유연성·시세" },
+    "D": { "label": "안전·물리·하드컷" }
+  },
+  "questions": [
+    {
+      "id": "A1",
+      "tier": 1,
+      "axis": "A",
+      "text": "역 3분 거리 vs 방이 3평 더 넓은 집",
+      "options": [
+        { "value": "station_close", "label": "역 3분" },
+        { "value": "room_wide", "label": "방 3평 더 넓게" }
+      ],
+      "matcher_field": "distance_to_station",
+      "weight": 2
+    },
+    {
+      "id": "A2",
+      "tier": 1,
+      "axis": "A",
+      "text": "오르막 3분 경사 vs 월 5만 원 더 싸면",
+      "options": [
+        { "value": "slope_cut", "label": "오르막 탈락" },
+        { "value": "slope_ok_if_cheap", "label": "5만 싸면 OK" }
+      ],
+      "matcher_field": "slope_grade",
+      "weight": 2
+    },
+    {
+      "id": "B1",
+      "tier": 1,
+      "axis": "B",
+      "text": "화장실·싱크대 새것 vs 넓고 탄탄한 구축",
+      "options": [
+        { "value": "new_interior", "label": "새 인테리어" },
+        { "value": "old_spacious", "label": "구축이어도 넓게" }
+      ],
+      "matcher_field": "built_year",
+      "weight": 1.5
+    },
+    {
+      "id": "B2",
+      "tier": 1,
+      "axis": "B",
+      "text": "햇볕 잘 드는 1층 vs 북향이어도 4층",
+      "options": [
+        { "value": "sunny_low", "label": "햇볕 1층" },
+        { "value": "high_floor", "label": "높은 층 선택" }
+      ],
+      "matcher_fields": ["floor", "direction"],
+      "weight": 1.5
+    },
+    {
+      "id": "C1",
+      "tier": 1,
+      "axis": "C",
+      "text": "월세 최소화(보증금 많이) vs 보증금 최소화(월세 더)",
+      "options": [
+        { "value": "min_monthly", "label": "월세 최소" },
+        { "value": "min_deposit", "label": "보증금 최소" }
+      ],
+      "matcher_field": "deposit",
+      "weight": 2
+    },
+    {
+      "id": "D1",
+      "tier": 1,
+      "axis": "D",
+      "text": "보증보험 안 되는 집, 월 10만 싸도 패스 vs 등기부 직접 확인 후 검토",
+      "options": [
+        { "value": "insurance_cut", "label": "보증보험 필수" },
+        { "value": "check_registry", "label": "직접 확인 후 검토" }
+      ],
+      "matcher_field": "insurance_eligible",
+      "weight": 3
+    },
+    {
+      "id": "A3",
+      "tier": 2,
+      "axis": "A",
+      "text": "밤에 혼자 걸을 때 CCTV·편의점 필수 vs 무관",
+      "options": [
+        { "value": "night_safe_required", "label": "밤길 안전 필수" },
+        { "value": "night_safe_optional", "label": "무관" }
+      ],
+      "matcher_field": "night_safe",
+      "weight": 2
+    },
+    {
+      "id": "B6",
+      "tier": 2,
+      "axis": "B",
+      "text": "친구 3명이 우리 집에 vs 동네 카페 1분",
+      "options": [
+        { "value": "home_gather", "label": "집 모임" },
+        { "value": "cafe_close", "label": "카페 1분" }
+      ],
+      "matcher_field": "area_m2",
+      "weight": 1.5
+    },
+    {
+      "id": "C4",
+      "tier": 2,
+      "axis": "C",
+      "text": "중도 퇴실 부담 없는 집 vs 2년 고정 계약",
+      "options": [
+        { "value": "flexible_exit", "label": "자유로운 퇴실" },
+        { "value": "fixed_2yr", "label": "2년 안정" }
+      ],
+      "matcher_field": "exit_ease",
+      "weight": 1
+    },
+    {
+      "id": "C5",
+      "tier": 2,
+      "axis": "C",
+      "text": "동네 시세보다 10만 비싸면 탈락 vs 취향 100%면 OK",
+      "options": [
+        { "value": "price_cut", "label": "시세 초과 탈락" },
+        { "value": "vibe_ok", "label": "취향이면 OK" }
+      ],
+      "matcher_field": "market_price",
+      "weight": 2
+    },
+    {
+      "id": "D3",
+      "tier": 2,
+      "axis": "D",
+      "text": "엘리베이터 없는 4층, 월 5만 싸도 탈락 vs OK",
+      "options": [
+        { "value": "elevator_cut", "label": "엘베 없으면 탈락" },
+        { "value": "elevator_ok_if_cheap", "label": "5만 싸면 OK" }
+      ],
+      "matcher_fields": ["elevator", "floor"],
+      "weight": 2
+    },
+    {
+      "id": "D4",
+      "tier": 2,
+      "axis": "D",
+      "text": "절대 못 포기하는 옵션 1개",
+      "options": [
+        { "value": "none", "label": "없음" },
+        { "value": "pet", "label": "반려동물" },
+        { "value": "parking", "label": "주차" },
+        { "value": "full_option", "label": "풀옵션·건조기" }
+      ],
+      "matcher_field": "options",
+      "weight": 3,
+      "is_hard_cut": true
+    }
+  ]
+}

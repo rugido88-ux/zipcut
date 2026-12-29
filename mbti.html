@@ -884,6 +884,12 @@
     <div class="result-cta">
       <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 보러 가기 →</button>
     </div>
+    <!-- tier 2 진입 패널 (12문항 정밀 매칭) -->
+    <div id="tier2-panel" style="display:none; margin:0 var(--pad); padding:20px; background:var(--surface-2); border-radius:var(--r-sm); text-align:center;">
+      <div style="font-size:14px; color:var(--ink-3); margin-bottom:8px;">더 정확한 매물 순위를 보고 싶다면</div>
+      <div style="font-size:16px; font-weight:600; color:var(--ink); margin-bottom:16px;">내 기준 +6문항으로 순위 더 정확히 뽑기</div>
+      <button id="tier2-btn" type="button" style="background:var(--deep); color:var(--on-deep); border:none; border-radius:var(--r-pill); padding:12px 24px; font-size:15px; font-weight:600; cursor:pointer;" onclick="console.log('[tier2] start'); alert('준비 중이에요. 다음 업데이트에서 만나요!');">6문항 더 답하기</button>
+    </div>
   </div>
 
   <!-- 화면 5: TOP 3 -->
@@ -1407,7 +1413,7 @@
             activeMedia = m;
           } else {
             var oldVid = m.querySelector('.q-video');
-            if (oldVid) { oldVid.pause(); oldVid.classList.remove('is-ready'); }
+            if (oldVid) { oldVid.pause(); oldVid.classList.remove('is-ready'); oldVid._touchRetryBound = false; }
             m.classList.remove('is-active', 'is-playing');
           }
         });
@@ -1426,18 +1432,37 @@
             }
             setTimeout(function() {
               activeVid.muted = true;
+              activeVid.playsInline = true;
               activeVid.currentTime = 0;
-              activeVid.play().catch(function() {
-                // iOS 인앱 브라우저에서 play() 거부 시 첫 터치에 재시도
+              var markReady = function() {
+                activeVid.classList.add('is-ready');
+                activeMedia.classList.add('is-playing');
+              };
+              var attachRetry = function() {
                 if (!activeVid._touchRetryBound) {
                   activeVid._touchRetryBound = true;
                   document.addEventListener('touchstart', function retryPlay() {
                     activeVid.muted = true;
-                    activeVid.play().catch(function() {});
+                    var rp = activeVid.play();
+                    if (rp && rp.then) rp.then(markReady).catch(function() {});
                     document.removeEventListener('touchstart', retryPlay);
                   }, { once: true, passive: true });
                 }
-              });
+              };
+              var p = activeVid.play();
+              if (p && typeof p.then === 'function') {
+                // play() Promise 가 가장 신뢰도 높음 (KakaoTalk WKWebView에서 playing 이벤트 미발화 대응)
+                p.then(markReady).catch(attachRetry);
+              } else {
+                // 구형 브라우저: Promise 미반환 시 playing 이벤트만으로 처리
+                attachRetry();
+              }
+              // 600ms 안전 폴백: paused=false인데 is-ready 누락 시 강제 추가
+              setTimeout(function() {
+                if (!activeVid.paused && !activeVid.classList.contains('is-ready')) {
+                  markReady();
+                }
+              }, 600);
             }, 320);
           }
         }
@@ -1564,6 +1589,9 @@
     matchEl.textContent = "";
     if (poolCache) setMatchText();
     else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
+    // tier 2 진입 패널 표시
+    var tier2Panel = document.getElementById("tier2-panel");
+    if (tier2Panel) tier2Panel.style.display = "";
   }
 
   function setMatchText() {

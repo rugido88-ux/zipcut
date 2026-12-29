@@ -3,9 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리 동네 전월세 적정 가격 확인 - 집컷</title>
+  <title>우리 동네 전월세 중앙값 환산기 | 집컷</title>
   <meta name="color-scheme" content="light only" />
   <meta name="description" content="보증금과 월세를 넣으면 우리 동네 중앙값 대비 바로 판정해요. 전월세 전환율 계산까지." />
+
+  <!-- OG / 카카오 미리보기 -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="집컷 (ZipCut)" />
+  <meta property="og:locale"      content="ko_KR" />
+  <meta property="og:title"       content="우리 동네 전월세 중앙값 환산기 | 집컷" />
+  <meta property="og:description" content="보증금·월세를 넣으면 동네 중앙값 대비 꿀매/적정/비쌈 바로 판정. 전월세 전환율 계산까지." />
+  <meta property="og:url"         content="https://zipcut.kr/calc.html" />
+  <meta property="og:image"       content="https://zipcut.kr/og-image.png?v=3" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <meta property="og:image:alt"   content="집컷 - 우리 동네 전월세 중앙값 환산기" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="우리 동네 전월세 중앙값 환산기 | 집컷" />
+  <meta name="twitter:description" content="보증금·월세를 넣으면 동네 중앙값 대비 꿀매/적정/비쌈 바로 판정." />
+  <meta name="twitter:image"      content="https://zipcut.kr/og-image.png?v=3" />
 
   <!-- Pretendard Variable (DESIGN.md §3) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -520,6 +536,72 @@
   elSlider.addEventListener("input", updateSlider);
 
   loadData().then(function () { updateSlider(); });
+})();
+</script>
+
+<script>
+/* ── GA4 + Meta Pixel 계측 (calc.html) ─── ?qa=1 시 전체 스킵 */
+(function () {
+  var _IS_QA = new URLSearchParams(location.search).has('qa');
+  if (_IS_QA) return;
+
+  var GA_ID = 'G-8JB70C4XZM';
+  var META_PIXEL_ID = '';
+
+  /* GA4 로드 */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', GA_ID, { send_page_view: false });
+
+  function fireGA(name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  }
+
+  /* Meta Pixel 초기화 */
+  function fireMeta(eventName, params) {
+    if (!META_PIXEL_ID) return;
+    if (!window.fbq) return;
+    try { window.fbq('trackCustom', eventName, params || {}); } catch (e) {}
+  }
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  /* ── calc_view ── */
+  fireGA('calc_view');
+  fireMeta('calc_view');
+
+  /* ── calc_adjust (보증금·월세·슬라이더 조작 시 1회 디바운스) ── */
+  var _adjustFired = false;
+  var _adjustTimer = null;
+  function onAdjust() {
+    if (_adjustFired) return;
+    clearTimeout(_adjustTimer);
+    _adjustTimer = setTimeout(function () {
+      _adjustFired = true;
+      fireGA('calc_adjust');
+      fireMeta('calc_adjust');
+    }, 800);
+  }
+  ['deposit', 'rent', 'extra-deposit'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', onAdjust);
+  });
+
+  /* ── calc_to_diagnose (CTA 클릭) ── */
+  document.querySelectorAll('.cta-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      fireGA('calc_to_diagnose');
+      fireMeta('calc_to_diagnose');
+    });
+  });
 })();
 </script>
 </body>
