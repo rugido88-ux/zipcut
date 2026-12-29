@@ -34,13 +34,19 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --yellow: #FFCD40;
-      --yellow-hover: #F0B800;
-      --ink: #1A1A1A;
-      --ink2: #666;
+      /* brand colors (BRAND-CONSTITUTION §2) */
+      --yellow: #F7C242;
+      --yellow-hover: #E5B000;
+      --ink: #191F28;
+      --ink2: #4E5968;
+      --ink3: #66707C;
       --bg: #FAFAF8;
       --white: #FFFFFF;
-      --border: #E5E3DF;
+      --border: #E5E8EB;
+      /* motion tokens (MOTION-TOKENS.md) */
+      --motion-spring-quick: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-spring-pop: 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-toss: cubic-bezier(0.4, 0, 0.2, 1);
     }
     html, body {
       font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -170,10 +176,19 @@
       line-height: 1.35;
       transition: all .1s;
     }
+    @keyframes optPop {
+      0%   { transform: scale(0.95); }
+      60%  { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
     .opt-btn.sel {
       border-color: var(--ink);
       background: var(--ink);
       color: var(--white);
+      animation: optPop var(--motion-spring-pop) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .opt-btn.sel { animation: none; }
     }
     .tab-bar {
       display: flex;
@@ -202,6 +217,68 @@
     }
     .tab-btn.on { color: var(--ink); }
     .tab-icon { font-size: 20px; line-height: 1.1; }
+    /* ── 공유 바텀시트 (토스식) ── */
+    .share-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 500;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .share-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .share-backdrop.is-open .share-sheet { transform: translateY(0); }
+    .share-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+      z-index: 501;
+      transform: translateY(100%);
+      transition: transform .32s var(--ease-toss);
+      box-shadow: 0 -4px 24px rgba(0,0,0,.12);
+    }
+    .share-handle {
+      width: 36px; height: 4px; border-radius: 2px;
+      background: var(--border); margin: 0 auto 20px;
+    }
+    .share-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .share-ch {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 8px 4px 12px;
+      background: none; border: none;
+      font-family: inherit;
+      font-size: 11px; font-weight: 700; color: var(--ink2);
+      letter-spacing: -.01em;
+      cursor: pointer;
+      transition: transform .05s;
+    }
+    .share-ch:active { transform: scale(0.94); }
+    .share-ch .ch-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: grid; place-items: center;
+    }
+    .share-ch .ch-icon svg { width: 26px; height: 26px; }
+    .share-ch .ch-icon.c-copy { background: #3182F6; }
+    .share-ch .ch-icon.c-save { background: var(--ink); }
+    .share-ch .ch-icon.c-more { background: var(--border); }
+    .share-ch.is-done .ch-icon.c-copy { background: #0E7C4A; }
+    .share-ch.is-done .ch-label { color: #0E7C4A; }
+    /* ── 토스트 ── */
+    .room-toast {
+      position: fixed; bottom: calc(80px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(8px);
+      background: var(--ink); color: var(--white);
+      font-size: 13px; font-weight: 600; letter-spacing: -.2px;
+      padding: 10px 18px; border-radius: 20px;
+      white-space: nowrap; z-index: 600;
+      opacity: 0; transition: opacity .18s ease, transform .18s ease;
+      pointer-events: none;
+    }
+    .room-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -403,12 +480,45 @@
     onclick="if(typeof gtag==='function'){gtag('event','room_cta_click',{vibe:document.getElementById('mv').textContent});}">
     이 느낌으로 안전한 집 3곳 보기 →
   </a>
-  <button class="save-btn" id="save-btn" onclick="savePng()">
-    📷 스토리 카드 저장 (9:16 PNG)
+  <button class="save-btn" id="share-open-btn" onclick="openShareSheet()">
+    공유하기
   </button>
 </div>
 
 <div class="options-row" id="opts"></div>
+
+<!-- 공유 바텀시트 -->
+<div class="share-backdrop" id="share-backdrop" onclick="closeShareSheet()">
+  <div class="share-sheet" onclick="event.stopPropagation()">
+    <div class="share-handle"></div>
+    <div class="share-row">
+      <button class="share-ch" id="share-copy-btn" type="button" onclick="roomShare('copy')">
+        <span class="ch-icon c-copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </span>
+        <span class="ch-label">링크 복사</span>
+      </button>
+      <button class="share-ch" type="button" onclick="roomShare('save')">
+        <span class="ch-icon c-save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v13m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </span>
+        <span class="ch-label">카드 저장</span>
+      </button>
+      <button class="share-ch" id="share-more-btn" type="button" onclick="roomShare('more')">
+        <span class="ch-icon c-more">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="12" r="1.2"/>
+          </svg>
+        </span>
+        <span class="ch-label">더 보내기</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <nav class="tab-bar">
   <button class="tab-btn on" onclick="tab(this,'wall')">
@@ -450,6 +560,65 @@ const RANGE = {
 let S = {wall:0,bed:0,lamp:0,rug:0,prop:0}, curTab='wall', foxI=0;
 const FOX = ['fox-l','fox-r','fox-t'];
 
+/* ── 상태 저장/복원 (localStorage) ── */
+function saveState() {
+  try { localStorage.setItem('room-state-v1', JSON.stringify({S, foxI})); } catch(_) {}
+}
+function loadState() {
+  try {
+    const d = JSON.parse(localStorage.getItem('room-state-v1') || 'null');
+    if (d && d.S) { Object.assign(S, d.S); foxI = d.foxI || 0; }
+  } catch(_) {}
+}
+
+/* ── 햅틱 ── */
+function haptic() { navigator.vibrate?.(12); }
+
+/* ── 토스트 ── */
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'room-toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('visible'));
+  setTimeout(() => { t.classList.remove('visible'); setTimeout(() => t.remove(), 300); }, 2200);
+}
+
+/* ── 공유 바텀시트 ── */
+function openShareSheet() {
+  const moreBtn = document.getElementById('share-more-btn');
+  if (moreBtn) moreBtn.hidden = !navigator.share;
+  document.getElementById('share-backdrop').classList.add('is-open');
+  if (typeof gtag === 'function') gtag('event', 'room_share_open', {vibe: document.getElementById('mv').textContent});
+}
+function closeShareSheet() {
+  document.getElementById('share-backdrop').classList.remove('is-open');
+}
+async function roomShare(channel) {
+  const vibe = document.getElementById('mv').textContent;
+  haptic();
+  const shareUrl = 'https://zipcut.kr/room/?utm_source=share&utm_medium=room';
+  if (channel === 'copy') {
+    closeShareSheet();
+    const btn = document.getElementById('share-copy-btn');
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      btn?.classList.add('is-done');
+      setTimeout(() => btn?.classList.remove('is-done'), 2000);
+      showToast('링크를 복사했어요');
+    } catch(_) { showToast('주소창을 길게 눌러 복사해 주세요'); }
+    if (typeof gtag === 'function') gtag('event', 'room_share_copy', {vibe});
+  } else if (channel === 'save') {
+    closeShareSheet();
+    await savePng();
+    if (typeof gtag === 'function') gtag('event', 'room_share_save', {vibe});
+  } else if (channel === 'more') {
+    closeShareSheet();
+    navigator.share?.({ title: `${vibe} — 집컷 드림방`, url: shareUrl }).catch(() => {});
+    if (typeof gtag === 'function') gtag('event', 'room_share_more', {vibe});
+  }
+}
+
 function render() {
   document.getElementById('wall-rect').setAttribute('fill', CFG.wall.colors[S.wall]);
   ['bed','lamp','rug','prop'].forEach(k =>
@@ -481,6 +650,8 @@ function pick(slot, idx) {
   S[slot] = idx;
   renderOpts();
   render();
+  haptic();
+  saveState();
   if (typeof gtag === 'function') {
     gtag('event', 'room_slot_pick', { slot: slot, option: CFG[slot].labels[idx] });
   }
@@ -491,13 +662,16 @@ function doReset() {
   foxI = 0;
   renderOpts();
   render();
+  saveState();
 }
 
 FOX.forEach(id => {
   document.getElementById(id)?.addEventListener('click', e => {
     e.stopPropagation();
     foxI = (foxI + 1) % 3;
+    haptic();
     render();
+    saveState();
   });
 });
 
@@ -517,9 +691,8 @@ function rrClip(ctx, x, y, w, h, r) {
 }
 
 async function savePng() {
-  const btn = document.getElementById('save-btn');
-  btn.classList.add('saving');
-  btn.textContent = '저장 중…';
+  const btn = document.getElementById('share-open-btn');
+  if (btn) { btn.classList.add('saving'); btn.textContent = '저장 중…'; }
 
   if (typeof gtag === 'function') {
     gtag('event', 'room_save_png', {
@@ -618,11 +791,11 @@ async function savePng() {
     console.warn('PNG 저장 실패:', e);
     alert('저장에 실패했어요. 스크린샷을 이용해 주세요.');
   } finally {
-    btn.classList.remove('saving');
-    btn.innerHTML = '📷 스토리 카드 저장 (9:16 PNG)';
+    if (btn) { btn.classList.remove('saving'); btn.textContent = '공유하기'; }
   }
 }
 
+loadState();
 renderOpts();
 render();
 </script>
