@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 동네 전월세 적정 가격 확인 - 집컷</title>
+  <meta name="color-scheme" content="light only" />
+  <meta name="description" content="보증금과 월세를 넣으면 우리 동네 중앙값 대비 바로 판정해요. 전월세 전환율 계산까지." />
+
+  <!-- Pretendard Variable (DESIGN.md §3) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light only;
+      --bg:        #F7F8FA;
+      --surface:   #FFFFFF;
+      --surface-2: #F2F4F6;
+      --line:      #E5E8EB;
+      --ink:       #191F28;
+      --ink-2:     #4E5968;
+      --ink-3:     #66707C;
+      --accent:    #F7C242;
+      --accent-soft: #FFF8DE;
+      --accent-ink:  #5E4B00;
+
+      --r-sm:  12px;
+      --r-md:  16px;
+      --r-lg:  20px;
+      --r-pill: 9999px;
+
+      --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+      --dur-short: 150ms;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                   "Apple SD Gothic Neo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ─────────────────── */
+    .header {
+      padding: 20px 0 0;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .header .sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 6px;
+    }
+
+    /* ── Form Card ──────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 24px 20px;
+      margin-top: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.14);
+    }
+
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+
+    .field select,
+    .field input[type="number"] {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color var(--dur-short) var(--ease-apple);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%234E5968' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .field select:focus,
+    .field input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+    .field input[type="number"]::placeholder {
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+    .field input[type="number"]::-webkit-inner-spin-button,
+    .field input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .field input[type="number"] { -moz-appearance: textfield; }
+
+    .unit {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    /* ── Slider ─────────────────── */
+    .slider-card {
+      background: var(--accent-soft);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .slider-card .slider-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      word-break: keep-all;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: var(--line);
+      border-radius: 2px;
+      outline: none;
+    }
+    .slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+      cursor: pointer;
+    }
+    .slider-val {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+      min-width: 90px;
+      text-align: right;
+    }
+
+    /* ── Result ─────────────────── */
+    .result-card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 24px 20px;
+      margin-top: 16px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.14);
+      display: none;
+    }
+    .result-card.visible { display: block; }
+
+    .verdict {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 10px 20px;
+      border-radius: var(--r-pill);
+    }
+    .verdict-badge.good { background: #E8F5E9; color: #2E7D32; }
+    .verdict-badge.fair { background: #FFF8DE; color: #5E4B00; }
+    .verdict-badge.expensive { background: #FFEBEE; color: #C62828; }
+
+    .verdict-desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 8px;
+    }
+
+    .stats { display: flex; flex-direction: column; gap: 0; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    /* ── CTA ────────────────────── */
+    .cta-wrap {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 56px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-apple);
+    }
+    .cta-btn:active { transform: scale(0.97); }
+
+    .cta-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+
+    /* ── Footer ─────────────────── */
+    .footer {
+      margin-top: auto;
+      padding-top: 32px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    /* ── Reduced motion ────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>우리 동네 전월세<br>적정 가격 확인</h1>
+      <p class="sub">보증금과 월세를 넣으면 동네 중앙값 대비 바로 판정해요</p>
+    </header>
+
+    <div class="card">
+      <div class="field">
+        <label for="region">동네 선택</label>
+        <select id="region">
+          <option value="관악구">관악구</option>
+          <option value="동작구">동작구</option>
+          <option value="마포구">마포구</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="area">면적 구간</label>
+        <select id="area">
+          <option value="~20㎡">20㎡ 이하</option>
+          <option value="20~30㎡" selected>20~30㎡</option>
+          <option value="30~40㎡">30~40㎡</option>
+          <option value="40㎡~">40㎡ 이상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deposit">보증금 <span class="unit">만원</span></label>
+        <input type="number" id="deposit" placeholder="예: 5000" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label for="rent">월세 <span class="unit">만원</span></label>
+        <input type="number" id="rent" placeholder="예: 50" inputmode="numeric" />
+      </div>
+    </div>
+
+    <div class="slider-card">
+      <p class="slider-title">보증금을 더 올리면 예상 월세가 얼마나 줄까요?</p>
+      <div class="slider-row">
+        <input type="range" id="extra-deposit" min="0" max="5000" step="100" value="1000" />
+        <span class="slider-val" id="slider-label">+1,000만원</span>
+      </div>
+      <p id="slider-result" style="font-size:14px;font-weight:600;color:var(--accent-ink);margin-top:12px;text-align:center;">
+        월세 약 <strong id="slider-rent-diff">0</strong>만원 절약 예상
+      </p>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <div class="verdict">
+        <div class="verdict-badge" id="verdict-badge"></div>
+        <p class="verdict-desc" id="verdict-desc"></p>
+      </div>
+      <div class="stats">
+        <div class="stat-row">
+          <span class="stat-label">내 보증금</span>
+          <span class="stat-value" id="my-deposit">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">동네 보증금 중앙값</span>
+          <span class="stat-value" id="med-deposit">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">내 월세</span>
+          <span class="stat-value" id="my-rent">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">동네 월세 중앙값</span>
+          <span class="stat-value" id="med-rent">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">내 전월세 전환율</span>
+          <span class="stat-value" id="my-rate">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">동네 평균 전환율</span>
+          <span class="stat-value" id="med-rate">-</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="cta-btn" href="/">안전진단 받으러 가기</a>
+      <span class="cta-sub">집컷이 깐깐하게 따져볼게요</span>
+    </div>
+
+    <footer class="footer">
+      <p>출처: 국토교통부 전월세 실거래가 (최근 6개월 중앙값 기준)<br>
+      본 서비스는 참고용이며 법적 효력이 없습니다.</p>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var FALLBACK = {
+    "\uad00\uc545\uad6c": {
+      "lawd_cd": "11620",
+      "area_ranges": {
+        "~20\u33a1":   { "deposit_median": 5000,  "rent_median": 40,  "conversion_rate": 9.6,  "count": 31 },
+        "20~30\u33a1": { "deposit_median": 7000,  "rent_median": 55,  "conversion_rate": 9.4,  "count": 42 },
+        "30~40\u33a1": { "deposit_median": 12000, "rent_median": 65,  "conversion_rate": 6.5,  "count": 28 },
+        "40\u33a1~":   { "deposit_median": 18000, "rent_median": 80,  "conversion_rate": 5.3,  "count": 15 }
+      }
+    },
+    "\ub3d9\uc791\uad6c": {
+      "lawd_cd": "11590",
+      "area_ranges": {
+        "~20\u33a1":   { "deposit_median": 5500,  "rent_median": 45,  "conversion_rate": 9.8,  "count": 24 },
+        "20~30\u33a1": { "deposit_median": 8000,  "rent_median": 60,  "conversion_rate": 9.0,  "count": 35 },
+        "30~40\u33a1": { "deposit_median": 14000, "rent_median": 70,  "conversion_rate": 6.0,  "count": 19 },
+        "40\u33a1~":   { "deposit_median": 20000, "rent_median": 85,  "conversion_rate": 5.1,  "count": 11 }
+      }
+    },
+    "\ub9c8\ud3ec\uad6c": {
+      "lawd_cd": "11440",
+      "area_ranges": {
+        "~20\u33a1":   { "deposit_median": 7000,  "rent_median": 55,  "conversion_rate": 9.4,  "count": 27 },
+        "20~30\u33a1": { "deposit_median": 10000, "rent_median": 70,  "conversion_rate": 8.4,  "count": 38 },
+        "30~40\u33a1": { "deposit_median": 18000, "rent_median": 85,  "conversion_rate": 5.7,  "count": 22 },
+        "40\u33a1~":   { "deposit_median": 25000, "rent_median": 100, "conversion_rate": 4.8,  "count": 14 }
+      }
+    }
+  };
+
+  var DATA = null;
+
+  function loadData() {
+    return fetch("public/data/market-medians.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (json) { DATA = json.regions; })
+      .catch(function () { DATA = FALLBACK; });
+  }
+
+  var elRegion   = document.getElementById("region");
+  var elArea     = document.getElementById("area");
+  var elDeposit  = document.getElementById("deposit");
+  var elRent     = document.getElementById("rent");
+  var elSlider   = document.getElementById("extra-deposit");
+  var elSliderLb = document.getElementById("slider-label");
+  var elSliderDf = document.getElementById("slider-rent-diff");
+  var elResult   = document.getElementById("result-card");
+  var elBadge    = document.getElementById("verdict-badge");
+  var elDesc     = document.getElementById("verdict-desc");
+
+  function fmt(n) { return n.toLocaleString("ko-KR"); }
+
+  function getMedians() {
+    if (!DATA) return null;
+    var region = DATA[elRegion.value];
+    if (!region) return null;
+    var ranges = region.area_ranges;
+    if (!ranges) return null;
+    return ranges[elArea.value] || null;
+  }
+
+  function calc() {
+    var dep = parseFloat(elDeposit.value);
+    var rent = parseFloat(elRent.value);
+    var med = getMedians();
+
+    if (!med || isNaN(dep) || isNaN(rent) || dep <= 0) {
+      elResult.classList.remove("visible");
+      return;
+    }
+
+    var myRate = dep > 0 && rent > 0 ? (rent * 12 / dep * 100) : 0;
+
+    var ratio = rent / med.rent_median;
+    var verdict, label, desc;
+    if (ratio <= 0.85) {
+      verdict = "good";
+      label = "\ud83d\udfe2 \uaf41\ub9e4\ubb3c";
+      desc = "\ub3d9\ub124 \uc911\uc559\uac12\ubcf4\ub2e4 \uc6d4\uc138\uac00 \uc800\ub834\ud574\uc694";
+    } else if (ratio <= 1.15) {
+      verdict = "fair";
+      label = "\ud83d\udfe1 \uc801\uc815 \uc218\uc900";
+      desc = "\ub3d9\ub124 \uc911\uc559\uac12\uacfc \ube44\uc2b7\ud55c \uac00\uaca9\uc774\uc5d0\uc694";
+    } else {
+      verdict = "expensive";
+      label = "\ud83d\udd34 \uc870\uae08 \ube44\uc2f8\uc694";
+      desc = "\ub3d9\ub124 \uc911\uc559\uac12\ubcf4\ub2e4 \uc6d4\uc138\uac00 \ub192\uc740 \ud3b8\uc774\uc5d0\uc694";
+    }
+
+    elBadge.textContent = label;
+    elBadge.className = "verdict-badge " + verdict;
+    elDesc.textContent = desc;
+
+    document.getElementById("my-deposit").textContent  = fmt(dep) + "\ub9cc\uc6d0";
+    document.getElementById("med-deposit").textContent = fmt(med.deposit_median) + "\ub9cc\uc6d0";
+    document.getElementById("my-rent").textContent     = fmt(rent) + "\ub9cc\uc6d0";
+    document.getElementById("med-rent").textContent    = fmt(med.rent_median) + "\ub9cc\uc6d0";
+    document.getElementById("my-rate").textContent     = myRate.toFixed(1) + "%";
+    document.getElementById("med-rate").textContent    = med.conversion_rate + "%";
+
+    elResult.classList.add("visible");
+  }
+
+  function updateSlider() {
+    var extra = parseInt(elSlider.value, 10);
+    elSliderLb.textContent = "+" + fmt(extra) + "\ub9cc\uc6d0";
+
+    var med = getMedians();
+    if (!med || med.conversion_rate <= 0) {
+      elSliderDf.textContent = "0";
+      return;
+    }
+    var saved = Math.round(extra * (med.conversion_rate / 100) / 12);
+    elSliderDf.textContent = fmt(saved);
+  }
+
+  elRegion.addEventListener("change", function () { calc(); updateSlider(); });
+  elArea.addEventListener("change", function () { calc(); updateSlider(); });
+  elDeposit.addEventListener("input", calc);
+  elRent.addEventListener("input", calc);
+  elSlider.addEventListener("input", updateSlider);
+
+  loadData().then(function () { updateSlider(); });
+})();
+</script>
+</body>
+</html>

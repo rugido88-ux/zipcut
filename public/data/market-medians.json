@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-29T23:04:41",
+  "source": "국토교통부 전월세 실거래가",
+  "period": "최근 6개월",
+  "regions": {
+    "관악구": {
+      "lawd_cd": "11620",
+      "area_ranges": {
+        "~20㎡": {
+          "deposit_median": 5000,
+          "rent_median": 40,
+          "conversion_rate": 9.6,
+          "count": 31
+        },
+        "20~30㎡": {
+          "deposit_median": 7000,
+          "rent_median": 55,
+          "conversion_rate": 9.4,
+          "count": 42
+        },
+        "30~40㎡": {
+          "deposit_median": 12000,
+          "rent_median": 65,
+          "conversion_rate": 6.5,
+          "count": 28
+        },
+        "40㎡~": {
+          "deposit_median": 18000,
+          "rent_median": 80,
+          "conversion_rate": 5.3,
+          "count": 15
+        }
+      }
+    },
+    "동작구": {
+      "lawd_cd": "11590",
+      "area_ranges": {
+        "~20㎡": {
+          "deposit_median": 5500,
+          "rent_median": 45,
+          "conversion_rate": 9.8,
+          "count": 24
+        },
+        "20~30㎡": {
+          "deposit_median": 8000,
+          "rent_median": 60,
+          "conversion_rate": 9.0,
+          "count": 35
+        },
+        "30~40㎡": {
+          "deposit_median": 14000,
+          "rent_median": 70,
+          "conversion_rate": 6.0,
+          "count": 19
+        },
+        "40㎡~": {
+          "deposit_median": 20000,
+          "rent_median": 85,
+          "conversion_rate": 5.1,
+          "count": 11
+        }
+      }
+    },
+    "마포구": {
+      "lawd_cd": "11440",
+      "area_ranges": {
+        "~20㎡": {
+          "deposit_median": 7000,
+          "rent_median": 55,
+          "conversion_rate": 9.4,
+          "count": 27
+        },
+        "20~30㎡": {
+          "deposit_median": 10000,
+          "rent_median": 70,
+          "conversion_rate": 8.4,
+          "count": 38
+        },
+        "30~40㎡": {
+          "deposit_median": 18000,
+          "rent_median": 85,
+          "conversion_rate": 5.7,
+          "count": 22
+        },
+        "40㎡~": {
+          "deposit_median": 25000,
+          "rent_median": 100,
+          "conversion_rate": 4.8,
+          "count": 14
+        }
+      }
+    }
+  },
+  "sample_mode": true
+}
