@@ -153,49 +153,49 @@
     ctx.fillRect(0, 0, W, H);
 
     /* 상단 노란 띠 */
-    var topH = 190;
+    var topH = 168;
     ctx.fillStyle = YELLOW;
     ctx.fillRect(0, 0, W, topH);
     ctx.fillStyle = BLACK;
     ctx.font = 'bold 56px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('집컷 집타입 카드', W / 2, topH / 2 - 10);
+    ctx.fillText('집컷 집타입 카드', W / 2, topH / 2 - 8);
     ctx.font = '500 32px ' + FONT;
-    ctx.fillText(typeKey + ' · 나의 필터', W / 2, topH / 2 + 32);
+    ctx.fillText(typeKey + ' · 나의 필터', W / 2, topH / 2 + 30);
 
-    var y = topH + 36;
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 44;
+    var y = topH + 28;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 36;
 
     /* 유형 코드 — 큰 타이포 */
-    ctx.font = 'bold 158px ' + FONT;
+    ctx.font = 'bold 148px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillStyle = BLACK;
-    ctx.fillText(typeKey, W / 2, y); y += 178;
+    ctx.fillText(typeKey, W / 2, y); y += 162;
 
     /* 유형명 */
     ctx.font = 'bold 52px ' + FONT;
     ctx.fillStyle = INK2;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    var nmLines = wrapText(ctx, typeName, W / 2, y, W - 160, 66, 'center');
-    y += nmLines * 66 + 26;
+    var nmLines = wrapText(ctx, typeName, W / 2, y, W - 160, 62, 'center');
+    y += nmLines * 62 + 20;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 38;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 30;
 
     /* 팩폭 카피 */
     ctx.font = 'bold 46px ' + FONT;
     ctx.fillStyle = BLACK;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    var hlLines = wrapText(ctx, '\u201c' + headline + '\u201d', W / 2, y, W - 160, 62, 'center');
-    y += hlLines * 62 + 30;
+    var hlLines = wrapText(ctx, '\u201c' + headline + '\u201d', W / 2, y, W - 160, 60, 'center');
+    y += hlLines * 60 + 24;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 36;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 28;
 
     /* 요청사항 레이블 */
     ctx.font = '600 34px ' + FONT;
     ctx.fillStyle = GRAY;
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('요청사항', 80, y);
-    y += 46;
+    y += 42;
 
     /* 요청사항 노란 pill 태그 */
     ctx.font = 'bold 40px ' + FONT;
@@ -209,13 +209,13 @@
     ctx.fillStyle = BLACK;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(requests, 116, y + 34);
-    y += 68 + 36;
+    y += 68 + 28;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 40;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 32;
 
     /* 여우 이미지 */
     var foxAreaBottom = H - 300;
-    var foxMaxH = Math.max(260, foxAreaBottom - y - 10);
+    var foxMaxH = Math.max(300, foxAreaBottom - y - 10);
     var foxOk = drawFox(ctx, foxImg, y, foxMaxH, 680);
     if (!foxOk) {
       ctx.fillStyle = '#F0EDD0';

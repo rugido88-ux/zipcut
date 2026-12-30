@@ -947,14 +947,14 @@
     <div class="story-gen-panel" id="story-gen-panel" style="display:none;">
       <div class="story-gen-label">인스타 스토리 카드</div>
       <div class="story-theme-row">
-        <button id="story-btn-receipt"  class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
-        <button id="story-btn-magazine" class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
+        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
+        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
       </div>
       <div class="story-preview-wrap" id="story-preview-wrap" style="display:none;">
         <img id="story-preview-img" alt="스토리 카드 미리보기" />
       </div>
       <button id="story-save-btn" type="button"
-        style="width:100%; height:48px; border-radius:var(--r-pill); background:var(--deep); color:var(--on-deep); font-size:15px; font-weight:700; border:none; cursor:pointer;"
+        style="display:block; width:100%; max-width:min(100%, calc(44dvh * 1080 / 1920)); margin:0 auto; height:48px; border-radius:var(--r-pill); background:var(--deep); color:var(--on-deep); font-size:15px; font-weight:700; border:none; cursor:pointer;"
         onclick="StoryGenUI.save()">스토리 카드 이미지 저장</button>
     </div>
   </div>
@@ -2645,10 +2645,21 @@
 
   /* ══════════ 14. 스토리 카드 생성기 UI ══════════ */
   var StoryGenUI = (function() {
-    var _theme   = 'receipt';
+    var _theme   = 'magazine';
     var _foxImg  = null;
     var _blobs   = { receipt: null, magazine: null };
     var _busy    = false;
+
+    var REQUESTS_MAP = {
+      TCN: '언덕·1층·곰팡이 빼주세요',
+      TCV: '역 가깝고 가성비 좋은 집이요',
+      THN: '목돈 적고 깨끗한 신축 찾아요',
+      THV: '보증금 아끼고 가성비 좋은 집이요',
+      SCN: '넓고 새집, 월 고정비 줄여줘요',
+      SCV: '싸고 넓은 가성비 방 찾아주세요',
+      SHN: '보증금 적고 깨끗한 넓은 집이요',
+      SHV: '목돈 아끼면서 넓은 가성비 방이요'
+    };
 
     function _loadFox(onDone) {
       if (!currentType) return;
@@ -2673,6 +2684,7 @@
         typeKey : currentType,
         typeName: info.name || '',
         headline: (info.reaction || info.headline || '').replace(/\n/g, ' '),
+        requests: REQUESTS_MAP[currentType] || '안전한 집이면 충분해요',
         theme   : _theme,
         foxImgEl: _foxImg
       };
@@ -2695,11 +2707,11 @@
         if (panel) panel.style.display = '';
         _revokeAll();
         _foxImg = null;
-        _theme  = 'receipt';
+        _theme  = 'magazine';
         var r = document.getElementById('story-btn-receipt');
         var m = document.getElementById('story-btn-magazine');
-        if (r) r.classList.add('is-active');
-        if (m) m.classList.remove('is-active');
+        if (r) r.classList.remove('is-active');
+        if (m) m.classList.add('is-active');
         var wrap = document.getElementById('story-preview-wrap');
         if (wrap) wrap.style.display = 'none';
         _loadFox(function() {
