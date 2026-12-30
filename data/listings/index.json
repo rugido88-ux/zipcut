@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2026-12-29T16:49:31+09:00",
+ "generated_at": "2026-12-30T09:35:03+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,10 +30,10 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 203,
+ "count": 205,
  "stats": {
-  "active": 124,
-  "closed": 73,
+  "active": 125,
+  "closed": 74,
   "inactive": 6
  },
  "regions": {
@@ -71,14 +71,14 @@
   "마포구": {
    "lawd_cd": "11440",
    "file": "data/regions/11440.json",
-   "count": 18,
-   "active": 8,
+   "count": 19,
+   "active": 9,
    "closed": 10,
    "inactive": 0,
    "dongs": {
     "신공덕동": 1,
     "신수동": 1,
-    "도화동": 1,
+    "도화동": 2,
     "공덕동": 9,
     "대흥동": 2,
     "용강동": 1,
@@ -91,8 +91,8 @@
    "lawd_cd": "11560",
    "file": "data/regions/11560.json",
    "count": 38,
-   "active": 23,
-   "closed": 15,
+   "active": 22,
+   "closed": 16,
    "inactive": 0,
    "dongs": {
     "신길동": 7,
@@ -116,13 +116,13 @@
   "용산구": {
    "lawd_cd": "11170",
    "file": "data/regions/11170.json",
-   "count": 6,
-   "active": 3,
+   "count": 7,
+   "active": 4,
    "closed": 3,
    "inactive": 0,
    "dongs": {
     "용문동": 4,
-    "효창동": 1,
+    "효창동": 2,
     "원효로4가": 1
    }
   },
@@ -3222,7 +3222,7 @@
    "deposit": "22000",
    "rent": "0",
    "maint": "",
-   "active": "TRUE",
+   "active": "계약완료",
    "terrain": "완전 평지",
    "coords": "37.506556,126.8973269",
    "article_id": "2669325048",
@@ -5019,6 +5019,55 @@
    "exit_ease": "mid",
    "exit_reasons": [
     "평지"
+   ]
+  },
+  {
+   "rank": "205",
+   "gu": "마포구",
+   "dong": "도화동",
+   "badge": "🆕 공덕역 도보 3분 2026년 신축 다세대 투룸 전세(2억 7,000) · 무융자·위반 없음 · 공시가 2027.04 예정",
+   "title": "도화동 184-14 라트라베도화 1동 · 2026년 준공 다세대 1.5룸 전세(2억 7,000·전용 23.3㎡)",
+   "spec": "다세대(공동주택) · 전용 23.3㎡(7.0평·공급 28.33) · 2026.06 사용승인 · 2/5층 · 방2/화1 · 남서향(거실 기준) · 단층 · 16세대 · 주차 8대(0.5/세대) · 엘리베이터 1대 · 용적률 205.9%/건폐율 59.8%",
+   "deposit": "27000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.541381,126.952274",
+   "article_id": "2670540862",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670540862",
+   "region_chips": [
+    "마포·공덕"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ]
+  },
+  {
+   "rank": "206",
+   "gu": "용산구",
+   "dong": "효창동",
+   "badge": "🆕 효창공원앞역 도보 3분 2022년 다세대 투룸 전세(3억) · 무융자·위반 없음 · 126% 여유 1억 4,100만",
+   "title": "효창동 5-110 세종프라임빌(도시형) 1동 · 2022년 준공 다세대 투룸 전세(3억·전용 24.22㎡)",
+   "spec": "다세대(공동주택·도시형) · 전용 24.22㎡(7.3평·공급 31.23) · 2022.01 사용승인 · 5/6층 · 방2/화1 · 남서향(거실 기준) · 단층 · 16세대 · 주차 8대(0.5/세대·자주식) · 엘리베이터 1대 · 용적률 199.8%/건폐율 59%",
+   "deposit": "30000",
+   "rent": "0",
+   "maint": "",
+   "active": "TRUE",
+   "terrain": "완만한 언덕",
+   "coords": "37.540315,126.963326",
+   "article_id": "2670988823",
+   "source": "sheet:시트1",
+   "dedup_key": "aid:2670988823",
+   "region_chips": [
+    "숙대·청파·효창"
+   ],
+   "exit_ease": "mid",
+   "exit_reasons": [
+    "엘리베이터"
    ]
   }
  ]

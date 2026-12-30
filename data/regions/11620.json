@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "관악구",
  "lawd_cd": "11620",
- "generated_at": "2026-12-29T16:49:31+09:00",
+ "generated_at": "2026-12-30T09:35:03+09:00",
  "count": 75,
  "stats": {
   "active": 46,
@@ -69,7 +69,7 @@
    "exit_reasons": [
     "도보 10분"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -97,7 +97,7 @@
    ],
    "exit_ease": "low",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -186,7 +186,7 @@
    "exit_reasons": [
     "평지"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -214,7 +214,7 @@
    ],
    "exit_ease": "low",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -242,7 +242,7 @@
    ],
    "exit_ease": "low",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -271,7 +271,7 @@
    "exit_reasons": [
     "평지"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -300,7 +300,7 @@
    "exit_reasons": [
     "평지"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -328,7 +328,7 @@
    ],
    "exit_ease": "low",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -358,7 +358,7 @@
    "exit_reasons": [
     "평지"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -389,7 +389,7 @@
     "도보 5분",
     "평지"
    ],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
@@ -2085,7 +2085,7 @@
    ],
    "exit_ease": "none",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-29",
+   "first_seen_at": "2026-12-30",
    "closed_days": null
   },
   {
