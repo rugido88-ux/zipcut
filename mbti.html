@@ -407,7 +407,7 @@
       object-fit: contain;
     }
 
-    /* ── 결과 스토리 카드 이미지 ─────────────────── */
+    /* ── 결과 스토리 카드 이미지 (레거시) ───────── */
     .result-story-img-wrap {
       width: 100%;
       display: flex;
@@ -416,7 +416,6 @@
     }
     .result-story-img-wrap img {
       display: block;
-      /* 9:16 카드를 버튼과 함께 한 화면에 담기 — max-height으로 종속 */
       max-height: 52dvh;
       width: auto;
       max-width: 100%;
@@ -424,6 +423,100 @@
       box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
       object-fit: contain;
     }
+
+    /* ── 결과 D안: 1스크롤 히어로 카드 ──────────── */
+    .result-wrap {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2px 0 0;
+    }
+    .result-theme-row {
+      width: auto;
+      display: flex;
+      gap: 8px;
+      margin: 2px 0 8px;
+    }
+    .result-theme-row .story-theme-btn {
+      flex: 0 0 auto;
+      padding: 0 24px;
+    }
+    .result-hero-card {
+      width: 100%;
+      min-height: 52dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 0 12px;
+      border-radius: 20px;
+      background: var(--surface-2);
+      position: relative;
+    }
+    .result-hero-card img {
+      display: block;
+      max-height: 52dvh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
+      object-fit: contain;
+      position: relative; z-index: 1;
+    }
+    .story-preview-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .story-preview-loading[hidden] { display: none !important; }
+    .spl-spinner {
+      width: 28px; height: 28px;
+      border: 2.5px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spl-spin 0.8s linear infinite;
+    }
+    @keyframes spl-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spl-spinner { animation: none; } }
+    /* ── 버튼 2개 1줄 ──────────────────────────── */
+    .result-hero-btns {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .btn-save-story {
+      flex: 0 0 auto;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      font-size: 14px; font-weight: 700; color: var(--ink-2);
+      letter-spacing: -.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .15s var(--ease-toss), background .15s;
+    }
+    .btn-save-story:active { transform: scale(0.97); background: var(--accent-soft); }
+    .btn-top3 { flex: 1; height: 48px; }
+    /* ── tier2 슬림 링크 ─────────────────────────── */
+    .tier2-slim-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 12px; font-weight: 600; color: var(--ink-3);
+      letter-spacing: -.01em;
+      padding: 10px 0 calc(14px + env(safe-area-inset-bottom));
+      background: none; border: none; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tier2-slim-link:active { color: var(--ink); }
     /* ── 공유 바텀시트 (토스식) ──────────────────── */
     .share-backdrop {
       position: fixed; inset: 0;
@@ -913,49 +1006,37 @@
     </div>
   </div>
 
-  <!-- 화면 4: 결과 (C안: 여우 리액션 카드형) -->
+  <!-- 화면 4: 결과 (D안: 스토리 카드 1스크롤 히어로) -->
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <!-- 여우 리액션: 말풍선 + 여우 이미지 -->
-      <div class="fox-reaction" id="fox-reaction"></div>
-      <!-- 유형명 뱃지 + 헤드라인 -->
-      <span class="type-badge" id="res-badge"></span>
-      <h2 class="result-headline" id="res-headline"></h2>
-      <!-- 우선순위 3줄 카드 -->
-      <div class="priority-list" id="res-priorities"></div>
-      <!-- 공유는 우상단 헤더 버튼 → 바텀시트로 이동 (토스 UX §2-1) -->
-      <!-- 조심 함정 1줄 (접힘 밖) -->
-      <div class="result-caution-line" id="res-caution"></div>
-      <!-- 아코디언: 3줄 포인트 + 매칭 텍스트 -->
+      <!-- ① 테마 스위치 -->
+      <div class="story-theme-row result-theme-row">
+        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
+        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
+      </div>
+      <!-- ② 스토리 카드 히어로 -->
+      <div class="story-preview-wrap result-hero-card" id="story-preview-wrap">
+        <div class="story-preview-loading" id="story-preview-loading">
+          <div class="spl-spinner" aria-hidden="true"></div>
+          <span>카드 생성 중…</span>
+        </div>
+        <img id="story-preview-img" alt="내 집타입 스토리 카드" hidden />
+      </div>
+      <!-- ③ CTA 버튼 2개 -->
+      <div class="result-hero-btns">
+        <button class="btn-save-story" type="button" onclick="StoryGenUI.save()">이미지 저장</button>
+        <button class="btn-primary btn-top3" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 →</button>
+      </div>
+      <!-- ④ 자세히 보기 토글 (경고 + 포인트 + 매치) -->
       <details class="result-details">
         <summary>자세히 보기 ▾</summary>
+        <div class="result-caution-line" id="res-caution" hidden></div>
         <ul class="result-points" id="res-points"></ul>
         <p class="result-match" id="res-match"></p>
         <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })" style="margin-top:12px">내 조건 새 매물 뜨면 알림 받기</button>
       </details>
-    </div>
-    <div class="result-cta">
-      <button class="btn-primary" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 보러 가기 →</button>
-    </div>
-    <!-- tier 2 진입 패널 (12문항 정밀 매칭) -->
-    <div id="tier2-panel" style="display:none; margin:0 var(--pad); padding:20px; background:var(--surface-2); border-radius:var(--r-sm); text-align:center;">
-      <div style="font-size:14px; color:var(--ink-3); margin-bottom:8px;">더 정확한 매물 순위를 보고 싶다면</div>
-      <div style="font-size:16px; font-weight:600; color:var(--ink); margin-bottom:16px;">내 기준 +6문항으로 순위 더 정확히 뽑기</div>
-      <button id="tier2-btn" type="button" style="background:var(--deep); color:var(--on-deep); border:none; border-radius:var(--r-pill); padding:12px 24px; font-size:15px; font-weight:600; cursor:pointer;" onclick="console.log('[tier2] start'); alert('준비 중이에요. 다음 업데이트에서 만나요!');">6문항 더 답하기</button>
-    </div>
-    <!-- 스토리 카드 생성기 패널 -->
-    <div class="story-gen-panel" id="story-gen-panel" style="display:none;">
-      <div class="story-gen-label">인스타 스토리 카드</div>
-      <div class="story-theme-row">
-        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
-        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
-      </div>
-      <div class="story-preview-wrap" id="story-preview-wrap" style="display:none;">
-        <img id="story-preview-img" alt="스토리 카드 미리보기" />
-      </div>
-      <button id="story-save-btn" type="button"
-        style="display:block; width:100%; max-width:min(100%, calc(44dvh * 1080 / 1920)); margin:0 auto; height:48px; border-radius:var(--r-pill); background:var(--deep); color:var(--on-deep); font-size:15px; font-weight:700; border:none; cursor:pointer;"
-        onclick="StoryGenUI.save()">스토리 카드 이미지 저장</button>
+      <!-- ⑤ tier2 슬림 링크 -->
+      <button class="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
     </div>
   </div>
 
@@ -1780,11 +1861,8 @@
     matchEl.textContent = "";
     if (poolCache) setMatchText();
     else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
-    // tier 2 진입 패널 표시
-    var tier2Panel = document.getElementById("tier2-panel");
-    if (tier2Panel) tier2Panel.style.display = "";
     // 스토리 카드 생성기 초기화
-    if (window.StoryCardGen && typeof StoryGenUI !== 'undefined') StoryGenUI.init();
+    if (typeof StoryGenUI !== 'undefined') StoryGenUI.init();
   }
 
   function setMatchText() {
@@ -2694,17 +2772,15 @@
         if (!blob) return;
         if (_blobs[_theme]) URL.revokeObjectURL(_blobs[_theme]);
         _blobs[_theme] = URL.createObjectURL(blob);
-        var img  = document.getElementById('story-preview-img');
-        var wrap = document.getElementById('story-preview-wrap');
-        if (img)  { img.src = _blobs[_theme]; }
-        if (wrap) { wrap.style.display = 'flex'; }
+        var img      = document.getElementById('story-preview-img');
+        var loadingEl = document.getElementById('story-preview-loading');
+        if (img)      { img.src = _blobs[_theme]; img.hidden = false; }
+        if (loadingEl) loadingEl.hidden = true;
       });
     }
 
     return {
       init: function() {
-        var panel = document.getElementById('story-gen-panel');
-        if (panel) panel.style.display = '';
         _revokeAll();
         _foxImg = null;
         _theme  = 'magazine';
@@ -2712,8 +2788,11 @@
         var m = document.getElementById('story-btn-magazine');
         if (r) r.classList.remove('is-active');
         if (m) m.classList.add('is-active');
-        var wrap = document.getElementById('story-preview-wrap');
-        if (wrap) wrap.style.display = 'none';
+        /* 카드 히어로: wrap은 항상 visible, img 숨기고 로딩 표시 */
+        var previewImg = document.getElementById('story-preview-img');
+        if (previewImg) previewImg.hidden = true;
+        var loadingEl = document.getElementById('story-preview-loading');
+        if (loadingEl) loadingEl.hidden = false;
         _loadFox(function() {
           setTimeout(_refresh, 200); /* 0.2s 호흡 딜레이 */
         });
@@ -2725,13 +2804,15 @@
         var m = document.getElementById('story-btn-magazine');
         if (r) r.classList.toggle('is-active', theme === 'receipt');
         if (m) m.classList.toggle('is-active', theme === 'magazine');
+        var img       = document.getElementById('story-preview-img');
+        var loadingEl = document.getElementById('story-preview-loading');
         if (_blobs[theme]) {
           /* 이미 생성된 블롭이 있으면 즉시 표시 */
-          var img  = document.getElementById('story-preview-img');
-          var wrap = document.getElementById('story-preview-wrap');
-          if (img)  img.src = _blobs[theme];
-          if (wrap) wrap.style.display = 'flex';
+          if (img)       { img.src = _blobs[theme]; img.hidden = false; }
+          if (loadingEl) loadingEl.hidden = true;
         } else {
+          if (img)       img.hidden = true;
+          if (loadingEl) loadingEl.hidden = false;
           setTimeout(_refresh, 200);
         }
       },
