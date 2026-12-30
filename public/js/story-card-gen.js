@@ -9,7 +9,8 @@
  *   headline    {string}            한 줄 팩폭 카피
  *   theme       {'receipt'|'magazine'}
  *   foxImgEl    {HTMLImageElement}  (optional)
- *   priorities  [{label, ratio}]    3축 레이블 + 0–100 비율 (optional, receipt)
+ *   requests    {string}            요청사항 한 줄 (R2 전용, 예: '언덕 없이·1층 빼주세요')
+ *   priorities  [{label, ratio}]    3축 레이블 + 0–100 비율 (optional, R2 fallback)
  */
 (function (global) {
   'use strict';
@@ -26,7 +27,6 @@
 
   /* 집타입 코드 한 글자 → 짧은 한글 레이블 */
   var AXIS_SHORT = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
-  var AXIS_ROW_LABEL = ['이동', '비용', '컨디션'];
 
   /* ── 헬퍼 ─────────────────────────────────────────────── */
 
@@ -96,6 +96,41 @@
     ctx.restore();
   }
 
+  /* 하트 바코드 (R2 전용) — 중앙에 하트 컷아웃 */
+  function drawHeartBarcode(ctx, x, y, bw, bh, color) {
+    ctx.save();
+    ctx.fillStyle = color || BLACK;
+    var bars = 56;
+    var cx = x + bw / 2;
+    var seed = 0xDEAD;
+    var heartGap = 100; // 하트 양옆 공백 너비
+
+    for (var i = 0; i < bars; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      var barX = x + i * bw / bars;
+      var barW = (bw / (bars * 1.75)) * (0.55 + (i % 3) * 0.2);
+      var barH = bh * (0.35 + (seed % 1000) / 1000 * 0.65);
+      var barCx = barX + barW / 2;
+      if (Math.abs(barCx - cx) < heartGap / 2) continue; // 하트 영역 스킵
+      ctx.fillRect(px(barX), px(y + bh - barH), px(barW), px(barH));
+    }
+
+    /* 하트 (YELLOW 필, BLACK 아웃라인) */
+    var hx = cx, hy = y + bh / 2 + 4, r = 32;
+    ctx.beginPath();
+    ctx.moveTo(px(hx), px(hy + r));
+    ctx.bezierCurveTo(px(hx - r * 2.4), px(hy + r * 0.3), px(hx - r * 2.6), px(hy - r * 1.4), px(hx), px(hy - r * 0.4));
+    ctx.bezierCurveTo(px(hx + r * 2.6), px(hy - r * 1.4), px(hx + r * 2.4), px(hy + r * 0.3), px(hx), px(hy + r));
+    ctx.closePath();
+    ctx.fillStyle = YELLOW;
+    ctx.fill();
+    ctx.strokeStyle = BLACK;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
   /* 여우 이미지 drawImage (비율 유지, 중앙 정렬) */
   function drawFox(ctx, img, cy, maxH, maxW) {
     if (!img || !img.complete || !img.naturalWidth) return false;
@@ -106,104 +141,100 @@
     return true;
   }
 
-  /* ── receipt 테마 (R2 — 옐로 악센트 영수증) ───────────── */
+  /* ── R2 receipt 테마 (옐로 악센트 영수증 + 요청사항 + 하트 바코드) ── */
   function drawReceipt(ctx, opts, foxImg) {
     var typeKey   = (opts.typeKey  || 'SCV').toUpperCase();
     var typeName  =  opts.typeName || '';
     var headline  =  opts.headline || '';
-    var pris      =  opts.priorities || [];          // [{label, ratio}] × 3
-    /* priorities 가 없으면 기본값 */
-    for (var pi = 0; pi < 3; pi++) {
-      if (!pris[pi]) pris[pi] = { label: AXIS_SHORT[typeKey.charAt(pi)] || typeKey.charAt(pi), ratio: 65 };
-    }
+    var requests  =  opts.requests || '안전한 집이면 충분해요';
 
-    /* 배경 */
+    /* 배경: 버터 크림 */
     ctx.fillStyle = CREAM;
     ctx.fillRect(0, 0, W, H);
 
     /* 상단 노란 띠 */
-    var topH = 170;
+    var topH = 190;
     ctx.fillStyle = YELLOW;
     ctx.fillRect(0, 0, W, topH);
     ctx.fillStyle = BLACK;
-    ctx.font = 'bold 60px ' + FONT;
+    ctx.font = 'bold 56px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('집컷 집타입 카드', W / 2, topH / 2);
+    ctx.fillText('집컷 집타입 카드', W / 2, topH / 2 - 10);
+    ctx.font = '500 32px ' + FONT;
+    ctx.fillText(typeKey + ' · 나의 필터', W / 2, topH / 2 + 32);
 
-    var y = topH + 32;
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 38;
+    var y = topH + 36;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 44;
 
     /* 유형 코드 — 큰 타이포 */
-    ctx.font = 'bold 170px ' + FONT;
+    ctx.font = 'bold 158px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillStyle = BLACK;
-    ctx.fillText(typeKey, W / 2, y); y += 190;
+    ctx.fillText(typeKey, W / 2, y); y += 178;
 
     /* 유형명 */
-    ctx.font = 'bold 56px ' + FONT;
+    ctx.font = 'bold 52px ' + FONT;
     ctx.fillStyle = INK2;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    var nmLines = wrapText(ctx, typeName, W / 2, y, W - 160, 70, 'center');
-    y += nmLines * 70 + 32;
+    var nmLines = wrapText(ctx, typeName, W / 2, y, W - 160, 66, 'center');
+    y += nmLines * 66 + 26;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 44;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 38;
 
-    /* 팩폭 카피 (한 줄 ~ 2줄) */
-    ctx.font = 'bold 48px ' + FONT;
+    /* 팩폭 카피 */
+    ctx.font = 'bold 46px ' + FONT;
     ctx.fillStyle = BLACK;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    var hlLines = wrapText(ctx, '\u201c' + headline + '\u201d', W / 2, y, W - 160, 66, 'center');
-    y += hlLines * 66 + 36;
+    var hlLines = wrapText(ctx, '\u201c' + headline + '\u201d', W / 2, y, W - 160, 62, 'center');
+    y += hlLines * 62 + 30;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 46;
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 36;
 
-    /* 3축 우선순위 + 비율 바 */
-    var BAR_H = 30;
-    for (var i = 0; i < 3; i++) {
-      var pri = pris[i];
-      /* 축 레이블 (왼쪽) + 비율 % (오른쪽) */
-      ctx.font = '600 44px ' + FONT;
-      ctx.fillStyle = '#666666';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillText((i + 1) + '순위  ' + pri.label, 80, y);
-      ctx.font = 'bold 44px ' + FONT;
-      ctx.fillStyle = BLACK;
-      ctx.textAlign = 'right';
-      ctx.fillText(Math.round(pri.ratio) + '%', W - 80, y);
-      y += 58;
-      /* 비율 바 */
-      var barW = W - 160;
-      ctx.fillStyle = '#E8E6D0';
-      rrect(ctx, 80, y, barW, BAR_H, BAR_H / 2); ctx.fill();
-      ctx.fillStyle = YELLOW;
-      rrect(ctx, 80, y, Math.max(BAR_H, barW * pri.ratio / 100), BAR_H, BAR_H / 2); ctx.fill();
-      y += BAR_H + (i < 2 ? 42 : 20);
-    }
+    /* 요청사항 레이블 */
+    ctx.font = '600 34px ' + FONT;
+    ctx.fillStyle = GRAY;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('요청사항', 80, y);
+    y += 46;
 
-    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 44;
+    /* 요청사항 노란 pill 태그 */
+    ctx.font = 'bold 40px ' + FONT;
+    var reqMeasure = ctx.measureText(requests).width;
+    var reqPillW = Math.min(reqMeasure + 72, W - 160);
+    ctx.save();
+    rrect(ctx, 80, y, reqPillW, 68, 34);
+    ctx.fillStyle = YELLOW;
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = BLACK;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(requests, 116, y + 34);
+    y += 68 + 36;
 
-    /* 여우 이미지 (남은 공간 활용) */
-    var foxAreaBottom = H - 330;
-    var foxMaxH = Math.max(300, foxAreaBottom - y - 10);
-    var foxOk = drawFox(ctx, foxImg, y, foxMaxH, 700);
+    dotLine(ctx, 60, y, W - 60, 4, 14, LGRAY); y += 40;
+
+    /* 여우 이미지 */
+    var foxAreaBottom = H - 300;
+    var foxMaxH = Math.max(260, foxAreaBottom - y - 10);
+    var foxOk = drawFox(ctx, foxImg, y, foxMaxH, 680);
     if (!foxOk) {
       ctx.fillStyle = '#F0EDD0';
-      ctx.beginPath(); ctx.arc(W / 2, y + 180, 160, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W / 2, y + 150, 130, 0, Math.PI * 2); ctx.fill();
     }
 
-    /* 바코드 */
-    var bcY = H - 290;
-    dotLine(ctx, 60, bcY - 20, W - 60, 4, 14, LGRAY);
-    drawBarcode(ctx, 160, bcY, 760, 90, BLACK);
+    /* 하트 바코드 */
+    var bcY = H - 278;
+    dotLine(ctx, 60, bcY - 22, W - 60, 4, 14, LGRAY);
+    drawHeartBarcode(ctx, 160, bcY, 760, 86, BLACK);
 
-    /* 교환·환불 불가 */
+    /* 풋터 */
     ctx.font = '400 34px ' + FONT;
     ctx.fillStyle = GRAY;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText('교환·환불 불가  |  zipcut.kr', W / 2, H - 160);
+    ctx.fillText('교환·환불 불가  |  zipcut.kr', W / 2, H - 148);
   }
 
-  /* ── magazine 테마 (M2) ────────────────────────────────── */
+  /* ── M2 magazine 테마 (옐로 팝 매거진 + TCN-01 스탬프) ─── */
   function drawMagazine(ctx, opts, foxImg) {
     var typeKey  = (opts.typeKey  || 'SCV').toUpperCase();
     var typeName =  opts.typeName || '';
@@ -248,6 +279,26 @@
       ctx.beginPath(); ctx.arc(W / 2, foxY + 280, 220, 0, Math.PI * 2); ctx.fill();
     }
 
+    /* TCN-01 스탬프 (오른쪽 하단 여우 옆, 살짝 회전) */
+    var stampX = W - 148, stampY = foxY + foxMaxH - 60;
+    ctx.save();
+    ctx.translate(px(stampX), px(stampY));
+    ctx.rotate(0.28);
+    /* 원형 아웃라인 */
+    ctx.beginPath();
+    ctx.arc(0, 0, 76, 0, Math.PI * 2);
+    ctx.strokeStyle = YELLOW;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    /* 내부 텍스트 */
+    ctx.fillStyle = YELLOW;
+    ctx.font = 'bold 34px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(typeKey, 0, -14);
+    ctx.font = '500 22px ' + FONT;
+    ctx.fillText('No.01', 0, 18);
+    ctx.restore();
+
     /* 가는 흰 구분선 */
     var divY = foxY + foxMaxH + 50;
     ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -288,11 +339,12 @@
     /**
      * @param {HTMLCanvasElement} canvas
      * @param {Object} opts
-     *   typeKey   {string}            예: 'TCN'
-     *   typeName  {string}            예: '출근 5분 새집 덕후'
-     *   headline  {string}            한 줄 카피
+     *   typeKey   {string}
+     *   typeName  {string}
+     *   headline  {string}
      *   theme     {'receipt'|'magazine'}
-     *   foxImgEl  {HTMLImageElement}  (optional, 미로드 시 placeholder)
+     *   foxImgEl  {HTMLImageElement}  (optional)
+     *   requests  {string}            요청사항 (R2 전용)
      */
     render: function (canvas, opts) {
       canvas.width  = W;
@@ -307,13 +359,10 @@
 
     /**
      * Canvas → Blob 변환 후 콜백
-     * @param {Object}   opts
-     * @param {Function} cb(blob, canvas)
      */
     renderToBlob: function (opts, cb) {
       var canvas = document.createElement('canvas');
       var self = this;
-      /* 폰트 준비 완료 후 렌더 */
       var doRender = function () {
         self.render(canvas, opts);
         canvas.toBlob(function (blob) { cb(blob, canvas); }, 'image/png');
