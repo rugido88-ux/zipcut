@@ -452,24 +452,29 @@
       padding: 0 24px;
     }
     .result-hero-card {
-      width: 100%;
-      min-height: 52dvh;
+      width: auto;
+      height: min(52dvh, 480px);
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 0 12px;
+      margin: 0 auto 12px;
       border-radius: 20px;
       background: var(--surface-2);
       position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
     }
     .result-hero-card img {
       display: block;
-      max-height: 52dvh;
-      width: auto;
+      width: 100%;
+      height: 100%;
       max-width: 100%;
+      max-height: 100%;
       border-radius: 20px;
       box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
-      object-fit: contain;
+      object-fit: cover;
       position: relative; z-index: 1;
     }
     .story-preview-loading {
@@ -2809,11 +2814,27 @@
         _busy = false;
         if (!blob) return;
         if (_blobs[_theme]) URL.revokeObjectURL(_blobs[_theme]);
-        _blobs[_theme] = URL.createObjectURL(blob);
-        var img      = document.getElementById('story-preview-img');
+        var url = URL.createObjectURL(blob);
+        _blobs[_theme] = url;
+        var img       = document.getElementById('story-preview-img');
         var loadingEl = document.getElementById('story-preview-loading');
-        if (img)      { img.src = _blobs[_theme]; img.hidden = false; }
-        if (loadingEl) loadingEl.hidden = true;
+        if (!img) { if (loadingEl) loadingEl.hidden = true; return; }
+        function showReady() {
+          if (img.src !== url) return;
+          img.hidden = false;
+          if (loadingEl) loadingEl.hidden = true;
+        }
+        img.onload = function() {
+          if (typeof img.decode === 'function') {
+            img.decode().then(showReady).catch(showReady);
+          } else {
+            showReady();
+          }
+        };
+        img.onerror = function() {
+          if (loadingEl) loadingEl.hidden = true;
+        };
+        img.src = url;
       });
     }
 
