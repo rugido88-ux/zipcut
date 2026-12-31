@@ -6,21 +6,21 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light only" />
   <title>나는 어떤 집타입? 집컷</title>
-  <meta name="description" content="6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="description" content="6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
-  <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta property="og:url" content="https://zipcut.kr/mbti" />
   <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
-  <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 집타입 찾기" />
+  <meta property="og:image:alt" content="집컷 여우 탐정 — 6~12가지 밸런스 게임으로 내 집타입 찾기" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
-  <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta name="twitter:image" content="https://zipcut.kr/og-image.png?v=3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -248,6 +248,14 @@
       line-height: 1.5; margin: 0 0 14px;
     }
     .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-opts.is-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quiz-opt--grid {
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 8px; padding: 18px 12px; min-height: 112px;
+    }
+    .quiz-opt--grid .opt-letter { width: 44px; height: 44px; font-size: 22px; }
+    .quiz-opt--grid .opt-kicker { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
+    .quiz-opt--grid .opt-label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 1.35; }
     .quiz-opt {
       display: flex; align-items: center; gap: 12px;
       width: 100%; padding: 12px 14px;
@@ -1018,7 +1026,7 @@
     <div class="intro-category-tag">1분 집타입</div>
     <h1 class="intro-title">나는 어떤<br>집타입일까?</h1>
     <p class="intro-sub">둘 중 끌리는 쪽만 고르면,<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
-    <p class="intro-teaser">6가지 밸런스 게임 · 정답은 없어요</p>
+    <p class="intro-teaser">6~12가지 밸런스 게임 · 정답은 없어요</p>
     <div class="intro-foot">
       <button class="btn-primary" type="button" onclick="startQuiz(); track('type_start')">시작하기</button>
       <a class="btn-secondary" href="/" style="margin-top:10px;">집 먼저 볼게요</a>
@@ -1800,6 +1808,17 @@
       + '</button>';
   }
 
+  function gridOptHTML(opt, i) {
+    const badge = opt.icon || AB_LABEL[i] || (i + 1);
+    return '<button class="quiz-opt quiz-opt--grid" type="button" aria-pressed="false" aria-label="' + escHtml(opt.kicker || opt.label) + '" onclick="pickOption(' + i + ', this)">'
+      + '<span class="opt-letter" aria-hidden="true">' + badge + '</span>'
+      + '<span class="opt-text">'
+      +   '<span class="opt-kicker">' + escHtml(opt.kicker || '') + '</span>'
+      +   '<span class="opt-label">' + escHtml(opt.label || '') + '</span>'
+      + '</span>'
+      + '</button>';
+  }
+
   function renderQuestion(dir) {
     const q = QUESTIONS[step];
     const art = document.getElementById("quiz-art");
@@ -2261,146 +2280,6 @@
       }).catch(function() { window.open(p.storyImage, "_blank"); });
     }
   };
-
-  /* ══════════ StoryGenUI — 스토리 카드 생성기 UI 모듈 ══════════
-     결과 화면에서 테마 토글 → 0.2초 미리보기 → PNG 다운로드.
-     StoryCardGen(public/js/story-card-gen.js)에 위임. */
-  var StoryGenUI = (function () {
-    var _theme = 'receipt';     // 현재 선택 테마
-    var _foxImgEl = null;       // 사전 로딩된 여우 이미지
-    var _blobURL = null;        // 미리보기 Object URL (revoke 대상)
-    var _generating = false;
-
-    /* 여우 이미지 프리로드 (renderResult 에서 호출) */
-    function preloadFox(src) {
-      if (!src) return;
-      var img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = function () {
-        _foxImgEl = img;
-        _refreshPreview();
-      };
-      img.onerror = function () {
-        /* crossOrigin 없이 재시도 (동일 출처) */
-        var img2 = new Image();
-        img2.onload = function () { _foxImgEl = img2; _refreshPreview(); };
-        img2.onerror = function () { _foxImgEl = null; _refreshPreview(); };
-        img2.src = src;
-      };
-      img.src = src;
-    }
-
-    /* 3축 비율 계산 — votes 전역 변수 참조 */
-    function computePriorities(typeKey) {
-      var CODE_TO_VKEY = { T:'move_T', S:'move_S', C:'money_C', H:'money_H', N:'cond_N', V:'cond_V' };
-      var PAIRS = { T:'S', S:'T', C:'H', H:'C', N:'V', V:'N' };
-      var LABEL = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
-      return (typeKey || '').split('').map(function (ch) {
-        var wonKey = CODE_TO_VKEY[ch];
-        var altKey = CODE_TO_VKEY[PAIRS[ch]];
-        var won = (votes && wonKey && votes[wonKey]) ? votes[wonKey] : 0;
-        var alt = (votes && altKey && votes[altKey]) ? votes[altKey] : 0;
-        var total = won + alt;
-        return {
-          label: LABEL[ch] || ch,
-          ratio: total > 0 ? Math.round(won / total * 100) : 65
-        };
-      });
-    }
-
-    function _buildOpts() {
-      if (!currentType || !TYPES[currentType]) return null;
-      var info = TYPES[currentType];
-      return {
-        typeKey:    currentType,
-        typeName:   info.name   || '',
-        headline:   info.reaction || info.headline || '',
-        theme:      _theme,
-        foxImgEl:   _foxImgEl,
-        priorities: computePriorities(currentType)
-      };
-    }
-
-    function _refreshPreview() {
-      if (!window.StoryCardGen) return;
-      if (_generating) return;
-      var opts = _buildOpts();
-      if (!opts) return;
-      _generating = true;
-      var previewWrap = document.getElementById('story-preview-wrap');
-      var previewImg  = document.getElementById('story-preview-img');
-      StoryCardGen.renderToBlob(opts, function (blob) {
-        _generating = false;
-        if (!blob) return;
-        if (_blobURL) URL.revokeObjectURL(_blobURL);
-        _blobURL = URL.createObjectURL(blob);
-        if (previewImg) previewImg.src = _blobURL;
-        if (previewWrap) previewWrap.style.display = 'flex';
-      });
-    }
-
-    return {
-      /* renderResult() 에서 호출 — 패널 표시 + 여우 로딩 시작 */
-      show: function () {
-        var panel = document.getElementById('story-gen-panel');
-        if (panel) panel.style.display = '';
-        if (!currentType || !TYPES[currentType]) return;
-        var info = TYPES[currentType];
-        _foxImgEl = null;
-        _blobURL  = null;
-        var previewWrap = document.getElementById('story-preview-wrap');
-        if (previewWrap) previewWrap.style.display = 'none';
-        /* 0.2초 뒤 미리보기 렌더 (페이지 전환 호흡) */
-        setTimeout(function () {
-          preloadFox(info.foxImage || '');
-        }, 200);
-      },
-
-      /* 테마 토글 버튼 → StoryGenUI.setTheme('receipt'|'magazine') */
-      setTheme: function (theme) {
-        _theme = theme;
-        ['receipt', 'magazine'].forEach(function (t) {
-          var btn = document.getElementById('story-btn-' + t);
-          if (btn) btn.classList.toggle('is-active', t === theme);
-        });
-        _refreshPreview();
-      },
-
-      /* 저장 버튼 */
-      save: function () {
-        if (!window.StoryCardGen) { showToast('카드 생성기 로딩 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
-        var opts = _buildOpts();
-        if (!opts) { showToast('결과를 먼저 확인해 주세요.'); return; }
-        var btn = document.getElementById('story-save-btn');
-        if (btn) { btn.disabled = true; btn.textContent = '생성 중…'; }
-        StoryCardGen.renderToBlob(opts, function (blob) {
-          if (btn) { btn.disabled = false; btn.textContent = '스토리 카드 이미지 저장'; }
-          if (!blob) { showToast('이미지 생성에 실패했어요.'); return; }
-          var typeName = (TYPES[currentType] && TYPES[currentType].name) ? TYPES[currentType].name : currentType;
-          var filename = 'zipcut-story-' + _theme + '.png';
-          var url = URL.createObjectURL(blob);
-          if (navigator.canShare) {
-            var file = new File([blob], filename, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file] }).then(function () {
-                showToast('✓ 사진첩에 저장했어요. 인스타 스토리로 올려 보세요!');
-              }).catch(function () { _download(url, filename); });
-              return;
-            }
-          }
-          _download(url, filename);
-          showToast('✓ PNG 저장 완료! 인스타 스토리로 올려 보세요.');
-        });
-      }
-    };
-
-    function _download(url, filename) {
-      var a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
-    }
-  })();
 
   /* ══════════ 9. 실데이터 로딩 (P0 수정) ══════════
      실제 구조: data/listings/index.json → regions[].file = "data/regions/11620.json"
