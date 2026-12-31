@@ -870,6 +870,16 @@
     .q-video.is-ready { opacity: 1; }
     .q-media.is-playing .q-poster { opacity: 0; }
     .q-media.is-playing .q-poster { opacity: 0; }
+    @keyframes qClayFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+    }
+    .q-media--clay .q-poster { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .q-media--clay.is-active .q-poster {
+        animation: popIn var(--motion-spring-pop) both, qClayFloat 3.4s ease-in-out .38s infinite;
+      }
+    }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -989,6 +999,24 @@
         <div class="q-media" data-q="5">
           <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
           <video class="q-video" src="assets/mbti/q6-party-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media q-media--clay" data-q="6">
+          <img class="q-poster" src="assets/mbti/q7-night-poster.webp?v=20261231" alt="" draggable="false">
+        </div>
+        <div class="q-media q-media--clay" data-q="7">
+          <img class="q-poster" src="assets/mbti/q8-cafe-poster.webp?v=20261231" alt="" draggable="false">
+        </div>
+        <div class="q-media q-media--clay" data-q="8">
+          <img class="q-poster" src="assets/mbti/q9-suitcase-poster.webp?v=20261231" alt="" draggable="false">
+        </div>
+        <div class="q-media q-media--clay" data-q="9">
+          <img class="q-poster" src="assets/mbti/q10-scale-poster.webp?v=20261231" alt="" draggable="false">
+        </div>
+        <div class="q-media q-media--clay" data-q="10">
+          <img class="q-poster" src="assets/mbti/q11-stairs-poster.webp?v=20261231" alt="" draggable="false">
+        </div>
+        <div class="q-media q-media--clay" data-q="11">
+          <img class="q-poster" src="assets/mbti/q12-must-poster.webp?v=20261231" alt="" draggable="false">
         </div>
       </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
@@ -1339,7 +1367,7 @@
     /* ── Tier 2 ── */
     {
       id: "A3", axis: "move", tier: 2,
-      art: "assets/mbti/q1-umbrella-512.mp4",
+      art: "assets/mbti/q7-night-poster.webp",
       q: "밤 11시, 편의점·가로등 없는\n조용한 골목 괜찮아?",
       hint: "혼자 귀가하는 날을 상상해 봐요",
       opts: [
@@ -1349,7 +1377,7 @@
     },
     {
       id: "B6", axis: "cond", tier: 2,
-      art: "assets/mbti/q2-sofa-512.mp4",
+      art: "assets/mbti/q8-cafe-poster.webp",
       q: "집이 좀 작아도 괜찮아?\n동네 카페 1분 거리라면?",
       hint: "집 vs 동네 인프라 우선순위",
       opts: [
@@ -1359,7 +1387,7 @@
     },
     {
       id: "C4", axis: "money", tier: 2,
-      art: "assets/mbti/q3-passbook-v2-512.mp4",
+      art: "assets/mbti/q9-suitcase-poster.webp",
       q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면?",
       hint: "계약 기간 유연성 판단",
       opts: [
@@ -1369,7 +1397,7 @@
     },
     {
       id: "C5", axis: "money", tier: 2,
-      art: "assets/mbti/q4-piggy-512.mp4",
+      art: "assets/mbti/q10-scale-poster.webp",
       q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면?",
       hint: "돈 vs 취향, 솔직하게",
       opts: [
@@ -1379,7 +1407,7 @@
     },
     {
       id: "D3", axis: "cond", tier: 2,
-      art: "assets/mbti/q5-door-512.mp4",
+      art: "assets/mbti/q11-stairs-poster.webp",
       q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면?",
       hint: "짐 많은 이사날도 떠올려 봐요",
       opts: [
@@ -1389,7 +1417,7 @@
     },
     {
       id: "D4", axis: "cond", tier: 2, is_grid: true,
-      art: "assets/mbti/q6-party-512.mp4",
+      art: "assets/mbti/q12-must-poster.webp",
       q: "절대 못 포기하는 옵션 하나만\n고른다면?",
       hint: "계약 조건의 하드컷이 돼요",
       opts: [
@@ -1661,7 +1689,7 @@
     const q = QUESTIONS[step];
     const art = document.getElementById("quiz-art");
     if (art) {
-      if (q.art && q.art.endsWith('.mp4')) {
+      if (q.art && (q.art.endsWith('.mp4') || q.art.endsWith('-poster.webp'))) {
         var medias = art.querySelectorAll('.q-media');
         var activeMedia = null;
         medias.forEach(function(m) {
