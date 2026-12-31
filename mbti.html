@@ -26,7 +26,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- GA4 -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
-  <script src="/public/js/story-card-gen.js?v=m2pop1" defer></script>
+  <script src="/public/js/story-card-gen.js?v=m2pop2" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -452,8 +452,8 @@
       padding: 0 24px;
     }
     .result-hero-card {
-      width: auto;
-      height: min(52dvh, 480px);
+      width: 100%;
+      height: auto;
       aspect-ratio: 9 / 16;
       max-width: 100%;
       display: flex;
@@ -517,7 +517,7 @@
       transition: transform .15s var(--ease-toss), background .15s;
     }
     .btn-save-story:active { transform: scale(0.97); background: var(--accent-soft); }
-    .btn-top3 { flex: 1; height: 48px; }
+    .btn-top3 { flex: 1; height: 48px; white-space: nowrap; }
     /* ── tier2 슬림 링크 ─────────────────────────── */
     .tier2-slim-link {
       display: block;
@@ -1321,55 +1321,59 @@
       <path d="M190 144l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
     </svg>`;
 
-  /* ══════════ 3. 6문항 — 3축(move·money·cond) × 2문항 (8유형 2³) ══════════
-     축: move(T=역세권/S=넓은공간) · money(C=월세/H=보증금) · cond(N=신축/V=가성비)
-     Q1·Q2=move (Q2는 A/B 방향 교차)
-     Q3·Q4=money
-     Q5·Q6=cond (Q6는 A/B 방향 교차)
-     축별 1:1 동률이면 첫 문항(Q1·Q3·Q5) 우선 */
+  /* ══════════ 3. 12문항 — 3축(move·cond·money) × Tier 1 6문항 + Tier 2 6문항 (8유형 2³) ══════════
+     축: move(T=역세권·평지 / S=넓은 공간) · money(C=월 고정지출 / H=초기 목돈) · cond(N=신축·컨디션 / V=가성비·실속)
+     Tier 1: Q1·Q2=move · Q3·Q4=cond · Q5·Q6=money
+     Tier 2: Q7=move · Q8=cond · Q9·Q10=money · Q11=cond · Q12=cond(하드컷 태그, 투표 없음)
+     동률이면 각 축 Tier 1 첫 문항(A1·B1·C1)의 답변 쪽으로 타이브레이크 */
   /* ── 집타입 답변 → 3축 vote 매핑 ──────────────────────────────────── */
   const ANSWER_TO_VOTE = {
-    station_close: "move_T",    room_wide: "move_S",
-    slope_cut: "move_T",        slope_ok_if_cheap: "move_S",
-    new_interior: "cond_N",     old_spacious: "cond_V",
-    sunny_low: "cond_N",        high_floor: "cond_V",
-    min_monthly: "money_C",     min_deposit: "money_H",
-    insurance_cut: "money_C",   check_registry: "money_H"
+    station_close: "move_T",       room_wide: "move_S",
+    slope_cut: "move_T",           slope_ok_if_cheap: "move_S",
+    new_interior: "cond_N",        old_spacious: "cond_V",
+    sunny_low: "cond_N",           high_floor: "cond_V",
+    min_monthly: "money_C",        min_deposit: "money_H",
+    room_separated: "money_C",     room_open: "money_H",
+    quiet_area: "move_S",          lively_area: "move_T",
+    cafe_close: "cond_V",          home_gather: "cond_N",
+    flexible_exit: "money_H",      fixed_2yr: "money_C",
+    price_cut: "money_C",          vibe_ok: "money_H",
+    elevator_cut: "cond_N",        elevator_ok_if_cheap: "cond_V"
   };
 
   /* ── 미디어 단일 소스 버전 (포스터는 scripts/build-mbti-posters.py로 0프레임 자동 추출) ── */
   const MEDIA_VER = "20261231v4";
 
-  /* ── 12문항 v1 — Tier 1 (index 0-5) + Tier 2 (index 6-11) ───────── */
+  /* ── 12문항 v2 — Tier 1 (index 0-5) + Tier 2 (index 6-11) ───────── */
   const ALL_QUESTIONS = [
     /* ── Tier 1 ── */
     {
       id: "A1", axis: "move", tier: 1,
       poster: "assets/mbti/q1-umbrella-poster.webp",
       video:  "assets/mbti/q1-umbrella-512.mp4",
-      q: "비 쏟아지는 금요일 밤,\n역 3분 vs 집이 훨씬 넓다면?",
+      q: "비 쏟아지는 금요일 밤,\n역 3분 vs 집이 훨씬 넓다면요?",
       hint: "퇴근 후 동선을 상상해 봐요",
       opts: [
         { value: "station_close", vote: "move_T", icon: "🚉", kicker: "초역세권 3분", label: "슬리퍼 신고 3분 만에 이불 속", desc: "택시비 0원, 아담해도 OK" },
-        { value: "room_wide",     vote: "move_S", icon: "🛋️", kicker: "15분 더 걸려도", label: "집에 가면 천국, 큰 방이 답이야", desc: "주말 내내 뒹굴 공간이 먼저" }
+        { value: "room_wide",     vote: "move_S", icon: "🛋️", kicker: "15분 더 걸려도", label: "집에 가면 천국, 큰 방이 답이에요", desc: "주말 내내 뒹굴 공간이 먼저예요" }
       ]
     },
     {
       id: "A2", axis: "move", tier: 1,
       poster: "assets/mbti/q6-party-poster.webp",
       video:  "assets/mbti/q6-party-512.mp4",
-      q: "집 가는 길에 급경사 언덕 3분,\n어떻게 할 거야?",
+      q: "집 가는 길에 급경사 언덕 3분,\n어떻게 하실래요?",
       hint: "매일 오가는 길이에요",
       opts: [
         { value: "slope_cut",         vote: "move_T", icon: "🚫", kicker: "언덕 탈락", label: "오르막 있으면 무조건 패스", desc: "비 오는 날·짐 들 때 생각해 봐요" },
-        { value: "slope_ok_if_cheap", vote: "move_S", icon: "💸", kicker: "5만 원 싸면 OK", label: "월 5만 원 싸면 언덕쯤이야", desc: "다리 운동 덤으로 OK" }
+        { value: "slope_ok_if_cheap", vote: "move_S", icon: "💸", kicker: "5만 원 싸면 OK", label: "월 5만 원 싸면 언덕쯤이에요", desc: "다리 운동 덤으로 OK" }
       ]
     },
     {
       id: "B1", axis: "cond", tier: 1,
       poster: "assets/mbti/q5-door-poster.webp",
       video:  "assets/mbti/q5-door-512.mp4",
-      q: "현관문 열었을 때,\n더 끌리는 쪽은?",
+      q: "현관문 열었을 때,\n더 끌리는 쪽은요?",
       hint: "첫인상에 솔직하게 골라요",
       opts: [
         { value: "new_interior", vote: "cond_N", icon: "✨", kicker: "화장실·싱크대 새거", label: "반짝반짝 새 컨디션, 물때 0", desc: "낡은 타일 보면 바로 탈락" },
@@ -1380,11 +1384,11 @@
       id: "B2", axis: "cond", tier: 1,
       poster: "assets/mbti/q2-sofa-poster.webp",
       video:  "assets/mbti/q2-sofa-512.mp4",
-      q: "채광 좋은 1층 vs\n사생활·습기 없는 3층 이상?",
+      q: "채광 좋은 1층 vs\n사생활·습기 없는 3층 이상이라면요?",
       hint: "생활 패턴에 솔직하게",
       opts: [
-        { value: "sunny_low",  vote: "cond_N", icon: "☀️", kicker: "남향 1층 채광", label: "햇볕 잘 드는 1층이 훨씬 좋아", desc: "낮에 커튼 열면 환하고 따뜻함" },
-        { value: "high_floor", vote: "cond_V", icon: "🏢", kicker: "3층 이상 사생활", label: "사생활·습기 걱정 없는 높은 층", desc: "길 지나는 사람 시선 없이 창문 열기" }
+        { value: "sunny_low",  vote: "cond_N", icon: "☀️", kicker: "남향 1층 채광", label: "햇볕 잘 드는 1층이 훨씬 좋아요", desc: "낮에 커튼 열면 환하고 따뜻해요" },
+        { value: "high_floor", vote: "cond_V", icon: "🏢", kicker: "3층 이상 사생활", label: "사생활·습기 걱정 없는 높은 층", desc: "길 지나는 사람 시선 없이 창문 열 수 있어요" }
       ]
     },
     {
@@ -1394,19 +1398,19 @@
       q: "월급날 통장 볼 때,\n어느 쪽이 더 편해요?",
       hint: "더 편안한 순간을 골라요",
       opts: [
-        { value: "min_monthly", vote: "money_C", icon: "✂️", kicker: "매달 고정비 최소", label: "나가는 돈이 적을 때 숨 쉬어", desc: "월세·이자·관리비 새는 게 제일 싫어" },
-        { value: "min_deposit", vote: "money_H", icon: "🏦", kicker: "통장 잔고 든든", label: "통장에 목돈 있을 때 든든해", desc: "비상금·여행·기회비용 지킬 수 있음" }
+        { value: "min_monthly", vote: "money_C", icon: "✂️", kicker: "매달 고정비 최소", label: "나가는 돈이 적을 때 숨이 쉬어요", desc: "월세·이자·관리비 새는 게 제일 싫어요" },
+        { value: "min_deposit", vote: "money_H", icon: "🏦", kicker: "통장 잔고 든든", label: "통장에 목돈 있을 때 든든해요", desc: "비상금·여행·기회비용 지킬 수 있어요" }
       ]
     },
     {
       id: "D1", axis: "money", tier: 1,
       poster: "assets/mbti/q4-piggy-poster.webp",
       video:  "assets/mbti/q4-piggy-512.mp4",
-      q: "보증보험 안 되는 집,\n월 10만 원 싸다면?",
-      hint: "안전 vs 절약, 솔직하게",
+      q: "침실이랑 주방,\n따로 나눠진 게 좋아요?",
+      hint: "구조 취향에 솔직하게",
       opts: [
-        { value: "insurance_cut",  vote: "money_C", icon: "🛡️", kicker: "무조건 패스", label: "보증보험 안 되면 아무리 싸도 패스", desc: "불안한 집에서 2년 살기 싫어" },
-        { value: "check_registry", vote: "money_H", icon: "🔍", kicker: "등기부 직접 확인", label: "등기부 깨끗하면 직접 확인 후 검토", desc: "절약하는 대신 내가 꼼꼼히 볼게" }
+        { value: "room_separated", vote: "money_C", icon: "🚪", kicker: "분리형 · 1.5룸", label: "음식 냄새·잠자리 분리되는 게 최고예요", desc: "문 닫으면 딱 쉬는 공간이 돼요" },
+        { value: "room_open",      vote: "money_H", icon: "🛋️", kicker: "탁 트인 원룸", label: "문 없이 넓고 가성비 좋은 게 좋아요", desc: "같은 예산이면 넓은 개방감이 먼저" }
       ]
     },
     /* ── Tier 2 ── */
@@ -1414,62 +1418,62 @@
       id: "A3", axis: "move", tier: 2,
       poster: "assets/mbti/q7-night-poster.webp",
       video:  "assets/mbti/q7-night-512.mp4",
-      q: "밤 11시, 편의점·가로등 없는\n조용한 골목 괜찮아?",
-      hint: "혼자 귀가하는 날을 상상해 봐요",
+      q: "집 앞 분위기,\n어느 쪽이 더 좋아요?",
+      hint: "혼자 귀가하는 밤을 상상해 봐요",
       opts: [
-        { value: "night_safe_required", icon: "🔦", kicker: "CCTV·편의점 필수", label: "밤길 CCTV·가로등 없으면 탈락", desc: "귀가 안전이 먼저" },
-        { value: "night_safe_optional", icon: "🌙", kicker: "조용하면 OK", label: "조용하고 한적하면 오히려 좋아", desc: "대신 집이 더 넓거나 싸면 OK" }
+        { value: "quiet_area",  vote: "move_S", icon: "🌙", kicker: "조용한 주택가", label: "밤에 조용히 쉬는 게 좋아요", desc: "소음 없이 차분한 동네가 편해요" },
+        { value: "lively_area", vote: "move_T", icon: "🏪", kicker: "북적이는 상권 근처", label: "편의점·사람 많은 밝은 길이 안심돼요", desc: "늦은 귀가에도 환한 거리가 좋아요" }
       ]
     },
     {
       id: "B6", axis: "cond", tier: 2,
       poster: "assets/mbti/q8-cafe-poster.webp",
       video:  "assets/mbti/q8-cafe-512.mp4",
-      q: "집이 좀 작아도 괜찮아?\n동네 카페 1분 거리라면?",
+      q: "집이 좀 작아도 괜찮으세요?\n동네 카페 1분 거리라면요?",
       hint: "집 vs 동네 인프라 우선순위",
       opts: [
-        { value: "cafe_close",  icon: "☕", kicker: "동네 카페 1분", label: "집 작아도 카페·공원 1분이면 OK", desc: "동네가 거실이다" },
-        { value: "home_gather", icon: "🍕", kicker: "우리 집에서 엽떡·영화", label: "친구 불러 집에서 노는 게 최고", desc: "방이 넉넉해야 삶이 편함" }
+        { value: "cafe_close",  vote: "cond_V", icon: "☕", kicker: "동네 카페 1분", label: "집 작아도 카페·공원 1분이면 OK", desc: "동네가 거실이에요" },
+        { value: "home_gather", vote: "cond_N", icon: "🍕", kicker: "우리 집에서 엽떡·영화", label: "친구 불러 집에서 노는 게 최고예요", desc: "방이 넉넉해야 삶이 편해요" }
       ]
     },
     {
       id: "C4", axis: "money", tier: 2,
       poster: "assets/mbti/q9-suitcase-poster.webp",
       video:  "assets/mbti/q9-suitcase-512.mp4",
-      q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면?",
+      q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면요?",
       hint: "계약 기간 유연성 판단",
       opts: [
-        { value: "flexible_exit", icon: "🏃", kicker: "중도퇴실 부담 없는 집", label: "중도퇴실 가능한 집, 조건 좀 아쉬워도 OK", desc: "이사 나갈 때 위약금 없어야 마음 편해" },
-        { value: "fixed_2yr",     icon: "📌", kicker: "2년 살 각오, 조건 좋은 집", label: "2년 살 각오하고 조건 좋은 집 고를게", desc: "안정적인 계약이 훨씬 낫다" }
+        { value: "flexible_exit", vote: "money_H", icon: "🏃", kicker: "중도퇴실 부담 없는 집", label: "중도퇴실 가능한 집, 조건 좀 아쉬워도 OK", desc: "이사 나갈 때 위약금 없어야 마음 편해요" },
+        { value: "fixed_2yr",     vote: "money_C", icon: "📌", kicker: "2년 살 각오, 조건 좋은 집", label: "2년 살 각오하고 조건 좋은 집 고를게요", desc: "안정적인 계약이 훨씬 나아요" }
       ]
     },
     {
       id: "C5", axis: "money", tier: 2,
       poster: "assets/mbti/q10-scale-poster.webp",
       video:  "assets/mbti/q10-scale-512.mp4",
-      q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면?",
+      q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면요?",
       hint: "돈 vs 취향, 솔직하게",
       opts: [
-        { value: "price_cut", icon: "📊", kicker: "시세 초과 탈락", label: "시세보다 10만 비싸면 탈락", desc: "취향보다 가성비가 먼저" },
-        { value: "vibe_ok",   icon: "🌟", kicker: "취향 100%면 OK", label: "딱 내 취향이면 10만 더 낼 수 있어", desc: "매일 집 들어올 때 기분이 중요" }
+        { value: "price_cut", vote: "money_C", icon: "📊", kicker: "시세 초과 탈락", label: "시세보다 10만 비싸면 탈락", desc: "취향보다 가성비가 먼저예요" },
+        { value: "vibe_ok",   vote: "money_H", icon: "🌟", kicker: "취향 100%면 OK", label: "딱 내 취향이면 10만 더 낼 수 있어요", desc: "매일 집 들어올 때 기분이 중요해요" }
       ]
     },
     {
       id: "D3", axis: "cond", tier: 2,
       poster: "assets/mbti/q11-stairs-poster.webp",
       video:  "assets/mbti/q11-stairs-512.mp4",
-      q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면?",
+      q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면요?",
       hint: "짐 많은 이사날도 떠올려 봐요",
       opts: [
-        { value: "elevator_cut",         icon: "🚫", kicker: "엘베 없으면 탈락", label: "4층 엘베 없으면 무조건 패스", desc: "장 볼 때·이사할 때 너무 힘들어" },
-        { value: "elevator_ok_if_cheap", icon: "🏃", kicker: "5만 싸면 OK", label: "월 5만 원 싸면 계단이야 뭐", desc: "다이어트 효과 덤으로 OK" }
+        { value: "elevator_cut",         vote: "cond_N", icon: "🚫", kicker: "엘베 없으면 탈락", label: "4층 엘베 없으면 무조건 패스", desc: "장 볼 때·이사할 때 너무 힘들어요" },
+        { value: "elevator_ok_if_cheap", vote: "cond_V", icon: "🏃", kicker: "5만 싸면 OK", label: "월 5만 원 싸면 계단쯤이에요", desc: "다이어트 효과 덤으로 OK" }
       ]
     },
     {
       id: "D4", axis: "cond", tier: 2, is_grid: true,
       poster: "assets/mbti/q12-must-poster.webp",
       video:  "assets/mbti/q12-must-512.mp4",
-      q: "절대 못 포기하는 옵션 하나만\n고른다면?",
+      q: "절대 못 포기하는 옵션 하나만\n고른다면요?",
       hint: "계약 조건의 하드컷이 돼요",
       opts: [
         { value: "none",        icon: "👐", kicker: "없음", label: "없어요, 조건에 유연해요" },
@@ -1479,6 +1483,43 @@
       ]
     }
   ];
+
+  /* ── 3축 점수 계산 (Tier 1 · Tier 2 공용) ────────────────────────────
+     · 선지의 vote 를 1표씩 합산 → Tier 1(6문항)만 넣으면 6문항 결과, 12문항 전체를
+       넣으면 Tier 2 답변까지 반영한 최종 결과 (Q12 하드컷은 투표 없이 태그로만 사용)
+     · 동률이면 그 축의 Tier 1 첫 문항(A1·B1·C1) 답변이 가리키는 쪽으로 타이브레이크
+       → Tier 1 64조합 전수에서 8유형 각 8/64(12.5%), 12문항 전체에서도 12.5% 균등
+     · 기존에는 동률일 때 >= 로 T·C·N 을 고정 우선해 TCN 42.2% / SHV 1.6% 편향 */
+  const AXIS_TIEBREAK = { move: "A1", cond: "B1", money: "C1" };
+
+  function voteOfAnswer(q, val) {
+    if (!q) return null;
+    for (var i = 0; i < q.opts.length; i++) {
+      if (q.opts[i].value === val) return q.opts[i].vote || ANSWER_TO_VOTE[val] || null;
+    }
+    return ANSWER_TO_VOTE[val] || null;
+  }
+
+  function computeResult(qList) {
+    var tally = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+    var tiebreak = {};
+    (qList || []).forEach(function(q) {
+      var val = answers[q.id];
+      if (val == null) return;
+      var vote = voteOfAnswer(q, val);
+      if (vote && tally.hasOwnProperty(vote)) tally[vote] += 1;
+      if (AXIS_TIEBREAK[q.axis] === q.id) tiebreak[q.axis] = vote;
+    });
+    function pick(axis, posKey, negKey, posCode, negCode) {
+      if (tally[posKey] > tally[negKey]) return posCode;
+      if (tally[posKey] < tally[negKey]) return negCode;
+      return tiebreak[axis] === negKey ? negCode : posCode;
+    }
+    var type = pick("move",  "move_T",  "move_S",  "T", "S")
+             + pick("money", "money_C", "money_H", "C", "H")
+             + pick("cond",  "cond_N",  "cond_V",  "N", "V");
+    return { type: type, tally: tally };
+  }
 
   /* 처음엔 Tier 1만 활성화 */
   var QUESTIONS = ALL_QUESTIONS.slice(0, 6);
@@ -1536,7 +1577,7 @@
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
     var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 집타입 "+s+"이래 🦊 너는 뭐 나올 것 같아?", storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
     TYPES = {
-      TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","출근 5분 컷, 아침 시간은 못 팔지!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
       TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
       THN: fb("THN","역세권 새집 입문자","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집인 집이 좋아요","보증금 낮은 신축은 월세가 높을 수 있어요"]),
       THV: fb("THV","첫 자취 생존왕","보증금은 아끼고, 역 가까운 알뜰한 집","보증금 아끼면서 역세권? 그게 나야!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
@@ -1731,23 +1772,14 @@
     renderQuestion("forward");
   }
 
-  /* Tier 2 완료: 추가 6문항 답변 반영 → 12문항 최종 결과 */
+  /* Tier 2 완료: 추가 6문항 답변 반영 → 12문항 최종 결과
+     (기존 버그: slice(0, 6)만 읽어 Q7~Q12 답변이 버려짐 → 12문항 전체 합산) */
   function finishTier2() {
+    var res = computeResult(ALL_QUESTIONS);
+    votes = res.tally;
+    currentType = res.type;
     track("tier2_complete", { type: currentType || "" });
-    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
-    ALL_QUESTIONS.slice(0, 6).forEach(function(q) {
-      var val = answers[q.id];
-      if (!val) return;
-      var voteKey = q.opts.reduce(function(found, o) {
-        return (o.value === val && o.vote) ? o.vote : found;
-      }, null);
-      if (voteKey && votes.hasOwnProperty(voteKey)) votes[voteKey] += 1;
-    });
-    var m = votes.move_T  >= votes.move_S  ? "T" : "S";
-    var c = votes.money_C >= votes.money_H ? "C" : "H";
-    var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
-    currentType = m + c + n;
-    track("type_complete", { type: currentType, tier: 2 });
+    track("type_complete", { type: currentType, tier: 2, must: answers["D4"] || "" });
     if (poolCache) setMatchText();
     else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
     var slimLink = document.getElementById("tier2-slim-link");
@@ -1969,22 +2001,11 @@
 
   /* ══════════ 8. 리빌 → 결과 ══════════ */
   function finishQuiz() {
-    // answers 딕셔너리에서 votes 재계산 (Tier1 질문만, 뒤로가기 누적 방지)
-    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
-    ALL_QUESTIONS.slice(0, 6).forEach(function(q) {
-      var val = answers[q.id];
-      if (!val) return;
-      var voteKey = q.opts.reduce(function(found, o) {
-        return (o.value === val && o.vote) ? o.vote : found;
-      }, null);
-      if (voteKey && votes.hasOwnProperty(voteKey)) votes[voteKey] += 1;
-    });
-    // 3축 판정: 동률(1:1)이면 첫 문항(Q1·Q3·Q5) 우선 → >= 로 첫 문항 우선
-    var m = votes.move_T  >= votes.move_S  ? "T" : "S";
-    var c = votes.money_C >= votes.money_H ? "C" : "H";
-    var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
-    currentType = m + c + n;
-    track("type_complete", { type: currentType });
+    // answers 딕셔너리에서 3축 점수 재계산 (Tier 1 6문항, 뒤로가기 누적 방지)
+    var res = computeResult(ALL_QUESTIONS.slice(0, 6));
+    votes = res.tally;
+    currentType = res.type;
+    track("type_complete", { type: currentType, tier: 1 });
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     showScreen("screen-reveal");
     if (prefersReduced) {
