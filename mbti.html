@@ -1136,13 +1136,12 @@
         <button class="btn-save-story" type="button" onclick="StoryGenUI.save()">이미지 저장</button>
         <button class="btn-primary btn-top3" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 →</button>
       </div>
-      <!-- ③ 자세히 보기 토글 (경고 + 포인트 + 매치) -->
+      <!-- ③ 자세히 보기 토글 (포인트 + 매치 + 오픈방 알림) -->
       <details class="result-details">
         <summary>자세히 보기 ▾</summary>
-        <div class="result-caution-line" id="res-caution" hidden></div>
         <ul class="result-points" id="res-points"></ul>
         <p class="result-match" id="res-match"></p>
-        <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })" style="margin-top:12px">내 조건 새 매물 뜨면 알림 받기</button>
+        <a class="btn-alert-link" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="track('alert_openchat_click', { type_code: currentType || '' })" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:#FFF4C2;border-color:#E7C84E;color:#191600;">오픈채팅방에서 새 매물 알림 받기 →</a>
       </details>
       <!-- ④ tier2 슬림 링크 (6문항에서 건너뛴 경우에만 표시) -->
       <button class="tier2-slim-link" id="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
