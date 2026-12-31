@@ -517,6 +517,61 @@
       -webkit-tap-highlight-color: transparent;
     }
     .tier2-slim-link:active { color: var(--ink); }
+    /* ── 6→7번 중간 간지 전환 화면 ─────────────────── */
+    .mid-wrap {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 24px 40px; text-align: center; gap: 18px;
+    }
+    .mid-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px;
+      background: #FFF6DC; color: #5E4B00;
+      font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+    }
+    .mid-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #F7C242;
+      animation: midPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes midPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
+    }
+    .mid-art {
+      width: 132px; height: 132px; border-radius: 36px;
+      background: radial-gradient(circle at 50% 45%, #FFF8E1 0%, #FFFFFF 72%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 32px rgba(247, 194, 66, 0.16);
+      animation: qClayFloat 3.6s ease-in-out infinite;
+    }
+    .mid-art img { width: 108px; height: 108px; object-fit: contain; }
+    .mid-title {
+      font-size: 26px; font-weight: 800; line-height: 1.32;
+      letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; margin: 4px 0 0;
+    }
+    .mid-sub {
+      font-size: 15px; font-weight: 500; line-height: 1.5;
+      color: var(--ink-3); word-break: keep-all; margin: -6px 0 6px;
+    }
+    .mid-bar {
+      width: 100%; max-width: 240px; height: 7px; border-radius: 999px;
+      background: #F2F4F6; overflow: hidden; margin-bottom: 6px;
+    }
+    .mid-bar-fill {
+      width: 50%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #F7C242 0%, #FFD566 100%);
+    }
+    .mid-cta {
+      width: 100%; max-width: 320px; display: flex; flex-direction: column;
+      align-items: center; gap: 14px; margin-top: 4px;
+    }
+    .mid-cta .btn-primary { width: 100%; height: 56px; font-size: 17px; }
+    .mid-skip {
+      background: none; border: none; padding: 6px 10px;
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      color: var(--ink-3); text-decoration: underline; text-underline-offset: 4px;
+      cursor: pointer; transition: color .15s;
+    }
+    .mid-skip:active { color: var(--ink); }
     /* ── 공유 바텀시트 (토스식) ──────────────────── */
     .share-backdrop {
       position: fixed; inset: 0;
@@ -1031,6 +1086,23 @@
     </div>
   </div>
 
+  <!-- 화면 2.5: 6번→7번 중간 간지 전환 화면 -->
+  <div class="screen" id="screen-midpoint">
+    <div class="mid-wrap">
+      <div class="mid-badge"><span class="mid-badge-dot" aria-hidden="true"></span><span>절반 완료 · 6 / 12</span></div>
+      <div class="mid-art" aria-hidden="true">
+        <img src="assets/mascot/mbti/fox/fox-TCN.webp" alt="" draggable="false" />
+      </div>
+      <h2 class="mid-title">6개 더 진행해볼래요?</h2>
+      <p class="mid-sub">딱 15초만 더 답하면<br>훨씬 정밀한 안전 매물 3곳을 골라드려요.</p>
+      <div class="mid-bar" aria-hidden="true"><div class="mid-bar-fill"></div></div>
+      <div class="mid-cta">
+        <button class="btn-primary" type="button" onclick="continueToTier2()">6개 더 이어가기 →</button>
+        <button class="mid-skip" type="button" onclick="skipToQuickResult()">여기까지로 결과 보기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 화면 3: 리빌 (0.9초) -->
   <div class="screen" id="screen-reveal">
     <div class="reveal-wrap">
@@ -1040,28 +1112,23 @@
     </div>
   </div>
 
-  <!-- 화면 4: 결과 (D안: 스토리 카드 1스크롤 히어로) -->
+  <!-- 화면 4: 결과 (M2 옐로 팝 매거진 단일 확정) -->
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <!-- ① 테마 스위치 -->
-      <div class="story-theme-row result-theme-row">
-        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
-        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
-      </div>
-      <!-- ② 스토리 카드 히어로 -->
+      <!-- ① 스토리 카드 히어로 (M2 옐로 팝 매거진 단일) -->
       <div class="story-preview-wrap result-hero-card" id="story-preview-wrap">
         <div class="story-preview-loading" id="story-preview-loading">
           <div class="spl-spinner" aria-hidden="true"></div>
           <span>카드 생성 중…</span>
         </div>
-        <img id="story-preview-img" alt="내 집타입 스토리 카드" hidden />
+        <img id="story-preview-img" alt="내 집타입 옐로 팝 매거진 카드" hidden />
       </div>
-      <!-- ③ CTA 버튼 2개 -->
+      <!-- ② CTA 버튼 2개 -->
       <div class="result-hero-btns">
         <button class="btn-save-story" type="button" onclick="StoryGenUI.save()">이미지 저장</button>
         <button class="btn-primary btn-top3" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 →</button>
       </div>
-      <!-- ④ 자세히 보기 토글 (경고 + 포인트 + 매치) -->
+      <!-- ③ 자세히 보기 토글 (경고 + 포인트 + 매치) -->
       <details class="result-details">
         <summary>자세히 보기 ▾</summary>
         <div class="result-caution-line" id="res-caution" hidden></div>
@@ -1069,8 +1136,8 @@
         <p class="result-match" id="res-match"></p>
         <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })" style="margin-top:12px">내 조건 새 매물 뜨면 알림 받기</button>
       </details>
-      <!-- ⑤ tier2 슬림 링크 -->
-      <button class="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
+      <!-- ④ tier2 슬림 링크 (6문항에서 건너뛴 경우에만 표시) -->
+      <button class="tier2-slim-link" id="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
     </div>
   </div>
 
@@ -1504,7 +1571,7 @@
     Object.keys(TYPES).forEach(function(k) { WEIGHTS[k] = { move_T:17, move_S:17, money_C:17, money_H:16, cond_N:17, cond_V:16 }; });
   });
 
-  const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
+  const SCREENS = ["screen-intro", "screen-quiz", "screen-midpoint", "screen-reveal", "screen-result", "screen-top3"];
   const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/assets/logo-64.png" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1595,7 +1662,10 @@
     const back = document.getElementById("back-btn");
     back.hidden = (id === "screen-intro" || id === "screen-reveal");
     if (id === "screen-quiz") {
-      center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / ' + (tier === 1 ? 6 : 12) + '</span>';
+      center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / 12</span>';
+      right.innerHTML = "";
+    } else if (id === "screen-midpoint") {
+      center.innerHTML = '<span class="progress-label">6 / 12</span>';
       right.innerHTML = "";
     } else if (id === "screen-result") {
       center.innerHTML = LOGO_HTML;
@@ -1614,17 +1684,38 @@
     if (!active) return;
     const id = active.id;
     if (id === "screen-quiz") {
-      if (step > 0) { step--; renderQuestion("back"); }
-      else if (tier === 2) { step = 5; tier = 1; QUESTIONS = ALL_QUESTIONS.slice(0, 6); showScreen("screen-result"); }
+      if (step === 6 && tier === 2) { showScreen("screen-midpoint"); }
+      else if (step > 0) { step--; renderQuestion("back"); }
       else { showScreen("screen-intro"); }
-    } else if (id === "screen-result") {
-      if (!quizTaken) { showScreen("screen-intro"); return; }
-      step = tier === 2 ? 11 : 5;
+    } else if (id === "screen-midpoint") {
+      tier = 1;
+      step = 5;
+      QUESTIONS = ALL_QUESTIONS.slice(0, 6);
       showScreen("screen-quiz");
       renderQuestion("back");
+    } else if (id === "screen-result") {
+      if (!quizTaken) { showScreen("screen-intro"); return; }
+      if (tier === 2) { step = 11; showScreen("screen-quiz"); renderQuestion("back"); }
+      else { showScreen("screen-midpoint"); }
     } else if (id === "screen-top3") {
       showScreen("screen-result");
     }
+  }
+
+  function continueToTier2() {
+    tier = 2;
+    step = 6;
+    QUESTIONS = ALL_QUESTIONS;
+    quizLocked = false;
+    track("tier2_start", { type: currentType || "", from: "midpoint" });
+    showScreen("screen-quiz");
+    renderQuestion("forward");
+  }
+
+  function skipToQuickResult() {
+    tier = 1;
+    track("tier1_skip_to_result", { from: "midpoint" });
+    finishQuiz();
   }
 
   /* ══════════ 7. 퀴즈 ══════════ */
@@ -1662,20 +1753,38 @@
     renderQuestion("forward");
   }
 
-  /* Tier 2 완료: 추가 6문항 답변 반영 → 결과 갱신 */
+  /* Tier 2 완료: 추가 6문항 답변 반영 → 12문항 최종 결과 */
   function finishTier2() {
     track("tier2_complete", { type: currentType || "" });
-    // TOP 3 매칭 점수 갱신 (matcher-v2.js 기반)
+    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+    ALL_QUESTIONS.slice(0, 6).forEach(function(q) {
+      var val = answers[q.id];
+      if (!val) return;
+      var voteKey = q.opts.reduce(function(found, o) {
+        return (o.value === val && o.vote) ? o.vote : found;
+      }, null);
+      if (voteKey && votes.hasOwnProperty(voteKey)) votes[voteKey] += 1;
+    });
+    var m = votes.move_T  >= votes.move_S  ? "T" : "S";
+    var c = votes.money_C >= votes.money_H ? "C" : "H";
+    var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
+    currentType = m + c + n;
+    track("type_complete", { type: currentType, tier: 2 });
     if (poolCache) setMatchText();
     else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
-    // 결과 화면 tier2 패널 숨김
-    var tier2Panel = document.getElementById("tier2-panel");
-    if (tier2Panel) tier2Panel.style.display = "none";
-    // tier2 완료 뱃지 표시
-    var tier2Done = document.getElementById("tier2-done");
-    if (tier2Done) tier2Done.style.display = "";
-    renderResult();
-    showScreen("screen-result");
+    var slimLink = document.getElementById("tier2-slim-link");
+    if (slimLink) slimLink.hidden = true;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    showScreen("screen-reveal");
+    if (prefersReduced) {
+      renderResult();
+      showScreen("screen-result");
+      return;
+    }
+    revealTimer = setTimeout(function() {
+      renderResult();
+      showScreen("screen-result");
+    }, 900);
   }
 
   const AB_LABEL = ["A", "B"];
@@ -1780,7 +1889,7 @@
     optsEl.classList.add("pop-in");
     syncTopBar();
     const fill = document.getElementById("progress-fill");
-    if (fill) fill.style.width = ((step + 1) / (tier === 1 ? 6 : 12) * 100) + "%";
+    if (fill) fill.style.width = ((step + 1) / 12 * 100) + "%";
     const body = document.getElementById("quiz-body");
     body.classList.remove("slide-in", "slide-in-back");
     void body.offsetWidth;
@@ -1813,7 +1922,8 @@
         }
         renderQuestion("forward");
       } else if (tier === 1) {
-        finishQuiz();       // tier 1 완료 → 결과 화면
+        track("midpoint_shown");
+        showScreen("screen-midpoint");  // 6번 완료 → 간지 전환 화면
       } else {
         finishTier2();      // tier 2 완료 → 개선된 결과
       }
@@ -1853,6 +1963,8 @@
 
   function renderResult() {
     const info = TYPES[currentType];
+    var slimLink = document.getElementById("tier2-slim-link");
+    if (slimLink) slimLink.hidden = (tier === 2);
     // C안: 여우 리액션 말풍선 + 여우 이미지
     var foxEl = document.getElementById("fox-reaction");
     if (foxEl) {
@@ -2832,23 +2944,9 @@
         });
       },
 
-      setTheme: function(theme) {
-        _theme = theme;
-        var r = document.getElementById('story-btn-receipt');
-        var m = document.getElementById('story-btn-magazine');
-        if (r) r.classList.toggle('is-active', theme === 'receipt');
-        if (m) m.classList.toggle('is-active', theme === 'magazine');
-        var img       = document.getElementById('story-preview-img');
-        var loadingEl = document.getElementById('story-preview-loading');
-        if (_blobs[theme]) {
-          /* 이미 생성된 블롭이 있으면 즉시 표시 */
-          if (img)       { img.src = _blobs[theme]; img.hidden = false; }
-          if (loadingEl) loadingEl.hidden = true;
-        } else {
-          if (img)       img.hidden = true;
-          if (loadingEl) loadingEl.hidden = false;
-          setTimeout(_refresh, 200);
-        }
+      setTheme: function() {
+        _theme = 'magazine';
+        _refresh();
       },
 
       save: function() {
