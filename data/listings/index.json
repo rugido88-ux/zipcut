@@ -1,6 +1,6 @@
 {
  "schema": "zipcut.listings.index.v1",
- "generated_at": "2027-01-01T16:40:42+09:00",
+ "generated_at": "2027-01-01T16:42:29+09:00",
  "source": "집컷(ZipCut) 매물 DB · 시트1",
  "read_via": "gog",
  "columns": [
@@ -30,9 +30,9 @@
   "first_seen_at",
   "closed_days"
  ],
- "count": 213,
+ "count": 214,
  "stats": {
-  "active": 121,
+  "active": 122,
   "closed": 86,
   "inactive": 6
  },
@@ -40,13 +40,13 @@
   "관악구": {
    "lawd_cd": "11620",
    "file": "data/regions/11620.json",
-   "count": 80,
-   "active": 44,
+   "count": 81,
+   "active": 45,
    "closed": 30,
    "inactive": 6,
    "dongs": {
     "봉천동": 43,
-    "신림동": 32,
+    "신림동": 33,
     "남현동": 5
    }
   },
@@ -5257,6 +5257,31 @@
    ],
    "exit_ease": "none",
    "exit_reasons": []
+  },
+  {
+   "rank": "215",
+   "gu": "관악구",
+   "dong": "신림동",
+   "badge": "🆕 신림역 도보 4분 2018년 오피스텔 1.5룸 월세(1억/41) · 126% 여유 1억 1,421만",
+   "title": "신림동 JC STUDIO(1432-101) 1동 · 2018년 준공 오피스텔 1.5룸 월세(1억/41·전용 28.41㎡)",
+   "spec": "오피스텔(업무시설) · 전용 28.41㎡(8.5평) · 2018.08 사용승인 · 7/11층 · 방1/화1 · 남동향(거실/주실 기준) · 단층 · 주차 19대 · 엘리베이터 1대 · 오피스텔 20호(전체 37호)",
+   "deposit": "10000",
+   "rent": "41",
+   "maint": "15",
+   "active": "TRUE",
+   "terrain": "완전 평지",
+   "coords": "37.485789,126.928337",
+   "article_id": "",
+   "source": "sheet:시트1",
+   "dedup_key": "sig:cf1596b95ec1",
+   "region_chips": [
+    "신림"
+   ],
+   "exit_ease": "high",
+   "exit_reasons": [
+    "평지",
+    "엘리베이터"
+   ]
   }
  ]
 }
