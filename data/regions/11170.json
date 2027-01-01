@@ -2,7 +2,7 @@
  "schema": "zipcut.listings.region.v1",
  "gu": "용산구",
  "lawd_cd": "11170",
- "generated_at": "2026-12-30T17:05:05+09:00",
+ "generated_at": "2027-01-01T14:13:45+09:00",
  "count": 10,
  "stats": {
   "active": 7,
@@ -145,7 +145,7 @@
    ],
    "exit_ease": "none",
    "exit_reasons": [],
-   "first_seen_at": "2026-12-30",
+   "first_seen_at": "2027-01-01",
    "closed_days": null
   },
   {
