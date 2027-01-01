@@ -1,0 +1,127 @@
+{
+  "schema": "zipcut.scan-stats.v1",
+  "as_of": "2027-01-01",
+  "source_summary": "서울 최근 15일 전·월세 + 기존 검증 DB 누적 검사",
+  "existing_db_total": 214,
+  "alter_raw_rows": 7757,
+  "alter_legacy_3gu_rows": 313,
+  "alter_deduped_total": 6019,
+  "cumulative_inspected": 6233,
+  "alter_cut_total": 3571,
+  "cut_rate_pct": 59.3,
+  "cut_breakdown": {
+    "over_3eok": 1783,
+    "single_family": 1085,
+    "semi_basement_or_rooftop": 703
+  },
+  "priority_claim_candidates": 1126,
+  "needs_check": 1322,
+  "top_dongs": [
+    {
+      "dong": "수유동",
+      "total": 550,
+      "cut": 266,
+      "priority_claim_candidate": 185,
+      "needs_check": 99
+    },
+    {
+      "dong": "미아동",
+      "total": 500,
+      "cut": 335,
+      "priority_claim_candidate": 86,
+      "needs_check": 79
+    },
+    {
+      "dong": "잠실동",
+      "total": 340,
+      "cut": 261,
+      "priority_claim_candidate": 18,
+      "needs_check": 61
+    },
+    {
+      "dong": "장위동",
+      "total": 300,
+      "cut": 207,
+      "priority_claim_candidate": 30,
+      "needs_check": 63
+    },
+    {
+      "dong": "신수동",
+      "total": 227,
+      "cut": 149,
+      "priority_claim_candidate": 24,
+      "needs_check": 54
+    },
+    {
+      "dong": "석관동",
+      "total": 182,
+      "cut": 111,
+      "priority_claim_candidate": 49,
+      "needs_check": 22
+    },
+    {
+      "dong": "홍제동",
+      "total": 159,
+      "cut": 102,
+      "priority_claim_candidate": 25,
+      "needs_check": 32
+    },
+    {
+      "dong": "하월곡동",
+      "total": 154,
+      "cut": 72,
+      "priority_claim_candidate": 45,
+      "needs_check": 37
+    },
+    {
+      "dong": "양재동",
+      "total": 151,
+      "cut": 80,
+      "priority_claim_candidate": 37,
+      "needs_check": 34
+    },
+    {
+      "dong": "아현동",
+      "total": 144,
+      "cut": 106,
+      "priority_claim_candidate": 18,
+      "needs_check": 20
+    },
+    {
+      "dong": "북아현동",
+      "total": 128,
+      "cut": 81,
+      "priority_claim_candidate": 31,
+      "needs_check": 16
+    },
+    {
+      "dong": "봉천동",
+      "total": 121,
+      "cut": 75,
+      "priority_claim_candidate": 27,
+      "needs_check": 19
+    },
+    {
+      "dong": "둔촌동",
+      "total": 114,
+      "cut": 94,
+      "priority_claim_candidate": 11,
+      "needs_check": 9
+    },
+    {
+      "dong": "번동",
+      "total": 114,
+      "cut": 59,
+      "priority_claim_candidate": 43,
+      "needs_check": 12
+    },
+    {
+      "dong": "이문동",
+      "total": 110,
+      "cut": 59,
+      "priority_claim_candidate": 35,
+      "needs_check": 16
+    }
+  ],
+  "disclaimer": "1차 조건 컷·후보 분류 통계이며, 소액 보호 후보는 계약 전 등기부 선순위 설정일 확인이 필요합니다."
+}
