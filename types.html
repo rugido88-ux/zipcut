@@ -181,7 +181,6 @@
       width: 82%;
       height: 82%;
       object-fit: contain;
-      mix-blend-mode: multiply;
     }
     .card-code {
       position: absolute;
@@ -320,7 +319,7 @@
       const cards = TYPE_ORDER.map(code => {
         const t = types[code];
         if (!t) return '';
-        const foxSrc = t.foxImage || `/assets/mascot/mbti/fox/fox-${code}.webp`;
+        const foxSrc = t.foxImage || `/assets/mascot/mbti/fox/fox-${code}.webp?v=clay3d1`;
         const headline = (t.headline || '').replace(/\n/g, ' ');
         const pts = (t.points || []).slice(0, 2);
         return `

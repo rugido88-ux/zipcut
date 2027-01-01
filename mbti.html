@@ -1543,7 +1543,7 @@
   let TYPES = {};              // letter → { key, name, headline, points, share }
 
   function storyPathOf(k) { return "/assets/mascot/mbti/story/story-" + k + ".png"; }
-  function foxPathOf(k) { return "/assets/mascot/mbti/fox/fox-" + k + ".webp"; }
+  function foxPathOf(k) { return "/assets/mascot/mbti/fox/fox-" + k + ".webp?v=clay3d1"; }
 
   var TYPE_ALIASES = {};  // 기존 4유형 키 → 새 8유형 코드
 
@@ -2877,7 +2877,7 @@
     function _loadFox(onDone) {
       if (!currentType) return;
       var info = TYPES[currentType] || {};
-      var src  = info.foxImage || ('/assets/mascot/mbti/fox/fox-' + currentType + '.webp');
+      var src  = info.foxImage || ('/assets/mascot/mbti/fox/fox-' + currentType + '.webp?v=clay3d1');
       var img  = new Image();
       img.onload  = function() { _foxImg = img; if (onDone) onDone(); };
       img.onerror = function() { _foxImg = null; if (onDone) onDone(); };

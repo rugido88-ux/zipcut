@@ -22,7 +22,7 @@
       "ogTitle": "나는 출근 5분 새집 덕후! 집타입",
       "ogDesc": "역 가깝고 깨끗한 새집, 월 고정지출도 가볍게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-TCN.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-TCN.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-TCN.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_T": 25, "money_C": 25, "cond_N": 25, "move_S": 5, "money_H": 10, "cond_V": 10 }
     },
@@ -39,7 +39,7 @@
       "ogTitle": "나는 역 앞 실속 자취러! 집타입",
       "ogDesc": "역 가까운 건 포기 못 해, 대신 집값은 알뜰하게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-TCV.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-TCV.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-TCV.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_T": 25, "money_C": 25, "cond_V": 25, "move_S": 5, "money_H": 10, "cond_N": 10 }
     },
@@ -56,7 +56,7 @@
       "ogTitle": "나는 역세권 새집 입문자! 집타입",
       "ogDesc": "첫 목돈은 가볍게, 역세권·새집은 포기 안 해요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-THN.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-THN.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-THN.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_T": 25, "money_H": 25, "cond_N": 25, "move_S": 5, "money_C": 10, "cond_V": 10 }
     },
@@ -73,7 +73,7 @@
       "ogTitle": "나는 첫 자취 생존왕! 집타입",
       "ogDesc": "보증금은 아끼고, 역 가까운 알뜰한 집. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-THV.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-THV.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-THV.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_T": 25, "money_H": 25, "cond_V": 25, "move_S": 5, "money_C": 10, "cond_N": 10 }
     },
@@ -90,7 +90,7 @@
       "ogTitle": "나는 넓고 예쁜 집순이! 집타입",
       "ogDesc": "월 고정지출은 아껴도, 넓고 새로운 방은 양보 못 해. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SCN.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-SCN.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-SCN.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_S": 25, "money_C": 25, "cond_N": 25, "move_T": 5, "money_H": 10, "cond_V": 10 }
     },
@@ -107,7 +107,7 @@
       "ogTitle": "나는 가성비 대왕방러! 집타입",
       "ogDesc": "월 고정지출은 아껴도, 방은 한 평이라도 넓게. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SCV.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-SCV.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-SCV.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_S": 25, "money_C": 25, "cond_V": 25, "move_T": 5, "money_H": 10, "cond_N": 10 }
     },
@@ -124,7 +124,7 @@
       "ogTitle": "나는 넓은 새집 첫자취! 집타입",
       "ogDesc": "보증금은 아끼고, 넓고 깨끗한 새집에서. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SHN.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-SHN.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-SHN.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_S": 25, "money_H": 25, "cond_N": 25, "move_T": 5, "money_C": 10, "cond_V": 10 }
     },
@@ -141,7 +141,7 @@
       "ogTitle": "나는 통장 지키는 큰방러! 집타입",
       "ogDesc": "첫 목돈은 아끼고, 넓이·가격은 끝까지 챙겨요. 6가지 밸런스 게임으로 내 자취 유형을 찾아보세요.",
       "storyImage": "/assets/mascot/mbti/story/story-SHV.png",
-      "foxImage": "/assets/mascot/mbti/fox/fox-SHV.webp",
+      "foxImage": "/assets/mascot/mbti/fox/fox-SHV.webp?v=clay3d1",
       "ogImage": "",
       "weights": { "move_S": 25, "money_H": 25, "cond_V": 25, "move_T": 5, "money_C": 10, "cond_N": 10 }
     }
