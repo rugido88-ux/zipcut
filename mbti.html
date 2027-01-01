@@ -6,27 +6,27 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light only" />
   <title>나는 어떤 집타입? 집컷</title>
-  <meta name="description" content="6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="description" content="6가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <link rel="canonical" href="https://zipcut.kr/mbti" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="집컷 (ZipCut)" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
-  <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta property="og:title" content="나는 어떤 집타입? 여우 탐정의 12가지 질문" />
+  <meta property="og:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta property="og:url" content="https://zipcut.kr/mbti" />
   <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
-  <meta property="og:image:alt" content="집컷 여우 탐정 — 6~12가지 밸런스 게임으로 내 집타입 찾기" />
+  <meta property="og:image:alt" content="집컷 여우 탐정 — 6가지 밸런스 게임으로 내 집타입 찾기" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="나는 어떤 집타입? 여우 탐정의 6가지 질문" />
-  <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 6~12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
+  <meta name="twitter:title" content="나는 어떤 집타입? 여우 탐정의 12가지 질문" />
+  <meta name="twitter:description" content="역 3분 vs 넓은 방, 매달 아끼기 vs 보증금 줄이기… 12가지 밸런스 게임으로 내 집타입과 딱 맞는 집 TOP 3를 찾아보세요." />
   <meta name="twitter:image" content="https://zipcut.kr/og-image.png?v=3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- GA4 -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
-  <script src="/public/js/story-card-gen.js?v=m2pop2" defer></script>
+  <script src="/public/js/story-card-gen.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -248,14 +248,6 @@
       line-height: 1.5; margin: 0 0 14px;
     }
     .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
-    .quiz-opts.is-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .quiz-opt--grid {
-      flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 8px; padding: 18px 12px; min-height: 112px;
-    }
-    .quiz-opt--grid .opt-letter { width: 44px; height: 44px; font-size: 22px; }
-    .quiz-opt--grid .opt-kicker { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
-    .quiz-opt--grid .opt-label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 1.35; }
     .quiz-opt {
       display: flex; align-items: center; gap: 12px;
       width: 100%; padding: 12px 14px;
@@ -402,17 +394,82 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       min-height: 0;
     }
     .story-preview-wrap img {
       display: block;
-      max-height: 44dvh;
+      max-height: 50dvh;
       width: auto;
       max-width: 100%;
-      border-radius: 14px;
+      border-radius: 20px;
       box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
       object-fit: contain;
+    }
+
+    /* ── 결과 히어로 카드 (1스크롤 단일 카드) ─── */
+    .story-theme-row--hero {
+      margin-top: 8px;
+      margin-bottom: 8px;
+      width: calc(50dvh * 9 / 16);
+      max-width: 100%;
+      justify-content: center;
+    }
+    .story-card-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(50dvh * 9 / 16);
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 50dvh;
+      background: var(--surface-2);
+      border-radius: 20px;
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .result-hero-cta {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .btn-save-secondary {
+      flex: 0 0 auto;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      white-space: nowrap;
+      transition: transform .05s;
+    }
+    .btn-save-secondary:active { transform: scale(0.96); }
+    .result-hero-cta .btn-primary {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    .tier2-slim {
+      width: 100%;
+      text-align: center;
+      padding: 0 0 calc(16px + env(safe-area-inset-bottom));
+    }
+    .tier2-slim-btn {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 8px 16px;
     }
 
     /* ── 결과 스토리 카드 이미지 (레거시) ───────── */
@@ -453,28 +510,23 @@
     }
     .result-hero-card {
       width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      max-width: 100%;
+      min-height: 52dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 auto 12px;
+      margin: 0 0 12px;
       border-radius: 20px;
       background: var(--surface-2);
       position: relative;
-      overflow: hidden;
-      flex: 0 0 auto;
     }
     .result-hero-card img {
       display: block;
-      width: 100%;
-      height: 100%;
+      max-height: 52dvh;
+      width: auto;
       max-width: 100%;
-      max-height: 100%;
       border-radius: 20px;
       box-shadow: 0 4px 16px rgba(15,23,42,.14), 0 1px 3px rgba(15,23,42,.08);
-      object-fit: cover;
+      object-fit: contain;
       position: relative; z-index: 1;
     }
     .story-preview-loading {
@@ -517,7 +569,7 @@
       transition: transform .15s var(--ease-toss), background .15s;
     }
     .btn-save-story:active { transform: scale(0.97); background: var(--accent-soft); }
-    .btn-top3 { flex: 1; height: 48px; white-space: nowrap; }
+    .btn-top3 { flex: 1; height: 48px; }
     /* ── tier2 슬림 링크 ─────────────────────────── */
     .tier2-slim-link {
       display: block;
@@ -530,61 +582,6 @@
       -webkit-tap-highlight-color: transparent;
     }
     .tier2-slim-link:active { color: var(--ink); }
-    /* ── 6→7번 중간 간지 전환 화면 ─────────────────── */
-    .mid-wrap {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px 24px 40px; text-align: center; gap: 18px;
-    }
-    .mid-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 999px;
-      background: #FFF6DC; color: #5E4B00;
-      font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
-    }
-    .mid-badge-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #F7C242;
-      animation: midPulse 1.6s ease-in-out infinite;
-    }
-    @keyframes midPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.6; }
-    }
-    .mid-art {
-      width: 132px; height: 132px; border-radius: 36px;
-      background: radial-gradient(circle at 50% 45%, #FFF8E1 0%, #FFFFFF 72%);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 32px rgba(247, 194, 66, 0.16);
-      animation: qClayFloat 3.6s ease-in-out infinite;
-    }
-    .mid-art img { width: 108px; height: 108px; object-fit: contain; }
-    .mid-title {
-      font-size: 26px; font-weight: 800; line-height: 1.32;
-      letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; margin: 4px 0 0;
-    }
-    .mid-sub {
-      font-size: 15px; font-weight: 500; line-height: 1.5;
-      color: var(--ink-3); word-break: keep-all; margin: -6px 0 6px;
-    }
-    .mid-bar {
-      width: 100%; max-width: 240px; height: 7px; border-radius: 999px;
-      background: #F2F4F6; overflow: hidden; margin-bottom: 6px;
-    }
-    .mid-bar-fill {
-      width: 50%; height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #F7C242 0%, #FFD566 100%);
-    }
-    .mid-cta {
-      width: 100%; max-width: 320px; display: flex; flex-direction: column;
-      align-items: center; gap: 14px; margin-top: 4px;
-    }
-    .mid-cta .btn-primary { width: 100%; height: 56px; font-size: 17px; }
-    .mid-skip {
-      background: none; border: none; padding: 6px 10px;
-      font-family: inherit; font-size: 13px; font-weight: 500;
-      color: var(--ink-3); text-decoration: underline; text-underline-offset: 4px;
-      cursor: pointer; transition: color .15s;
-    }
-    .mid-skip:active { color: var(--ink); }
     /* ── 공유 바텀시트 (토스식) ──────────────────── */
     .share-backdrop {
       position: fixed; inset: 0;
@@ -938,16 +935,6 @@
     .q-video.is-ready { opacity: 1; }
     .q-media.is-playing .q-poster { opacity: 0; }
     .q-media.is-playing .q-poster { opacity: 0; }
-    @keyframes qClayFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.02); }
-    }
-    .q-media--clay .q-poster { opacity: 1; }
-    @media (prefers-reduced-motion: no-preference) {
-      .q-media--clay.is-active .q-poster {
-        animation: popIn var(--motion-spring-pop) both, qClayFloat 3.4s ease-in-out .38s infinite;
-      }
-    }
     @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
     @keyframes cardPop { from { opacity: 0; transform: scale(0.93) translateY(14px); } to { opacity: 1; transform: none; } }
     .quiz-art.pop-in img { animation: popIn var(--motion-spring-pop) both; }
@@ -1031,7 +1018,7 @@
     <div class="intro-category-tag">1분 집타입</div>
     <h1 class="intro-title">나는 어떤<br>집타입일까?</h1>
     <p class="intro-sub">둘 중 끌리는 쪽만 고르면,<br>딱 맞는 안전한 집 TOP 3를 찾아드려요.</p>
-    <p class="intro-teaser">6~12가지 밸런스 게임 · 정답은 없어요</p>
+    <p class="intro-teaser">6가지 밸런스 게임 · 정답은 없어요</p>
     <div class="intro-foot">
       <button class="btn-primary" type="button" onclick="startQuiz(); track('type_start')">시작하기</button>
       <a class="btn-secondary" href="/" style="margin-top:10px;">집 먼저 볼게요</a>
@@ -1043,27 +1030,35 @@
   <div class="screen" id="screen-quiz">
     <div class="quiz-progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="quiz-body" id="quiz-body">
-      <div class="quiz-art" id="quiz-art" aria-hidden="true"></div>
+      <div class="quiz-art" id="quiz-art" aria-hidden="true">
+        <div class="q-media" data-q="0">
+          <img class="q-poster" src="assets/mbti/q1-umbrella-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="1">
+          <img class="q-poster" src="assets/mbti/q2-sofa-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q2-sofa-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="2">
+          <img class="q-poster" src="assets/mbti/q3-passbook-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="3">
+          <img class="q-poster" src="assets/mbti/q4-piggy-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="4">
+          <img class="q-poster" src="assets/mbti/q5-door-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q5-door-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="5">
+          <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q6-party-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+      </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
       <p class="quiz-hint" id="quiz-hint"></p>
       <div class="quiz-opts" id="quiz-opts"></div>
-    </div>
-  </div>
-
-  <!-- 화면 2.5: 6번→7번 중간 간지 전환 화면 -->
-  <div class="screen" id="screen-midpoint">
-    <div class="mid-wrap">
-      <div class="mid-badge"><span class="mid-badge-dot" aria-hidden="true"></span><span>절반 완료 · 6 / 12</span></div>
-      <div class="mid-art" aria-hidden="true">
-        <img src="assets/mascot/mbti/fox/fox-TCN.webp" alt="" draggable="false" />
-      </div>
-      <h2 class="mid-title">6개 더 진행해볼래요?</h2>
-      <p class="mid-sub">딱 15초만 더 답하면<br>훨씬 정밀한 안전 매물 3곳을 골라드려요.</p>
-      <div class="mid-bar" aria-hidden="true"><div class="mid-bar-fill"></div></div>
-      <div class="mid-cta">
-        <button class="btn-primary" type="button" onclick="continueToTier2()">6개 더 이어가기 →</button>
-        <button class="mid-skip" type="button" onclick="skipToQuickResult()">여기까지로 결과 보기</button>
-      </div>
     </div>
   </div>
 
@@ -1076,31 +1071,37 @@
     </div>
   </div>
 
-  <!-- 화면 4: 결과 (M2 옐로 팝 매거진 단일 확정) -->
+  <!-- 화면 4: 결과 (D안: 스토리 카드 1스크롤 히어로) -->
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <!-- ① 스토리 카드 히어로 (M2 옐로 팝 매거진 단일) -->
+      <!-- ① 테마 스위치 -->
+      <div class="story-theme-row result-theme-row">
+        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
+        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
+      </div>
+      <!-- ② 스토리 카드 히어로 -->
       <div class="story-preview-wrap result-hero-card" id="story-preview-wrap">
         <div class="story-preview-loading" id="story-preview-loading">
           <div class="spl-spinner" aria-hidden="true"></div>
           <span>카드 생성 중…</span>
         </div>
-        <img id="story-preview-img" alt="내 집타입 옐로 팝 매거진 카드" hidden />
+        <img id="story-preview-img" alt="내 집타입 스토리 카드" hidden />
       </div>
-      <!-- ② CTA 버튼 2개 -->
+      <!-- ③ CTA 버튼 2개 -->
       <div class="result-hero-btns">
         <button class="btn-save-story" type="button" onclick="StoryGenUI.save()">이미지 저장</button>
         <button class="btn-primary btn-top3" type="button" onclick="showTop3(); track('type_top3_click', { type: currentType || '' })">안전한 집 3곳 →</button>
       </div>
-      <!-- ③ 자세히 보기 토글 (포인트 + 매치 + 오픈방 알림) -->
+      <!-- ④ 자세히 보기 토글 (경고 + 포인트 + 매치) -->
       <details class="result-details">
         <summary>자세히 보기 ▾</summary>
+        <div class="result-caution-line" id="res-caution" hidden></div>
         <ul class="result-points" id="res-points"></ul>
         <p class="result-match" id="res-match"></p>
-        <a class="btn-alert-link" href="https://open.kakao.com/o/gpLNO50i" target="_blank" rel="noopener noreferrer" onclick="track('alert_openchat_click', { type_code: currentType || '' })" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:#FFF4C2;border-color:#E7C84E;color:#191600;">오픈채팅방에서 새 매물 알림 받기 →</a>
+        <button class="btn-alert-link" type="button" onclick="openAlertSheet(); track('alert_cta_click', { type_code: currentType || '' })" style="margin-top:12px">내 조건 새 매물 뜨면 알림 받기</button>
       </details>
-      <!-- ④ tier2 슬림 링크 (6문항에서 건너뛴 경우에만 표시) -->
-      <button class="tier2-slim-link" id="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
+      <!-- ⑤ tier2 슬림 링크 -->
+      <button class="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
     </div>
   </div>
 
@@ -1321,59 +1322,49 @@
       <path d="M190 144l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#F7C242"/>
     </svg>`;
 
-  /* ══════════ 3. 12문항 — 3축(move·cond·money) × Tier 1 6문항 + Tier 2 6문항 (8유형 2³) ══════════
-     축: move(T=역세권·평지 / S=넓은 공간) · money(C=월 고정지출 / H=초기 목돈) · cond(N=신축·컨디션 / V=가성비·실속)
-     Tier 1: Q1·Q2=move · Q3·Q4=cond · Q5·Q6=money
-     Tier 2: Q7=move · Q8=cond · Q9·Q10=money · Q11=cond · Q12=cond(하드컷 태그, 투표 없음)
-     동률이면 각 축 Tier 1 첫 문항(A1·B1·C1)의 답변 쪽으로 타이브레이크 */
+  /* ══════════ 3. 6문항 — 3축(move·money·cond) × 2문항 (8유형 2³) ══════════
+     축: move(T=역세권/S=넓은공간) · money(C=월세/H=보증금) · cond(N=신축/V=가성비)
+     Q1·Q2=move (Q2는 A/B 방향 교차)
+     Q3·Q4=money
+     Q5·Q6=cond (Q6는 A/B 방향 교차)
+     축별 1:1 동률이면 첫 문항(Q1·Q3·Q5) 우선 */
   /* ── 집타입 답변 → 3축 vote 매핑 ──────────────────────────────────── */
   const ANSWER_TO_VOTE = {
-    station_close: "move_T",       room_wide: "move_S",
-    slope_cut: "move_T",           slope_ok_if_cheap: "move_S",
-    new_interior: "cond_N",        old_spacious: "cond_V",
-    sunny_low: "cond_N",           high_floor: "cond_V",
-    min_monthly: "money_C",        min_deposit: "money_H",
-    room_separated: "money_C",     room_open: "money_H",
-    quiet_area: "move_S",          lively_area: "move_T",
-    cafe_close: "cond_V",          home_gather: "cond_N",
-    flexible_exit: "money_H",      fixed_2yr: "money_C",
-    price_cut: "money_C",          vibe_ok: "money_H",
-    elevator_cut: "cond_N",        elevator_ok_if_cheap: "cond_V"
+    station_close: "move_T",    room_wide: "move_S",
+    slope_cut: "move_T",        slope_ok_if_cheap: "move_S",
+    new_interior: "cond_N",     old_spacious: "cond_V",
+    sunny_low: "cond_N",        high_floor: "cond_V",
+    min_monthly: "money_C",     min_deposit: "money_H",
+    insurance_cut: "money_C",   check_registry: "money_H"
   };
 
-  /* ── 미디어 단일 소스 버전 (포스터는 scripts/build-mbti-posters.py로 0프레임 자동 추출) ── */
-  const MEDIA_VER = "20261231v4";
-
-  /* ── 12문항 v2 — Tier 1 (index 0-5) + Tier 2 (index 6-11) ───────── */
+  /* ── 12문항 v1 — Tier 1 (index 0-5) + Tier 2 (index 6-11) ───────── */
   const ALL_QUESTIONS = [
     /* ── Tier 1 ── */
     {
       id: "A1", axis: "move", tier: 1,
-      poster: "assets/mbti/q1-umbrella-poster.webp",
-      video:  "assets/mbti/q1-umbrella-512.mp4",
-      q: "비 쏟아지는 금요일 밤,\n역 3분 vs 집이 훨씬 넓다면요?",
+      art: "assets/mbti/q1-umbrella-512.mp4",
+      q: "비 쏟아지는 금요일 밤,\n역 3분 vs 집이 훨씬 넓다면?",
       hint: "퇴근 후 동선을 상상해 봐요",
       opts: [
         { value: "station_close", vote: "move_T", icon: "🚉", kicker: "초역세권 3분", label: "슬리퍼 신고 3분 만에 이불 속", desc: "택시비 0원, 아담해도 OK" },
-        { value: "room_wide",     vote: "move_S", icon: "🛋️", kicker: "15분 더 걸려도", label: "집에 가면 천국, 큰 방이 답이에요", desc: "주말 내내 뒹굴 공간이 먼저예요" }
+        { value: "room_wide",     vote: "move_S", icon: "🛋️", kicker: "15분 더 걸려도", label: "집에 가면 천국, 큰 방이 답이야", desc: "주말 내내 뒹굴 공간이 먼저" }
       ]
     },
     {
       id: "A2", axis: "move", tier: 1,
-      poster: "assets/mbti/q6-party-poster.webp",
-      video:  "assets/mbti/q6-party-512.mp4",
-      q: "집 가는 길에 급경사 언덕 3분,\n어떻게 하실래요?",
+      art: "assets/mbti/q1-umbrella-512.mp4",
+      q: "집 가는 길에 급경사 언덕 3분,\n어떻게 할 거야?",
       hint: "매일 오가는 길이에요",
       opts: [
         { value: "slope_cut",         vote: "move_T", icon: "🚫", kicker: "언덕 탈락", label: "오르막 있으면 무조건 패스", desc: "비 오는 날·짐 들 때 생각해 봐요" },
-        { value: "slope_ok_if_cheap", vote: "move_S", icon: "💸", kicker: "5만 원 싸면 OK", label: "월 5만 원 싸면 언덕쯤이에요", desc: "다리 운동 덤으로 OK" }
+        { value: "slope_ok_if_cheap", vote: "move_S", icon: "💸", kicker: "5만 원 싸면 OK", label: "월 5만 원 싸면 언덕쯤이야", desc: "다리 운동 덤으로 OK" }
       ]
     },
     {
       id: "B1", axis: "cond", tier: 1,
-      poster: "assets/mbti/q5-door-poster.webp",
-      video:  "assets/mbti/q5-door-512.mp4",
-      q: "현관문 열었을 때,\n더 끌리는 쪽은요?",
+      art: "assets/mbti/q5-door-512.mp4",
+      q: "현관문 열었을 때,\n더 끌리는 쪽은?",
       hint: "첫인상에 솔직하게 골라요",
       opts: [
         { value: "new_interior", vote: "cond_N", icon: "✨", kicker: "화장실·싱크대 새거", label: "반짝반짝 새 컨디션, 물때 0", desc: "낡은 타일 보면 바로 탈락" },
@@ -1382,98 +1373,89 @@
     },
     {
       id: "B2", axis: "cond", tier: 1,
-      poster: "assets/mbti/q2-sofa-poster.webp",
-      video:  "assets/mbti/q2-sofa-512.mp4",
-      q: "채광 좋은 1층 vs\n사생활·습기 없는 3층 이상이라면요?",
+      art: "assets/mbti/q5-door-512.mp4",
+      q: "채광 좋은 1층 vs\n프라이빗한 고층이라면요?",
       hint: "생활 패턴에 솔직하게",
       opts: [
-        { value: "sunny_low",  vote: "cond_N", icon: "☀️", kicker: "남향 1층 채광", label: "햇볕 잘 드는 1층이 훨씬 좋아요", desc: "낮에 커튼 열면 환하고 따뜻해요" },
-        { value: "high_floor", vote: "cond_V", icon: "🏢", kicker: "3층 이상 사생활", label: "사생활·습기 걱정 없는 높은 층", desc: "길 지나는 사람 시선 없이 창문 열 수 있어요" }
+        { value: "sunny_low",  vote: "cond_N", icon: "☀️", kicker: "남향 1층 채광", label: "햇볕 잘 드는 1층이 훨씬 좋아", desc: "낮에 커튼 열면 환하고 따뜻함" },
+        { value: "high_floor", vote: "cond_V", icon: "🏢", kicker: "프라이빗한 고층", label: "시선·습기 걱정 없는 높은 층", desc: "길 지나는 사람 시선 없이 창문 열기" }
       ]
     },
     {
       id: "C1", axis: "money", tier: 1,
-      poster: "assets/mbti/q3-passbook-poster.webp",
-      video:  "assets/mbti/q3-passbook-v2-512.mp4",
+      art: "assets/mbti/q3-passbook-v2-512.mp4",
       q: "월급날 통장 볼 때,\n어느 쪽이 더 편해요?",
       hint: "더 편안한 순간을 골라요",
       opts: [
-        { value: "min_monthly", vote: "money_C", icon: "✂️", kicker: "매달 고정비 최소", label: "나가는 돈이 적을 때 숨이 쉬어요", desc: "월세·이자·관리비 새는 게 제일 싫어요" },
-        { value: "min_deposit", vote: "money_H", icon: "🏦", kicker: "통장 잔고 든든", label: "통장에 목돈 있을 때 든든해요", desc: "비상금·여행·기회비용 지킬 수 있어요" }
+        { value: "min_monthly", vote: "money_C", icon: "✂️", kicker: "목돈 묶고 매달 아끼기", label: "나가는 돈이 적을 때 숨통이 트여요", desc: "월세·이자·관리비 새는 게 제일 싫어" },
+        { value: "min_deposit", vote: "money_H", icon: "🏦", kicker: "월세 내고 현금 남기기", label: "통장에 목돈 있을 때 든든해", desc: "비상금·여행·기회비용 지킬 수 있음" }
       ]
     },
     {
       id: "D1", axis: "money", tier: 1,
-      poster: "assets/mbti/q4-piggy-poster.webp",
-      video:  "assets/mbti/q4-piggy-512.mp4",
-      q: "침실이랑 주방,\n따로 나눠진 게 좋아요?",
-      hint: "구조 취향에 솔직하게",
+      art: "assets/mbti/q4-piggy-512.mp4",
+      q: "보증보험 안 되는 집,\n월 10만 원 싸다면?",
+      hint: "안전 vs 절약, 솔직하게",
       opts: [
-        { value: "room_separated", vote: "money_C", icon: "🚪", kicker: "분리형 · 1.5룸", label: "음식 냄새·잠자리 분리되는 게 최고예요", desc: "문 닫으면 딱 쉬는 공간이 돼요" },
-        { value: "room_open",      vote: "money_H", icon: "🛋️", kicker: "탁 트인 원룸", label: "문 없이 넓고 가성비 좋은 게 좋아요", desc: "같은 예산이면 넓은 개방감이 먼저" }
+        { value: "insurance_cut",  vote: "money_C", icon: "🛡️", kicker: "무조건 패스", label: "보증보험 안 되면 아무리 싸도 패스", desc: "불안한 집에서 2년 살기 싫어" },
+        { value: "check_registry", vote: "money_H", icon: "🔍", kicker: "등기부 직접 확인", label: "등기부 깨끗하면 직접 확인 후 검토", desc: "절약하는 대신 내가 꼼꼼히 볼게" }
       ]
     },
     /* ── Tier 2 ── */
     {
       id: "A3", axis: "move", tier: 2,
-      poster: "assets/mbti/q7-night-poster.webp",
-      video:  "assets/mbti/q7-night-512.mp4",
-      q: "집 앞 분위기,\n어느 쪽이 더 좋아요?",
-      hint: "혼자 귀가하는 밤을 상상해 봐요",
+      art: "assets/mbti/q1-umbrella-512.mp4",
+      q: "밤 11시, 편의점·가로등 없는\n조용한 골목 괜찮아?",
+      hint: "혼자 귀가하는 날을 상상해 봐요",
       opts: [
-        { value: "quiet_area",  vote: "move_S", icon: "🌙", kicker: "조용한 주택가", label: "밤에 조용히 쉬는 게 좋아요", desc: "소음 없이 차분한 동네가 편해요" },
-        { value: "lively_area", vote: "move_T", icon: "🏪", kicker: "북적이는 상권 근처", label: "편의점·사람 많은 밝은 길이 안심돼요", desc: "늦은 귀가에도 환한 거리가 좋아요" }
+        { value: "night_safe_required", icon: "🔦", kicker: "CCTV·편의점 필수", label: "밤길 CCTV·가로등 없으면 탈락", desc: "귀가 안전이 먼저" },
+        { value: "night_safe_optional", icon: "🌙", kicker: "조용하면 OK", label: "조용하고 한적하면 오히려 좋아", desc: "대신 집이 더 넓거나 싸면 OK" }
       ]
     },
     {
       id: "B6", axis: "cond", tier: 2,
-      poster: "assets/mbti/q8-cafe-poster.webp",
-      video:  "assets/mbti/q8-cafe-512.mp4",
-      q: "집이 좀 작아도 괜찮으세요?\n동네 카페 1분 거리라면요?",
+      art: "assets/mbti/q2-sofa-512.mp4",
+      q: "집이 좀 작아도 괜찮아?\n동네 카페 1분 거리라면?",
       hint: "집 vs 동네 인프라 우선순위",
       opts: [
-        { value: "cafe_close",  vote: "cond_V", icon: "☕", kicker: "동네 카페 1분", label: "집 작아도 카페·공원 1분이면 OK", desc: "동네가 거실이에요" },
-        { value: "home_gather", vote: "cond_N", icon: "🍕", kicker: "우리 집에서 엽떡·영화", label: "친구 불러 집에서 노는 게 최고예요", desc: "방이 넉넉해야 삶이 편해요" }
+        { value: "cafe_close",  icon: "☕", kicker: "동네 카페 1분", label: "집 작아도 카페·공원 1분이면 OK", desc: "동네가 거실이다" },
+        { value: "home_gather", icon: "🍕", kicker: "우리 집에서 엽떡·영화", label: "친구 불러 집에서 노는 게 최고", desc: "방이 넉넉해야 삶이 편함" }
       ]
     },
     {
       id: "C4", axis: "money", tier: 2,
-      poster: "assets/mbti/q9-suitcase-poster.webp",
-      video:  "assets/mbti/q9-suitcase-512.mp4",
-      q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면요?",
+      art: "assets/mbti/q3-passbook-v2-512.mp4",
+      q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면?",
       hint: "계약 기간 유연성 판단",
       opts: [
-        { value: "flexible_exit", vote: "money_H", icon: "🏃", kicker: "중도퇴실 부담 없는 집", label: "중도퇴실 가능한 집, 조건 좀 아쉬워도 OK", desc: "이사 나갈 때 위약금 없어야 마음 편해요" },
-        { value: "fixed_2yr",     vote: "money_C", icon: "📌", kicker: "2년 살 각오, 조건 좋은 집", label: "2년 살 각오하고 조건 좋은 집 고를게요", desc: "안정적인 계약이 훨씬 나아요" }
+        { value: "flexible_exit", icon: "🏃", kicker: "중도퇴실 부담 없는 집", label: "중도퇴실 가능한 집, 조건 좀 아쉬워도 OK", desc: "이사 나갈 때 위약금 없어야 마음 편해" },
+        { value: "fixed_2yr",     icon: "📌", kicker: "2년 살 각오, 조건 좋은 집", label: "2년 살 각오하고 조건 좋은 집 고를게", desc: "안정적인 계약이 훨씬 낫다" }
       ]
     },
     {
       id: "C5", axis: "money", tier: 2,
-      poster: "assets/mbti/q10-scale-poster.webp",
-      video:  "assets/mbti/q10-scale-512.mp4",
-      q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면요?",
+      art: "assets/mbti/q4-piggy-512.mp4",
+      q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면?",
       hint: "돈 vs 취향, 솔직하게",
       opts: [
-        { value: "price_cut", vote: "money_C", icon: "📊", kicker: "시세 초과 탈락", label: "시세보다 10만 비싸면 탈락", desc: "취향보다 가성비가 먼저예요" },
-        { value: "vibe_ok",   vote: "money_H", icon: "🌟", kicker: "취향 100%면 OK", label: "딱 내 취향이면 10만 더 낼 수 있어요", desc: "매일 집 들어올 때 기분이 중요해요" }
+        { value: "price_cut", icon: "📊", kicker: "시세 초과 탈락", label: "시세보다 10만 비싸면 탈락", desc: "취향보다 가성비가 먼저" },
+        { value: "vibe_ok",   icon: "🌟", kicker: "취향 100%면 OK", label: "딱 내 취향이면 10만 더 낼 수 있어", desc: "매일 집 들어올 때 기분이 중요" }
       ]
     },
     {
       id: "D3", axis: "cond", tier: 2,
-      poster: "assets/mbti/q11-stairs-poster.webp",
-      video:  "assets/mbti/q11-stairs-512.mp4",
-      q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면요?",
+      art: "assets/mbti/q5-door-512.mp4",
+      q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면?",
       hint: "짐 많은 이사날도 떠올려 봐요",
       opts: [
-        { value: "elevator_cut",         vote: "cond_N", icon: "🚫", kicker: "엘베 없으면 탈락", label: "4층 엘베 없으면 무조건 패스", desc: "장 볼 때·이사할 때 너무 힘들어요" },
-        { value: "elevator_ok_if_cheap", vote: "cond_V", icon: "🏃", kicker: "5만 싸면 OK", label: "월 5만 원 싸면 계단쯤이에요", desc: "다이어트 효과 덤으로 OK" }
+        { value: "elevator_cut",         icon: "🚫", kicker: "엘베 없으면 탈락", label: "4층 엘베 없으면 무조건 패스", desc: "장 볼 때·이사할 때 너무 힘들어" },
+        { value: "elevator_ok_if_cheap", icon: "🏃", kicker: "5만 싸면 OK", label: "월 5만 원 싸면 계단이야 뭐", desc: "다이어트 효과 덤으로 OK" }
       ]
     },
     {
       id: "D4", axis: "cond", tier: 2, is_grid: true,
-      poster: "assets/mbti/q12-must-poster.webp",
-      video:  "assets/mbti/q12-must-512.mp4",
-      q: "절대 못 포기하는 옵션 하나만\n고른다면요?",
+      art: "assets/mbti/q6-party-512.mp4",
+      q: "절대 못 포기하는 옵션 하나만\n고른다면?",
       hint: "계약 조건의 하드컷이 돼요",
       opts: [
         { value: "none",        icon: "👐", kicker: "없음", label: "없어요, 조건에 유연해요" },
@@ -1483,43 +1465,6 @@
       ]
     }
   ];
-
-  /* ── 3축 점수 계산 (Tier 1 · Tier 2 공용) ────────────────────────────
-     · 선지의 vote 를 1표씩 합산 → Tier 1(6문항)만 넣으면 6문항 결과, 12문항 전체를
-       넣으면 Tier 2 답변까지 반영한 최종 결과 (Q12 하드컷은 투표 없이 태그로만 사용)
-     · 동률이면 그 축의 Tier 1 첫 문항(A1·B1·C1) 답변이 가리키는 쪽으로 타이브레이크
-       → Tier 1 64조합 전수에서 8유형 각 8/64(12.5%), 12문항 전체에서도 12.5% 균등
-     · 기존에는 동률일 때 >= 로 T·C·N 을 고정 우선해 TCN 42.2% / SHV 1.6% 편향 */
-  const AXIS_TIEBREAK = { move: "A1", cond: "B1", money: "C1" };
-
-  function voteOfAnswer(q, val) {
-    if (!q) return null;
-    for (var i = 0; i < q.opts.length; i++) {
-      if (q.opts[i].value === val) return q.opts[i].vote || ANSWER_TO_VOTE[val] || null;
-    }
-    return ANSWER_TO_VOTE[val] || null;
-  }
-
-  function computeResult(qList) {
-    var tally = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
-    var tiebreak = {};
-    (qList || []).forEach(function(q) {
-      var val = answers[q.id];
-      if (val == null) return;
-      var vote = voteOfAnswer(q, val);
-      if (vote && tally.hasOwnProperty(vote)) tally[vote] += 1;
-      if (AXIS_TIEBREAK[q.axis] === q.id) tiebreak[q.axis] = vote;
-    });
-    function pick(axis, posKey, negKey, posCode, negCode) {
-      if (tally[posKey] > tally[negKey]) return posCode;
-      if (tally[posKey] < tally[negKey]) return negCode;
-      return tiebreak[axis] === negKey ? negCode : posCode;
-    }
-    var type = pick("move",  "move_T",  "move_S",  "T", "S")
-             + pick("money", "money_C", "money_H", "C", "H")
-             + pick("cond",  "cond_N",  "cond_V",  "N", "V");
-    return { type: type, tally: tally };
-  }
 
   /* 처음엔 Tier 1만 활성화 */
   var QUESTIONS = ALL_QUESTIONS.slice(0, 6);
@@ -1577,7 +1522,7 @@
     WEIGHT_LABEL = { move_T: "역세권·평지", move_S: "넓은 공간", money_C: "월 고정지출", money_H: "초기 목돈", cond_N: "신축·컨디션", cond_V: "가성비·실속" };
     var fb = function(s,n,h,r,p) { return { name:n, headline:h, reaction:r, points:p, share:"나는 '"+n+"' 집타입 "+s+"이래 🦊 너는 뭐 나올 것 같아?", storyImage:storyPathOf(s), foxImage:foxPathOf(s) }; };
     TYPES = {
-      TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","출근 5분 컷, 아침 시간은 못 팔지!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
+      TCN: fb("TCN","출근 5분 새집 덕후","역 가깝고 깨끗한 새집, 월 고정지출도 가볍게","나는 매달 돈 새는 게 제일 싫어!",["월 고정지출이 적은 집부터 봐요","역에서 가깝고 새집·평지인 집이 좋아요","보증금 안전이 확인된 집만 보여드려요"]),
       TCV: fb("TCV","역 앞 실속 자취러","역 가까운 건 포기 못 해, 대신 집값은 알뜰하게","역세권인데 가성비까지? 둘 다 챙겨야지!",["월 고정지출이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
       THN: fb("THN","역세권 새집 입문자","첫 목돈은 가볍게, 역세권·새집은 포기 안 해요","첫 목돈은 가볍게, 새집은 포기 못 해!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가깝고 새집인 집이 좋아요","보증금 낮은 신축은 월세가 높을 수 있어요"]),
       THV: fb("THV","첫 자취 생존왕","보증금은 아끼고, 역 가까운 알뜰한 집","보증금 아끼면서 역세권? 그게 나야!",["처음 내는 목돈이 적은 집부터 봐요","역에서 가까운 집이 좋아요","조금 오래돼도 가성비 좋으면 OK"]),
@@ -1590,7 +1535,7 @@
     Object.keys(TYPES).forEach(function(k) { WEIGHTS[k] = { move_T:17, move_S:17, money_C:17, money_H:16, cond_N:17, cond_V:16 }; });
   });
 
-  const SCREENS = ["screen-intro", "screen-quiz", "screen-midpoint", "screen-reveal", "screen-result", "screen-top3"];
+  const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
   const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/assets/logo-64.png" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1681,10 +1626,7 @@
     const back = document.getElementById("back-btn");
     back.hidden = (id === "screen-intro" || id === "screen-reveal");
     if (id === "screen-quiz") {
-      center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / 12</span>';
-      right.innerHTML = "";
-    } else if (id === "screen-midpoint") {
-      center.innerHTML = '<span class="progress-label">6 / 12</span>';
+      center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / ' + (tier === 1 ? 6 : 12) + '</span>';
       right.innerHTML = "";
     } else if (id === "screen-result") {
       center.innerHTML = LOGO_HTML;
@@ -1703,38 +1645,17 @@
     if (!active) return;
     const id = active.id;
     if (id === "screen-quiz") {
-      if (step === 6 && tier === 2) { showScreen("screen-midpoint"); }
-      else if (step > 0) { step--; renderQuestion("back"); }
+      if (step > 0) { step--; renderQuestion("back"); }
+      else if (tier === 2) { step = 5; tier = 1; QUESTIONS = ALL_QUESTIONS.slice(0, 6); showScreen("screen-result"); }
       else { showScreen("screen-intro"); }
-    } else if (id === "screen-midpoint") {
-      tier = 1;
-      step = 5;
-      QUESTIONS = ALL_QUESTIONS.slice(0, 6);
-      showScreen("screen-quiz");
-      renderQuestion("back");
     } else if (id === "screen-result") {
       if (!quizTaken) { showScreen("screen-intro"); return; }
-      if (tier === 2) { step = 11; showScreen("screen-quiz"); renderQuestion("back"); }
-      else { showScreen("screen-midpoint"); }
+      step = tier === 2 ? 11 : 5;
+      showScreen("screen-quiz");
+      renderQuestion("back");
     } else if (id === "screen-top3") {
       showScreen("screen-result");
     }
-  }
-
-  function continueToTier2() {
-    tier = 2;
-    step = 6;
-    QUESTIONS = ALL_QUESTIONS;
-    quizLocked = false;
-    track("tier2_start", { type: currentType || "", from: "midpoint" });
-    showScreen("screen-quiz");
-    renderQuestion("forward");
-  }
-
-  function skipToQuickResult() {
-    tier = 1;
-    track("tier1_skip_to_result", { from: "midpoint" });
-    finishQuiz();
   }
 
   /* ══════════ 7. 퀴즈 ══════════ */
@@ -1772,29 +1693,20 @@
     renderQuestion("forward");
   }
 
-  /* Tier 2 완료: 추가 6문항 답변 반영 → 12문항 최종 결과
-     (기존 버그: slice(0, 6)만 읽어 Q7~Q12 답변이 버려짐 → 12문항 전체 합산) */
+  /* Tier 2 완료: 추가 6문항 답변 반영 → 결과 갱신 */
   function finishTier2() {
-    var res = computeResult(ALL_QUESTIONS);
-    votes = res.tally;
-    currentType = res.type;
     track("tier2_complete", { type: currentType || "" });
-    track("type_complete", { type: currentType, tier: 2, must: answers["D4"] || "" });
+    // TOP 3 매칭 점수 갱신 (matcher-v2.js 기반)
     if (poolCache) setMatchText();
     else ensurePool().then(function() { if (currentType) setMatchText(); }).catch(function() {});
-    var slimLink = document.getElementById("tier2-slim-link");
-    if (slimLink) slimLink.hidden = true;
-    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    showScreen("screen-reveal");
-    if (prefersReduced) {
-      renderResult();
-      showScreen("screen-result");
-      return;
-    }
-    revealTimer = setTimeout(function() {
-      renderResult();
-      showScreen("screen-result");
-    }, 900);
+    // 결과 화면 tier2 패널 숨김
+    var tier2Panel = document.getElementById("tier2-panel");
+    if (tier2Panel) tier2Panel.style.display = "none";
+    // tier2 완료 뱃지 표시
+    var tier2Done = document.getElementById("tier2-done");
+    if (tier2Done) tier2Done.style.display = "";
+    renderResult();
+    showScreen("screen-result");
   }
 
   const AB_LABEL = ["A", "B"];
@@ -1810,137 +1722,78 @@
       + '</button>';
   }
 
-  function gridOptHTML(opt, i) {
-    const badge = opt.icon || AB_LABEL[i] || (i + 1);
-    return '<button class="quiz-opt quiz-opt--grid" type="button" aria-pressed="false" aria-label="' + escHtml(opt.kicker || opt.label) + '" onclick="pickOption(' + i + ', this)">'
-      + '<span class="opt-letter" aria-hidden="true">' + badge + '</span>'
-      + '<span class="opt-text">'
-      +   '<span class="opt-kicker">' + escHtml(opt.kicker || '') + '</span>'
-      +   '<span class="opt-label">' + escHtml(opt.label || '') + '</span>'
-      + '</span>'
-      + '</button>';
-  }
-
-  /* ── 동적 미디어 슬롯: 현재 + 다음 1개만 DOM 유지 (단일 소스 · 저메모리) ── */
-  function createMediaEl(idx) {
-    var item = QUESTIONS[idx];
-    if (!item || !item.poster) return null;
-    var wrap = document.createElement('div');
-    wrap.className = 'q-media';
-    wrap.dataset.q = String(idx);
-
-    var img = document.createElement('img');
-    img.className = 'q-poster';
-    img.src = item.poster + '?v=' + MEDIA_VER;
-    img.alt = '';
-    img.draggable = false;
-    wrap.appendChild(img);
-
-    if (item.video) {
-      var vid = document.createElement('video');
-      vid.className = 'q-video';
-      vid.src = item.video + '?v=' + MEDIA_VER;
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.setAttribute('playsinline', '');
-      vid.setAttribute('webkit-playsinline', '');
-      vid.setAttribute('disableRemotePlayback', '');
-      vid.preload = 'auto';
-      vid.setAttribute('aria-hidden', 'true');
-      wrap.appendChild(vid);
-    }
-    return wrap;
-  }
-
-  function syncQuizMedia(art, idx) {
-    var keep = [idx];
-    if (idx + 1 < QUESTIONS.length) keep.push(idx + 1);
-
-    // keep 목록 밖의 오래된 미디어 DOM 제거 → 최대 2개 비디오 버퍼만 유지
-    Array.prototype.slice.call(art.querySelectorAll('.q-media')).forEach(function(m) {
-      var mIdx = parseInt(m.dataset.q, 10);
-      if (keep.indexOf(mIdx) === -1) {
-        var oldVid = m.querySelector('.q-video');
-        if (oldVid) { oldVid.pause(); oldVid.removeAttribute('src'); oldVid.load(); }
-        m.remove();
-      }
-    });
-
-    // 필요한 슬롯 생성 (없으면 추가)
-    keep.forEach(function(k) {
-      if (!art.querySelector('.q-media[data-q="' + k + '"]')) {
-        var node = createMediaEl(k);
-        if (node) art.appendChild(node);
-      }
-    });
-
-    var activeMedia = null;
-    art.querySelectorAll('.q-media').forEach(function(m) {
-      var mIdx = parseInt(m.dataset.q, 10);
-      var vid = m.querySelector('.q-video');
-      if (mIdx === idx) {
-        m.classList.add('is-active');
-        activeMedia = m;
-      } else {
-        if (vid) { vid.pause(); vid.classList.remove('is-ready'); vid._touchRetryBound = false; }
-        m.classList.remove('is-active', 'is-playing');
-      }
-    });
-
-    art.classList.remove("pop-in");
-    var _vidRm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-    if (!_vidRm && activeMedia) {
-      var activeVid = activeMedia.querySelector('.q-video');
-      if (activeVid) {
-        activeVid.classList.remove('is-ready');
-        var markReady = function() {
-          if (activeMedia.classList.contains('is-active')) {
-            activeVid.classList.add('is-ready');
-            activeMedia.classList.add('is-playing');
-          }
-        };
-        if (!activeVid._playingBound) {
-          activeVid._playingBound = true;
-          activeVid.addEventListener('playing', markReady);
-        }
-        var attachRetry = function() {
-          if (!activeVid._touchRetryBound) {
-            activeVid._touchRetryBound = true;
-            document.addEventListener('touchstart', function retryPlay() {
-              activeVid.muted = true;
-              var rp = activeVid.play();
-              if (rp && rp.then) rp.then(markReady).catch(function() {});
-              document.removeEventListener('touchstart', retryPlay);
-            }, { once: true, passive: true });
-          }
-        };
-        setTimeout(function() {
-          if (!activeMedia.classList.contains('is-active')) return;
-          activeVid.muted = true;
-          activeVid.playsInline = true;
-          try { activeVid.currentTime = 0; } catch (e) {}
-          var p = activeVid.play();
-          if (p && typeof p.then === 'function') {
-            p.then(markReady).catch(attachRetry);
-          } else {
-            attachRetry();
-          }
-          setTimeout(function() {
-            if (activeMedia.classList.contains('is-active') && !activeVid.paused && !activeVid.classList.contains('is-ready')) {
-              markReady();
-            }
-          }, 600);
-        }, 16);
-      }
-    }
-  }
-
   function renderQuestion(dir) {
     const q = QUESTIONS[step];
     const art = document.getElementById("quiz-art");
     if (art) {
-      syncQuizMedia(art, step);
+      if (q.art && q.art.endsWith('.mp4')) {
+        var medias = art.querySelectorAll('.q-media');
+        var activeMedia = null;
+        medias.forEach(function(m) {
+          if (parseInt(m.dataset.q, 10) === step) {
+            m.classList.add('is-active');
+            activeMedia = m;
+          } else {
+            var oldVid = m.querySelector('.q-video');
+            if (oldVid) { oldVid.pause(); oldVid.classList.remove('is-ready'); oldVid._touchRetryBound = false; }
+            m.classList.remove('is-active', 'is-playing');
+          }
+        });
+        art.classList.remove("pop-in");
+        var _vidRm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+        if (!_vidRm && activeMedia) {
+          var activeVid = activeMedia.querySelector('.q-video');
+          if (activeVid) {
+            activeVid.classList.remove('is-ready');
+            if (!activeVid._playingBound) {
+              activeVid._playingBound = true;
+              activeVid.addEventListener('playing', function() {
+                activeVid.classList.add('is-ready');
+                activeMedia.classList.add('is-playing');
+              });
+            }
+            setTimeout(function() {
+              activeVid.muted = true;
+              activeVid.playsInline = true;
+              activeVid.currentTime = 0;
+              var markReady = function() {
+                activeVid.classList.add('is-ready');
+                activeMedia.classList.add('is-playing');
+              };
+              var attachRetry = function() {
+                if (!activeVid._touchRetryBound) {
+                  activeVid._touchRetryBound = true;
+                  document.addEventListener('touchstart', function retryPlay() {
+                    activeVid.muted = true;
+                    var rp = activeVid.play();
+                    if (rp && rp.then) rp.then(markReady).catch(function() {});
+                    document.removeEventListener('touchstart', retryPlay);
+                  }, { once: true, passive: true });
+                }
+              };
+              var p = activeVid.play();
+              if (p && typeof p.then === 'function') {
+                // play() Promise 가 가장 신뢰도 높음 (KakaoTalk WKWebView에서 playing 이벤트 미발화 대응)
+                p.then(markReady).catch(attachRetry);
+              } else {
+                // 구형 브라우저: Promise 미반환 시 playing 이벤트만으로 처리
+                attachRetry();
+              }
+              // 600ms 안전 폴백: paused=false인데 is-ready 누락 시 강제 추가
+              setTimeout(function() {
+                if (!activeVid.paused && !activeVid.classList.contains('is-ready')) {
+                  markReady();
+                }
+              }, 600);
+            }, 320);
+          }
+        }
+      } else {
+        art.innerHTML = '<img src="' + q.art + '" alt="" draggable="false" />';
+        art.classList.remove("pop-in");
+        void art.offsetWidth;
+        art.classList.add("pop-in");
+      }
     }
     document.getElementById("quiz-q").innerHTML = escHtml(q.q).replace(/\n/g, "<br>");
     document.getElementById("quiz-hint").textContent = q.hint;
@@ -1958,7 +1811,7 @@
     optsEl.classList.add("pop-in");
     syncTopBar();
     const fill = document.getElementById("progress-fill");
-    if (fill) fill.style.width = ((step + 1) / 12 * 100) + "%";
+    if (fill) fill.style.width = ((step + 1) / (tier === 1 ? 6 : 12) * 100) + "%";
     const body = document.getElementById("quiz-body");
     body.classList.remove("slide-in", "slide-in-back");
     void body.offsetWidth;
@@ -1991,8 +1844,7 @@
         }
         renderQuestion("forward");
       } else if (tier === 1) {
-        track("midpoint_shown");
-        showScreen("screen-midpoint");  // 6번 완료 → 간지 전환 화면
+        finishQuiz();       // tier 1 완료 → 결과 화면
       } else {
         finishTier2();      // tier 2 완료 → 개선된 결과
       }
@@ -2001,11 +1853,22 @@
 
   /* ══════════ 8. 리빌 → 결과 ══════════ */
   function finishQuiz() {
-    // answers 딕셔너리에서 3축 점수 재계산 (Tier 1 6문항, 뒤로가기 누적 방지)
-    var res = computeResult(ALL_QUESTIONS.slice(0, 6));
-    votes = res.tally;
-    currentType = res.type;
-    track("type_complete", { type: currentType, tier: 1 });
+    // answers 딕셔너리에서 votes 재계산 (Tier1 질문만, 뒤로가기 누적 방지)
+    votes = { move_T: 0, move_S: 0, money_C: 0, money_H: 0, cond_N: 0, cond_V: 0 };
+    ALL_QUESTIONS.slice(0, 6).forEach(function(q) {
+      var val = answers[q.id];
+      if (!val) return;
+      var voteKey = q.opts.reduce(function(found, o) {
+        return (o.value === val && o.vote) ? o.vote : found;
+      }, null);
+      if (voteKey && votes.hasOwnProperty(voteKey)) votes[voteKey] += 1;
+    });
+    // 3축 판정: 동률(1:1)이면 첫 문항(Q1·Q3·Q5) 우선 → >= 로 첫 문항 우선
+    var m = votes.move_T  >= votes.move_S  ? "T" : "S";
+    var c = votes.money_C >= votes.money_H ? "C" : "H";
+    var n = votes.cond_N  >= votes.cond_V  ? "N" : "V";
+    currentType = m + c + n;
+    track("type_complete", { type: currentType });
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     showScreen("screen-reveal");
     if (prefersReduced) {
@@ -2021,8 +1884,6 @@
 
   function renderResult() {
     const info = TYPES[currentType];
-    var slimLink = document.getElementById("tier2-slim-link");
-    if (slimLink) slimLink.hidden = (tier === 2);
     // C안: 여우 리액션 말풍선 + 여우 이미지
     var foxEl = document.getElementById("fox-reaction");
     if (foxEl) {
@@ -2319,6 +2180,146 @@
       }).catch(function() { window.open(p.storyImage, "_blank"); });
     }
   };
+
+  /* ══════════ StoryGenUI — 스토리 카드 생성기 UI 모듈 ══════════
+     결과 화면에서 테마 토글 → 0.2초 미리보기 → PNG 다운로드.
+     StoryCardGen(public/js/story-card-gen.js)에 위임. */
+  var StoryGenUI = (function () {
+    var _theme = 'receipt';     // 현재 선택 테마
+    var _foxImgEl = null;       // 사전 로딩된 여우 이미지
+    var _blobURL = null;        // 미리보기 Object URL (revoke 대상)
+    var _generating = false;
+
+    /* 여우 이미지 프리로드 (renderResult 에서 호출) */
+    function preloadFox(src) {
+      if (!src) return;
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        _foxImgEl = img;
+        _refreshPreview();
+      };
+      img.onerror = function () {
+        /* crossOrigin 없이 재시도 (동일 출처) */
+        var img2 = new Image();
+        img2.onload = function () { _foxImgEl = img2; _refreshPreview(); };
+        img2.onerror = function () { _foxImgEl = null; _refreshPreview(); };
+        img2.src = src;
+      };
+      img.src = src;
+    }
+
+    /* 3축 비율 계산 — votes 전역 변수 참조 */
+    function computePriorities(typeKey) {
+      var CODE_TO_VKEY = { T:'move_T', S:'move_S', C:'money_C', H:'money_H', N:'cond_N', V:'cond_V' };
+      var PAIRS = { T:'S', S:'T', C:'H', H:'C', N:'V', V:'N' };
+      var LABEL = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
+      return (typeKey || '').split('').map(function (ch) {
+        var wonKey = CODE_TO_VKEY[ch];
+        var altKey = CODE_TO_VKEY[PAIRS[ch]];
+        var won = (votes && wonKey && votes[wonKey]) ? votes[wonKey] : 0;
+        var alt = (votes && altKey && votes[altKey]) ? votes[altKey] : 0;
+        var total = won + alt;
+        return {
+          label: LABEL[ch] || ch,
+          ratio: total > 0 ? Math.round(won / total * 100) : 65
+        };
+      });
+    }
+
+    function _buildOpts() {
+      if (!currentType || !TYPES[currentType]) return null;
+      var info = TYPES[currentType];
+      return {
+        typeKey:    currentType,
+        typeName:   info.name   || '',
+        headline:   info.reaction || info.headline || '',
+        theme:      _theme,
+        foxImgEl:   _foxImgEl,
+        priorities: computePriorities(currentType)
+      };
+    }
+
+    function _refreshPreview() {
+      if (!window.StoryCardGen) return;
+      if (_generating) return;
+      var opts = _buildOpts();
+      if (!opts) return;
+      _generating = true;
+      var previewWrap = document.getElementById('story-preview-wrap');
+      var previewImg  = document.getElementById('story-preview-img');
+      StoryCardGen.renderToBlob(opts, function (blob) {
+        _generating = false;
+        if (!blob) return;
+        if (_blobURL) URL.revokeObjectURL(_blobURL);
+        _blobURL = URL.createObjectURL(blob);
+        if (previewImg) previewImg.src = _blobURL;
+        if (previewWrap) previewWrap.style.display = 'flex';
+      });
+    }
+
+    return {
+      /* renderResult() 에서 호출 — 패널 표시 + 여우 로딩 시작 */
+      show: function () {
+        var panel = document.getElementById('story-gen-panel');
+        if (panel) panel.style.display = '';
+        if (!currentType || !TYPES[currentType]) return;
+        var info = TYPES[currentType];
+        _foxImgEl = null;
+        _blobURL  = null;
+        var previewWrap = document.getElementById('story-preview-wrap');
+        if (previewWrap) previewWrap.style.display = 'none';
+        /* 0.2초 뒤 미리보기 렌더 (페이지 전환 호흡) */
+        setTimeout(function () {
+          preloadFox(info.foxImage || '');
+        }, 200);
+      },
+
+      /* 테마 토글 버튼 → StoryGenUI.setTheme('receipt'|'magazine') */
+      setTheme: function (theme) {
+        _theme = theme;
+        ['receipt', 'magazine'].forEach(function (t) {
+          var btn = document.getElementById('story-btn-' + t);
+          if (btn) btn.classList.toggle('is-active', t === theme);
+        });
+        _refreshPreview();
+      },
+
+      /* 저장 버튼 */
+      save: function () {
+        if (!window.StoryCardGen) { showToast('카드 생성기 로딩 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
+        var opts = _buildOpts();
+        if (!opts) { showToast('결과를 먼저 확인해 주세요.'); return; }
+        var btn = document.getElementById('story-save-btn');
+        if (btn) { btn.disabled = true; btn.textContent = '생성 중…'; }
+        StoryCardGen.renderToBlob(opts, function (blob) {
+          if (btn) { btn.disabled = false; btn.textContent = '스토리 카드 이미지 저장'; }
+          if (!blob) { showToast('이미지 생성에 실패했어요.'); return; }
+          var typeName = (TYPES[currentType] && TYPES[currentType].name) ? TYPES[currentType].name : currentType;
+          var filename = 'zipcut-story-' + _theme + '.png';
+          var url = URL.createObjectURL(blob);
+          if (navigator.canShare) {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file] }).then(function () {
+                showToast('✓ 사진첩에 저장했어요. 인스타 스토리로 올려 보세요!');
+              }).catch(function () { _download(url, filename); });
+              return;
+            }
+          }
+          _download(url, filename);
+          showToast('✓ PNG 저장 완료! 인스타 스토리로 올려 보세요.');
+        });
+      }
+    };
+
+    function _download(url, filename) {
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+    }
+  })();
 
   /* ══════════ 9. 실데이터 로딩 (P0 수정) ══════════
      실제 구조: data/listings/index.json → regions[].file = "data/regions/11620.json"
@@ -2743,8 +2744,8 @@
     const car = document.getElementById("carousel");
     car.addEventListener("scroll", onCarouselScroll, { passive: true });
     QUESTIONS.forEach(function(q) {
-      if (q.poster) {
-        var im = new Image(); im.src = q.poster + '?v=' + MEDIA_VER;
+      if (q.art && !q.art.endsWith('.mp4') && q.art.charAt(0) !== '_') {
+        var im = new Image(); im.src = q.art;
       }
     });
     /* 비주얼 슬롯 탭 시 MP4 다시 재생 */
@@ -2835,27 +2836,11 @@
         _busy = false;
         if (!blob) return;
         if (_blobs[_theme]) URL.revokeObjectURL(_blobs[_theme]);
-        var url = URL.createObjectURL(blob);
-        _blobs[_theme] = url;
-        var img       = document.getElementById('story-preview-img');
+        _blobs[_theme] = URL.createObjectURL(blob);
+        var img      = document.getElementById('story-preview-img');
         var loadingEl = document.getElementById('story-preview-loading');
-        if (!img) { if (loadingEl) loadingEl.hidden = true; return; }
-        function showReady() {
-          if (img.src !== url) return;
-          img.hidden = false;
-          if (loadingEl) loadingEl.hidden = true;
-        }
-        img.onload = function() {
-          if (typeof img.decode === 'function') {
-            img.decode().then(showReady).catch(showReady);
-          } else {
-            showReady();
-          }
-        };
-        img.onerror = function() {
-          if (loadingEl) loadingEl.hidden = true;
-        };
-        img.src = url;
+        if (img)      { img.src = _blobs[_theme]; img.hidden = false; }
+        if (loadingEl) loadingEl.hidden = true;
       });
     }
 
@@ -2878,9 +2863,23 @@
         });
       },
 
-      setTheme: function() {
-        _theme = 'magazine';
-        _refresh();
+      setTheme: function(theme) {
+        _theme = theme;
+        var r = document.getElementById('story-btn-receipt');
+        var m = document.getElementById('story-btn-magazine');
+        if (r) r.classList.toggle('is-active', theme === 'receipt');
+        if (m) m.classList.toggle('is-active', theme === 'magazine');
+        var img       = document.getElementById('story-preview-img');
+        var loadingEl = document.getElementById('story-preview-loading');
+        if (_blobs[theme]) {
+          /* 이미 생성된 블롭이 있으면 즉시 표시 */
+          if (img)       { img.src = _blobs[theme]; img.hidden = false; }
+          if (loadingEl) loadingEl.hidden = true;
+        } else {
+          if (img)       img.hidden = true;
+          if (loadingEl) loadingEl.hidden = false;
+          setTimeout(_refresh, 200);
+        }
       },
 
       save: function() {

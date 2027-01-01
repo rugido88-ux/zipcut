@@ -28,6 +28,25 @@
   /* 집타입 코드 한 글자 → 짧은 한글 레이블 */
   var AXIS_SHORT = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
 
+  /* 코드 풀이용 — 한 글자 → 더 짧은 레이블 */
+  var AXIS_GLOSS = { T:'역세권', S:'넓음', C:'월고정비', H:'초기목돈', N:'신축', V:'가성비' };
+
+  /* 8유형 번호표 */
+  var TYPE_ORDER = ['TCN','TCV','THN','THV','SCN','SCV','SHN','SHV'];
+
+  function typeIndexLabel(typeKey) {
+    var idx = TYPE_ORDER.indexOf((typeKey || '').toUpperCase());
+    var num = idx >= 0 ? idx + 1 : 1;
+    var pad = num < 10 ? '0' + num : '' + num;
+    return 'TYPE ' + pad + '/08';
+  }
+
+  function typeGlossLine(typeKey) {
+    return (typeKey || '').toUpperCase().split('').map(function(c) {
+      return c + ' ' + (AXIS_GLOSS[c] || c);
+    }).join('  ·  ');
+  }
+
   /* ── 헬퍼 ─────────────────────────────────────────────── */
 
   function px(n) { return Math.round(n); }
@@ -62,62 +81,21 @@
     ctx.restore();
   }
 
-  /* 텍스트 자동 줄바꿈 → 그린 줄 수 반환
-     · keep-all: 공백(어절) 단위로만 줄바꿈하고 '!'·'?'·',' 는 앞 어절에 붙여
-       느낌표만 다음 줄로 떨어지는 외톨이 줄바꿈을 막는다
-     · 두 줄이 될 때는 한쪽만 짧게 남지 않도록 균형 잡힌 분기점을 고른다
-       (문장부호·연결어미 뒤 선호, 조사·의존어로 줄 시작 방지)
-     · 한 어절이 maxW 보다 길면 글자 단위로 강제 분할 */
+  /* 텍스트 자동 줄바꿈 → 그린 줄 수 반환 */
   function wrapText(ctx, text, x, y, maxW, lineH, align) {
     if (!text) return 0;
-    ctx.textAlign    = align || 'center';
+    ctx.textAlign   = align || 'center';
     ctx.textBaseline = 'top';
-    var words = String(text).trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return 0;
+    var chars = Array.from(text);
+    var line  = '';
     var lines = [];
-
-    if (ctx.measureText(words.join(' ')).width <= maxW) {
-      lines = [words.join(' ')];
-    } else {
-      /* 1) 2줄 균형 분기점 탐색 — 양쪽 모두 maxW 안에 들어올 때만 */
-      var best = -1, bestScore = -1;
-      for (var k = 1; k < words.length; k++) {
-        var l1 = words.slice(0, k).join(' ');
-        var l2 = words.slice(k).join(' ');
-        var w1 = ctx.measureText(l1).width;
-        var w2 = ctx.measureText(l2).width;
-        if (w1 > maxW || w2 > maxW) continue;
-        var score = Math.min(w1, w2);
-        if (/[?!,.\u2026]$/.test(l1)) score += 40;            /* 문장부호 뒤에서 끊기 선호 */
-        if (/(고|서|면|게|지|요)$/.test(l1)) score += 20;      /* 연결·종결 어미 뒤 선호 */
-        if (/^(게|다|못|수|거|것|중|만|때)$/.test(words[k])) score -= 60; /* 의존어로 줄 시작 방지 */
-        if (score > bestScore) { bestScore = score; best = k; }
-      }
-      if (best > 0) {
-        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-      } else {
-        /* 2) 3줄 이상이거나 균형 분기점이 없으면 어절 greedy 줄바꿈 */
-        var line = '';
-        words.forEach(function (w) {
-          var t = line ? line + ' ' + w : w;
-          if (line && ctx.measureText(t).width > maxW) { lines.push(line); line = w; }
-          else line = t;
-        });
-        if (line) lines.push(line);
-      }
-      /* 3) 한 어절이 maxW 보다 길면 글자 단위로 강제 분할 */
-      var out = [];
-      lines.forEach(function (l) {
-        if (ctx.measureText(l).width <= maxW) { out.push(l); return; }
-        var cur = '';
-        Array.from(l).forEach(function (ch) {
-          if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; }
-          else cur += ch;
-        });
-        if (cur) out.push(cur);
-      });
-      lines = out;
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (ctx.measureText(test).width > maxW && line.length > 0) {
+        lines.push(line); line = chars[i];
+      } else { line = test; }
     }
+    lines.push(line);
     lines.forEach(function (l, idx) { ctx.fillText(l, px(x), px(y + idx * lineH)); });
     return lines.length;
   }
@@ -275,190 +253,114 @@
     ctx.fillText('교환·환불 불가  |  zipcut.kr', W / 2, H - 148);
   }
 
-  /* ── M2 magazine 테마 (옐로 팝 매거진 — wave2 최종 우승작 1:1 반영) ─── */
+  /* ── M2 magazine 테마 (옐로 팝 매거진 + TCN-01 스탬프) ─── */
   function drawMagazine(ctx, opts, foxImg) {
-    var typeKey  = (opts.typeKey  || 'TCN').toUpperCase();
-    var typeName =  (opts.typeName || '').trim();
-    var headline =  (opts.headline || '').trim();
-    var prios    = Array.isArray(opts.priorities) ? opts.priorities : [];
+    var typeKey  = (opts.typeKey  || 'SCV').toUpperCase();
+    var typeName =  opts.typeName || '';
+    var headline =  opts.headline || '';
 
-    var BG     = '#FAF8F2';
-    var NAVY   = '#131B26';
-    var POP_Y  = '#FFD24A';
-    var MONO   = '"SF Mono","Menlo","Monaco","Roboto Mono",monospace';
-    var padX   = 58;
-
-    /* 배경: 웜 크림 매거진 페이퍼 */
-    ctx.fillStyle = BG;
+    /* 배경: 다크 */
+    ctx.fillStyle = BLACK;
     ctx.fillRect(0, 0, W, H);
 
-    /* ── 상단 매스트헤드 ── */
-    ctx.fillStyle = NAVY;
-    ctx.font = '900 44px ' + FONT;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText('ZIP CUT', padX, 58);
-
-    ctx.fillStyle = NAVY;
-    ctx.font = '600 24px ' + MONO;
-    ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-    ctx.fillText('STREET ISSUE 01 · 2027', W - padX, 72);
-
-    /* 굵은 상단 구분선 */
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(padX, 118, W - padX * 2, 7);
-
-    /* ── 유형명 — 거대한 다크 네이비 2줄 타이포 ── */
-    var words = typeName.split(/\s+/).filter(Boolean);
-    var titleLines = [];
-    if (words.length >= 4) {
-      var mid = Math.ceil(words.length / 2);
-      titleLines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
-    } else if (words.length === 3) {
-      titleLines = [words.slice(0, 2).join(' '), words[2]];
-    } else if (words.length === 2) {
-      titleLines = [words[0], words[1]];
-    } else if (typeName) {
-      titleLines = [typeName];
-    }
-
-    ctx.fillStyle = NAVY;
-    ctx.font = '900 132px ' + FONT;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    var titleY = 158;
-    var titleLH = 154;
-    if (titleLines.length === 2) {
-      ctx.fillText(titleLines[0], padX, titleY, W - padX * 2);
-      ctx.fillText(titleLines[1], padX, titleY + titleLH, W - padX * 2);
-    } else {
-      wrapText(ctx, typeName, padX, titleY, W - padX * 2, titleLH, 'left');
-    }
-
-    /* ── 중앙 옐로 팝 원 + 여우 일러스트 ── */
-    var circX = W / 2 - 12;
-    var circY = 918;
-    var circR = 376;
-
+    /* 노란 원 디스크 (오른쪽 상단) */
     ctx.save();
     ctx.beginPath();
-    ctx.arc(circX, circY, circR, 0, Math.PI * 2);
-    ctx.fillStyle = POP_Y;
+    ctx.arc(W + 20, -120, 760, 0, Math.PI * 2);
+    ctx.fillStyle = YELLOW;
     ctx.fill();
     ctx.restore();
 
-    /* 여우 — 원 위아래로 살짝 튀어나오게 배치 */
-    var foxOk = false;
-    if (foxImg && foxImg.complete && foxImg.naturalWidth > 0) {
-      var fMaxH = 820, fMaxW = 790;
-      var ratio = foxImg.naturalWidth / foxImg.naturalHeight;
-      var fw = fMaxW, fh = fw / ratio;
-      if (fh > fMaxH) { fh = fMaxH; fw = fh * ratio; }
-      var fx = circX - fw / 2;
-      var fy = circY - fh / 2 - 6;
-      ctx.drawImage(foxImg, px(fx), px(fy), px(fw), px(fh));
-      foxOk = true;
-    }
-    if (!foxOk) {
-      ctx.fillStyle = '#F5C43D';
-      ctx.beginPath(); ctx.arc(circX, circY, 220, 0, Math.PI * 2); ctx.fill();
-    }
-
-    /* ── 우상단 다크 네이비 원형 스탬프 + 십자 틱 마크 ── */
-    var stX = 928, stY = 640, stR = 104;
+    /* 집타입 코드 배지 (노란 필, 우측 상단) — TYPE 01/08 형식 */
+    var badgeLabel = typeIndexLabel(typeKey);
+    ctx.font = 'bold 32px ' + FONT;
+    var badgeTextW = ctx.measureText(badgeLabel).width;
+    var bw = badgeTextW + 56, bh = 64, br = 32;
+    var bx = W - 72 - bw, by = 92;
     ctx.save();
-    ctx.translate(stX, stY);
-    ctx.rotate(0.18);
-    /* 바깥 크롭 틱 4개 */
-    ctx.strokeStyle = NAVY;
-    ctx.lineWidth = 4;
-    for (var ti = 0; ti < 4; ti++) {
-      var ang = ti * Math.PI / 2;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(ang) * (stR + 2), Math.sin(ang) * (stR + 2));
-      ctx.lineTo(Math.cos(ang) * (stR + 22), Math.sin(ang) * (stR + 22));
-      ctx.stroke();
-    }
-    /* 원형 배지 */
-    ctx.beginPath();
-    ctx.arc(0, 0, stR, 0, Math.PI * 2);
-    ctx.fillStyle = NAVY;
+    rrect(ctx, bx, by, bw, bh, br);
+    ctx.fillStyle = YELLOW;
     ctx.fill();
-    /* 텍스트 */
-    ctx.fillStyle = POP_Y;
-    ctx.font = '900 36px ' + MONO;
+    ctx.restore();
+    ctx.fillStyle = BLACK;
+    ctx.font = 'bold 32px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(typeKey + '-01', 0, -14);
-    ctx.fillStyle = 'rgba(255,210,74,0.82)';
-    ctx.font = '600 20px ' + MONO;
-    ctx.fillText('TYPE · 01', 0, 22);
-    ctx.restore();
+    ctx.fillText(badgeLabel, px(bx + bw / 2), px(by + bh / 2));
 
-    /* ── 우측 세로 마이크로 텍스트 ── */
-    ctx.save();
-    ctx.translate(W - 44, 1180);
-    ctx.rotate(Math.PI / 2);
-    ctx.fillStyle = 'rgba(19,27,38,0.58)';
-    ctx.font = '600 21px ' + MONO;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('SEOUL RENTAL ISSUE — 2027', 0, 0);
-    ctx.restore();
-
-    /* ── 하단 좌측 한 줄 카피 (2줄) ── */
-    ctx.fillStyle = NAVY;
-    ctx.font = '800 58px ' + FONT;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    var hLines = wrapText(ctx, headline, padX, 1368, 760, 74, 'left');
-
-    /* ── 하단 좌측 다크 네이비 태그 바 (3축 + 비율 또는 라벨) ── */
-    var tagText;
-    if (prios.length >= 3) {
-      tagText = prios.slice(0, 3).map(function (p) {
-        return p.label + (p.ratio != null ? ' ' + p.ratio : '');
-      }).join('  ·  ');
-    } else {
-      var axLabels = [typeKey[0], typeKey[1], typeKey[2]].map(function (c) {
-        return AXIS_SHORT[c] || c;
-      });
-      tagText = axLabels.join('  ·  ');
-    }
-    var barY = 1368 + Math.max(hLines, 1) * 74 + 28;
-    ctx.font = '700 29px ' + FONT;
-    var tw = Math.min(ctx.measureText(tagText).width + 44, W - padX * 2);
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(padX, px(barY), px(tw), 56);
-    ctx.fillStyle = POP_Y;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(tagText, padX + 22, px(barY + 29), W - padX * 2 - 44);
-
-    /* ── 최하단 풀폭 다크 네이비 푸터 ── */
-    var stripH = 112;
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(0, H - stripH, W, stripH);
-
-    /* 좌측 노란 정사각 집 아이콘 + 집컷 ZIP CUT */
-    var icX = padX, icY = H - stripH / 2 - 22, icS = 44;
-    ctx.fillStyle = POP_Y;
-    rrect(ctx, icX, icY, icS, icS, 10);
-    ctx.fill();
-    /* 집 심볼 */
-    ctx.fillStyle = NAVY;
-    ctx.beginPath();
-    ctx.moveTo(icX + icS / 2, icY + 10);
-    ctx.lineTo(icX + icS - 9, icY + 22);
-    ctx.lineTo(icX + 9, icY + 22);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillRect(icX + 13, icY + 21, 18, 13);
-
+    /* 유형명 — 큰 흰 타이포 */
     ctx.fillStyle = WHITE;
-    ctx.font = '800 38px ' + FONT;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('집컷 ZIP CUT', icX + icS + 16, H - stripH / 2 + 2);
+    ctx.font = 'bold 108px ' + FONT;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    var nameLines = wrapText(ctx, typeName, 72, 215, W - 144, 118, 'left');
 
-    /* 우측 zipcut.kr */
-    ctx.fillStyle = POP_Y;
-    ctx.font = '700 32px ' + MONO;
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillText('zipcut.kr', W - padX, H - stripH / 2 + 2);
+    /* 여우 이미지 */
+    var foxY = 215 + nameLines * 118 + 40;
+    var foxMaxH = 580;
+    var foxOk = drawFox(ctx, foxImg, foxY, foxMaxH, 740);
+    if (!foxOk) {
+      ctx.fillStyle = '#2A2A2E';
+      ctx.beginPath(); ctx.arc(W / 2, foxY + 280, 220, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* TCN-01 스탬프 (오른쪽 하단 여우 옆, 살짝 회전) */
+    var stampX = W - 148, stampY = foxY + foxMaxH - 60;
+    ctx.save();
+    ctx.translate(px(stampX), px(stampY));
+    ctx.rotate(0.28);
+    /* 원형 아웃라인 */
+    ctx.beginPath();
+    ctx.arc(0, 0, 76, 0, Math.PI * 2);
+    ctx.strokeStyle = YELLOW;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    /* 내부 텍스트 */
+    ctx.fillStyle = YELLOW;
+    ctx.font = 'bold 34px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(typeKey, 0, -14);
+    ctx.font = '500 22px ' + FONT;
+    var stampIdx = TYPE_ORDER.indexOf(typeKey) + 1;
+    var stampNumStr = 'No.' + (stampIdx > 0 ? (stampIdx < 10 ? '0' + stampIdx : '' + stampIdx) : '01');
+    ctx.fillText(stampNumStr, 0, 18);
+    ctx.restore();
+
+    /* 가는 흰 구분선 */
+    var divY = foxY + foxMaxH + 50;
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(0, px(divY), W, 2);
+
+    /* 한 줄 카피 */
+    ctx.fillStyle = WHITE;
+    ctx.font = 'bold 70px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    wrapText(ctx, headline, W / 2, divY + 60, W - 160, 86);
+
+    /* 3 axis 소형 태그 */
+    var axLabels = [typeKey[0], typeKey[1], typeKey[2]].map(function (c) {
+      return AXIS_SHORT[c] || c;
+    });
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = '400 40px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(axLabels.join('  ·  '), W / 2, divY + 220);
+
+    /* 코드 풀이 (예: S 넓음 · C 월고정비 · N 신축) */
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.font = '400 30px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(typeGlossLine(typeKey), W / 2, divY + 274);
+
+    /* 하단 블랙 스트립 (M2 스펙) */
+    var stripH = 165;
+    ctx.fillStyle = BLACK;
+    ctx.fillRect(0, H - stripH, W, stripH);
+    /* 옐로 상단 액센트 선 */
+    ctx.fillStyle = YELLOW;
+    ctx.fillRect(0, H - stripH, W, 6);
+    ctx.fillStyle = WHITE;
+    ctx.font = 'bold 56px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('집컷  ·  zipcut.kr', W / 2, H - stripH / 2 + 3);
   }
 
   /* ── 공개 API ──────────────────────────────────────────── */
