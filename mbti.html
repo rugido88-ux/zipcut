@@ -396,27 +396,6 @@
       margin-bottom: 12px;
       letter-spacing: .02em;
     }
-    .story-theme-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .story-theme-btn {
-      flex: 1;
-      height: 40px;
-      border-radius: var(--r-pill);
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--bg);
-      color: var(--ink-3);
-      border: 1.5px solid var(--line);
-      transition: background 150ms, color 150ms, border-color 150ms;
-    }
-    .story-theme-btn.is-active {
-      background: var(--accent);
-      color: var(--on-accent);
-      border-color: var(--accent);
-    }
     .story-preview-wrap {
       width: 100%;
       display: flex;
@@ -435,13 +414,6 @@
     }
 
     /* ── 결과 히어로 카드 (1스크롤 단일 카드) ─── */
-    .story-theme-row--hero {
-      margin-top: 8px;
-      margin-bottom: 8px;
-      width: calc(50dvh * 9 / 16);
-      max-width: 100%;
-      justify-content: center;
-    }
     .story-card-loading {
       display: flex;
       align-items: center;
@@ -524,16 +496,6 @@
       align-items: center;
       text-align: center;
       padding: 2px 0 0;
-    }
-    .result-theme-row {
-      width: auto;
-      display: flex;
-      gap: 8px;
-      margin: 2px 0 8px;
-    }
-    .result-theme-row .story-theme-btn {
-      flex: 0 0 auto;
-      padding: 0 24px;
     }
     .result-hero-card {
       width: 100%;
@@ -1083,27 +1045,51 @@
       <div class="quiz-art" id="quiz-art" aria-hidden="true">
         <div class="q-media" data-q="0">
           <img class="q-poster" src="assets/mbti/q1-umbrella-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <video class="q-video" src="assets/mbti/q1-umbrella-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="1">
-          <img class="q-poster" src="assets/mbti/q2-sofa-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q2-sofa-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q6-party-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="2">
-          <img class="q-poster" src="assets/mbti/q3-passbook-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <img class="q-poster" src="assets/mbti/q5-door-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q5-door-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="3">
-          <img class="q-poster" src="assets/mbti/q4-piggy-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <img class="q-poster" src="assets/mbti/q2-sofa-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q2-sofa-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="4">
-          <img class="q-poster" src="assets/mbti/q5-door-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q5-door-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <img class="q-poster" src="assets/mbti/q3-passbook-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q3-passbook-v2-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
         <div class="q-media" data-q="5">
-          <img class="q-poster" src="assets/mbti/q6-party-poster.webp" alt="" draggable="false">
-          <video class="q-video" src="assets/mbti/q6-party-512.mp4?v=20261229" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+          <img class="q-poster" src="assets/mbti/q4-piggy-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q4-piggy-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="6">
+          <img class="q-poster" src="assets/mbti/q7-night-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q7-night-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="7">
+          <img class="q-poster" src="assets/mbti/q8-cafe-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q8-cafe-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="8">
+          <img class="q-poster" src="assets/mbti/q9-suitcase-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q9-suitcase-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="9">
+          <img class="q-poster" src="assets/mbti/q10-scale-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q10-scale-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="10">
+          <img class="q-poster" src="assets/mbti/q11-stairs-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q11-stairs-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="q-media" data-q="11">
+          <img class="q-poster" src="assets/mbti/q12-must-poster.webp" alt="" draggable="false">
+          <video class="q-video" src="assets/mbti/q12-must-512.mp4?v=20270101" autoplay muted loop playsinline webkit-playsinline disableRemotePlayback preload="auto" aria-hidden="true"></video>
         </div>
       </div>
       <h2 class="quiz-q" id="quiz-q"></h2>
@@ -1141,12 +1127,7 @@
 
   <div class="screen" id="screen-result">
     <div class="result-wrap">
-      <!-- ① 테마 스위치 -->
-      <div class="story-theme-row result-theme-row">
-        <button id="story-btn-magazine" class="story-theme-btn is-active" type="button" onclick="StoryGenUI.setTheme('magazine')">매거진</button>
-        <button id="story-btn-receipt"  class="story-theme-btn"           type="button" onclick="StoryGenUI.setTheme('receipt')">영수증</button>
-      </div>
-      <!-- ② 스토리 카드 히어로 -->
+      <!-- ① 스토리 카드 히어로 (M2 옐로 팝 매거진 단일 고정) -->
       <div class="story-preview-wrap result-hero-card" id="story-preview-wrap">
         <div class="story-preview-loading" id="story-preview-loading">
           <div class="spl-spinner" aria-hidden="true"></div>
@@ -1426,7 +1407,7 @@
     },
     {
       id: "A2", axis: "move", tier: 1,
-      art: "assets/mbti/q1-umbrella-512.mp4",
+      art: "assets/mbti/q6-party-512.mp4",
       q: "집 가는 길에 급경사 언덕 3분,\n어떻게 하실래요?",
       hint: "매일 오가는 길이에요",
       opts: [
@@ -1446,7 +1427,7 @@
     },
     {
       id: "B2", axis: "cond", tier: 1,
-      art: "assets/mbti/q5-door-512.mp4",
+      art: "assets/mbti/q2-sofa-512.mp4",
       q: "채광 좋은 1층 vs\n프라이빗한 고층이라면요?",
       hint: "생활 패턴에 솔직하게",
       opts: [
@@ -1477,7 +1458,7 @@
     /* ── Tier 2 ── */
     {
       id: "A3", axis: "move", tier: 2,
-      art: "assets/mbti/q1-umbrella-512.mp4",
+      art: "assets/mbti/q7-night-512.mp4",
       q: "집 앞 분위기,\n어느 쪽이 더 좋아요?",
       hint: "혼자 귀가하는 밤을 상상해 봐요",
       opts: [
@@ -1487,7 +1468,7 @@
     },
     {
       id: "B6", axis: "cond", tier: 2,
-      art: "assets/mbti/q2-sofa-512.mp4",
+      art: "assets/mbti/q8-cafe-512.mp4",
       q: "집이 좀 작아도 괜찮으세요?\n동네 카페 1분 거리라면요?",
       hint: "집 vs 동네 인프라 우선순위",
       opts: [
@@ -1497,7 +1478,7 @@
     },
     {
       id: "C4", axis: "money", tier: 2,
-      art: "assets/mbti/q3-passbook-v2-512.mp4",
+      art: "assets/mbti/q9-suitcase-512.mp4",
       q: "1년 안에 휴학·유학·이직으로\n이사 갈 수도 있다면요?",
       hint: "계약 기간 유연성 판단",
       opts: [
@@ -1507,7 +1488,7 @@
     },
     {
       id: "C5", axis: "money", tier: 2,
-      art: "assets/mbti/q4-piggy-512.mp4",
+      art: "assets/mbti/q10-scale-512.mp4",
       q: "동네 시세보다 월 10만 원 더 비싼데\n취향 100% 집이라면요?",
       hint: "돈 vs 취향, 솔직하게",
       opts: [
@@ -1517,7 +1498,7 @@
     },
     {
       id: "D3", axis: "cond", tier: 2,
-      art: "assets/mbti/q5-door-512.mp4",
+      art: "assets/mbti/q11-stairs-512.mp4",
       q: "엘리베이터 없는 4층 신축,\n월 5만 원 싸다면요?",
       hint: "짐 많은 이사날도 떠올려 봐요",
       opts: [
@@ -1527,7 +1508,7 @@
     },
     {
       id: "D4", axis: "cond", tier: 2, is_grid: true,
-      art: "assets/mbti/q6-party-512.mp4",
+      art: "assets/mbti/q12-must-512.mp4",
       q: "절대 못 포기하는 옵션 하나만\n고른다면요?",
       hint: "계약 조건의 하드컷이 돼요",
       opts: [
@@ -2298,146 +2279,6 @@
     }
   };
 
-  /* ══════════ StoryGenUI — 스토리 카드 생성기 UI 모듈 ══════════
-     결과 화면에서 테마 토글 → 0.2초 미리보기 → PNG 다운로드.
-     StoryCardGen(public/js/story-card-gen.js)에 위임. */
-  var StoryGenUI = (function () {
-    var _theme = 'receipt';     // 현재 선택 테마
-    var _foxImgEl = null;       // 사전 로딩된 여우 이미지
-    var _blobURL = null;        // 미리보기 Object URL (revoke 대상)
-    var _generating = false;
-
-    /* 여우 이미지 프리로드 (renderResult 에서 호출) */
-    function preloadFox(src) {
-      if (!src) return;
-      var img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = function () {
-        _foxImgEl = img;
-        _refreshPreview();
-      };
-      img.onerror = function () {
-        /* crossOrigin 없이 재시도 (동일 출처) */
-        var img2 = new Image();
-        img2.onload = function () { _foxImgEl = img2; _refreshPreview(); };
-        img2.onerror = function () { _foxImgEl = null; _refreshPreview(); };
-        img2.src = src;
-      };
-      img.src = src;
-    }
-
-    /* 3축 비율 계산 — votes 전역 변수 참조 */
-    function computePriorities(typeKey) {
-      var CODE_TO_VKEY = { T:'move_T', S:'move_S', C:'money_C', H:'money_H', N:'cond_N', V:'cond_V' };
-      var PAIRS = { T:'S', S:'T', C:'H', H:'C', N:'V', V:'N' };
-      var LABEL = { T:'역세권', S:'넓은 공간', C:'월 고정비', H:'초기 목돈', N:'신축', V:'가성비' };
-      return (typeKey || '').split('').map(function (ch) {
-        var wonKey = CODE_TO_VKEY[ch];
-        var altKey = CODE_TO_VKEY[PAIRS[ch]];
-        var won = (votes && wonKey && votes[wonKey]) ? votes[wonKey] : 0;
-        var alt = (votes && altKey && votes[altKey]) ? votes[altKey] : 0;
-        var total = won + alt;
-        return {
-          label: LABEL[ch] || ch,
-          ratio: total > 0 ? Math.round(won / total * 100) : 65
-        };
-      });
-    }
-
-    function _buildOpts() {
-      if (!currentType || !TYPES[currentType]) return null;
-      var info = TYPES[currentType];
-      return {
-        typeKey:    currentType,
-        typeName:   info.name   || '',
-        headline:   info.reaction || info.headline || '',
-        theme:      _theme,
-        foxImgEl:   _foxImgEl,
-        priorities: computePriorities(currentType)
-      };
-    }
-
-    function _refreshPreview() {
-      if (!window.StoryCardGen) return;
-      if (_generating) return;
-      var opts = _buildOpts();
-      if (!opts) return;
-      _generating = true;
-      var previewWrap = document.getElementById('story-preview-wrap');
-      var previewImg  = document.getElementById('story-preview-img');
-      StoryCardGen.renderToBlob(opts, function (blob) {
-        _generating = false;
-        if (!blob) return;
-        if (_blobURL) URL.revokeObjectURL(_blobURL);
-        _blobURL = URL.createObjectURL(blob);
-        if (previewImg) previewImg.src = _blobURL;
-        if (previewWrap) previewWrap.style.display = 'flex';
-      });
-    }
-
-    return {
-      /* renderResult() 에서 호출 — 패널 표시 + 여우 로딩 시작 */
-      show: function () {
-        var panel = document.getElementById('story-gen-panel');
-        if (panel) panel.style.display = '';
-        if (!currentType || !TYPES[currentType]) return;
-        var info = TYPES[currentType];
-        _foxImgEl = null;
-        _blobURL  = null;
-        var previewWrap = document.getElementById('story-preview-wrap');
-        if (previewWrap) previewWrap.style.display = 'none';
-        /* 0.2초 뒤 미리보기 렌더 (페이지 전환 호흡) */
-        setTimeout(function () {
-          preloadFox(info.foxImage || '');
-        }, 200);
-      },
-
-      /* 테마 토글 버튼 → StoryGenUI.setTheme('receipt'|'magazine') */
-      setTheme: function (theme) {
-        _theme = theme;
-        ['receipt', 'magazine'].forEach(function (t) {
-          var btn = document.getElementById('story-btn-' + t);
-          if (btn) btn.classList.toggle('is-active', t === theme);
-        });
-        _refreshPreview();
-      },
-
-      /* 저장 버튼 */
-      save: function () {
-        if (!window.StoryCardGen) { showToast('카드 생성기 로딩 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
-        var opts = _buildOpts();
-        if (!opts) { showToast('결과를 먼저 확인해 주세요.'); return; }
-        var btn = document.getElementById('story-save-btn');
-        if (btn) { btn.disabled = true; btn.textContent = '생성 중…'; }
-        StoryCardGen.renderToBlob(opts, function (blob) {
-          if (btn) { btn.disabled = false; btn.textContent = '스토리 카드 이미지 저장'; }
-          if (!blob) { showToast('이미지 생성에 실패했어요.'); return; }
-          var typeName = (TYPES[currentType] && TYPES[currentType].name) ? TYPES[currentType].name : currentType;
-          var filename = 'zipcut-story-' + _theme + '.png';
-          var url = URL.createObjectURL(blob);
-          if (navigator.canShare) {
-            var file = new File([blob], filename, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file] }).then(function () {
-                showToast('✓ 사진첩에 저장했어요. 인스타 스토리로 올려 보세요!');
-              }).catch(function () { _download(url, filename); });
-              return;
-            }
-          }
-          _download(url, filename);
-          showToast('✓ PNG 저장 완료! 인스타 스토리로 올려 보세요.');
-        });
-      }
-    };
-
-    function _download(url, filename) {
-      var a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
-    }
-  })();
-
   /* ══════════ 9. 실데이터 로딩 (P0 수정) ══════════
      실제 구조: data/listings/index.json → regions[].file = "data/regions/11620.json"
      지역 파일은 { schema, gu, listings:[...] } 객체, active 값은 "TRUE" / "계약완료" / "FALSE".
@@ -2903,11 +2744,11 @@
     }
   })();
 
-  /* ══════════ 14. 스토리 카드 생성기 UI ══════════ */
+  /* ══════════ 14. 스토리 카드 생성기 UI ══════════
+     결과 화면 카드는 M2 옐로 팝 매거진 단일 고정 (테마 전환 없음). */
   var StoryGenUI = (function() {
-    var _theme   = 'magazine';
     var _foxImg  = null;
-    var _blobs   = { receipt: null, magazine: null };
+    var _blob    = null;
     var _busy    = false;
 
     var REQUESTS_MAP = {
@@ -2931,12 +2772,6 @@
       img.src = src;
     }
 
-    function _revokeAll() {
-      ['receipt', 'magazine'].forEach(function(t) {
-        if (_blobs[t]) { URL.revokeObjectURL(_blobs[t]); _blobs[t] = null; }
-      });
-    }
-
     function _refresh() {
       if (!window.StoryCardGen || !currentType || _busy) return;
       var info = TYPES[currentType] || {};
@@ -2945,17 +2780,16 @@
         typeName: info.name || '',
         headline: (info.reaction || info.headline || '').replace(/\n/g, ' '),
         requests: REQUESTS_MAP[currentType] || '안전한 집이면 충분해요',
-        theme   : _theme,
+        theme   : 'magazine',
         foxImgEl: _foxImg
       };
       _busy = true;
       StoryCardGen.renderToBlob(opts, function(blob) {
         _busy = false;
         if (!blob) return;
-        if (_blobs[_theme]) URL.revokeObjectURL(_blobs[_theme]);
-        var url = URL.createObjectURL(blob);
-        _blobs[_theme] = url;
-        _showBlob(url);
+        if (_blob) URL.revokeObjectURL(_blob);
+        _blob = URL.createObjectURL(blob);
+        _showBlob(_blob);
       });
     }
 
@@ -2984,13 +2818,8 @@
 
     return {
       init: function() {
-        _revokeAll();
+        if (_blob) { URL.revokeObjectURL(_blob); _blob = null; }
         _foxImg = null;
-        _theme  = 'magazine';
-        var r = document.getElementById('story-btn-receipt');
-        var m = document.getElementById('story-btn-magazine');
-        if (r) r.classList.remove('is-active');
-        if (m) m.classList.add('is-active');
         /* 카드 히어로: wrap은 항상 visible, img 숨기고 로딩 표시 */
         var previewImg = document.getElementById('story-preview-img');
         if (previewImg) previewImg.hidden = true;
@@ -3001,34 +2830,15 @@
         });
       },
 
-      setTheme: function(theme) {
-        _theme = theme;
-        var r = document.getElementById('story-btn-receipt');
-        var m = document.getElementById('story-btn-magazine');
-        if (r) r.classList.toggle('is-active', theme === 'receipt');
-        if (m) m.classList.toggle('is-active', theme === 'magazine');
-        var img       = document.getElementById('story-preview-img');
-        var loadingEl = document.getElementById('story-preview-loading');
-        if (_blobs[theme]) {
-          /* 이미 생성된 블롭이 있으면 즉시 표시 */
-          _showBlob(_blobs[theme]);
-        } else {
-          if (img)       img.hidden = true;
-          if (loadingEl) loadingEl.hidden = false;
-          setTimeout(_refresh, 200);
-        }
-      },
-
       save: function() {
-        var url  = _blobs[_theme];
-        if (!url) return;
+        if (!_blob) return;
         var a = document.createElement('a');
-        a.href     = url;
-        a.download = 'zipcut-story-' + _theme + '.png';
+        a.href     = _blob;
+        a.download = 'zipcut-story-magazine.png';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        track('story_card_save', { type_key: currentType || '', theme: _theme });
+        track('story_card_save', { type_key: currentType || '', theme: 'magazine' });
         showToast('스토리 카드를 저장했어요');
       }
     };
