@@ -81,21 +81,62 @@
     ctx.restore();
   }
 
-  /* 텍스트 자동 줄바꿈 → 그린 줄 수 반환 */
+  /* 텍스트 자동 줄바꿈 → 그린 줄 수 반환
+     · keep-all: 공백(어절) 단위로만 줄바꿈하고 '!'·'?'·',' 는 앞 어절에 붙여
+       느낌표만 다음 줄로 떨어지는 외톨이 줄바꿈을 막는다
+     · 두 줄이 될 때는 한쪽만 짧게 남지 않도록 균형 잡힌 분기점을 고른다
+       (문장부호·연결어미 뒤 선호, 조사·의존어로 줄 시작 방지)
+     · 한 어절이 maxW 보다 길면 글자 단위로 강제 분할 */
   function wrapText(ctx, text, x, y, maxW, lineH, align) {
     if (!text) return 0;
-    ctx.textAlign   = align || 'center';
+    ctx.textAlign    = align || 'center';
     ctx.textBaseline = 'top';
-    var chars = Array.from(text);
-    var line  = '';
+    var words = String(text).trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return 0;
     var lines = [];
-    for (var i = 0; i < chars.length; i++) {
-      var test = line + chars[i];
-      if (ctx.measureText(test).width > maxW && line.length > 0) {
-        lines.push(line); line = chars[i];
-      } else { line = test; }
+
+    if (ctx.measureText(words.join(' ')).width <= maxW) {
+      lines = [words.join(' ')];
+    } else {
+      /* 1) 2줄 균형 분기점 탐색 — 양쪽 모두 maxW 안에 들어올 때만 */
+      var best = -1, bestScore = -1;
+      for (var k = 1; k < words.length; k++) {
+        var l1 = words.slice(0, k).join(' ');
+        var l2 = words.slice(k).join(' ');
+        var w1 = ctx.measureText(l1).width;
+        var w2 = ctx.measureText(l2).width;
+        if (w1 > maxW || w2 > maxW) continue;
+        var score = Math.min(w1, w2);
+        if (/[?!,.\u2026]$/.test(l1)) score += 40;            /* 문장부호 뒤에서 끊기 선호 */
+        if (/(고|서|면|게|지|요)$/.test(l1)) score += 20;      /* 연결·종결 어미 뒤 선호 */
+        if (/^(게|다|못|수|거|것|중|만|때)$/.test(words[k])) score -= 60; /* 의존어로 줄 시작 방지 */
+        if (score > bestScore) { bestScore = score; best = k; }
+      }
+      if (best > 0) {
+        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+      } else {
+        /* 2) 3줄 이상이거나 균형 분기점이 없으면 어절 greedy 줄바꿈 */
+        var line = '';
+        words.forEach(function (w) {
+          var t = line ? line + ' ' + w : w;
+          if (line && ctx.measureText(t).width > maxW) { lines.push(line); line = w; }
+          else line = t;
+        });
+        if (line) lines.push(line);
+      }
+      /* 3) 한 어절이 maxW 보다 길면 글자 단위로 강제 분할 */
+      var out = [];
+      lines.forEach(function (l) {
+        if (ctx.measureText(l).width <= maxW) { out.push(l); return; }
+        var cur = '';
+        Array.from(l).forEach(function (ch) {
+          if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; }
+          else cur += ch;
+        });
+        if (cur) out.push(cur);
+      });
+      lines = out;
     }
-    lines.push(line);
     lines.forEach(function (l, idx) { ctx.fillText(l, px(x), px(y + idx * lineH)); });
     return lines.length;
   }
