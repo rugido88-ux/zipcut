@@ -577,11 +577,19 @@
       text-align: center;
       font-size: 12px; font-weight: 600; color: var(--ink-3);
       letter-spacing: -.01em;
-      padding: 10px 0 calc(14px + env(safe-area-inset-bottom));
+      padding: 10px 0 14px;
       background: none; border: none; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
     .tier2-slim-link:active { color: var(--ink); }
+    .types-guide-link {
+      display: block; width: 100%; text-align: center;
+      font-size: 12px; font-weight: 600; color: var(--ink-3);
+      letter-spacing: -.01em; text-decoration: none;
+      padding: 4px 0 calc(14px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .types-guide-link:active { color: var(--ink); }
     /* ── 공유 바텀시트 (토스식) ──────────────────── */
     .share-backdrop {
       position: fixed; inset: 0;
@@ -1102,6 +1110,8 @@
       </details>
       <!-- ⑤ tier2 슬림 링크 -->
       <button class="tier2-slim-link" type="button" onclick="startTier2()">순위 더 정확하게 → +6문항 더 답하기</button>
+      <!-- ⑥ 8유형 도감 -->
+      <a class="types-guide-link" href="types.html" onclick="track('types_guide_view', { from: 'mbti_result' })">전체 8유형 도감 보기</a>
     </div>
   </div>
 

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light only" />
+  <title>8가지 집타입 도감 — 집컷</title>
+  <meta name="description" content="역세권·월세·신축으로 나뉘는 8가지 자취 유형 전체를 한눈에 확인해 보세요." />
+  <link rel="canonical" href="https://zipcut.kr/types" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="집컷 (ZipCut)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="8가지 집타입 도감 — 집컷" />
+  <meta property="og:description" content="역세권·월세·신축으로 나뉘는 8가지 자취 유형 전체를 한눈에 확인해 보세요." />
+  <meta property="og:url" content="https://zipcut.kr/types" />
+  <meta property="og:image" content="https://zipcut.kr/og-image.png?v=3" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JB70C4XZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8JB70C4XZM', { page_path: '/types' });
+  </script>
+  <style>
+    /* ── 토큰 ─────────────────────────────────── */
+    :root {
+      color-scheme: light only;
+      --bg: #FFFFFF;
+      --surface-2: #F2F4F6;
+      --line: #E5E8EB;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #66707C;
+      --accent: #F7C242;
+      --accent-soft: #FFF8DE;
+      --accent-ink: #5E4B00;
+      --accent-line: #F2D689;
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 20px;
+      --r-pill: 9999px;
+      --pad: clamp(18px, 5vw, 22px);
+      --tap: 44px;
+      --ease-toss: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { padding: 0; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── 레이아웃 ──────────────────────────────── */
+    .page {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 0 var(--pad) calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* ── 탑바 ──────────────────────────────────── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 56px;
+      padding: 6px 0;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .back-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: var(--tap); height: var(--tap);
+      border-radius: var(--r-sm);
+      background: none; border: none; cursor: pointer;
+      color: var(--ink);
+      margin-left: -10px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .15s var(--ease-toss);
+    }
+    .back-btn:active { transform: scale(0.92); }
+    .back-btn svg { width: 22px; height: 22px; }
+    .page-title {
+      font-size: 15px; font-weight: 700; color: var(--ink);
+      letter-spacing: -.02em;
+    }
+
+    /* ── 히어로 ────────────────────────────────── */
+    .hero { padding: 4px 0 20px; }
+    .eyebrow {
+      display: inline-flex; align-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px; font-weight: 700; letter-spacing: .01em;
+      padding: 4px 11px; border-radius: var(--r-pill);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 26px; font-weight: 800; color: var(--ink);
+      letter-spacing: -.03em; line-height: 1.25;
+      margin: 0 0 6px;
+    }
+    .hero-sub {
+      font-size: 14px; font-weight: 600; color: var(--ink-2);
+      line-height: 1.5; margin: 0;
+    }
+
+    /* ── 3축 코드 설명 ──────────────────────────── */
+    .section-label {
+      font-size: 12px; font-weight: 700; color: var(--ink-3);
+      letter-spacing: .04em; text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    .axis-section { margin: 0 0 26px; }
+    .axis-grid { display: flex; flex-direction: column; gap: 8px; }
+    .axis-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      padding: 11px 14px;
+    }
+    .axis-nth {
+      font-size: 11px; font-weight: 700; color: var(--ink-3);
+      white-space: nowrap;
+      min-width: 52px;
+    }
+    .axis-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .axis-pill {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+    }
+    .axis-pill-a { background: var(--accent); color: var(--accent-ink); }
+    .axis-pill-b { background: var(--line); color: var(--ink-2); }
+    .axis-vs { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+
+    /* ── 8유형 카드 그리드 ──────────────────────── */
+    .types-section { margin: 0 0 4px; }
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .type-card {
+      display: flex; flex-direction: column;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform .15s var(--ease-toss);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .type-card:active { transform: scale(0.97); }
+
+    /* 카드 상단: 여우 일러스트 + 코드 배지 */
+    .card-thumb {
+      position: relative;
+      background: var(--accent-soft);
+      aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .card-fox {
+      display: block;
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .card-code {
+      position: absolute;
+      bottom: 6px; right: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 10px; font-weight: 800; letter-spacing: .06em;
+      padding: 2px 7px; border-radius: var(--r-pill);
+    }
+
+    /* 카드 하단: 이름 + 핵심 특징 */
+    .card-body {
+      padding: 10px 12px 12px;
+      flex: 1;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .card-name {
+      font-size: 13px; font-weight: 800; color: var(--ink);
+      letter-spacing: -.02em; line-height: 1.3;
+      margin: 0;
+    }
+    .card-headline {
+      font-size: 11px; font-weight: 600; color: var(--ink-2);
+      line-height: 1.4; margin: 0;
+    }
+    .card-points {
+      list-style: none; padding: 0; margin: 4px 0 0;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .card-points li {
+      display: flex; align-items: flex-start; gap: 4px;
+      font-size: 10px; font-weight: 600; color: var(--ink-3);
+      line-height: 1.45;
+    }
+    .card-points li::before {
+      content: "·";
+      color: var(--accent-ink);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ── 하단 CTA ───────────────────────────────── */
+    .footer-cta {
+      margin-top: 28px;
+    }
+    .btn-primary {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 56px;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 15px; font-weight: 700;
+      border-radius: var(--r-pill); border: none; cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s var(--ease-toss), opacity .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:active { transform: scale(0.98); opacity: .9; }
+
+    /* ── 로딩 / 에러 ─────────────────────────────── */
+    .state-msg {
+      text-align: center; padding: 60px 0;
+      font-size: 14px; font-weight: 600; color: var(--ink-3);
+    }
+
+    /* ── 접근성 / 모션 ───────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .type-card { transition: none; }
+      .btn-primary { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 탑바 -->
+    <nav class="top-bar">
+      <a href="/mbti" class="back-btn" aria-label="결과 화면으로 돌아가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </a>
+      <span class="page-title">8가지 집타입 도감</span>
+    </nav>
+
+    <!-- 콘텐츠 -->
+    <div id="app"><p class="state-msg">불러오는 중이에요…</p></div>
+  </div>
+
+  <script>
+    (async () => {
+      const app = document.getElementById('app');
+      let data;
+      try {
+        const r = await fetch('./data/house-types.json', { cache: 'no-store' });
+        if (!r.ok) throw new Error('fetch error');
+        data = await r.json();
+      } catch (_) {
+        app.innerHTML = '<p class="state-msg">잠시 뒤 다시 시도해 주세요.</p>';
+        return;
+      }
+
+      const { types = {}, weightLabels = {} } = data;
+
+      /* ── 3축 코드 설명 ──────────────────────── */
+      const AXES = [
+        {
+          nth: '첫 글자',
+          a: { code: 'T', label: weightLabels['move_T'] || '역세권·평지' },
+          b: { code: 'S', label: weightLabels['move_S'] || '넓은 공간' },
+        },
+        {
+          nth: '둘째 글자',
+          a: { code: 'C', label: weightLabels['money_C'] || '월 고정지출' },
+          b: { code: 'H', label: weightLabels['money_H'] || '초기 목돈' },
+        },
+        {
+          nth: '셋째 글자',
+          a: { code: 'N', label: weightLabels['cond_N'] || '신축·컨디션' },
+          b: { code: 'V', label: weightLabels['cond_V'] || '가성비·실속' },
+        },
+      ];
+
+      const axisRows = AXES.map(({ nth, a, b }) => `
+        <div class="axis-row">
+          <span class="axis-nth">${nth}</span>
+          <div class="axis-pills">
+            <span class="axis-pill axis-pill-a">${escHtml(a.code)} ${escHtml(a.label)}</span>
+            <span class="axis-vs">vs</span>
+            <span class="axis-pill axis-pill-b">${escHtml(b.code)} ${escHtml(b.label)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      /* ── 8유형 카드 그리드 ──────────────────── */
+      const TYPE_ORDER = ['TCN','TCV','THN','THV','SCN','SCV','SHN','SHV'];
+
+      const cards = TYPE_ORDER.map(code => {
+        const t = types[code];
+        if (!t) return '';
+        const foxSrc = t.foxImage || `/assets/mascot/mbti/fox/fox-${code}.webp`;
+        const headline = (t.headline || '').replace(/\n/g, ' ');
+        const pts = (t.points || []).slice(0, 2);
+        return `
+          <a class="type-card" href="/type/${code}.html"
+             aria-label="${escHtml(t.name)} 유형 자세히 보기">
+            <div class="card-thumb">
+              <img class="card-fox" src="${escHtml(foxSrc)}"
+                   alt="${escHtml(t.name)} 여우" loading="lazy" />
+              <span class="card-code">${escHtml(code)}</span>
+            </div>
+            <div class="card-body">
+              <p class="card-name">${escHtml(t.name)}</p>
+              <p class="card-headline">${escHtml(headline)}</p>
+              <ul class="card-points">
+                ${pts.map(p => `<li>${escHtml(p)}</li>`).join('')}
+              </ul>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <div class="hero">
+          <span class="eyebrow">집타입 도감</span>
+          <h1 class="hero-title">내 코드, 어떻게 읽을까요?</h1>
+          <p class="hero-sub">3글자에 내 자취 성향이 담겨 있어요.</p>
+        </div>
+
+        <section class="axis-section" aria-label="3축 코드 설명">
+          <p class="section-label">코드 읽는 법</p>
+          <div class="axis-grid">${axisRows}</div>
+        </section>
+
+        <section class="types-section" aria-label="8가지 집타입">
+          <p class="section-label">8가지 집타입</p>
+          <div class="types-grid">${cards}</div>
+        </section>
+
+        <div class="footer-cta">
+          <a class="btn-primary" href="/mbti">내 집타입 찾기 →</a>
+        </div>
+      `;
+    })();
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
