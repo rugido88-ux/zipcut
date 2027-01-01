@@ -293,6 +293,33 @@
     .reveal-dots span:nth-child(3) { animation-delay: .3s; }
     @keyframes dotPulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
 
+    /* ── 중간 간지 화면 ─────────────────────── */
+    .interlude-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 0 32px calc(40px + env(safe-area-inset-bottom));
+      text-align: center; gap: 0;
+    }
+    .interlude-check {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .interlude-check svg { display: block; }
+    .interlude-title {
+      font-size: 22px; font-weight: 800; color: var(--ink);
+      letter-spacing: -.03em; line-height: 1.35; margin: 0 0 12px;
+    }
+    .interlude-sub {
+      font-size: 15px; font-weight: 500; color: var(--ink-2);
+      line-height: 1.6; margin: 0 0 36px; letter-spacing: -.01em;
+    }
+    .interlude-btns { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+    .interlude-skip {
+      font-size: 14px; font-weight: 600; color: var(--ink-3);
+      background: none; border: none; padding: 4px 0; cursor: pointer; letter-spacing: -.01em;
+    }
+
     /* ── 결과 화면 ───────────────────────────── */
     .result-wrap { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 2px; }
     .result-label { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 2px 0 10px; }
@@ -1095,6 +1122,23 @@
   </div>
 
   <!-- 화면 4: 결과 (D안: 스토리 카드 1스크롤 히어로) -->
+  <!-- 화면 3.5: 중간 간지 (Q6 완료 후) -->
+  <div class="screen" id="screen-interlude">
+    <div class="interlude-wrap">
+      <div class="interlude-check" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M7 14.5l5 5 9-10" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="interlude-title">여기까지 기본 집타입은<br>잡혔어요!</h2>
+      <p class="interlude-sub">딱 6문항만 더 답하면,<br>내 조건에 더 딱 맞는 TOP 3를 골라 드려요.</p>
+      <div class="interlude-btns">
+        <button class="btn-primary" type="button" style="width:100%" onclick="track('interlude_tier2_click');startTier2()">6문항 더 답하기 (약 30초)</button>
+        <button class="interlude-skip" type="button" onclick="track('interlude_skip_click');showScreen('screen-result')">지금 바로 결과 보기 →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="screen" id="screen-result">
     <div class="result-wrap">
       <!-- ① 테마 스위치 -->
@@ -1601,7 +1645,7 @@
     Object.keys(TYPES).forEach(function(k) { WEIGHTS[k] = { move_T:17, move_S:17, money_C:17, money_H:16, cond_N:17, cond_V:16 }; });
   });
 
-  const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-result", "screen-top3"];
+  const SCREENS = ["screen-intro", "screen-quiz", "screen-reveal", "screen-interlude", "screen-result", "screen-top3"];
   const LOGO_HTML = '<a class="top-bar-brand" href="/" aria-label="집컷 홈으로" onclick="track(\'type_home_click\')">' + '<span class="brand-mark" aria-hidden="true"><img src="/assets/logo-64.png" alt="" /></span>' + '<span class="top-bar-logo">집컷</span>' + '</a>';
   const CHECK_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.4l3.7 3.7 7.5-8.2" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1690,7 +1734,7 @@
     const center = document.getElementById("topbar-center");
     const right = document.getElementById("topbar-right");
     const back = document.getElementById("back-btn");
-    back.hidden = (id === "screen-intro" || id === "screen-reveal");
+    back.hidden = (id === "screen-intro" || id === "screen-reveal" || id === "screen-interlude");
     if (id === "screen-quiz") {
       center.innerHTML = '<span class="progress-label"><span id="progress-num">' + (step + 1) + '</span> / ' + (tier === 1 ? 6 : 12) + '</span>';
       right.innerHTML = "";
@@ -1712,11 +1756,14 @@
     const id = active.id;
     if (id === "screen-quiz") {
       if (step > 0) { step--; renderQuestion("back"); }
-      else if (tier === 2) { step = 5; tier = 1; QUESTIONS = ALL_QUESTIONS.slice(0, 6); showScreen("screen-result"); }
+      else if (tier === 2) { step = 5; tier = 1; QUESTIONS = ALL_QUESTIONS.slice(0, 6); showScreen("screen-interlude"); }
       else { showScreen("screen-intro"); }
+    } else if (id === "screen-interlude") {
+      step = 5; showScreen("screen-quiz"); renderQuestion("back");
     } else if (id === "screen-result") {
       if (!quizTaken) { showScreen("screen-intro"); return; }
-      step = tier === 2 ? 11 : 5;
+      if (tier === 1) { showScreen("screen-interlude"); return; }
+      step = 11;
       showScreen("screen-quiz");
       renderQuestion("back");
     } else if (id === "screen-top3") {
@@ -1943,12 +1990,12 @@
     showScreen("screen-reveal");
     if (prefersReduced) {
       renderResult();
-      showScreen("screen-result");
+      showScreen("screen-interlude");
       return;
     }
     revealTimer = setTimeout(function() {
       renderResult();
-      showScreen("screen-result");
+      showScreen("screen-interlude");
     }, 900);
   }
 
